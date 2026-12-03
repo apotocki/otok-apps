@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otok Hex — Hex Editor · Support</title>
+<meta name="description" content="Support for Otok Hex (formerly PotoHEX), a hex editor for iPhone, iPad and Android: questions and answers, contact, privacy policy and terms of use.">
+<meta property="og:title" content="Otok Hex — Hex Editor">
+<meta property="og:description" content="See and edit every byte of any file, read its text in 100+ encodings, run checksums, hashes, ciphers and compressors on a selection.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230098B3'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23F2B33D' stroke-width='9'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f4f1ea; --card: #fffdf8; --text: #1d2326; --muted: #5d676b; --line: #e2dccd;
+  --teal: #0b6f7f; --teal-deep: #0a3f48; --brass: #c9973a; --brass-light: #f2d48a; --brass-dark: #7a5418;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1f23; --card: #13292e; --text: #e8ecec; --muted: #9fb0b3; --line: #24434a; --teal: #5cc4d4; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+a { color: var(--teal); }
+.hero {
+  background: radial-gradient(120% 140% at 50% 0%, #137b8a 0%, #0a4a55 55%, #062e35 100%);
+  color: #f3efe4; padding: 56px 20px 64px; text-align: center;
+}
+.hero svg { width: 104px; height: 104px; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+.hero h1 { margin: 18px 0 4px; font-size: 40px; line-height: 1.15; letter-spacing: .2px; }
+.hero .formerly { color: #b9d6da; font-size: 15px; margin: 0 0 14px; }
+.hero .tagline { max-width: 620px; margin: 0 auto 26px; font-size: 19px; color: #e6eeee; }
+.stores { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.brass-btn {
+  display: inline-block; padding: 11px 22px; border-radius: 12px; text-decoration: none; font-weight: 600;
+  color: #3b2506; border: 2px solid var(--brass-dark);
+  background: linear-gradient(180deg, var(--brass-light) 0%, var(--brass) 55%, #a8782a 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 3px 8px rgba(0,0,0,.3);
+}
+.brass-btn:hover { filter: brightness(1.06); }
+main { max-width: 820px; margin: -28px auto 0; padding: 0 16px 48px; }
+section {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 24px 28px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+h2 { margin: 0 0 12px; font-size: 24px; }
+h2::before {
+  content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 10px; border-radius: 50%;
+  vertical-align: 2px; background: radial-gradient(circle at 35% 35%, var(--brass-light), var(--brass) 60%, var(--brass-dark));
+}
+p { margin: 0 0 12px; }
+ul { margin: 0 0 12px; padding-left: 22px; }
+li { margin-bottom: 4px; }
+.muted { color: var(--muted); }
+.contact { font-size: 19px; }
+details { border-top: 1px solid var(--line); padding: 12px 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; list-style: none; position: relative; padding-left: 24px; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸"; position: absolute; left: 2px; color: var(--brass); transition: transform .15s; }
+details[open] summary::before { transform: rotate(90deg); }
+details > div { padding: 8px 0 0 24px; }
+b.ui { font-weight: 600; white-space: nowrap; }
+footer { text-align: center; color: var(--muted); font-size: 14px; padding: 8px 16px 32px; }
+@media (max-width: 560px) { .hero h1 { font-size: 32px; } section { padding: 20px; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Otok Hex icon">
+    <defs>
+      <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+        <rect width="100" height="100" fill="#fff"/>
+        <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+      </mask>
+    </defs>
+    <rect width="100" height="100" rx="22" fill="#0098B3"/>
+    <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+    <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+  </svg>
+  <h1>Otok Hex</h1>
+  <p class="formerly">Hex Editor · formerly PotoHEX</p>
+  <p class="tagline">See and edit every byte of any file, read its text in 100+ encodings, and run checksums, hashes, ciphers and compressors on a selection.</p>
+  <div class="stores">
+    <a class="brass-btn" href="https://apps.apple.com/app/id1620963302">App Store · iPhone &amp; iPad</a>
+    <a class="brass-btn" href="https://play.google.com/store/apps/details?id=com.potohex">Google Play · Android</a>
+  </div>
+</header>
+
+<main>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p class="contact">Questions, bug reports and ideas: <a href="mailto:alex.a.potocki@gmail.com?subject=Otok%20Hex">alex.a.potocki@gmail.com</a></p>
+  <p class="muted">When reporting a problem, please mention your device, its system version and the app version (the <b class="ui">About</b> tab), and what you did before it happened. A screenshot helps a lot. Replies usually come within a few days.</p>
+</section>
+
+<section id="faq">
+  <h2>Questions and answers</h2>
+
+  <details>
+    <summary>How do I open a file?</summary>
+    <div>
+      <p>Tap the <b class="ui">+</b> tab and choose <b class="ui">Open</b>: the system file picker shows your device, iCloud Drive and the other file providers. <b class="ui">New</b> creates an empty file. Every file opens in its own tab.</p>
+      <p>The app's own folder is shown in the Files app as “Otok Hex”: files put there can be opened from the app at any time.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I edit bytes?</summary>
+    <div>
+      <p>Tap a byte in the hex column, or a character in the text (dump) column, and type: hex digits replace the bytes, text is written in the file's encoding. The insert mode switch adds bytes instead of replacing them. Undo and Redo are on the toolbar under the table.</p>
+      <p>The panel next to the table shows what the bytes at the cursor mean — integers, floating-point numbers, date and time, colors — and lets you edit them as values.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I select a part of a file?</summary>
+    <div>
+      <p>Long-press in the table and drag the selection handles (a magnifier shows where they are), or type the start, the end or the size in the <b class="ui">Selection</b> section of the panel. <b class="ui">Select All</b> is on the toolbar.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I compute a checksum or hash, or encode, encrypt or compress data?</summary>
+    <div>
+      <p>Select the bytes (<b class="ui">Select All</b> for the whole file), choose the algorithm in the <b class="ui">Algorithm</b> section of the panel and tap <b class="ui">Run</b>. Checksums and hashes are shown right in the panel; encoders, ciphers and compressors write their result into a new file that opens in a new tab. Long runs show their progress and can be cancelled.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>What is free and what is Pro?</summary>
+    <div>
+      <p>Viewing and editing files of any size is free, and so are the everyday algorithms: Adler-32, CRC-8/16/32/64, MD5, SHA-1, SHA-256, SHA-512, Base16/32/64, the QR code and more. The algorithms marked <b class="ui">Pro</b> in the list need a monthly subscription or a one-time purchase (<b class="ui">+</b> → <b class="ui">Purchases</b>).</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I restore my purchase on a new device?</summary>
+    <div>
+      <p>Sign in with the same Apple ID (or Google account on Android), open <b class="ui">+</b> → <b class="ui">Purchases</b> and tap <b class="ui">Restore Purchases</b>.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I cancel the subscription?</summary>
+    <div>
+      <p>On iPhone and iPad: <b class="ui">Manage Subscription</b> in the app's <b class="ui">Purchases</b> tab, or Settings → your name → Subscriptions. On Android: Google Play → Payments &amp; subscriptions → Subscriptions. The subscription stays active until the end of the paid period.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>How do I copy files between the app and a computer over Wi‑Fi?</summary>
+    <div>
+      <p>Open <b class="ui">+</b> → <b class="ui">Net Sharing</b> and turn on the HTTP server. Open the address it shows in a browser on a computer in the same network: there you can browse, download and upload the files of the app's folder. You can protect the access with a login and password.</p>
+      <p>The connection is plain HTTP, so use it only in networks you trust. The server stops when you turn it off or when the app goes to the background.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Can it scan QR codes?</summary>
+    <div>
+      <p>Yes: <b class="ui">+</b> → <b class="ui">Scan QR Code</b> reads QR codes and barcodes with the camera. The camera is used only while you scan, and the images never leave your device. To make a QR code from data, select the bytes and run the <b class="ui">QR Code</b> algorithm.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>I used PotoHEX. What happened to it?</summary>
+    <div>
+      <p>It is the same app under a new name, Otok Hex. It updates in place: your files, settings and purchases stay.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Does the app collect my data?</summary>
+    <div>
+      <p>No. Everything runs on your device: no accounts, no analytics, no advertising tracking, and your files are never sent anywhere. Details are in the privacy policy below.</p>
+    </div>
+  </details>
+</section>
+
+<section id="whats-new">
+  <h2>What's new in 1.14</h2>
+  <ul>
+    <li>PotoHEX is now Otok Hex</li>
+    <li>No more limit on the visible size: every file is shown in full for free</li>
+    <li>Pro now unlocks the advanced algorithms; the everyday ones stay free</li>
+    <li>New compressor: LZ4</li>
+    <li>Long runs show their progress and can be cancelled</li>
+    <li>Selection handles with a magnifier; arrow keys above the keyboard</li>
+    <li>Zoom reset</li>
+    <li>Icon sets: Brass, Porthole, Flat</li>
+    <li>Demo files to try right away</li>
+  </ul>
+</section>
+
+<section id="legal">
+  <h2>Privacy and terms</h2>
+  <ul>
+    <li>Privacy Policy: <a href="privacy-ios.html">iPhone and iPad</a> · <a href="privacy-android.html">Android</a></li>
+    <li><a href="terms-of-use.html">Terms of Use</a> (iPhone and iPad)</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>© Alexander Pototskiy</footer>
+
+</body>
+</html>
