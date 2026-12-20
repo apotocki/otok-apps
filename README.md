@@ -3,7 +3,7 @@
 <p align="center"><img src="mascot.webp" width="480" alt="A brass mechanical shark, the Otok mascot"></p>
 
 Tools for files and data. This repository is the apps' public site:
-**[apotocki.github.io/otok-apps](https://apotocki.github.io/otok-apps/)**.
+**[apps.otok-dev.com](https://apps.otok-dev.com/)**.
 
 ## Otok Hex
 
@@ -12,10 +12,10 @@ numbers, dates and colors. Read its text in 100+ encodings, look into images and
 tapes, and run checksums, hashes, ciphers and compressors on a selection.
 
 - [App Store](https://apps.apple.com/app/id1620963302) · [Google Play](https://play.google.com/store/apps/details?id=com.potohex)
-- [Support, questions and answers](https://apotocki.github.io/otok-apps/hex/)
-- Privacy Policy: [iPhone and iPad](https://apotocki.github.io/otok-apps/hex/privacy-ios.html) ·
-  [Android](https://apotocki.github.io/otok-apps/hex/privacy-android.html) ·
-  [Terms of Use](https://apotocki.github.io/otok-apps/hex/terms-of-use.html)
+- [Support, questions and answers](https://apps.otok-dev.com/hex/)
+- Privacy Policy: [iPhone and iPad](https://apps.otok-dev.com/hex/privacy-ios.html) ·
+  [Android](https://apps.otok-dev.com/hex/privacy-android.html) ·
+  [Terms of Use](https://apps.otok-dev.com/hex/terms-of-use.html)
 
 ## Contact
 

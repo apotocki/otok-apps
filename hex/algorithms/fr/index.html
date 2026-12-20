@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algorithmes · Otok Hex</title>
 <meta name="description" content="Ce que font les algorithmes de Otok Hex, ce que signifient leurs réglages et des exemples à essayer.">
-<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=4cd8a78783">
-<script src="../help.js?v=4cd8a78783" defer></script>
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=9ab162c889">
+<script src="../help.js?v=9ab162c889" defer></script>
 </head>
 <body>
 <header>
@@ -18,6 +18,8 @@
   <p class="summary">Ce que font les algorithmes de Otok Hex, ce que signifient leurs réglages et des exemples à essayer.</p>
 </header>
 <main>
+<section class="intro"><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></section>
 <div class="search hidden"><input type="search" id="find" placeholder="Rechercher un algorithme" aria-label="Rechercher un algorithme"></div>
 <section class="group">
 <h2>Sommes de contrôle et CRC</h2>

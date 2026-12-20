@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Adler-32 · Otok Hex 算法</title>
 <meta name="description" content="Mark Adler 设计的 32 位校验和，比 CRC-32 更快，但对短数据较弱。zlib 数据流和 PNG 图像在数据之后附带它。">
-<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=4cd8a78783">
-<script src="../help.js?v=4cd8a78783" defer></script>
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=9ab162c889">
+<script src="../help.js?v=9ab162c889" defer></script>
 </head>
 <body>
 <header>
@@ -18,6 +18,8 @@
   <p class="summary">Mark Adler 设计的 32 位校验和，比 CRC-32 更快，但对短数据较弱。zlib 数据流和 PNG 图像在数据之后附带它。</p>
 </header>
 <main>
+<section class="intro"><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></section>
 <section id="about">
 <h2>简介</h2>
 <p>Adler-32 维护两个对 65521（小于 2<sup>16</sup> 的最大素数）取模的 16 位和：<b>A</b> 是各字节之和加一，
