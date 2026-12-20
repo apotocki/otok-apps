@@ -53,7 +53,9 @@ ol { margin: 0 0 10px; padding-left: 24px; }
 .result { font-size: 18px; }
 .ref { font-weight: 600; }
 /* what the app is, for the visitors from elsewhere than the app (THEME_SCRIPT: data-from) */
-section.intro { border-left: 4px solid var(--brass); padding: 14px 22px; font-size: 16px; }
+section.intro { border-left: 4px solid var(--brass); padding: 14px 22px; font-size: 16px; display: flex; gap: 16px;
+  align-items: flex-start; }
+section.intro .app-icon { flex: none; width: 48px; height: 48px; margin-top: 3px; }
 section.intro p { margin: 0 0 6px; } section.intro .stores { margin: 0; font-weight: 600; }
 :root[data-from="app"] section.intro { display: none; }
 .cxx { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 15px; }
