@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="pt" data-page="sha2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHA-2 · Algoritmos do Otok Hex</title>
+<meta name="description" content="A família de hashes do FIPS 180-4: SHA-224, SHA-256, SHA-384, SHA-512, SHA-512/224 e SHA-512/256. O SHA-256 é a verificação habitual de downloads.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt" selected>Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › Hashes</div>
+  <h1>SHA-2</h1>
+  <p class="summary">A família de hashes do FIPS 180-4: SHA-224, SHA-256, SHA-384, SHA-512, SHA-512/224 e SHA-512/256. O SHA-256 é a verificação habitual de downloads.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex é um editor hexadecimal para iPhone, iPad e Android: mostra e edita cada byte de um arquivo e executa somas de verificação, hashes, cifras e compressores em uma seleção. Estas páginas descrevem seus algoritmos, com exemplos para experimentar no app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descrição</h2>
+<p>SHA-2 é a família de funções hash do padrão americano FIPS 180-4. Um hash transforma dados de qualquer tamanho num valor de tamanho fixo, e ninguém sabe encontrar duas entradas com o mesmo hash, nem uma entrada com um hash dado: um hash publicado pelo autor de um arquivo prova que uma cópia baixada é o mesmo arquivo, byte a byte. O SHA-2 é usado por certificados TLS, assinatura de código, Bitcoin e os arquivos de somas de verificação ao lado dos downloads (<code>sha256sum</code>); ao contrário do MD5 e do SHA-1, não está quebrado.</p>
+<div class="table"><table><tr><th>Algoritmo</th><th>Hash</th><th>Bloco</th><th>Notas</th></tr><tr><td>SHA-224</td><td>28 bytes</td><td>64 bytes</td><td>SHA-256 com outros valores iniciais, cortado para 224 bits</td></tr><tr><td>SHA-256</td><td>32 bytes</td><td>64 bytes</td><td>o mais usado: downloads, certificados, Bitcoin</td></tr><tr><td>SHA-384</td><td>48 bytes</td><td>128 bytes</td><td>SHA-512 com outros valores iniciais, cortado para 384 bits</td></tr><tr><td>SHA-512</td><td>64 bytes</td><td>128 bytes</td><td>palavras de 64 bits: muitas vezes mais rápido que o SHA-256 em processadores de 64 bits</td></tr><tr><td>SHA-512/224</td><td>28 bytes</td><td>128 bytes</td><td>SHA-512 com outros valores iniciais, cortado</td></tr><tr><td>SHA-512/256</td><td>32 bytes</td><td>128 bytes</td><td>SHA-512 com outros valores iniciais, cortado</td></tr></table></div>
+<p>Um membro mais curto não é o início de um mais longo: o SHA-224 parte de outros valores que o SHA-256, por isso o seu hash difere dos primeiros 28 bytes do SHA-256. Para verificar um download, use o membro que o autor indica: <code>SHA256</code>, <code>SHA-512</code> ao lado do arquivo ou no nome do seu arquivo de somas (<code>SHA256SUMS</code>).</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/sha2/">Em C++: a biblioteca dataforge, exemplos que são os seus testes</a></p>
+</section>
+<section id="rows">
+<h2>As linhas</h2>
+<div class="row" id="row-run">
+<h3>Executar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Executa o algoritmo nos bytes selecionados. Sem seleção, a entrada fica vazia; em uma visualização diferente de “Bytes”, é o arquivo inteiro.</p>
+<p>O botão nomeia sua entrada: <i>Executar em 9 Bytes</i> para uma parte do arquivo, <i>Executar no arquivo inteiro, 9 Bytes</i>
+        quando tudo está selecionado ou o arquivo é exibido como imagem, como texto ou em uma visualização diferente de “Bytes”,
+        <i>Executar com entrada vazia</i> sem seleção.
+        A soma de verificação da entrada vazia é o valor inicial do algoritmo: um teste rápido de uma implementação.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Resultado (nova aba)<a class="anchor" href="#row-document">#</a></h3>
+<p>O resultado é um documento próprio: abre numa nova aba, com o nome da entrada e a extensão do algoritmo – <code>notes.txt.sha256</code>, ou <code>notes.txt[7:9].sha256</code> para os 9 bytes a partir do deslocamento 7. Os seus bytes são o valor; outros programas mostram-nos numa linha de dígitos hexadecimais, geralmente em minúsculas.</p>
+<p>O SHA-256 tem 32 bytes: o <code>sha256sum</code> mostra o do primeiro exemplo como <code>ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemplos</h2>
+<div class="example" id="example-abc">
+<h3>O hash de um texto<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha2/#abc" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Algoritmo</dt><dd><code>SHA-256</code></dd><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>abc</code> (3 bytes).</li>
+<li>Selecione todos os seus bytes.</li>
+<li>Na seção “Algoritmo”, escolha <b>SHA-256</b> (grupo “Hashes”).</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>: o hash abre numa nova aba.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">BA 78 16 BF 8F 01 CF EA 41 41 40 DE 5D AE 22 23 B0 03 61 A3 96 17 7A 9C B4 10 FF 61 F2 00 15 AD</span></p>
+<p>O exemplo do FIPS 180-4: uma verificação rápida de uma implementação.</p>
+</div>
+<div class="example" id="example-part">
+<h3>O hash de uma parte de um arquivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha2/#part" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Algoritmo</dt><dd><code>SHA-256</code></dd><dt>Arquivo</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Seleção</dt><dd>deslocamento 7, tamanho 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>Hello, abc!</code>.</li>
+<li>Selecione os 3 bytes de <code>abc</code>: a partir do deslocamento 7.</li>
+<li>Escolha <b>SHA-256</b> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">BA 78 16 BF 8F 01 CF EA 41 41 40 DE 5D AE 22 23 B0 03 61 A3 96 17 7A 9C B4 10 FF 61 F2 00 15 AD</span></p>
+<p>Só os bytes selecionados contam: o resultado é o do primeiro exemplo.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>A entrada vazia<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha2/#empty" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Algoritmo</dt><dd><code>SHA-256</code></dd><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>nenhuma (entrada vazia)</dd></dl>
+<ol>
+<li>Desfaça a seleção.</li>
+<li>Escolha <b>SHA-256</b> e toque em <a class="ref" href="#row-run">Executar</a>: o botão diz <i>Executar com entrada vazia</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">E3 B0 C4 42 98 FC 1C 14 9A FB F4 C8 99 6F B9 24 27 AE 41 E4 64 9B 93 4C A4 95 99 1B 78 52 B8 55</span></p>
+<p>O hash de um arquivo vazio: <code>e3b0c442…7852b855</code> num arquivo de somas significa que o arquivo estava vazio.</p>
+</div>
+<div class="example" id="example-sha512">
+<h3>Outro membro: SHA-512<a class="anchor" href="#example-sha512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha2/#sha512" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Algoritmo</dt><dd><code>SHA-512</code></dd><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>abc</code> e selecione todos os seus bytes.</li>
+<li>Escolha <b>SHA-512</b> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">DD AF 35 A1 93 61 7A BA CC 41 73 49 AE 20 41 31 12 E6 FA 4E 89 A9 7E A2 0A 9E EE E6 4B 55 D3 9A 21 92 99 2A 27 4F C1 A8 36 BA 3C 23 A3 FE EB BD 45 4D 44 23 64 3C E8 0E 2A 9A C9 4F A5 4C A4 9F</span></p>
+<p>64 bytes, e nada em comum com o SHA-256 do mesmo texto.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referências</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/fips/180-4/upd1/final">FIPS 180-4: o Secure Hash Standard (em inglês)</a></li>
+<li><a href="https://pt.wikipedia.org/wiki/SHA-2">SHA-2 na Wikipédia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos os algoritmos</a> · <a href="../../">Suporte do Otok Hex</a></footer>
+</body>
+</html>
