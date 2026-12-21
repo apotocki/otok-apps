@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="shake">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHAKE · Otok Hex algorithms</title>
+<meta name="description" content="SHA-3&#x27;s functions of FIPS 202 with an output of any length; SHAKE128 and SHAKE256: Ed448, ML-KEM, ML-DSA, KMAC.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>SHAKE</h1>
+  <p class="summary">SHA-3&#x27;s functions of FIPS 202 with an output of any length; SHAKE128 and SHAKE256: Ed448, ML-KEM, ML-DSA, KMAC.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>About</h2>
+<p>SHAKE128 and SHAKE256 are the extendable-output functions of FIPS 202, the standard of
+            <a class="ref" href="sha3.html">SHA-3</a>: the same Keccak sponge, but the output is of any length, squeezed from the state as long
+            as wanted. A shorter output is the beginning of a longer one, so the size is not a hash of its own as with
+            SHA-3. The number is the security in bits, not the size of the output.</p>
+<div class="table"><table><tr><th>Algorithm</th><th>Security</th><th>Block (rate)</th><th>Output first</th></tr><tr><td>SHAKE128</td><td>128 bits</td><td>168 bytes</td><td>32 bytes</td></tr><tr><td>SHAKE256</td><td>256 bits</td><td>136 bytes</td><td>64 bytes</td></tr></table></div>
+<p>They are the hashes of the new standards: Ed448 signatures hash with SHAKE256, the post-quantum ML-KEM,
+            ML-DSA and SLH-DSA use SHAKE128 and SHAKE256 inside, and KMAC is built on them. Where a hash of one size is
+            wanted, SHA-3 is the usual choice; SHAKE where a value of another length is.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/shake/">In C++: the dataforge library, examples that are its tests</a></p>
+</section>
+<section id="rows">
+<h2>The rows</h2>
+<div class="row" id="row-shake128d">
+<h3>Hash Length (bits) (SHAKE128)<a class="anchor" href="#row-shake128d">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The output&#x27;s size, a multiple of 8 up to 1600 bits; a shorter output is the beginning of a longer one.</p>
+<p>The size of the output in bits, a multiple of 8 from 8 to 1600 (1 to 200 bytes); 256 (32 bytes) is chosen
+        first. A shorter output is the beginning of a longer one. More than 256 bits give a longer value, not more
+        security: SHAKE128 resists attacks of up to 2<sup>128</sup> steps.</p>
+
+</div>
+<div class="row" id="row-shake256d">
+<h3>Hash Length (bits) (SHAKE256)<a class="anchor" href="#row-shake256d">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The output&#x27;s size, a multiple of 8 up to 1600 bits; a shorter output is the beginning of a longer one.</p>
+<p>The size of the output in bits, a multiple of 8 from 8 to 1600 (1 to 200 bytes); 512 (64 bytes) is chosen
+        first, the size of Ed448&#x27;s hash. A shorter output is the beginning of a longer one; SHAKE256 resists attacks of
+        up to 2<sup>256</sup> steps.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Run<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Runs the algorithm on the selected bytes. Without a selection the input is empty; outside the bytes view it is the whole file.</p>
+<p>The button names its input: <i>Run on 9 Bytes</i> for a part of the file, <i>Run on Whole File, 9 Bytes</i>
+        when all of it is selected or the file is shown as a picture, a text or another presentation than the bytes,
+        <i>Run on Empty Input</i> without a selection.
+        A checksum of the empty input is the algorithm&#x27;s start value: a quick check of an implementation.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Result (a new tab)<a class="anchor" href="#row-document">#</a></h3>
+<p>The result is a document of its own: it opens in a new tab, named after the input with the algorithm&#x27;s
+        extension - <code>notes.txt.sha256</code>, or <code>notes.txt[7:9].sha256</code> for the 9 bytes from offset 7.
+        Its bytes are the value; other programs print them as one line of hex digits, usually in lower case.</p>
+<p>The document is the output, as long as <a class="ref" href="#row-shake128d">Hash Length (bits)</a> says: Python&#x27;s
+            <code>hashlib.shake_128(b&quot;abc&quot;).hexdigest(32)</code> gives the first example&#x27;s 32 bytes. The extension is
+            <code>.shake128</code> or <code>.shake256</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="example" id="example-abc">
+<h3>The output of a text<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/shake/#abc" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>Algorithm</dt><dd><code>SHAKE128</code></dd><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>abc</code> (3 bytes).</li>
+<li>Select all of its bytes.</li>
+<li>In the Algorithm section choose <b>SHAKE128</b> (group Hashes); <a class="ref" href="#row-shake128d">Hash Length (bits)</a> is 256.</li>
+<li>Tap <a class="ref" href="#row-run">Run</a>: the output opens in a new tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">58 81 09 2D D8 18 BF 5C F8 A3 DD B7 93 FB CB A7 40 97 D5 C5 26 A6 D3 5F 97 B8 33 51 94 0F 2C C8</span></p>
+<p>32 bytes of SHAKE128, as Python&#x27;s <code>hashlib</code> gives them.</p>
+</div>
+<div class="example" id="example-part">
+<h3>The output of a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/shake/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>Algorithm</dt><dd><code>SHAKE128</code></dd><dt>File</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selection</dt><dd>offset 7, size 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>Hello, abc!</code>.</li>
+<li>Select the 3 bytes of <code>abc</code>: from offset 7.</li>
+<li>Choose <b>SHAKE128</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">58 81 09 2D D8 18 BF 5C F8 A3 DD B7 93 FB CB A7 40 97 D5 C5 26 A6 D3 5F 97 B8 33 51 94 0F 2C C8</span></p>
+<p>Only the selected bytes count: the result is the first example&#x27;s.</p>
+</div>
+<div class="example" id="example-shake256">
+<h3>SHAKE256<a class="anchor" href="#example-shake256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/shake/#shake256" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>Algorithm</dt><dd><code>SHAKE256</code></dd><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>abc</code> and select all of its bytes.</li>
+<li>Choose <b>SHAKE256</b>; <a class="ref" href="#row-shake256d">Hash Length (bits)</a> is 512. Tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">48 33 66 60 13 60 A8 77 1C 68 63 08 0C C4 11 4D 8D B4 45 30 F8 F1 E1 EE 4F 94 EA 37 E7 8B 57 39 D5 A1 5B EF 18 6A 53 86 C7 57 44 C0 52 7E 1F AA 9F 87 26 E4 62 A1 2A 4F EB 06 BD 88 01 E7 51 E4</span></p>
+<p>64 bytes of SHAKE256: another function than SHAKE128, its output wholly different.</p>
+</div>
+<div class="example" id="example-shorter">
+<h3>A shorter output<a class="anchor" href="#example-shorter">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/shake/#shorter" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>Algorithm</dt><dd><code>SHAKE256</code></dd><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Hash Length (bits)</dt><dd><code>256</code></dd></dl>
+<ol>
+<li>Open a file with the text <code>abc</code> and select all of its bytes.</li>
+<li>Choose <b>SHAKE256</b>, type 256 into <a class="ref" href="#row-shake256d">Hash Length (bits)</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">48 33 66 60 13 60 A8 77 1C 68 63 08 0C C4 11 4D 8D B4 45 30 F8 F1 E1 EE 4F 94 EA 37 E7 8B 57 39</span></p>
+<p>The first 32 bytes of the previous example: a shorter output is the beginning of a longer one.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/shake/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>Algorithm</dt><dd><code>SHAKE128</code></dd><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd></dl>
+<ol>
+<li>Clear the selection.</li>
+<li>Choose <b>SHAKE128</b> and tap <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Empty Input</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">7F 9C 2B A4 E8 8F 82 7D 61 60 45 50 76 05 85 3E D7 3B 80 93 F6 EF BC 88 EB 1A 6E AC FA 66 EF 26</span></p>
+<p>The SHAKE128 of an empty file: <code>7f9c2ba4…fa66ef26</code> means the file was empty.</p>
+</div>
+</section>
+<section id="references">
+<h2>References</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/fips/202/final">FIPS 202: the SHA-3 standard, SHAKE128 and SHAKE256</a></li>
+<li><a href="https://en.wikipedia.org/wiki/SHA-3">SHA-3 and SHAKE on Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>
