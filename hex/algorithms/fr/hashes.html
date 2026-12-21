@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="hashes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hachages · Algorithmes de Otok Hex</title>
+<meta name="description" content="Des empreintes de taille fixe des données que personne ne sait falsifier, et les codes à clé (MAC) et dérivations de clés bâtis dessus.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a></div>
+  <h1>Hachages</h1>
+  <p class="summary">Des empreintes de taille fixe des données que personne ne sait falsifier, et les codes à clé (MAC) et dérivations de clés bâtis dessus.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="hash">
+<h2>Ce qu’est un hachage</h2>
+<p>Un hachage cryptographique transforme des données de toute taille en une valeur de taille fixe, de 16 à 64 octets, l’empreinte des données : les mêmes données donnent toujours le même hachage, et la moindre modification, un seul bit, en donne un tout autre. Contrairement à une somme de contrôle, il résiste aussi aux modifications délibérées : personne ne sait trouver deux entrées ayant le même hachage (une collision), ni une entrée ayant un hachage donné. Un hachage publié par l’auteur d’un fichier, sur un site de confiance, prouve donc qu’une copie venue d’ailleurs est le même fichier, octet pour octet ; signatures, certificats, Git et blockchains reposent sur la même propriété.</p>
+<p>Un hachage n’est ni un secret ni un chiffrement : tout le monde peut le calculer, et on ne peut pas en retrouver les données. Une entrée courte ou devinable, un mot de passe ou un numéro de téléphone, se retrouve en essayant tous les candidats : c’est à cela que servent les dérivations de clés ci-dessous.</p>
+</section>
+<section id="kinds">
+<h2>Hachages, MAC et dérivations de clés</h2>
+<p>Le groupe réunit trois sortes d’algorithmes bâtis sur des hachages :</p>
+<div class="table"><table><tr><th>Sorte</th><th>Clé</th><th>Ce qu’elle donne</th><th>Dans la liste</th></tr><tr><td>Hachage</td><td>aucune</td><td>l’empreinte des données : tout le monde peut la calculer et la vérifier</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>une clé secrète</td><td>une étiquette que seul un détenteur de la clé peut produire : les données viennent de lui et n’ont pas été modifiées</td><td>HMAC, CMAC, GMAC, KMAC, Poly1305, SipHash</td></tr><tr><td>Dérivation de clés</td><td>un mot de passe ou un secret</td><td>des clés tirées d’un mot de passe ou d’un secret partagé ; pour les mots de passe, volontairement lente, pour rendre les essais coûteux</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
+<p>Un simple hachage à côté des données ne protège que si le hachage lui-même vient d’une source de confiance : qui peut modifier les données peut modifier un hachage stocké à côté. Un MAC ne se recalcule pas sans la clé : il peut voyager avec les données.</p>
+</section>
+<section id="compare">
+<h2>Cassés et sûrs</h2>
+<div class="table"><table><tr><th>Algorithme</th><th>Hachage</th><th>Année</th><th>État</th></tr><tr><td><a class="ref" href="md.html">MD2/MD4/MD5</a></td><td>16 octets</td><td>1989-1992</td><td>cassé : une collision MD5 prend quelques secondes</td></tr><tr><td><a class="ref" href="sha1.html">SHA1</a></td><td>20 octets</td><td>1995</td><td>cassé : des collisions depuis 2017 (SHAttered)</td></tr><tr><td><a class="ref" href="sha2.html">SHA-2</a></td><td>28 à 64 octets</td><td>2001</td><td>sûr ; le choix standard</td></tr><tr><td><a class="ref" href="sha3.html">SHA-3</a></td><td>28 à 64 octets</td><td>2015</td><td>sûr ; construit autrement que SHA-2, sa réserve</td></tr></table></div>
+<p>« Cassé » signifie qu’on sait fabriquer des collisions : deux entrées différentes, toutes deux préparées par l’attaquant, avec un même hachage — un document inoffensif et un nuisible, un vrai certificat et un faux. Le hachage d’un fichier qui existe déjà l’identifie toujours : on ne sait pas fabriquer une entrée ayant un MD5 ou un SHA-1 donné. Un MD5 publié détecte donc encore un téléchargement abîmé, mais rien ne prouve que le fichier n’a pas été préparé avec un jumeau.</p>
+</section>
+<section id="choose">
+<h2>Lequel choisir</h2>
+<p>Pour vérifier un téléchargement ou comparer avec un hachage reçu, prenez l’algorithme qui l’a produit : le nom à côté (<code>SHA256</code>, <code>MD5</code>) ou l’extension de son fichier de sommes (<code>.sha256</code>, <code>.md5</code>). Sa longueur le dit aussi : 32 chiffres hexadécimaux pour MD5, 40 pour SHA-1, 64 pour SHA-256.</p>
+<p>Pour vos propres données, prenez SHA-256 ; SHA-512 est souvent plus rapide sur les processeurs 64 bits, BLAKE3 bien plus rapide encore. Jamais un simple hachage pour les mots de passe : Argon2id, scrypt ou bcrypt, avec un sel. Pour protéger des données par une clé partagée, HMAC-SHA256. Les normes de certains pays imposent les leurs : Streebog (Russie), SM3 (Chine), Kupyna (Ukraine), belt-hash (Biélorussie).</p>
+</section>
+<section id="algorithms">
+<h2>Algorithmes</h2>
+<ul class="algs">
+<li><a class="ref" href="sha2.html">SHA-2</a><br>La famille de hachages de FIPS 180-4 : SHA-224, SHA-256, SHA-384, SHA-512, SHA-512/224 et SHA-512/256. SHA-256 est la vérification habituelle des téléchargements.</li>
+<li><a class="ref" href="sha1.html">SHA1</a><br>Le hachage de 20 octets de FIPS 180, encore utilisé par Git. Cassé : on sait fabriquer des collisions ; ne l’utilisez que pour comparer avec un SHA-1 publié.</li>
+<li><a class="ref" href="md.html">MD2/MD4/MD5</a><br>Les hachages de 16 octets de Ron Rivest, RFC 1319-1321. MD5 est partout (md5sum, ETags) mais cassé : bon contre une corruption accidentelle, pas contre une falsification.</li>
+<li><a class="ref" href="sha3.html">SHA-3</a><br>La famille de hachages Keccak de FIPS 202 : SHA3-224, SHA3-256, SHA3-384 et SHA3-512. Construite autrement que SHA-2, la réserve s’il tombait.</li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>

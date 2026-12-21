@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="hashes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hashes · Otok Hex algorithms</title>
+<meta name="description" content="Fixed-size fingerprints of data that nobody can forge, and the keyed codes (MACs) and key derivations built on them.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a></div>
+  <h1>Hashes</h1>
+  <p class="summary">Fixed-size fingerprints of data that nobody can forge, and the keyed codes (MACs) and key derivations built on them.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="hash">
+<h2>What a hash is</h2>
+<p>A cryptographic hash turns data of any size into a value of a fixed size, 16 to 64 bytes, the data&#x27;s
+            fingerprint: the same data always gives the same hash, and any change, one bit, gives a wholly different
+            one. Unlike a checksum it also holds against deliberate changes: nobody knows
+            how to find two inputs with the same hash (a collision), or an input with a given hash. So a hash published
+            by a file&#x27;s author, on a site you trust, proves that a copy from anywhere else is the same file, byte for
+            byte; signatures, certificates, Git and blockchains are built on the same property.</p>
+<p>A hash is no secret and no encryption: anyone can compute it, and the data can&#x27;t be recovered from it.
+            A short or guessable input, a password or a phone number, can be found by trying every candidate: that is
+            what the key derivations below are for.</p>
+</section>
+<section id="kinds">
+<h2>Hashes, MACs and key derivations</h2>
+<p>The group holds three kinds of algorithms built on hashes:</p>
+<div class="table"><table><tr><th>Kind</th><th>Key</th><th>What it gives</th><th>In the list</th></tr><tr><td>Hash</td><td>none</td><td>the data&#x27;s fingerprint: anyone can compute and check it</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>a secret key</td><td>a tag only a holder of the key can make: the data came from them and wasn&#x27;t changed</td><td>HMAC, CMAC, GMAC, KMAC, Poly1305, SipHash</td></tr><tr><td>Key derivation</td><td>a password or a secret</td><td>keys from a password or a shared secret; for passwords deliberately slow, to make guessing expensive</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
+<p>A plain hash next to data protects only when the hash itself comes from a trusted place: whoever can
+            change the data can change a hash stored beside it. A MAC can&#x27;t be recomputed without the key, so it may
+            travel with the data.</p>
+</section>
+<section id="compare">
+<h2>Broken and sound</h2>
+<div class="table"><table><tr><th>Algorithm</th><th>Hash</th><th>Year</th><th>State</th></tr><tr><td><a class="ref" href="md.html">MD2/MD4/MD5</a></td><td>16 bytes</td><td>1989-1992</td><td>broken: an MD5 collision takes seconds</td></tr><tr><td><a class="ref" href="sha1.html">SHA1</a></td><td>20 bytes</td><td>1995</td><td>broken: collisions since 2017 (SHAttered)</td></tr><tr><td><a class="ref" href="sha2.html">SHA-2</a></td><td>28 to 64 bytes</td><td>2001</td><td>sound; the standard choice</td></tr><tr><td><a class="ref" href="sha3.html">SHA-3</a></td><td>28 to 64 bytes</td><td>2015</td><td>sound; built unlike SHA-2, its reserve</td></tr></table></div>
+<p>&quot;Broken&quot; means that collisions can be made: two different inputs, both prepared by the attacker, with
+            one hash - a harmless document and a harmful one, a genuine certificate and a forged one. A hash of a file
+            that already exists still identifies it: an input with a given MD5 or SHA-1 can&#x27;t be made. So a published
+            MD5 still detects a damaged download, but nothing proves that the file wasn&#x27;t prepared with a twin.</p>
+</section>
+<section id="choose">
+<h2>Which one to take</h2>
+<p>To check a download or compare with a hash you were given, take the algorithm it was made with: the
+            name next to it (<code>SHA256</code>, <code>MD5</code>) or the extension of its checksum file
+            (<code>.sha256</code>, <code>.md5</code>). Its length tells it too: 32 hex digits are MD5, 40 SHA-1, 64
+            SHA-256.</p>
+<p>For data of your own take SHA-256; SHA-512 is often faster on 64-bit processors, BLAKE3 much faster
+            still. Never a plain hash for passwords: Argon2id, scrypt or bcrypt, with a salt. To protect data with a
+            shared key, HMAC-SHA256. Some countries&#x27; standards require their own: Streebog (Russia), SM3 (China),
+            Kupyna (Ukraine), belt-hash (Belarus).</p>
+</section>
+<section id="algorithms">
+<h2>Algorithms</h2>
+<ul class="algs">
+<li><a class="ref" href="sha2.html">SHA-2</a><br>The hash family of FIPS 180-4: SHA-224, SHA-256, SHA-384, SHA-512, SHA-512/224 and SHA-512/256. SHA-256 is the usual check of downloads.</li>
+<li><a class="ref" href="sha1.html">SHA1</a><br>The 20-byte hash of FIPS 180, still used by Git. Broken: collisions can be made, so use it only to compare with a published SHA-1.</li>
+<li><a class="ref" href="md.html">MD2/MD4/MD5</a><br>Ron Rivest&#x27;s 16-byte hashes of RFC 1319-1321. MD5 is everywhere (md5sum, ETags) but broken: good against accidental damage, not against forgery.</li>
+<li><a class="ref" href="sha3.html">SHA-3</a><br>The Keccak hash family of FIPS 202: SHA3-224, SHA3-256, SHA3-384 and SHA3-512. Built unlike SHA-2, the reserve in case it falls.</li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>

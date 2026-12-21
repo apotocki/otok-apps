@@ -13,7 +13,7 @@
 <body>
 <header>
   <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru" selected>Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
-  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a> › Хеши</div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a> › <a href="hashes.html">Хеши</a></div>
   <h1>SHA-3</h1>
   <p class="summary">Семейство хешей Keccak из FIPS 202: SHA3-224, SHA3-256, SHA3-384 и SHA3-512. Устроено иначе, чем SHA-2, — запас на случай, если SHA-2 падёт.</p>
 </header>
@@ -39,6 +39,12 @@
 </section>
 <section id="rows">
 <h2>Строки формы</h2>
+<div class="row" id="row-sha3bits">
+<h3>Биты<a class="anchor" href="#row-sha3bits">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Размер хеша: SHA3-224, SHA3-256, SHA3-384 или SHA3-512. Каждый размер даёт свой хеш; обычно берут 256.</p>
+<p>Размер хеша SHA-3 в битах: SHA3-224, SHA3-256, SHA3-384 или SHA3-512 (28, 32, 48 или 64 байта). Каждый размер — отдельный хеш, а не часть более длинного: берите размер того хеша, с которым сравниваете. По умолчанию выбран 256: SHA3-256 используется чаще всего.</p>
+
+</div>
 <div class="row" id="row-run">
 <h3>Выполнить<a class="anchor" href="#row-run">#</a></h3>
 <p class="inapp"><span class="tag">В приложении (ⓘ)</span>Выполняет алгоритм для выделенных байтов. Без выделения входные данные пусты; в виде, отличном от «Байты», — весь файл.</p>
@@ -58,11 +64,11 @@
 <h2>Примеры</h2>
 <div class="example" id="example-abc">
 <h3>Хеш текста<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#abc" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Алгоритм</dt><dd><code>SHA3-256</code></dd><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Алгоритм</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>abc</code> (3 байта).</li>
 <li>Выделите все его байты.</li>
-<li>В разделе «Алгоритм» выберите <b>SHA3-256</b> (группа «Хеши»).</li>
+<li>В разделе «Алгоритм» выберите <b>SHA3-224/256/384/512</b> (группа «Хеши»); <a class="ref" href="#row-sha3bits">Биты</a> — 256.</li>
 <li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: хеш откроется в новой вкладке.</li>
 </ol>
 <p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
@@ -70,31 +76,31 @@
 </div>
 <div class="example" id="example-part">
 <h3>Хеш части файла<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#part" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Алгоритм</dt><dd><code>SHA3-256</code></dd><dt>Файл</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Выделение</dt><dd>смещение 7, размер 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Алгоритм</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>Файл</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Выделение</dt><dd>смещение 7, размер 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>Hello, abc!</code>.</li>
 <li>Выделите 3 байта <code>abc</code>: со смещения 7.</li>
-<li>Выберите <b>SHA3-256</b> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+<li>Выберите <b>SHA3-224/256/384/512</b> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
 <p>Учитываются только выделенные байты: результат тот же, что в первом примере.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Пустые данные<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#empty" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Алгоритм</dt><dd><code>SHA3-256</code></dd><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>нет (пустые данные)</dd></dl>
+<dl class="io"><dt>Алгоритм</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>нет (пустые данные)</dd></dl>
 <ol>
 <li>Снимите выделение.</li>
-<li>Выберите <b>SHA3-256</b> и нажмите <a class="ref" href="#row-run">Выполнить</a>: на кнопке написано <i>Выполнить для пустых данных</i>.</li>
+<li>Выберите <b>SHA3-224/256/384/512</b> и нажмите <a class="ref" href="#row-run">Выполнить</a>: на кнопке написано <i>Выполнить для пустых данных</i>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">A7 FF C6 F8 BF 1E D7 66 51 C1 47 56 A0 61 D6 62 F5 80 FF 4D E4 3B 49 FA 82 D8 0A 4B 80 F8 43 4A</span></p>
 <p>Хеш пустого файла: <code>a7ffc6f8…80f8434a</code> в файле контрольных сумм означает, что файл был пустым.</p>
 </div>
 <div class="example" id="example-sha3512">
 <h3>Другой вариант: SHA3-512<a class="anchor" href="#example-sha3512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#sha3512" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Алгоритм</dt><dd><code>SHA3-512</code></dd><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Алгоритм</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">61 62 63</span></dd><dt>Биты</dt><dd><code>512</code></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>abc</code> и выделите все его байты.</li>
-<li>Выберите <b>SHA3-512</b> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+<li>Выберите <b>SHA3-224/256/384/512</b>, поставьте <a class="ref" href="#row-sha3bits">Биты</a> в 512 и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">B7 51 85 0B 1A 57 16 8A 56 93 CD 92 4B 6B 09 6E 08 F6 21 82 74 44 F7 0D 88 4F 5D 02 40 D2 71 2E 10 E1 16 E9 19 2A F3 C9 1A 7E C5 76 47 E3 93 40 57 34 0B 4C F4 08 D5 A5 65 92 F8 27 4E EC 53 F0</span></p>
 <p>64 байта, и ничего общего ни с SHA3-256 того же текста, ни с его SHA-512.</p>

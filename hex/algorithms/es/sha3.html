@@ -13,7 +13,7 @@
 <body>
 <header>
   <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div>
-  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › Hashes</div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › <a href="hashes.html">Hashes</a></div>
   <h1>SHA-3</h1>
   <p class="summary">La familia de hashes Keccak de FIPS 202: SHA3-224, SHA3-256, SHA3-384 y SHA3-512. Construida de otro modo que SHA-2, la reserva por si este cae.</p>
 </header>
@@ -39,6 +39,12 @@
 </section>
 <section id="rows">
 <h2>Las filas</h2>
+<div class="row" id="row-sha3bits">
+<h3>Bits<a class="anchor" href="#row-sha3bits">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>El tamaño del hash: SHA3-224, SHA3-256, SHA3-384 o SHA3-512. Cada tamaño da un hash distinto; el habitual es 256.</p>
+<p>El tamaño del hash SHA-3 en bits: SHA3-224, SHA3-256, SHA3-384 o SHA3-512 (28, 32, 48 o 64 bytes). Cada tamaño es un hash propio, no una parte de uno más largo: elija el tamaño del hash con el que compara. 256 viene elegido: SHA3-256 es el más usado.</p>
+
+</div>
 <div class="row" id="row-run">
 <h3>Ejecutar<a class="anchor" href="#row-run">#</a></h3>
 <p class="inapp"><span class="tag">En la app (ⓘ)</span>Ejecuta el algoritmo sobre los bytes seleccionados. Sin selección, la entrada está vacía; en una vista distinta de «Bytes», es todo el archivo.</p>
@@ -58,11 +64,11 @@
 <h2>Ejemplos</h2>
 <div class="example" id="example-abc">
 <h3>El hash de un texto<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#abc" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Algoritmo</dt><dd><code>SHA3-256</code></dd><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Algoritmo</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>abc</code> (3 bytes).</li>
 <li>Seleccione todos sus bytes.</li>
-<li>En la sección «Algoritmo», elija <b>SHA3-256</b> (grupo «Hashes»).</li>
+<li>En la sección Algoritmo elija <b>SHA3-224/256/384/512</b> (grupo Hashes); <a class="ref" href="#row-sha3bits">Bits</a> es 256.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el hash se abre en una pestaña nueva.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
@@ -70,31 +76,31 @@
 </div>
 <div class="example" id="example-part">
 <h3>El hash de una parte de un archivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#part" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Algoritmo</dt><dd><code>SHA3-256</code></dd><dt>Archivo</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selección</dt><dd>desplazamiento 7, tamaño 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Algoritmo</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>Archivo</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selección</dt><dd>desplazamiento 7, tamaño 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>Hello, abc!</code>.</li>
 <li>Seleccione los 3 bytes de <code>abc</code>: desde el desplazamiento 7.</li>
-<li>Elija <b>SHA3-256</b> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+<li>Elija <b>SHA3-224/256/384/512</b> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
 <p>Solo cuentan los bytes seleccionados: el resultado es el del primer ejemplo.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>La entrada vacía<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#empty" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Algoritmo</dt><dd><code>SHA3-256</code></dd><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd></dl>
+<dl class="io"><dt>Algoritmo</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd></dl>
 <ol>
 <li>Quite la selección.</li>
-<li>Elija <b>SHA3-256</b> y toque <a class="ref" href="#row-run">Ejecutar</a>: el botón dice <i>Ejecutar con entrada vacía</i>.</li>
+<li>Elija <b>SHA3-224/256/384/512</b> y toque <a class="ref" href="#row-run">Ejecutar</a>: el botón dice <i>Ejecutar con entrada vacía</i>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">A7 FF C6 F8 BF 1E D7 66 51 C1 47 56 A0 61 D6 62 F5 80 FF 4D E4 3B 49 FA 82 D8 0A 4B 80 F8 43 4A</span></p>
 <p>El hash de un archivo vacío: <code>a7ffc6f8…80f8434a</code> en un archivo de sumas significa que el archivo estaba vacío.</p>
 </div>
 <div class="example" id="example-sha3512">
 <h3>Otro miembro: SHA3-512<a class="anchor" href="#example-sha3512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#sha3512" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Algoritmo</dt><dd><code>SHA3-512</code></dd><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Algoritmo</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Bits</dt><dd><code>512</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>abc</code> y seleccione todos sus bytes.</li>
-<li>Elija <b>SHA3-512</b> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+<li>Elija <b>SHA3-224/256/384/512</b>, ponga <a class="ref" href="#row-sha3bits">Bits</a> en 512 y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">B7 51 85 0B 1A 57 16 8A 56 93 CD 92 4B 6B 09 6E 08 F6 21 82 74 44 F7 0D 88 4F 5D 02 40 D2 71 2E 10 E1 16 E9 19 2A F3 C9 1A 7E C5 76 47 E3 93 40 57 34 0B 4C F4 08 D5 A5 65 92 F8 27 4E EC 53 F0</span></p>
 <p>64 bytes, sin nada en común con el SHA3-256 del mismo texto ni con su SHA-512.</p>

@@ -13,7 +13,7 @@
 <body>
 <header>
   <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
-  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a> › Hash Fonksiyonları</div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a> › <a href="hashes.html">Hash Fonksiyonları</a></div>
   <h1>SHA-3</h1>
   <p class="summary">FIPS 202&#x27;nin Keccak özet ailesi: SHA3-224, SHA3-256, SHA3-384 ve SHA3-512. SHA-2&#x27;den farklı kurulmuştur; o kırılırsa diye yedektir.</p>
 </header>
@@ -39,6 +39,12 @@
 </section>
 <section id="rows">
 <h2>Satırlar</h2>
+<div class="row" id="row-sha3bits">
+<h3>Bit<a class="anchor" href="#row-sha3bits">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Özetin boyutu: SHA3-224, SHA3-256, SHA3-384 veya SHA3-512. Her boyut kendine ait bir özet verir; olağan olanı 256&#x27;dır.</p>
+<p>SHA-3 özetinin bit cinsinden boyutu: SHA3-224, SHA3-256, SHA3-384 veya SHA3-512 (28, 32, 48 veya 64 bayt). Her boyut kendi başına bir özettir, daha uzun bir özetin parçası değildir: karşılaştıracağınız özetin boyutunu seçin. Önce 256 seçilidir: SHA3-256 en çok kullanılanıdır.</p>
+
+</div>
 <div class="row" id="row-run">
 <h3>Çalıştır<a class="anchor" href="#row-run">#</a></h3>
 <p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Algoritmayı seçili baytlar üzerinde çalıştırır. Seçim yoksa girdi boştur; “Baytlar” dışındaki bir gösterimde girdi tüm dosyadır.</p>
@@ -58,11 +64,11 @@
 <h2>Örnekler</h2>
 <div class="example" id="example-abc">
 <h3>Bir metnin özeti<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#abc" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Algoritma</dt><dd><code>SHA3-256</code></dd><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Algoritma</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li><code>abc</code> metnini içeren bir dosya açın (3 bayt).</li>
 <li>Tüm baytlarını seçin.</li>
-<li>“Algoritma” bölümünde <b>SHA3-256</b>&#x27;yı seçin (“Hash Fonksiyonları” grubu).</li>
+<li>Algoritma bölümünde <b>SHA3-224/256/384/512</b>&#x27;i seçin (Özetler grubu); <a class="ref" href="#row-sha3bits">Bit</a> 256&#x27;tir.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun: özet yeni bir sekmede açılır.</li>
 </ol>
 <p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
@@ -70,31 +76,31 @@
 </div>
 <div class="example" id="example-part">
 <h3>Bir dosyanın bir bölümünün özeti<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#part" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Algoritma</dt><dd><code>SHA3-256</code></dd><dt>Dosya</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Seçim</dt><dd>ofset 7, boyut 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Algoritma</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>Dosya</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Seçim</dt><dd>ofset 7, boyut 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li><code>Hello, abc!</code> metnini içeren bir dosya açın.</li>
 <li><code>abc</code> sözcüğünün 3 baytını seçin: ofset 7&#x27;den başlayarak.</li>
-<li><b>SHA3-256</b>&#x27;yı seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
+<li><b>SHA3-224/256/384/512</b>&#x27;yı seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
 </ol>
 <p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
 <p>Yalnızca seçili baytlar sayılır: sonuç ilk örneğinkiyle aynıdır.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Boş girdi<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#empty" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Algoritma</dt><dd><code>SHA3-256</code></dd><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd></dl>
+<dl class="io"><dt>Algoritma</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd></dl>
 <ol>
 <li>Seçimi kaldırın.</li>
-<li><b>SHA3-256</b>&#x27;yı seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun: düğmede <i>Boş girdiyle çalıştır</i> yazar.</li>
+<li><b>SHA3-224/256/384/512</b>&#x27;yı seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun: düğmede <i>Boş girdiyle çalıştır</i> yazar.</li>
 </ol>
 <p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">A7 FF C6 F8 BF 1E D7 66 51 C1 47 56 A0 61 D6 62 F5 80 FF 4D E4 3B 49 FA 82 D8 0A 4B 80 F8 43 4A</span></p>
 <p>Boş bir dosyanın özeti: bir sağlama dosyasındaki <code>a7ffc6f8…80f8434a</code>, dosyanın boş olduğu anlamına gelir.</p>
 </div>
 <div class="example" id="example-sha3512">
 <h3>Başka bir üye: SHA3-512<a class="anchor" href="#example-sha3512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#sha3512" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Algoritma</dt><dd><code>SHA3-512</code></dd><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Algoritma</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Bit</dt><dd><code>512</code></dd></dl>
 <ol>
 <li><code>abc</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
-<li><b>SHA3-512</b>&#x27;yi seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
+<li><b>SHA3-224/256/384/512</b>&#x27;i seçin, <a class="ref" href="#row-sha3bits">Bit</a> değerini 512 yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
 <p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">B7 51 85 0B 1A 57 16 8A 56 93 CD 92 4B 6B 09 6E 08 F6 21 82 74 44 F7 0D 88 4F 5D 02 40 D2 71 2E 10 E1 16 E9 19 2A F3 C9 1A 7E C5 76 47 E3 93 40 57 34 0B 4C F4 08 D5 A5 65 92 F8 27 4E EC 53 F0</span></p>
 <p>64 bayt; aynı metnin SHA3-256&#x27;sıyla da SHA-512&#x27;siyle de hiçbir ortak yanı yok.</p>

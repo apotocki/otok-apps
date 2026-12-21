@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ja" data-page="hashes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハッシュ · Otok Hex のアルゴリズム</title>
+<meta name="description" content="誰にも偽造できない固定長のデータの指紋と、それを基にした鍵付きの認証コード（MAC）および鍵導出。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>言語 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja" selected>日本語</option><option value="zh">中文</option></select></label><label>テーマ <select id="theme"><option value="auto">システム</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">アルゴリズム</a></div>
+  <h1>ハッシュ</h1>
+  <p class="summary">誰にも偽造できない固定長のデータの指紋と、それを基にした鍵付きの認証コード（MAC）および鍵導出。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex は iPhone、iPad、Android 用の16進エディタです。ファイルのすべてのバイトを表示・編集し、選択範囲にチェックサム、ハッシュ、暗号、圧縮を実行できます。このページでは、そのアルゴリズムをアプリで試せる例とともに説明します。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="hash">
+<h2>ハッシュとは</h2>
+<p>暗号学的ハッシュは、任意のサイズのデータを 16〜64 バイトの固定サイズの値、つまりデータの指紋にします。同じデータからは常に同じハッシュが得られ、1 ビットでも変えればまったく別のハッシュになります。チェックサムと違い、意図的な改ざんにも耐えます。同じハッシュを持つ 2 つの入力（衝突）や、与えられたハッシュを持つ入力の見つけ方は知られていません。そのため、ファイルの作者が信頼できるサイトで公開したハッシュは、どこから入手したコピーでも 1 バイトも違わない同じファイルであることを証明します。署名、証明書、Git、ブロックチェーンも同じ性質の上に成り立っています。</p>
+<p>ハッシュは秘密でも暗号化でもありません。誰でも計算でき、ハッシュからデータを復元することはできません。パスワードや電話番号のような短い、推測できる入力は、すべての候補を試せば見つかります。そのためにあるのが下の鍵導出です。</p>
+</section>
+<section id="kinds">
+<h2>ハッシュ、MAC、鍵導出</h2>
+<p>このグループには、ハッシュを基にした 3 種類のアルゴリズムがあります。</p>
+<div class="table"><table><tr><th>種類</th><th>鍵</th><th>得られるもの</th><th>リストでは</th></tr><tr><td>ハッシュ</td><td>なし</td><td>データの指紋。誰でも計算・確認できます</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>秘密鍵</td><td>鍵の持ち主だけが作れるタグ。データがその人から来て、改ざんされていないことを示します</td><td>HMAC, CMAC, GMAC, KMAC, Poly1305, SipHash</td></tr><tr><td>鍵導出</td><td>パスワードまたは秘密</td><td>パスワードや共有秘密から鍵を作ります。パスワード用は推測を高くつかせるため、わざと遅くしてあります</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
+<p>データの横に置いた単なるハッシュは、ハッシュ自体が信頼できる所から得たものである場合にしか守りになりません。データを変えられる者は、その横のハッシュも変えられるからです。MAC は鍵なしでは計算し直せないので、データと一緒に送れます。</p>
+</section>
+<section id="compare">
+<h2>破られたものと安全なもの</h2>
+<div class="table"><table><tr><th>アルゴリズム</th><th>ハッシュ</th><th>年</th><th>状態</th></tr><tr><td><a class="ref" href="md.html">MD2/MD4/MD5</a></td><td>16 バイト</td><td>1989〜1992</td><td>破られている：MD5 の衝突は数秒で作れる</td></tr><tr><td><a class="ref" href="sha1.html">SHA1</a></td><td>20 バイト</td><td>1995</td><td>破られている：2017 年から衝突あり（SHAttered）</td></tr><tr><td><a class="ref" href="sha2.html">SHA-2</a></td><td>28〜64 バイト</td><td>2001</td><td>安全。標準の選択</td></tr><tr><td><a class="ref" href="sha3.html">SHA-3</a></td><td>28〜64 バイト</td><td>2015</td><td>安全。SHA-2 と異なる構造で、その予備</td></tr></table></div>
+<p>「破られている」とは、衝突を作れるという意味です。攻撃者が用意した 2 つの異なる入力が同じハッシュになります。無害な文書と有害な文書、本物の証明書と偽の証明書です。すでに存在するファイルのハッシュは今もそのファイルを識別します。与えられた MD5 や SHA-1 を持つ入力は作れません。そのため公開された MD5 は破損したダウンロードの検出には今も使えますが、そのファイルが「双子」と一緒に用意されたものでないことは何も証明しません。</p>
+</section>
+<section id="choose">
+<h2>どれを選ぶか</h2>
+<p>ダウンロードの確認や受け取ったハッシュとの比較には、それを作ったアルゴリズムを使います。横に書かれた名前（<code>SHA256</code>、<code>MD5</code>）やチェックサムファイルの拡張子（<code>.sha256</code>、<code>.md5</code>）でわかります。長さでもわかります。16 進数 32 桁なら MD5、40 桁なら SHA-1、64 桁なら SHA-256 です。</p>
+<p>自分のデータには SHA-256 を。64 ビットプロセッサーでは SHA-512 のほうが速いことが多く、BLAKE3 はさらにずっと高速です。パスワードには単なるハッシュを決して使わず、ソルト付きの Argon2id、scrypt、bcrypt を。共有鍵でデータを守るなら HMAC-SHA256 です。国によっては独自のものが規格で求められます。Streebog（ロシア）、SM3（中国）、Kupyna（ウクライナ）、belt-hash（ベラルーシ）です。</p>
+</section>
+<section id="algorithms">
+<h2>アルゴリズム</h2>
+<ul class="algs">
+<li><a class="ref" href="sha2.html">SHA-2</a><br>FIPS 180-4 のハッシュ関数ファミリー：SHA-224、SHA-256、SHA-384、SHA-512、SHA-512/224、SHA-512/256。ダウンロードの確認には通常 SHA-256 を使います。</li>
+<li><a class="ref" href="sha1.html">SHA1</a><br>FIPS 180 の 20 バイトのハッシュで、Git が今も使っています。破られています（衝突を作れます）。公開済みの SHA-1 との比較にだけ使ってください。</li>
+<li><a class="ref" href="md.html">MD2/MD4/MD5</a><br>Ron Rivest による 16 バイトのハッシュ（RFC 1319-1321）。MD5 はどこでも使われています（md5sum、ETag）が破られており、偶然の破損は検出できても偽造は防げません。</li>
+<li><a class="ref" href="sha3.html">SHA-3</a><br>FIPS 202 の Keccak ハッシュファミリー：SHA3-224、SHA3-256、SHA3-384、SHA3-512。SHA-2 とはまったく違う構造で、SHA-2 が破られたときの予備です。</li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">すべてのアルゴリズム</a> · <a href="../../">Otok Hex サポート</a></footer>
+</body>
+</html>
