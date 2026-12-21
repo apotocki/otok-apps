@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="tiger">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiger/Tiger2 · Otok Hex algorithms</title>
+<meta name="description" content="Anderson and Biham&#x27;s 24-byte hash of 1995 for 64-bit processors, the hash of Tiger Tree Hash (magnet links, DC++); Tiger2 pads as SHA.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>Tiger/Tiger2</h1>
+  <p class="summary">Anderson and Biham&#x27;s 24-byte hash of 1995 for 64-bit processors, the hash of Tiger Tree Hash (magnet links, DC++); Tiger2 pads as SHA.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>About</h2>
+<p>Tiger is the hash Ross Anderson and Eli Biham designed in 1995 for the then new 64-bit processors: it
+            works on 64-bit words with four large S-boxes, and gives 24 bytes. It was never a standard, but it became
+            the hash of file sharing: the Tiger Tree Hash (TTH), a tree of the Tiger hashes of 1 KiB blocks, identifies
+            files in DC++, Gnutella and the <code>urn:tree:tiger</code> of magnet links.</p>
+<div class="table"><table><tr><th>Algorithm</th><th>Hash</th><th>Block</th><th>Notes</th></tr><tr><td>Tiger/192</td><td>24 bytes</td><td>64 bytes</td><td>the standard one, 3 passes</td></tr><tr><td>Tiger/160, Tiger/128</td><td>20, 16 bytes</td><td>64 bytes</td><td>the beginning of Tiger/192</td></tr><tr><td>Tiger2</td><td>16 to 24 bytes</td><td>64 bytes</td><td>padded as MD5 and SHA (0x80)</td></tr></table></div>
+<p>The full Tiger is not broken: the collisions found are of versions with fewer rounds. But it is old and
+            little studied; for anything new take <a class="ref" href="sha2.html">SHA-2</a> or <a class="ref" href="blake3.html">BLAKE3</a>. Tiger&#x27;s bytes are printed
+            in two orders: the hashes here are the bytes as the algorithm gives them, the order of the NESSIE vectors and
+            of most tools; programs following the original reference print each 8 bytes reversed
+            (<code>24F0130C63AC9332…</code> for the empty input&#x27;s <code>3293AC630C13F024…</code>).</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/tiger/">In C++: the dataforge library, examples that are its tests</a></p>
+</section>
+<section id="rows">
+<h2>The rows</h2>
+<div class="row" id="row-tigtype">
+<h3>Hash Type<a class="anchor" href="#row-tigtype">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Tiger, the original, or Tiger2, padded with 0x80 as SHA. They give different hashes; Tiger is the one in use.</p>
+<p>Tiger, the original of 1995, or Tiger2: the same rounds, the input padded with the byte 0x80 as MD5 and SHA
+        pad it, where Tiger pads with 0x01. The two give different hashes of the same data; Tiger is the one in use
+        (Tiger Tree Hash). Tiger is chosen first.</p>
+
+</div>
+<div class="row" id="row-tigbits">
+<h3>Bits<a class="anchor" href="#row-tigbits">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The hash&#x27;s size: 192 is Tiger&#x27;s own; 128 and 160 are its first 16 and 20 bytes.</p>
+<p>The size of the hash in bits: 192 (24 bytes) is Tiger&#x27;s own; 128 and 160 are its first 16 and 20 bytes,
+        for the places a shorter hash fits. 192 is chosen first.</p>
+
+</div>
+<div class="row" id="row-tigpasses">
+<h3>Passes<a class="anchor" href="#row-tigpasses">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>3 passes are the standard Tiger; 4 a stronger, slower variant with other hashes.</p>
+<p>The rounds: 3 passes of 8 rounds are the standard Tiger; 4 passes are a stronger variant its authors
+        proposed, slower and with other hashes. 3 is chosen first; take 4 only when the hash you compare with was made
+        so.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Run<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Runs the algorithm on the selected bytes. Without a selection the input is empty; outside the bytes view it is the whole file.</p>
+<p>The button names its input: <i>Run on 9 Bytes</i> for a part of the file, <i>Run on Whole File, 9 Bytes</i>
+        when all of it is selected or the file is shown as a picture, a text or another presentation than the bytes,
+        <i>Run on Empty Input</i> without a selection.
+        A checksum of the empty input is the algorithm&#x27;s start value: a quick check of an implementation.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Result (a new tab)<a class="anchor" href="#row-document">#</a></h3>
+<p>The result is a document of its own: it opens in a new tab, named after the input with the algorithm&#x27;s
+        extension - <code>notes.txt.sha256</code>, or <code>notes.txt[7:9].sha256</code> for the 9 bytes from offset 7.
+        Its bytes are the value; other programs print them as one line of hex digits, usually in lower case.</p>
+<p>Tiger/192 is 24 bytes: <code>rhash --tiger</code> prints the first example&#x27;s as
+            <code>2aab1484e8c158f2bfb8c5ff41b57a525129131c957b5f93</code>. The document&#x27;s extension names the type, the
+            size and the passes: <code>.tiger-192.3</code>, <code>.tiger2-192.3</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="example" id="example-abc">
+<h3>The hash of a text<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#abc" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>abc</code> (3 bytes).</li>
+<li>Select all of its bytes.</li>
+<li>In the Algorithm section choose <b>Tiger/Tiger2</b> (group Hashes); <a class="ref" href="#row-tigtype">Hash Type</a> is Tiger,
+            <a class="ref" href="#row-tigbits">Bits</a> 192, <a class="ref" href="#row-tigpasses">Passes</a> 3.</li>
+<li>Tap <a class="ref" href="#row-run">Run</a>: the hash opens in a new tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
+<p>An example of the NESSIE test vectors: a quick check of an implementation.</p>
+</div>
+<div class="example" id="example-part">
+<h3>The hash of a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selection</dt><dd>offset 7, size 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>Hello, abc!</code>.</li>
+<li>Select the 3 bytes of <code>abc</code>: from offset 7.</li>
+<li>Choose <b>Tiger/Tiger2</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
+<p>Only the selected bytes count: the result is the first example&#x27;s.</p>
+</div>
+<div class="example" id="example-fox">
+<h3>A sentence<a class="anchor" href="#example-fox">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#fox" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>The quick brown fox jumps over the lazy dog</code> (43 bytes) and select
+            all of its bytes.</li>
+<li>Choose <b>Tiger/Tiger2</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62 85 F0 6D D5 D2 C5 B0 75</span></p>
+<p>The example most references give; the next examples run other rows on it.</p>
+</div>
+<div class="example" id="example-tiger128">
+<h3>A shorter size<a class="anchor" href="#example-tiger128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#tiger128" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Bits</dt><dd><code>128</code></dd></dl>
+<ol>
+<li>Open the file of the sentence and select all of its bytes.</li>
+<li>Choose <b>Tiger/Tiger2</b>, set <a class="ref" href="#row-tigbits">Bits</a> to 128 and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62</span></p>
+<p>The first 16 bytes of the sentence&#x27;s Tiger/192: Tiger/128 and Tiger/160 are its beginning.</p>
+</div>
+<div class="example" id="example-tiger2">
+<h3>Tiger2<a class="anchor" href="#example-tiger2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#tiger2" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Hash Type</dt><dd><code>Tiger2</code></dd></dl>
+<ol>
+<li>Open the file of the sentence and select all of its bytes.</li>
+<li>Choose <b>Tiger/Tiger2</b>, set <a class="ref" href="#row-tigtype">Hash Type</a> to Tiger2 and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">97 6A BF F8 06 2A 2E 9D CE A3 A1 AC E9 66 ED 9C 19 CB 85 55 8B 49 76 D8</span></p>
+<p>Only the padding differs, and every byte of the hash.</p>
+</div>
+<div class="example" id="example-passes4">
+<h3>Four passes<a class="anchor" href="#example-passes4">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#passes4" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Passes</dt><dd><code>4</code></dd></dl>
+<ol>
+<li>Open the file of the sentence and select all of its bytes.</li>
+<li>Choose <b>Tiger/Tiger2</b>, set <a class="ref" href="#row-tigpasses">Passes</a> to 4 and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">C1 F3 A7 04 E9 F6 26 7E 9F 75 FA 47 19 1F 83 C3 54 10 0A 04 C4 F1 DC 6F</span></p>
+<p>The stronger variant: another hash of the same sentence.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd></dl>
+<ol>
+<li>Clear the selection.</li>
+<li>Choose <b>Tiger/Tiger2</b> and tap <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Empty Input</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">32 93 AC 63 0C 13 F0 24 5F 92 BB B1 76 6E 16 16 7A 4E 58 49 2D DE 73 F3</span></p>
+<p>The Tiger/192 of an empty file: <code>3293ac63…2dde73f3</code> means the file was empty.</p>
+</div>
+</section>
+<section id="references">
+<h2>References</h2>
+<ul>
+<li><a href="https://web.archive.org/web/20240117001907/https://biham.cs.technion.ac.il/Reports/Tiger/">Tiger: the page of its authors (archived)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Tiger_(hash_function)">Tiger on Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>

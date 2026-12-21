@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="tr" data-page="tiger">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiger/Tiger2 · Otok Hex algoritmaları</title>
+<meta name="description" content="Anderson ve Biham&#x27;ın 1995&#x27;te 64 bit işlemciler için yaptığı 24 baytlık özet, Tiger Tree Hash&#x27;in özeti (magnet bağlantıları, DC++); Tiger2 SHA gibi doldurur.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a> › <a href="hashes.html">Hash Fonksiyonları</a></div>
+  <h1>Tiger/Tiger2</h1>
+  <p class="summary">Anderson ve Biham&#x27;ın 1995&#x27;te 64 bit işlemciler için yaptığı 24 baytlık özet, Tiger Tree Hash&#x27;in özeti (magnet bağlantıları, DC++); Tiger2 SHA gibi doldurur.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex, iPhone, iPad ve Android için bir hex düzenleyicidir: bir dosyanın her baytını gösterir ve düzenler, bir seçim üzerinde sağlama toplamları, özetler, şifreler ve sıkıştırıcılar çalıştırır. Bu sayfalar, uygulamada denenebilecek örneklerle algoritmalarını anlatır.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Açıklama</h2>
+<p>Tiger, Ross Anderson ve Eli Biham&#x27;ın 1995&#x27;te o zaman yeni olan 64 bit işlemciler için tasarladığı özettir: 64 bit sözcükler ve dört büyük S-kutusuyla çalışır, 24 bayt verir. Hiçbir zaman standart olmadı, ama dosya paylaşımının özeti oldu: 1 KiB&#x27;lık blokların Tiger özetlerinden bir ağaç olan Tiger Tree Hash (TTH), DC++&#x27;ta, Gnutella&#x27;da ve magnet bağlantılarının <code>urn:tree:tiger</code> kısmında dosyaları tanımlar.</p>
+<div class="table"><table><tr><th>Algoritma</th><th>Özet</th><th>Blok</th><th>Notlar</th></tr><tr><td>Tiger/192</td><td>24 bayt</td><td>64 bayt</td><td>standart olanı, 3 geçiş</td></tr><tr><td>Tiger/160, Tiger/128</td><td>20, 16 bayt</td><td>64 bayt</td><td>Tiger/192&#x27;nin başı</td></tr><tr><td>Tiger2</td><td>16 ile 24 bayt</td><td>64 bayt</td><td>MD5 ve SHA gibi doldurulur (0x80)</td></tr></table></div>
+<p>Tam Tiger kırılmamıştır: bulunan çakışmalar daha az turlu sürümlere aittir. Ama eskidir ve az incelenmiştir; yeni her şey için <a class="ref" href="sha2.html">SHA-2</a> ya da <a class="ref" href="blake3.html">BLAKE3</a> seçin. Tiger&#x27;ın baytları iki sırayla yazdırılır: buradaki özetler algoritmanın verdiği sıradaki baytlardır, NESSIE vektörlerinin ve çoğu aracın sırası; özgün başvuru gerçekleştirimini izleyen programlar her 8 baytı ters yazdırır (boş girdinin <code>3293AC630C13F024…</code> değeri için <code>24F0130C63AC9332…</code>).</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/tiger/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
+</section>
+<section id="rows">
+<h2>Satırlar</h2>
+<div class="row" id="row-tigtype">
+<h3>Hash Türü<a class="anchor" href="#row-tigtype">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Özgün Tiger ya da SHA gibi 0x80 ile doldurulan Tiger2. Farklı özetler verirler; kullanılan Tiger&#x27;dır.</p>
+<p>1995&#x27;in özgün Tiger&#x27;ı ya da Tiger2: aynı turlar, ama girdi MD5 ve SHA&#x27;nın yaptığı gibi 0x80 baytıyla doldurulur; Tiger ise 0x01 ile doldurur. İkisi aynı veriden farklı özetler verir; kullanılan Tiger&#x27;dır (Tiger Tree Hash). Önce Tiger seçilidir.</p>
+
+</div>
+<div class="row" id="row-tigbits">
+<h3>Bit<a class="anchor" href="#row-tigbits">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Özetin boyutu: 192 Tiger&#x27;ın kendi boyutudur; 128 ve 160 onun ilk 16 ve 20 baytıdır.</p>
+<p>Özetin bit cinsinden boyutu: 192 (24 bayt) Tiger&#x27;ın kendi boyutudur; 128 ve 160, daha kısa bir özetin sığdığı yerler için onun ilk 16 ve 20 baytıdır. Önce 192 seçilidir.</p>
+
+</div>
+<div class="row" id="row-tigpasses">
+<h3>Geçiş Sayısı<a class="anchor" href="#row-tigpasses">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>3 geçiş standart Tiger&#x27;dır; 4, başka özetler veren daha güçlü ve yavaş bir türdür.</p>
+<p>Turlar: 8 turdan 3 geçiş standart Tiger&#x27;dır; 4 geçiş, yazarlarının önerdiği daha güçlü bir türdür, daha yavaştır ve başka özetler verir. Önce 3 seçilidir; 4&#x27;ü yalnızca karşılaştıracağınız özet böyle yapıldıysa seçin.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Çalıştır<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Algoritmayı seçili baytlar üzerinde çalıştırır. Seçim yoksa girdi boştur; “Baytlar” dışındaki bir gösterimde girdi tüm dosyadır.</p>
+<p>Düğme girdisini adlandırır: dosyanın bir kısmı için <i>9 Bytes üzerinde çalıştır</i>, tamamı seçiliyken ya da dosya
+        görüntü, metin veya “Baytlar” dışında bir gösterimle gösterildiğinde <i>Tüm dosyada çalıştır, 9 Bytes</i>,
+        seçim yokken <i>Boş girdiyle çalıştır</i>.
+        Boş girdinin sağlama toplamı algoritmanın başlangıç değeridir: bir gerçekleştirimin hızlı bir sınaması.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Sonuç (yeni sekme)<a class="anchor" href="#row-document">#</a></h3>
+<p>Sonuç ayrı bir belgedir: girdinin adına algoritmanın uzantısı eklenerek adlandırılan yeni bir sekmede açılır – <code>notes.txt.sha256</code>, ofset 7&#x27;den başlayan 9 bayt için <code>notes.txt[7:9].sha256</code>. Değer, onun baytlarıdır; başka programlar bunları genellikle küçük harfli tek satır onaltılık rakamlar olarak yazdırır.</p>
+<p>Tiger/192 24 bayttır: <code>rhash --tiger</code> ilk örneğinkini <code>2aab1484e8c158f2bfb8c5ff41b57a525129131c957b5f93</code> olarak yazdırır. Belgenin uzantısı türü, boyutu ve geçişleri adlandırır: <code>.tiger-192.3</code>, <code>.tiger2-192.3</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Örnekler</h2>
+<div class="example" id="example-abc">
+<h3>Bir metnin özeti<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#abc" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li><code>abc</code> metnini içeren bir dosya açın (3 bayt).</li>
+<li>Tüm baytlarını seçin.</li>
+<li>Algoritma bölümünde <b>Tiger/Tiger2</b>&#x27;yi seçin (“Hash Fonksiyonları” grubu); <a class="ref" href="#row-tigtype">Hash Türü</a> Tiger, <a class="ref" href="#row-tigbits">Bit</a> 192, <a class="ref" href="#row-tigpasses">Geçiş Sayısı</a> 3&#x27;tür.</li>
+<li><a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun: özet yeni bir sekmede açılır.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
+<p>NESSIE test vektörlerinden bir örnek: bir gerçekleştirimin hızlı denetimi.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Bir dosyanın bir bölümünün özeti<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#part" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Seçim</dt><dd>ofset 7, boyut 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li><code>Hello, abc!</code> metnini içeren bir dosya açın.</li>
+<li><code>abc</code> sözcüğünün 3 baytını seçin: ofset 7&#x27;den başlayarak.</li>
+<li><b>Tiger/Tiger2</b>&#x27;yi seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
+<p>Yalnızca seçili baytlar sayılır: sonuç ilk örneğinkiyle aynıdır.</p>
+</div>
+<div class="example" id="example-fox">
+<h3>Bir cümle<a class="anchor" href="#example-fox">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#fox" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
+<ol>
+<li><code>The quick brown fox jumps over the lazy dog</code> metnini (43 bayt) içeren bir dosya açın ve bütün baytlarını seçin.</li>
+<li><b>Tiger/Tiger2</b>&#x27;yi seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62 85 F0 6D D5 D2 C5 B0 75</span></p>
+<p>Çoğu kaynağın verdiği örnek; sonraki örnekler ona başka satırlar uygular.</p>
+</div>
+<div class="example" id="example-tiger128">
+<h3>Daha kısa bir boyut<a class="anchor" href="#example-tiger128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#tiger128" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Bit</dt><dd><code>128</code></dd></dl>
+<ol>
+<li>Cümlenin dosyasını açın ve bütün baytlarını seçin.</li>
+<li><b>Tiger/Tiger2</b>&#x27;yi seçin, <a class="ref" href="#row-tigbits">Bit</a> değerini 128 yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62</span></p>
+<p>Cümlenin Tiger/192&#x27;sinin ilk 16 baytı: Tiger/128 ve Tiger/160 onun başıdır.</p>
+</div>
+<div class="example" id="example-tiger2">
+<h3>Tiger2<a class="anchor" href="#example-tiger2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#tiger2" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Hash Türü</dt><dd><code>Tiger2</code></dd></dl>
+<ol>
+<li>Cümlenin dosyasını açın ve bütün baytlarını seçin.</li>
+<li><b>Tiger/Tiger2</b>&#x27;yi seçin, <a class="ref" href="#row-tigtype">Hash Türü</a> değerini Tiger2 yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">97 6A BF F8 06 2A 2E 9D CE A3 A1 AC E9 66 ED 9C 19 CB 85 55 8B 49 76 D8</span></p>
+<p>Yalnızca doldurma farklıdır, ve özetin her baytı.</p>
+</div>
+<div class="example" id="example-passes4">
+<h3>Dört geçiş<a class="anchor" href="#example-passes4">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#passes4" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Geçiş Sayısı</dt><dd><code>4</code></dd></dl>
+<ol>
+<li>Cümlenin dosyasını açın ve bütün baytlarını seçin.</li>
+<li><b>Tiger/Tiger2</b>&#x27;yi seçin, <a class="ref" href="#row-tigpasses">Geçiş Sayısı</a> değerini 4 yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">C1 F3 A7 04 E9 F6 26 7E 9F 75 FA 47 19 1F 83 C3 54 10 0A 04 C4 F1 DC 6F</span></p>
+<p>Daha güçlü tür: aynı cümlenin başka bir özeti.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>Boş girdi<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#empty" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd></dl>
+<ol>
+<li>Seçimi kaldırın.</li>
+<li><b>Tiger/Tiger2</b>&#x27;yi seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun: düğmede <i>Boş girdiyle çalıştır</i> yazar.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">32 93 AC 63 0C 13 F0 24 5F 92 BB B1 76 6E 16 16 7A 4E 58 49 2D DE 73 F3</span></p>
+<p>Boş bir dosyanın Tiger/192&#x27;si: <code>3293ac63…2dde73f3</code>, dosyanın boş olduğu anlamına gelir.</p>
+</div>
+</section>
+<section id="references">
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://web.archive.org/web/20240117001907/https://biham.cs.technion.ac.il/Reports/Tiger/">Tiger: yazarlarının sayfası (arşiv, İngilizce)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Tiger_(hash_function)">Vikipedi&#x27;de Tiger (İngilizce)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tüm algoritmalar</a> · <a href="../../">Otok Hex desteği</a></footer>
+</body>
+</html>
