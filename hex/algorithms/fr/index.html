@@ -7,8 +7,8 @@
 <title>Algorithmes · Otok Hex</title>
 <meta name="description" content="Ce que font les algorithmes de Otok Hex, ce que signifient leurs réglages et des exemples à essayer.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=a6b009159b">
-<script src="../help.js?v=a6b009159b" defer></script>
+<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
+<script src="../help.js?v=a2e4a6e2a0" defer></script>
 </head>
 <body>
 <header>
@@ -36,6 +36,10 @@
 <ul class="algs">
 <li data-keywords="checksum, zlib, PNG, RFC 1950, rsync, Mark Adler somme de contrôle, zlib, PNG, RFC 1950, rsync"><a class="ref" href="adler32.html">Adler-32</a><br>Une somme de contrôle 32 bits de Mark Adler, plus rapide que CRC-32 et plus faible sur les données courtes. Les flux zlib et les images PNG la placent après leurs données.</li>
 <li data-keywords="checksum, sum, cksum, Unix, BSD, GNU coreutils, rotate somme de contrôle, sum, cksum, Unix, BSD, GNU coreutils, rotation"><a class="ref" href="bsd.html">BSD checksum</a><br>La somme de contrôle 16 bits de la commande Unix sum : avant chaque octet ajouté, la somme est tournée d&#x27;un bit vers la droite.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, SMBus, PEC, 1-Wire, Dallas, Maxim, DS18B20, ATM, HEC, AUTOSAR CRC, somme de contrôle, contrôle de redondance cyclique, valeur de contrôle, SMBus, PEC, 1-Wire, Dallas, Maxim, DS18B20, ATM, HEC, AUTOSAR"><a class="ref" href="crc8.html">CRC-8</a><br>Contrôles de redondance cyclique (CRC) 8 bits de SMBus, 1-Wire, ATM et d’autres : la ligne « Variante » choisit les paramètres de la norme.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, CRC-CCITT, CRC-IBM, Modbus, XMODEM, Kermit, X.25, HDLC, USB, ARC, LHA, ISO 14443, GSM CRC, somme de contrôle, contrôle de redondance cyclique, valeur de contrôle, CRC-CCITT, CRC-IBM, Modbus, XMODEM, Kermit, X.25, HDLC, USB, ARC, LHA, ISO 14443, GSM"><a class="ref" href="crc16.html">CRC-16</a><br>CRC 16 bits de Modbus, XMODEM, X.25, USB et d’autres : la ligne « Variante » choisit les paramètres de la norme.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, ZIP, gzip, PNG, Ethernet, zlib, crc32, CRC-32C, Castagnoli, iSCSI, ext4, Btrfs, BZIP2, MPEG-2, POSIX, cksum, AUTOSAR CRC, somme de contrôle, contrôle de redondance cyclique, valeur de contrôle, ZIP, gzip, PNG, Ethernet, zlib, crc32, CRC-32C, Castagnoli, iSCSI, ext4, Btrfs, BZIP2, MPEG-2, POSIX, cksum, AUTOSAR"><a class="ref" href="crc32.html">CRC-32</a><br>Le CRC 32 bits de ZIP, gzip, PNG et Ethernet, et ses variantes : CRC-32C d’iSCSI et ext4, BZIP2, MPEG-2 et d’autres.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, ECMA-182, DLT, XZ, xz, Go, ISO CRC, somme de contrôle, contrôle de redondance cyclique, valeur de contrôle, ECMA-182, DLT, XZ, xz, Go, ISO"><a class="ref" href="crc64.html">CRC-64</a><br>CRC 64 bits : ECMA-182 et le CRC-64 des fichiers XZ ; la ligne « Variante » choisit les paramètres.</li>
 </ul>
 </section>
 <p class="none hidden" id="none">Aucun algorithme trouvé</p>

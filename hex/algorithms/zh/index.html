@@ -7,8 +7,8 @@
 <title>算法 · Otok Hex</title>
 <meta name="description" content="Otok Hex 的各个算法做什么、其设置的含义，以及可以尝试的示例。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=a6b009159b">
-<script src="../help.js?v=a6b009159b" defer></script>
+<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
+<script src="../help.js?v=a2e4a6e2a0" defer></script>
 </head>
 <body>
 <header>
@@ -36,6 +36,10 @@
 <ul class="algs">
 <li data-keywords="checksum, zlib, PNG, RFC 1950, rsync, Mark Adler 校验和, zlib, PNG, RFC 1950, rsync"><a class="ref" href="adler32.html">Adler-32</a><br>Mark Adler 设计的 32 位校验和，比 CRC-32 更快，但对短数据较弱。zlib 数据流和 PNG 图像在数据之后附带它。</li>
 <li data-keywords="checksum, sum, cksum, Unix, BSD, GNU coreutils, rotate 校验和, sum, cksum, Unix, BSD, GNU coreutils, 循环移位"><a class="ref" href="bsd.html">BSD checksum</a><br>Unix sum 命令的 16 位校验和：每加一个字节之前，先将和循环右移一位。</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, SMBus, PEC, 1-Wire, Dallas, Maxim, DS18B20, ATM, HEC, AUTOSAR CRC, 校验和, 循环冗余校验, 校验值, SMBus, PEC, 1-Wire, Dallas, Maxim, DS18B20, ATM, HEC, AUTOSAR"><a class="ref" href="crc8.html">CRC-8</a><br>SMBus、1-Wire、ATM 等使用的 8 位循环冗余校验：“变体”行选择标准的参数。</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, CRC-CCITT, CRC-IBM, Modbus, XMODEM, Kermit, X.25, HDLC, USB, ARC, LHA, ISO 14443, GSM CRC, 校验和, 循环冗余校验, 校验值, CRC-CCITT, CRC-IBM, Modbus, XMODEM, Kermit, X.25, HDLC, USB, ARC, LHA, ISO 14443, GSM"><a class="ref" href="crc16.html">CRC-16</a><br>Modbus、XMODEM、X.25、USB 等使用的 16 位循环冗余校验：“变体”行选择标准的参数。</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, ZIP, gzip, PNG, Ethernet, zlib, crc32, CRC-32C, Castagnoli, iSCSI, ext4, Btrfs, BZIP2, MPEG-2, POSIX, cksum, AUTOSAR CRC, 校验和, 循环冗余校验, 校验值, ZIP, gzip, PNG, Ethernet, zlib, crc32, CRC-32C, Castagnoli, iSCSI, ext4, Btrfs, BZIP2, MPEG-2, POSIX, cksum, AUTOSAR"><a class="ref" href="crc32.html">CRC-32</a><br>ZIP、gzip、PNG 和以太网的 32 位 CRC 及其变体：iSCSI 和 ext4 的 CRC-32C、BZIP2、MPEG-2 等。</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, ECMA-182, DLT, XZ, xz, Go, ISO CRC, 校验和, 循环冗余校验, 校验值, ECMA-182, DLT, XZ, xz, Go, ISO"><a class="ref" href="crc64.html">CRC-64</a><br>64 位循环冗余校验：ECMA-182 和 XZ 文件的 CRC-64；“变体”行选择参数。</li>
 </ul>
 </section>
 <p class="none hidden" id="none">未找到算法</p>

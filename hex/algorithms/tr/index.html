@@ -7,8 +7,8 @@
 <title>Algoritmalar · Otok Hex</title>
 <meta name="description" content="Otok Hex algoritmalarının ne yaptığı, ayarlarının ne anlama geldiği ve denenecek örnekler.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=a6b009159b">
-<script src="../help.js?v=a6b009159b" defer></script>
+<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
+<script src="../help.js?v=a2e4a6e2a0" defer></script>
 </head>
 <body>
 <header>
@@ -36,6 +36,10 @@
 <ul class="algs">
 <li data-keywords="checksum, zlib, PNG, RFC 1950, rsync, Mark Adler sağlama toplamı, zlib, PNG, RFC 1950, rsync"><a class="ref" href="adler32.html">Adler-32</a><br>Mark Adler&#x27;in 32 bitlik sağlama toplamı: CRC-32&#x27;den hızlı, kısa verilerde daha zayıf. zlib akışları ve PNG görüntüleri onu verilerinin sonunda taşır.</li>
 <li data-keywords="checksum, sum, cksum, Unix, BSD, GNU coreutils, rotate sağlama toplamı, sum, cksum, Unix, BSD, GNU coreutils, döndürme"><a class="ref" href="bsd.html">BSD checksum</a><br>Unix sum komutunun 16 bitlik sağlama toplamı: her bayt eklenmeden önce toplam bir bit sağa döndürülür.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, SMBus, PEC, 1-Wire, Dallas, Maxim, DS18B20, ATM, HEC, AUTOSAR CRC, sağlama toplamı, döngüsel artıklık denetimi, kontrol değeri, SMBus, PEC, 1-Wire, Dallas, Maxim, DS18B20, ATM, HEC, AUTOSAR"><a class="ref" href="crc8.html">CRC-8</a><br>SMBus, 1-Wire, ATM ve diğerlerinin 8 bitlik döngüsel artıklık denetimleri: “Varyant” satırı standardın parametrelerini seçer.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, CRC-CCITT, CRC-IBM, Modbus, XMODEM, Kermit, X.25, HDLC, USB, ARC, LHA, ISO 14443, GSM CRC, sağlama toplamı, döngüsel artıklık denetimi, kontrol değeri, CRC-CCITT, CRC-IBM, Modbus, XMODEM, Kermit, X.25, HDLC, USB, ARC, LHA, ISO 14443, GSM"><a class="ref" href="crc16.html">CRC-16</a><br>Modbus, XMODEM, X.25, USB ve diğerlerinin 16 bitlik döngüsel artıklık denetimleri: “Varyant” satırı standardın parametrelerini seçer.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, ZIP, gzip, PNG, Ethernet, zlib, crc32, CRC-32C, Castagnoli, iSCSI, ext4, Btrfs, BZIP2, MPEG-2, POSIX, cksum, AUTOSAR CRC, sağlama toplamı, döngüsel artıklık denetimi, kontrol değeri, ZIP, gzip, PNG, Ethernet, zlib, crc32, CRC-32C, Castagnoli, iSCSI, ext4, Btrfs, BZIP2, MPEG-2, POSIX, cksum, AUTOSAR"><a class="ref" href="crc32.html">CRC-32</a><br>ZIP, gzip, PNG ve Ethernet&#x27;in 32 bitlik CRC&#x27;si ve varyantları: iSCSI ve ext4&#x27;ün CRC-32C&#x27;si, BZIP2, MPEG-2 ve diğerleri.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, ECMA-182, DLT, XZ, xz, Go, ISO CRC, sağlama toplamı, döngüsel artıklık denetimi, kontrol değeri, ECMA-182, DLT, XZ, xz, Go, ISO"><a class="ref" href="crc64.html">CRC-64</a><br>64 bitlik döngüsel artıklık denetimleri: ECMA-182 ve XZ dosyalarının CRC-64&#x27;ü; “Varyant” satırı parametreleri seçer.</li>
 </ul>
 </section>
 <p class="none hidden" id="none">Algoritma bulunamadı</p>

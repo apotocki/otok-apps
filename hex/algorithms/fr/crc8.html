@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="crc8">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRC-8 · Algorithmes de Otok Hex</title>
+<meta name="description" content="Contrôles de redondance cyclique (CRC) 8 bits de SMBus, 1-Wire, ATM et d’autres : la ligne « Variante » choisit les paramètres de la norme.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
+<script src="../help.js?v=a2e4a6e2a0" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a> › Sommes de contrôle et CRC</div>
+  <h1>CRC-8</h1>
+  <p class="summary">Contrôles de redondance cyclique (CRC) 8 bits de SMBus, 1-Wire, ATM et d’autres : la ligne « Variante » choisit les paramètres de la norme.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Description</h2>
+<p>Un contrôle de redondance cyclique divise les données, lues comme un long polynôme binaire, par le polynôme générateur et en garde le reste. Un CRC 8 bits détecte toute rafale d’erreurs jusqu’à 8 bits et la plupart des autres : il protège les messages courts et les en-têtes contre les erreurs de transmission. Il ne protège pas contre les modifications délibérées : utilisez un hachage pour cela.</p>
+<p>La variante par défaut, CRC-8/SMBUS, est le code d’erreur de paquet de SMBus. CRC-8/MAXIM contrôle les codes ROM des appareils 1-Wire (le deuxième exemple ci-dessous), CRC-8/ITU les en-têtes des cellules ATM ; les autres viennent de CDMA2000, DVB-S2, ROHC, WCDMA et de l’Union européenne de radio-télévision.</p>
+<div class="variants"><table>
+<thead><tr><th>Variante</th><th>Polynôme</th><th>Valeur initiale</th><th>XOR final</th><th>Refléter l&#x27;entrée</th><th>Refléter la sortie</th><th>Valeur de contrôle</th></tr></thead>
+<tbody>
+<tr><td>CRC-8 (SMBUS)</td><td class="n">0x07</td><td class="n">0x00</td><td class="n">0x00</td><td>Non</td><td>Non</td><td class="n">0xF4</td></tr>
+<tr><td>CRC-8/CDMA2000</td><td class="n">0x9B</td><td class="n">0xFF</td><td class="n">0x00</td><td>Non</td><td>Non</td><td class="n">0xDA</td></tr>
+<tr><td>CRC-8/DARC</td><td class="n">0x39</td><td class="n">0x00</td><td class="n">0x00</td><td>Oui</td><td>Oui</td><td class="n">0x15</td></tr>
+<tr><td>CRC-8/DVB-S2</td><td class="n">0xD5</td><td class="n">0x00</td><td class="n">0x00</td><td>Non</td><td>Non</td><td class="n">0xBC</td></tr>
+<tr><td>CRC-8/EBU</td><td class="n">0x1D</td><td class="n">0xFF</td><td class="n">0x00</td><td>Oui</td><td>Oui</td><td class="n">0x97</td></tr>
+<tr><td>CRC-8/I-CODE</td><td class="n">0x1D</td><td class="n">0xFD</td><td class="n">0x00</td><td>Non</td><td>Non</td><td class="n">0x7E</td></tr>
+<tr><td>CRC-8/ITU</td><td class="n">0x07</td><td class="n">0x00</td><td class="n">0x55</td><td>Non</td><td>Non</td><td class="n">0xA1</td></tr>
+<tr><td>CRC-8/MAXIM</td><td class="n">0x31</td><td class="n">0x00</td><td class="n">0x00</td><td>Oui</td><td>Oui</td><td class="n">0xA1</td></tr>
+<tr><td>CRC-8/ROHC</td><td class="n">0x07</td><td class="n">0xFF</td><td class="n">0x00</td><td>Oui</td><td>Oui</td><td class="n">0xD0</td></tr>
+<tr><td>CRC-8/WCDMA</td><td class="n">0x9B</td><td class="n">0x00</td><td class="n">0x00</td><td>Oui</td><td>Oui</td><td class="n">0x25</td></tr>
+</tbody></table></div>
+<p class="variants-note">Valeur de contrôle : le CRC des 9 octets « 123456789 » (le texte en ASCII). Le nom et les paramètres d’une variante sont ceux du catalogue des CRC.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/crc8/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
+</section>
+<section id="rows">
+<h2>Les lignes</h2>
+<div class="row" id="row-crcvariant">
+<h3>Variante<a class="anchor" href="#row-crcvariant">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Les paramètres du CRC sous le nom d’une norme ou d’un format ; « Personnalisé » prend les vôtres.</p>
+<p>Un CRC est défini par sa largeur et cinq paramètres, le modèle du catalogue des CRC : le polynôme, la valeur initiale, la valeur XOR et si les octets d’entrée et le résultat sont réfléchis (leurs bits dans l’ordre inverse). Une variante nommée est le jeu qu’utilise une norme ou un format ; les lignes en dessous montrent ses paramètres, en lecture seule. La première variante est la plus courante de la largeur.</p>
+<p><b>Personnalisé</b> accepte n’importe quels paramètres, saisis dans ces lignes. Il part des paramètres de la variante affichée avant lui : choisissez d’abord la variante la plus proche, puis Personnalisé, et ne changez que ce qui diffère.</p>
+<p>Les programmes et les documents donnent le même nom à des variantes différentes (« CRC-16 », « CRC-CCITT ») : ce sont les paramètres, et non le nom, qui disent laquelle c’est. La valeur de contrôle du tableau ci-dessus, le CRC des 9 octets <code>123456789</code>, permet de comparer vite.</p>
+
+</div>
+<div class="row" id="row-crcpoly">
+<h3>Polynôme<a class="anchor" href="#row-crcpoly">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le polynôme générateur sans son terme le plus élevé, tel que l’écrit le catalogue des CRC.</p>
+<p>Le polynôme générateur sans son terme le plus élevé : le bit n de la valeur est le coefficient de x<sup>n</sup>. Il est écrit comme l’écrit le catalogue des CRC, y compris pour un CRC réfléchi ; certaines sources donnent à la place la forme inversée, les mêmes bits dans l’ordre inverse.</p>
+<p><code>0x07</code> de CRC-8 (SMBUS) est x<sup>8</sup> + x<sup>2</sup> + x + 1 ; sa forme inversée est <code>0xE0</code>.</p>
+</div>
+<div class="row" id="row-crcinit">
+<h3>Valeur initiale<a class="anchor" href="#row-crcinit">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La valeur du registre CRC avant le premier octet.</p>
+<p>La valeur du registre CRC avant le premier octet. Avec 0, des octets nuls au début des données ne changent pas le CRC ; une valeur non nulle les fait compter.</p>
+
+</div>
+<div class="row" id="row-crcxor">
+<h3>XOR final<a class="anchor" href="#row-crcxor">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La valeur avec laquelle le résultat est combiné par XOR à la fin.</p>
+<p>La valeur avec laquelle le résultat est combiné par XOR à la fin. Que des uns l’inversent.</p>
+<p>CRC-8/ITU est CRC-8 (SMBUS) avec la valeur XOR <code>0x55</code> : sa valeur de contrôle <code>0xA1</code> est <code>0xF4</code> XOR 0x55.</p>
+</div>
+<div class="row" id="row-crcir">
+<h3>Refléter l&#x27;entrée<a class="anchor" href="#row-crcir">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Si chaque octet d’entrée est pris bit de poids faible en premier.</p>
+<p>Oui : chaque octet est pris bit de poids faible en premier, l’ordre dans lequel une liaison série (un UART) l’envoie. La plupart des CRC réfléchissent l’entrée et le résultat, ou aucun des deux.</p>
+
+</div>
+<div class="row" id="row-crcrr">
+<h3>Refléter la sortie<a class="anchor" href="#row-crcrr">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Si les bits du résultat sont inversés avant la valeur XOR.</p>
+<p>Oui : les bits du résultat sont inversés avant l’application de la valeur XOR. C’est en général la même chose que <a class="ref" href="#row-crcir">Refléter l&#x27;entrée</a>.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Exécuter<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Exécute l’algorithme sur les octets sélectionnés. Sans sélection, l’entrée est vide ; dans une vue autre que « Octets », c’est tout le fichier.</p>
+<p>Le bouton nomme son entrée : <i>Exécuter sur 9 Bytes</i> pour une partie du fichier, <i>Exécuter sur tout le fichier, 9 Bytes</i>
+        quand tout est sélectionné ou que le fichier est affiché comme image, comme texte ou dans une autre vue que « Octets »,
+        <i>Exécuter sur une entrée vide</i> sans sélection.
+        La somme de contrôle de l’entrée vide est la valeur initiale de l’algorithme : un test rapide d’une implémentation.</p>
+
+</div>
+<div class="row" id="row-result">
+<h3>Résultat<a class="anchor" href="#row-result">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La somme de contrôle en hexadécimal, chiffres de poids fort en premier, groupés par 4.</p>
+<p>La valeur est en lecture seule. D’autres programmes peuvent afficher le même nombre en minuscules, sans
+        <code>0x</code> ni espaces, ou en décimal.</p>
+<p>CRC-8 occupe 1 octet.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemples</h2>
+<div class="example" id="example-check">
+<h3>La valeur de contrôle<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc8/#check" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-8 (SMBUS)</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>123456789</code> (9 octets) et sélectionnez tous ses octets.</li>
+<li>Dans la section « Algorithme », choisissez <b>CRC-8</b>.</li>
+<li>Dans <a class="ref" href="#row-crcvariant">Variante</a>, choisissez <b>CRC-8 (SMBUS)</b>.</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-result">Résultat</a>: <code class="result">0xF4</code></p>
+<p>La valeur de contrôle de la variante dans le tableau ci-dessus.</p>
+</div>
+<div class="example" id="example-onewire">
+<h3>Le code ROM d’un appareil 1-Wire<a class="anchor" href="#example-onewire">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc8/#onewire" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">02 1C B8 01 00 00 00 A2</span></dd><dt>Sélection</dt><dd>décalage 0, taille 7: <span class="mono">02 1C B8 01 00 00 00</span></dd><dt>Variante</dt><dd><code>CRC-8/MAXIM</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant les octets <code>02 1C B8 01 00 00 00 A2</code> : le code ROM d’un appareil 1-Wire.</li>
+<li>Sélectionnez ses 7 premiers octets : le code de famille <code>02</code> et le numéro de série de 48 bits.</li>
+<li>Dans la section « Algorithme », choisissez <b>CRC-8</b>.</li>
+<li>Dans <a class="ref" href="#row-crcvariant">Variante</a>, choisissez <b>CRC-8/MAXIM</b>.</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-result">Résultat</a>: <code class="result">0xA2</code></p>
+<p>Le dernier octet du code. Un lecteur contrôle le code ainsi : le CRC des 8 octets, CRC compris, vaut 0.</p>
+</div>
+<div class="example" id="example-custom">
+<h3>Un CRC absent de la liste<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc8/#custom" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>Personnalisé</code></dd><dt>Polynôme</dt><dd><code>0x2F</code></dd><dt>Valeur initiale</dt><dd><code>0xFF</code></dd><dt>XOR final</dt><dd><code>0xFF</code></dd><dt>Refléter l&#x27;entrée</dt><dd><code>Non</code></dd><dt>Refléter la sortie</dt><dd><code>Non</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>123456789</code> (9 octets) et sélectionnez tous ses octets.</li>
+<li>Dans la section « Algorithme », choisissez <b>CRC-8</b>.</li>
+<li>Dans <a class="ref" href="#row-crcvariant">Variante</a>, choisissez <b>Personnalisé</b> et réglez <a class="ref" href="#row-crcpoly">Polynôme</a> sur <code>2F</code>, <a class="ref" href="#row-crcinit">Valeur initiale</a> et <a class="ref" href="#row-crcxor">XOR final</a> sur <code>FF</code>, <a class="ref" href="#row-crcir">Refléter l&#x27;entrée</a> et <a class="ref" href="#row-crcrr">Refléter la sortie</a> sur <b>Non</b>.</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-result">Résultat</a>: <code class="result">0xDF</code></p>
+<p>La valeur de contrôle de CRC-8/AUTOSAR du catalogue des CRC, qui ne figure pas parmi les variantes : tout CRC de cette largeur se règle ainsi.</p>
+</div>
+</section>
+<section id="references">
+<h2>Références</h2>
+<ul>
+<li><a href="https://fr.wikipedia.org/wiki/Contr%C3%B4le_de_redondance_cyclique">Contrôle de redondance cyclique sur Wikipédia</a></li>
+<li><a href="https://reveng.sourceforge.io/crc-catalogue/1-15.htm">Le catalogue des CRC : les CRC jusqu’à 15 bits (en anglais)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>

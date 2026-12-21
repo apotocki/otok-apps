@@ -68,6 +68,14 @@ section.intro p { margin: 0 0 6px; } section.intro .stores { margin: 0; font-wei
   padding: 4px 6px; margin-top: 4px; }
 .cxx-tag:hover { border-color: var(--brass); }
 ul.algs { list-style: none; padding: 0; margin: 0; } ul.algs li { margin-bottom: 10px; }
+/* a CRC's variants (<variants/>): scrolls sideways on a narrow screen */
+.variants { overflow-x: auto; margin: 12px 0 4px; }
+.variants table { border-collapse: collapse; font-size: 14px; }
+.variants th, .variants td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.variants th { color: var(--muted); font-weight: 600; white-space: normal; vertical-align: bottom; }
+.variants td.n { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--code-text); }
+.variants tbody tr:first-child td { font-weight: 600; }
+.variants-note { font-size: 14px; color: var(--muted); }
 footer { text-align: center; color: var(--muted); font-size: 14px; padding: 4px 16px 28px; }
 header .tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 28px; max-width: 820px;
   margin: -14px auto 10px; font-size: 14px; }

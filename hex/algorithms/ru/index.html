@@ -7,8 +7,8 @@
 <title>Алгоритмы · Otok Hex</title>
 <meta name="description" content="Алгоритмы Otok Hex: что они делают, что означают их параметры, и примеры для проверки.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=a6b009159b">
-<script src="../help.js?v=a6b009159b" defer></script>
+<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
+<script src="../help.js?v=a2e4a6e2a0" defer></script>
 </head>
 <body>
 <header>
@@ -36,6 +36,10 @@
 <ul class="algs">
 <li data-keywords="checksum, zlib, PNG, RFC 1950, rsync, Mark Adler контрольная сумма, zlib, PNG, RFC 1950, rsync, Марк Адлер"><a class="ref" href="adler32.html">Adler-32</a><br>32-битная контрольная сумма Марка Адлера: быстрее CRC-32, но слабее на коротких данных. Потоки zlib и изображения PNG хранят её после своих данных.</li>
 <li data-keywords="checksum, sum, cksum, Unix, BSD, GNU coreutils, rotate контрольная сумма, sum, cksum, Unix, BSD, GNU coreutils, циклический сдвиг"><a class="ref" href="bsd.html">BSD checksum</a><br>16-битная контрольная сумма Unix-команды sum: перед прибавлением каждого байта сумма циклически сдвигается вправо на один бит.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, SMBus, PEC, 1-Wire, Dallas, Maxim, DS18B20, ATM, HEC, AUTOSAR CRC, контрольная сумма, циклический избыточный код, проверочное значение, SMBus, PEC, 1-Wire, Dallas, Maxim, DS18B20, ATM, HEC, AUTOSAR"><a class="ref" href="crc8.html">CRC-8</a><br>8-битные циклические контрольные суммы SMBus, 1-Wire, ATM и других: строка «Вариант» выбирает параметры стандарта.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, CRC-CCITT, CRC-IBM, Modbus, XMODEM, Kermit, X.25, HDLC, USB, ARC, LHA, ISO 14443, GSM CRC, контрольная сумма, циклический избыточный код, проверочное значение, CRC-CCITT, CRC-IBM, Modbus, XMODEM, Kermit, X.25, HDLC, USB, ARC, LHA, ISO 14443, GSM"><a class="ref" href="crc16.html">CRC-16</a><br>16-битные циклические контрольные суммы Modbus, XMODEM, X.25, USB и других: строка «Вариант» выбирает параметры стандарта.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, ZIP, gzip, PNG, Ethernet, zlib, crc32, CRC-32C, Castagnoli, iSCSI, ext4, Btrfs, BZIP2, MPEG-2, POSIX, cksum, AUTOSAR CRC, контрольная сумма, циклический избыточный код, проверочное значение, ZIP, gzip, PNG, Ethernet, zlib, crc32, CRC-32C, Castagnoli, iSCSI, ext4, Btrfs, BZIP2, MPEG-2, POSIX, cksum, AUTOSAR"><a class="ref" href="crc32.html">CRC-32</a><br>32-битный CRC архивов ZIP и gzip, PNG и Ethernet и его варианты: CRC-32C iSCSI и ext4, BZIP2, MPEG-2 и другие.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, ECMA-182, DLT, XZ, xz, Go, ISO CRC, контрольная сумма, циклический избыточный код, проверочное значение, ECMA-182, DLT, XZ, xz, Go, ISO"><a class="ref" href="crc64.html">CRC-64</a><br>64-битные циклические контрольные суммы: ECMA-182 и CRC-64 файлов XZ; строка «Вариант» выбирает параметры.</li>
 </ul>
 </section>
 <p class="none hidden" id="none">Алгоритмы не найдены</p>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="es" data-page="crc16">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRC-16 · Algoritmos de Otok Hex</title>
+<meta name="description" content="CRC de 16 bits de Modbus, XMODEM, X.25, USB y otros: la fila «Variante» elige los parámetros del estándar.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
+<script src="../help.js?v=a2e4a6e2a0" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › Sumas de comprobación y CRC</div>
+  <h1>CRC-16</h1>
+  <p class="summary">CRC de 16 bits de Modbus, XMODEM, X.25, USB y otros: la fila «Variante» elige los parámetros del estándar.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex es un editor hexadecimal para iPhone, iPad y Android: muestra y edita cada byte de un archivo y aplica sumas de verificación, hashes, cifrados y compresores a una selección. Estas páginas describen sus algoritmos, con ejemplos para probar en la app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descripción</h2>
+<p>Una comprobación de redundancia cíclica divide los datos, leídos como un largo polinomio binario, entre el polinomio generador y se queda con el resto. Un CRC de 16 bits detecta toda ráfaga de errores de hasta 16 bits y casi cualquier otro error: la comprobación de protocolos serie, módems y transferencias de archivos. No protege contra cambios deliberados; para eso use un hash.</p>
+<p>La variante predeterminada, CRC-16/ARC (también llamada CRC-16, CRC-IBM), viene de los archivos ARC y LHA. CRC-16/MODBUS comprueba las tramas Modbus RTU (el segundo ejemplo de abajo), CRC-16/XMODEM y CRC-16/KERMIT las transferencias de esos protocolos, CRC-16/X-25 las tramas HDLC, CRC-16/USB los paquetes de datos de USB, CRC-A las tramas de las tarjetas sin contacto (ISO/IEC 14443 tipo A). CRC-16/CCITT-FALSE es lo que muchos programas llaman «CRC-CCITT».</p>
+<div class="variants"><table>
+<thead><tr><th>Variante</th><th>Polinomio</th><th>Valor inicial</th><th>XOR final</th><th>Reflejar entrada</th><th>Reflejar salida</th><th>Comprobación</th></tr></thead>
+<tbody>
+<tr><td>CRC-16 (ARC)</td><td class="n">0x8005</td><td class="n">0x0000</td><td class="n">0x0000</td><td>Sí</td><td>Sí</td><td class="n">0xBB3D</td></tr>
+<tr><td>CRC-A</td><td class="n">0x1021</td><td class="n">0xC6C6</td><td class="n">0x0000</td><td>Sí</td><td>Sí</td><td class="n">0xBF05</td></tr>
+<tr><td>CRC-16/AUG-CCITT</td><td class="n">0x1021</td><td class="n">0x1D0F</td><td class="n">0x0000</td><td>No</td><td>No</td><td class="n">0xE5CC</td></tr>
+<tr><td>CRC-16/BUYPASS</td><td class="n">0x8005</td><td class="n">0x0000</td><td class="n">0x0000</td><td>No</td><td>No</td><td class="n">0xFEE8</td></tr>
+<tr><td>CRC-16/CCITT-FALSE</td><td class="n">0x1021</td><td class="n">0xFFFF</td><td class="n">0x0000</td><td>No</td><td>No</td><td class="n">0x29B1</td></tr>
+<tr><td>CRC-16/CDMA2000</td><td class="n">0xC867</td><td class="n">0xFFFF</td><td class="n">0x0000</td><td>No</td><td>No</td><td class="n">0x4C06</td></tr>
+<tr><td>CRC-16/DDS-110</td><td class="n">0x8005</td><td class="n">0x800D</td><td class="n">0x0000</td><td>No</td><td>No</td><td class="n">0x9ECF</td></tr>
+<tr><td>CRC-16/DECT-R</td><td class="n">0x0589</td><td class="n">0x0000</td><td class="n">0x0001</td><td>No</td><td>No</td><td class="n">0x007E</td></tr>
+<tr><td>CRC-16/DECT-X</td><td class="n">0x0589</td><td class="n">0x0000</td><td class="n">0x0000</td><td>No</td><td>No</td><td class="n">0x007F</td></tr>
+<tr><td>CRC-16/DNP</td><td class="n">0x3D65</td><td class="n">0x0000</td><td class="n">0xFFFF</td><td>Sí</td><td>Sí</td><td class="n">0xEA82</td></tr>
+<tr><td>CRC-16/EN-13757</td><td class="n">0x3D65</td><td class="n">0x0000</td><td class="n">0xFFFF</td><td>No</td><td>No</td><td class="n">0xC2B7</td></tr>
+<tr><td>CRC-16/GENIBUS</td><td class="n">0x1021</td><td class="n">0xFFFF</td><td class="n">0xFFFF</td><td>No</td><td>No</td><td class="n">0xD64E</td></tr>
+<tr><td>CRC-16/KERMIT</td><td class="n">0x1021</td><td class="n">0x0000</td><td class="n">0x0000</td><td>Sí</td><td>Sí</td><td class="n">0x2189</td></tr>
+<tr><td>CRC-16/MAXIM</td><td class="n">0x8005</td><td class="n">0x0000</td><td class="n">0xFFFF</td><td>Sí</td><td>Sí</td><td class="n">0x44C2</td></tr>
+<tr><td>CRC-16/MCRF4XX</td><td class="n">0x1021</td><td class="n">0xFFFF</td><td class="n">0x0000</td><td>Sí</td><td>Sí</td><td class="n">0x6F91</td></tr>
+<tr><td>CRC-16/MODBUS</td><td class="n">0x8005</td><td class="n">0xFFFF</td><td class="n">0x0000</td><td>Sí</td><td>Sí</td><td class="n">0x4B37</td></tr>
+<tr><td>CRC-16/RIELLO</td><td class="n">0x1021</td><td class="n">0xB2AA</td><td class="n">0x0000</td><td>Sí</td><td>Sí</td><td class="n">0x63D0</td></tr>
+<tr><td>CRC-16/T10-DIF</td><td class="n">0x8BB7</td><td class="n">0x0000</td><td class="n">0x0000</td><td>No</td><td>No</td><td class="n">0xD0DB</td></tr>
+<tr><td>CRC-16/TELEDISK</td><td class="n">0xA097</td><td class="n">0x0000</td><td class="n">0x0000</td><td>No</td><td>No</td><td class="n">0x0FB3</td></tr>
+<tr><td>CRC-16/TMS37157</td><td class="n">0x1021</td><td class="n">0x89EC</td><td class="n">0x0000</td><td>Sí</td><td>Sí</td><td class="n">0x26B1</td></tr>
+<tr><td>CRC-16/USB</td><td class="n">0x8005</td><td class="n">0xFFFF</td><td class="n">0xFFFF</td><td>Sí</td><td>Sí</td><td class="n">0xB4C8</td></tr>
+<tr><td>CRC-16/X-25</td><td class="n">0x1021</td><td class="n">0xFFFF</td><td class="n">0xFFFF</td><td>Sí</td><td>Sí</td><td class="n">0x906E</td></tr>
+<tr><td>CRC-16/XMODEM</td><td class="n">0x1021</td><td class="n">0x0000</td><td class="n">0x0000</td><td>No</td><td>No</td><td class="n">0x31C3</td></tr>
+</tbody></table></div>
+<p class="variants-note">Comprobación: el CRC de los 9 bytes «123456789» (el texto en ASCII). El nombre y los parámetros de una variante son los del catálogo de CRC.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/crc16/">En C++: la biblioteca dataforge, ejemplos que son sus pruebas</a></p>
+</section>
+<section id="rows">
+<h2>Las filas</h2>
+<div class="row" id="row-crcvariant">
+<h3>Variante<a class="anchor" href="#row-crcvariant">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Los parámetros del CRC por el nombre de un estándar o un formato; «Personalizado» toma los suyos.</p>
+<p>Un CRC se define por su ancho y cinco parámetros, el modelo del catálogo de CRC: el polinomio, el valor inicial, el valor XOR y si los bytes de entrada y el resultado se reflejan (sus bits en orden inverso). Una variante con nombre es el conjunto que usa un estándar o un formato; las filas de debajo muestran sus parámetros, de solo lectura. La primera variante es la más común del ancho.</p>
+<p><b>Personalizado</b> admite cualquier parámetro, escrito en esas filas. Empieza con los parámetros de la variante mostrada antes: elija primero la variante más cercana, luego Personalizado, y cambie solo lo que difiera.</p>
+<p>Los programas y los documentos llaman con el mismo nombre a variantes distintas («CRC-16», «CRC-CCITT»): los parámetros, no el nombre, dicen cuál es. El valor de comprobación de la tabla de arriba, el CRC de los 9 bytes <code>123456789</code>, permite comparar rápido.</p>
+
+</div>
+<div class="row" id="row-crcpoly">
+<h3>Polinomio<a class="anchor" href="#row-crcpoly">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>El polinomio generador sin su término más alto, como lo escribe el catálogo de CRC.</p>
+<p>El polinomio generador sin su término más alto: el bit n del valor es el coeficiente de x<sup>n</sup>. Se escribe como lo escribe el catálogo de CRC, también para un CRC reflejado; algunas fuentes dan en su lugar la forma invertida, los mismos bits en orden inverso.</p>
+<p><code>0x8005</code> de CRC-16 (ARC) es x<sup>16</sup> + x<sup>15</sup> + x<sup>2</sup> + 1; su forma invertida es <code>0xA001</code>.</p>
+</div>
+<div class="row" id="row-crcinit">
+<h3>Valor inicial<a class="anchor" href="#row-crcinit">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>El valor del registro CRC antes del primer byte.</p>
+<p>El valor del registro CRC antes del primer byte. Con 0, los bytes cero al principio de los datos no cambian el CRC; un valor distinto de cero hace que cuenten.</p>
+
+</div>
+<div class="row" id="row-crcxor">
+<h3>XOR final<a class="anchor" href="#row-crcxor">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>El valor con el que se hace XOR al resultado al final.</p>
+<p>El valor con el que se hace XOR al resultado al final. Todo unos lo invierte.</p>
+<p>CRC-16 (ARC) y CRC-16/MAXIM solo difieren en esto: sus valores de comprobación <code>0xBB3D</code> y <code>0x44C2</code> son uno el inverso del otro.</p>
+</div>
+<div class="row" id="row-crcir">
+<h3>Reflejar entrada<a class="anchor" href="#row-crcir">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Si cada byte de entrada se toma con el bit menos significativo primero.</p>
+<p>Sí: cada byte se toma con el bit menos significativo primero, el orden en que lo envía una línea serie (un UART). La mayoría de los CRC reflejan la entrada y el resultado, o ninguno de los dos.</p>
+
+</div>
+<div class="row" id="row-crcrr">
+<h3>Reflejar salida<a class="anchor" href="#row-crcrr">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Si los bits del resultado se invierten antes del valor XOR.</p>
+<p>Sí: los bits del resultado se invierten antes de aplicar el valor XOR. Suele ser lo mismo que <a class="ref" href="#row-crcir">Reflejar entrada</a>.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ejecutar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Ejecuta el algoritmo sobre los bytes seleccionados. Sin selección, la entrada está vacía; en una vista distinta de «Bytes», es todo el archivo.</p>
+<p>El botón nombra su entrada: <i>Ejecutar en 9 Bytes</i> para una parte del archivo, <i>Ejecutar en todo el archivo, 9 Bytes</i>
+        cuando está todo seleccionado o el archivo se muestra como imagen, como texto o en una vista distinta de «Bytes»,
+        <i>Ejecutar con entrada vacía</i> sin selección.
+        La suma de comprobación de la entrada vacía es el valor inicial del algoritmo: una prueba rápida de una implementación.</p>
+
+</div>
+<div class="row" id="row-result">
+<h3>Resultado<a class="anchor" href="#row-result">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>La suma de comprobación como número hexadecimal, los dígitos más significativos primero, en grupos de 4.</p>
+<p>El valor es de solo lectura. Otros programas pueden mostrar el mismo número en minúsculas, sin
+        <code>0x</code> ni espacios, o en decimal.</p>
+<p>CRC-16 ocupa 2 bytes, mostrados con el byte más significativo primero. Un formato puede guardarlo al revés: Modbus envía primero el byte bajo (el segundo ejemplo).</p>
+</div>
+</section>
+<section id="examples">
+<h2>Ejemplos</h2>
+<div class="example" id="example-check">
+<h3>El valor de comprobación<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc16/#check" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Selección</dt><dd>todo: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-16 (ARC)</code></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>123456789</code> (9 bytes) y seleccione todos sus bytes.</li>
+<li>En la sección «Algoritmo», elija <b>CRC-16</b>.</li>
+<li>En <a class="ref" href="#row-crcvariant">Variante</a>, elija <b>CRC-16 (ARC)</b>.</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-result">Resultado</a>: <code class="result">0xBB3D</code></p>
+<p>El valor de comprobación de la variante en la tabla de arriba.</p>
+</div>
+<div class="example" id="example-modbus">
+<h3>El CRC de una trama Modbus RTU<a class="anchor" href="#example-modbus">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc16/#modbus" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">01 03 00 00 00 0A C5 CD</span></dd><dt>Selección</dt><dd>desplazamiento 0, tamaño 6: <span class="mono">01 03 00 00 00 0A</span></dd><dt>Variante</dt><dd><code>CRC-16/MODBUS</code></dd></dl>
+<ol>
+<li>Abra un archivo con los bytes <code>01 03 00 00 00 0A C5 CD</code>: una petición Modbus RTU (dispositivo 1, leer 10 registros desde el 0).</li>
+<li>Seleccione sus 6 primeros bytes, la petición sin el CRC.</li>
+<li>En la sección «Algoritmo», elija <b>CRC-16</b>.</li>
+<li>En <a class="ref" href="#row-crcvariant">Variante</a>, elija <b>CRC-16/MODBUS</b>.</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-result">Resultado</a>: <code class="result">0xCDC5</code></p>
+<p>Los 2 últimos bytes de la trama, <code>C5 CD</code>: Modbus envía el CRC con el byte bajo primero. Un dispositivo comprueba la trama así: el CRC de los 8 bytes, CRC incluido, es 0.</p>
+</div>
+<div class="example" id="example-custom">
+<h3>Un CRC que no está en la lista<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc16/#custom" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Selección</dt><dd>todo: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>Personalizado</code></dd><dt>Polinomio</dt><dd><code>0x1021</code></dd><dt>Valor inicial</dt><dd><code>0x0000</code></dd><dt>XOR final</dt><dd><code>0xFFFF</code></dd><dt>Reflejar entrada</dt><dd><code>No</code></dd><dt>Reflejar salida</dt><dd><code>No</code></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>123456789</code> (9 bytes) y seleccione todos sus bytes.</li>
+<li>En la sección «Algoritmo», elija <b>CRC-16</b>.</li>
+<li>En <a class="ref" href="#row-crcvariant">Variante</a>, elija <b>Personalizado</b> y ponga <a class="ref" href="#row-crcpoly">Polinomio</a> en <code>1021</code>, <a class="ref" href="#row-crcinit">Valor inicial</a> en <code>0</code>, <a class="ref" href="#row-crcxor">XOR final</a> en <code>FFFF</code>, <a class="ref" href="#row-crcir">Reflejar entrada</a> y <a class="ref" href="#row-crcrr">Reflejar salida</a> en <b>No</b>.</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-result">Resultado</a>: <code class="result">0xCE3C</code></p>
+<p>El valor de comprobación de CRC-16/GSM del catálogo de CRC, que no está entre las variantes: así se configura cualquier CRC de este ancho.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referencias</h2>
+<ul>
+<li><a href="https://es.wikipedia.org/wiki/Verificaci%C3%B3n_por_redundancia_c%C3%ADclica">Verificación por redundancia cíclica en Wikipedia</a></li>
+<li><a href="https://reveng.sourceforge.io/crc-catalogue/16.htm">El catálogo de CRC: CRC de 16 bits (en inglés)</a></li>
+<li><a href="https://modbus.org/docs/Modbus_over_serial_line_V1_02.pdf">Modbus sobre línea serie: el CRC de las tramas RTU (en inglés)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos los algoritmos</a> · <a href="../../">Soporte de Otok Hex</a></footer>
+</body>
+</html>

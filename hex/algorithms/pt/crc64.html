@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="pt" data-page="crc64">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRC-64 · Algoritmos do Otok Hex</title>
+<meta name="description" content="CRC de 64 bits: ECMA-182 e o CRC-64 dos arquivos XZ; a linha “Variante” escolhe os parâmetros.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
+<script src="../help.js?v=a2e4a6e2a0" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt" selected>Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › Somas de verificação e CRC</div>
+  <h1>CRC-64</h1>
+  <p class="summary">CRC de 64 bits: ECMA-182 e o CRC-64 dos arquivos XZ; a linha “Variante” escolhe os parâmetros.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex é um editor hexadecimal para iPhone, iPad e Android: mostra e edita cada byte de um arquivo e executa somas de verificação, hashes, cifras e compressores em uma seleção. Estas páginas descrevem seus algoritmos, com exemplos para experimentar no app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descrição</h2>
+<p>Uma verificação de redundância cíclica divide os dados, lidos como um longo polinômio binário, pelo polinômio gerador e guarda o resto. Um CRC de 64 bits detecta toda rajada de erros de até 64 bits, e outro erro praticamente nunca passa despercebido: a verificação de arquivos grandes e fitas. Não protege contra alterações deliberadas; para isso, use um hash.</p>
+<p>A variante padrão, CRC-64/ECMA-182, vem do padrão ECMA-182 das fitas DLT. O CRC-64/XZ (também chamado CRC-64/GO-ECMA) é o que um arquivo .xz guarda por padrão de seus dados descompactados (o segundo exemplo abaixo); o CRC-64/WE é o mesmo polinômio sem as reflexões.</p>
+<div class="variants"><table>
+<thead><tr><th>Variante</th><th>Polinômio</th><th>Valor inicial</th><th>XOR final</th><th>Refletir entrada</th><th>Refletir saída</th><th>Verificação</th></tr></thead>
+<tbody>
+<tr><td>CRC-64 (ECMA-182)</td><td class="n">0x42F0E1EBA9EA3693</td><td class="n">0x0000000000000000</td><td class="n">0x0000000000000000</td><td>Não</td><td>Não</td><td class="n">0x6C40DF5F0B497347</td></tr>
+<tr><td>CRC-64/WE</td><td class="n">0x42F0E1EBA9EA3693</td><td class="n">0xFFFFFFFFFFFFFFFF</td><td class="n">0xFFFFFFFFFFFFFFFF</td><td>Não</td><td>Não</td><td class="n">0x62EC59E3F1A4F00A</td></tr>
+<tr><td>CRC-64/XZ</td><td class="n">0x42F0E1EBA9EA3693</td><td class="n">0xFFFFFFFFFFFFFFFF</td><td class="n">0xFFFFFFFFFFFFFFFF</td><td>Sim</td><td>Sim</td><td class="n">0x995DC9BBDF1939FA</td></tr>
+</tbody></table></div>
+<p class="variants-note">Verificação: o CRC dos 9 bytes “123456789” (o texto em ASCII). O nome e os parâmetros de uma variante são os do catálogo de CRC.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/crc64/">Em C++: a biblioteca dataforge, exemplos que são os seus testes</a></p>
+</section>
+<section id="rows">
+<h2>As linhas</h2>
+<div class="row" id="row-crcvariant">
+<h3>Variante<a class="anchor" href="#row-crcvariant">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Os parâmetros do CRC pelo nome de um padrão ou formato; “Personalizado” usa os seus.</p>
+<p>Um CRC é definido pela largura e por cinco parâmetros, o modelo do catálogo de CRC: o polinômio, o valor inicial, o valor XOR e se os bytes de entrada e o resultado são refletidos (seus bits em ordem inversa). Uma variante com nome é o conjunto que um padrão ou formato usa; as linhas abaixo mostram seus parâmetros, somente leitura. A primeira variante é a mais comum da largura.</p>
+<p><b>Personalizado</b> aceita quaisquer parâmetros, digitados nessas linhas. Ele começa com os parâmetros da variante mostrada antes: escolha primeiro a variante mais próxima, depois Personalizado, e mude só o que for diferente.</p>
+<p>Programas e documentos chamam variantes diferentes pelo mesmo nome (“CRC-16”, “CRC-CCITT”): são os parâmetros, não o nome, que dizem qual é. O valor de verificação da tabela acima, o CRC dos 9 bytes <code>123456789</code>, é um jeito rápido de comparar.</p>
+
+</div>
+<div class="row" id="row-crcpoly">
+<h3>Polinômio<a class="anchor" href="#row-crcpoly">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O polinômio gerador sem seu termo mais alto, como o catálogo de CRC o escreve.</p>
+<p>O polinómio gerador sem o seu termo mais alto: o bit n do valor é o coeficiente de x<sup>n</sup>. É escrito como o catálogo de CRC o escreve, também para um CRC refletido; algumas fontes dão em vez disso a forma invertida, os mesmos bits na ordem inversa.</p>
+<p><code>0x42F0E1EBA9EA3693</code> de CRC-64 (ECMA-182) é x<sup>64</sup> + x<sup>62</sup> + x<sup>57</sup> + … + x<sup>4</sup> + x + 1; a sua forma invertida é <code>0xC96C5795D7870F42</code>.</p>
+</div>
+<div class="row" id="row-crcinit">
+<h3>Valor inicial<a class="anchor" href="#row-crcinit">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O valor do registrador CRC antes do primeiro byte.</p>
+<p>O valor do registrador CRC antes do primeiro byte. Com 0, bytes zero no início dos dados não mudam o CRC; um valor diferente de zero faz com que contem.</p>
+
+</div>
+<div class="row" id="row-crcxor">
+<h3>XOR final<a class="anchor" href="#row-crcxor">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O valor com que se faz XOR com o resultado no final.</p>
+<p>O valor com que se faz XOR ao resultado no fim. Só uns invertem-no.</p>
+
+</div>
+<div class="row" id="row-crcir">
+<h3>Refletir entrada<a class="anchor" href="#row-crcir">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Se cada byte de entrada é lido com o bit menos significativo primeiro.</p>
+<p>Sim: cada byte é lido com o bit menos significativo primeiro, a ordem em que uma linha serial (um UART) o envia. A maioria dos CRC reflete a entrada e o resultado, ou nenhum dos dois.</p>
+
+</div>
+<div class="row" id="row-crcrr">
+<h3>Refletir saída<a class="anchor" href="#row-crcrr">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Se os bits do resultado são invertidos antes do valor XOR.</p>
+<p>Sim: os bits do resultado são invertidos antes de aplicar o valor XOR. Geralmente é o mesmo que <a class="ref" href="#row-crcir">Refletir entrada</a>.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Executar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Executa o algoritmo nos bytes selecionados. Sem seleção, a entrada fica vazia; em uma visualização diferente de “Bytes”, é o arquivo inteiro.</p>
+<p>O botão nomeia sua entrada: <i>Executar em 9 Bytes</i> para uma parte do arquivo, <i>Executar no arquivo inteiro, 9 Bytes</i>
+        quando tudo está selecionado ou o arquivo é exibido como imagem, como texto ou em uma visualização diferente de “Bytes”,
+        <i>Executar com entrada vazia</i> sem seleção.
+        A soma de verificação da entrada vazia é o valor inicial do algoritmo: um teste rápido de uma implementação.</p>
+
+</div>
+<div class="row" id="row-result">
+<h3>Resultado<a class="anchor" href="#row-result">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>A soma de verificação como número hexadecimal, os dígitos mais significativos primeiro, em grupos de 4.</p>
+<p>O valor é somente leitura. Outros programas podem mostrar o mesmo número em minúsculas, sem
+        <code>0x</code> e sem os espaços, ou em decimal.</p>
+<p>O CRC-64 tem 8 bytes, mostrados com o byte mais significativo primeiro; um arquivo .xz o guarda com o byte menos significativo primeiro.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemplos</h2>
+<div class="example" id="example-check">
+<h3>O valor de verificação<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#check" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-64 (ECMA-182)</code></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>123456789</code> (9 bytes) e selecione todos os seus bytes.</li>
+<li>Na seção “Algoritmo”, escolha <b>CRC-64</b>.</li>
+<li>Em <a class="ref" href="#row-crcvariant">Variante</a>, escolha <b>CRC-64 (ECMA-182)</b>.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-result">Resultado</a>: <code class="result">0x6C40 DF5F 0B49 7347</code></p>
+<p>O valor de verificação da variante na tabela acima.</p>
+</div>
+<div class="example" id="example-xz">
+<h3>Outra variante: CRC-64/XZ<a class="anchor" href="#example-xz">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#xz" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-64/XZ</code></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>123456789</code> (9 bytes) e selecione todos os seus bytes.</li>
+<li>Na seção “Algoritmo”, escolha <b>CRC-64</b>.</li>
+<li>Em <a class="ref" href="#row-crcvariant">Variante</a>, escolha <b>CRC-64/XZ</b>.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-result">Resultado</a>: <code class="result">0x995D C9BB DF19 39FA</code></p>
+<p>Os mesmos bytes, outra variante: outro CRC. A verificação que um arquivo .xz deste texto guardaria.</p>
+</div>
+<div class="example" id="example-custom">
+<h3>Um CRC que não está na lista<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#custom" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>Personalizado</code></dd><dt>Polinômio</dt><dd><code>0x1B</code></dd><dt>Valor inicial</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>XOR final</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>Refletir entrada</dt><dd><code>Sim</code></dd><dt>Refletir saída</dt><dd><code>Sim</code></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>123456789</code> (9 bytes) e selecione todos os seus bytes.</li>
+<li>Na seção “Algoritmo”, escolha <b>CRC-64</b>.</li>
+<li>Em <a class="ref" href="#row-crcvariant">Variante</a>, escolha <b>Personalizado</b> e defina <a class="ref" href="#row-crcpoly">Polinômio</a> como <code>1B</code>, <a class="ref" href="#row-crcinit">Valor inicial</a> e <a class="ref" href="#row-crcxor">XOR final</a> como <code>FFFFFFFFFFFFFFFF</code>, <a class="ref" href="#row-crcir">Refletir entrada</a> e <a class="ref" href="#row-crcrr">Refletir saída</a> como <b>Sim</b>.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-result">Resultado</a>: <code class="result">0xB909 56C7 75A4 1001</code></p>
+<p>O valor de verificação do CRC-64/GO-ISO do catálogo de CRC, que não está entre as variantes: qualquer CRC desta largura pode ser configurado assim.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referências</h2>
+<ul>
+<li><a href="https://pt.wikipedia.org/wiki/CRC">CRC na Wikipédia</a></li>
+<li><a href="https://reveng.sourceforge.io/crc-catalogue/17plus.htm">O catálogo de CRC: CRC de 17 bits ou mais (em inglês)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos os algoritmos</a> · <a href="../../">Suporte do Otok Hex</a></footer>
+</body>
+</html>

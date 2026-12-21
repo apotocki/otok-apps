@@ -7,8 +7,8 @@
 <title>Algorithms · Otok Hex</title>
 <meta name="description" content="What the algorithms of Otok Hex do, what their settings mean, and examples to try.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=a6b009159b">
-<script src="../help.js?v=a6b009159b" defer></script>
+<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
+<script src="../help.js?v=a2e4a6e2a0" defer></script>
 </head>
 <body>
 <header>
@@ -36,6 +36,10 @@
 <ul class="algs">
 <li data-keywords="checksum, zlib, PNG, RFC 1950, rsync, Mark Adler"><a class="ref" href="adler32.html">Adler-32</a><br>A 32-bit checksum by Mark Adler, faster than CRC-32 and weaker on short data. zlib streams and PNG images carry it after their data.</li>
 <li data-keywords="checksum, sum, cksum, Unix, BSD, GNU coreutils, rotate"><a class="ref" href="bsd.html">BSD checksum</a><br>The 16-bit checksum of the Unix sum command: the sum is rotated right by one bit before each byte is added.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, SMBus, PEC, 1-Wire, Dallas, Maxim, DS18B20, ATM, HEC, AUTOSAR"><a class="ref" href="crc8.html">CRC-8</a><br>8-bit cyclic redundancy checks of SMBus, 1-Wire, ATM and more: the Variant row picks the standard&#x27;s parameters.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, CRC-CCITT, CRC-IBM, Modbus, XMODEM, Kermit, X.25, HDLC, USB, ARC, LHA, ISO 14443, GSM"><a class="ref" href="crc16.html">CRC-16</a><br>16-bit cyclic redundancy checks of Modbus, XMODEM, X.25, USB and more: the Variant row picks the standard&#x27;s parameters.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, ZIP, gzip, PNG, Ethernet, zlib, crc32, CRC-32C, Castagnoli, iSCSI, ext4, Btrfs, BZIP2, MPEG-2, POSIX, cksum, AUTOSAR"><a class="ref" href="crc32.html">CRC-32</a><br>The 32-bit CRC of ZIP, gzip, PNG and Ethernet, and its variants: CRC-32C of iSCSI and ext4, BZIP2, MPEG-2 and more.</li>
+<li data-keywords="CRC, cyclic redundancy check, checksum, ECMA-182, DLT, XZ, xz, Go, ISO"><a class="ref" href="crc64.html">CRC-64</a><br>64-bit cyclic redundancy checks: ECMA-182 and the CRC-64 of XZ files; the Variant row picks the parameters.</li>
 </ul>
 </section>
 <p class="none hidden" id="none">No algorithms found</p>

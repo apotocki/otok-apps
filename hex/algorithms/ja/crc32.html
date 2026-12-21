@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ja" data-page="crc32">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRC-32 · Otok Hex のアルゴリズム</title>
+<meta name="description" content="ZIP、gzip、PNG、イーサネットの 32 ビット CRC とそのバリアント：iSCSI や ext4 の CRC-32C、BZIP2、MPEG-2 など。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
+<script src="../help.js?v=a2e4a6e2a0" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>言語 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja" selected>日本語</option><option value="zh">中文</option></select></label><label>テーマ <select id="theme"><option value="auto">システム</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">アルゴリズム</a> › チェックサムとCRC</div>
+  <h1>CRC-32</h1>
+  <p class="summary">ZIP、gzip、PNG、イーサネットの 32 ビット CRC とそのバリアント：iSCSI や ext4 の CRC-32C、BZIP2、MPEG-2 など。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex は iPhone、iPad、Android 用の16進エディタです。ファイルのすべてのバイトを表示・編集し、選択範囲にチェックサム、ハッシュ、暗号、圧縮を実行できます。このページでは、そのアルゴリズムをアプリで試せる例とともに説明します。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>概要</h2>
+<p>巡回冗長検査は、データを長い 2 進多項式とみなして生成多項式で割り、その余りを残します。32 ビット CRC は 32 ビット以下のすべてのバーストエラーを検出し、それ以外のエラーを見逃すのはおよそ 40 億回に 1 回です。アーカイブ、画像、ネットワークフレームの検査に使われます。意図的な改ざんは防げないので、その用途にはハッシュを使ってください。</p>
+<p>デフォルトのバリアント CRC-32/ISO-HDLC は、ZIP や gzip のアーカイブ、PNG のチャンク（下の 2 番目の例）、イーサネットフレーム、zlib の <code>crc32()</code> の CRC です。CRC-32C（Castagnoli）は iSCSI、SCTP、ext4、Btrfs で使われ、プロセッサーには専用の命令があります。CRC-32/BZIP2 は bzip2、CRC-32/MPEG-2 は MPEG トランスポートストリーム、CRC-32/POSIX は <code>cksum</code> コマンド（ファイルの長さをデータに加えます）で使われます。</p>
+<div class="variants"><table>
+<thead><tr><th>バリアント</th><th>多項式</th><th>初期値</th><th>最終 XOR</th><th>入力を反転</th><th>出力を反転</th><th>チェック値</th></tr></thead>
+<tbody>
+<tr><td>CRC-32 (ISO-HDLC)</td><td class="n">0x04C11DB7</td><td class="n">0xFFFFFFFF</td><td class="n">0xFFFFFFFF</td><td>はい</td><td>はい</td><td class="n">0xCBF43926</td></tr>
+<tr><td>CRC-32C</td><td class="n">0x1EDC6F41</td><td class="n">0xFFFFFFFF</td><td class="n">0xFFFFFFFF</td><td>はい</td><td>はい</td><td class="n">0xE3069283</td></tr>
+<tr><td>CRC-32D</td><td class="n">0xA833982B</td><td class="n">0xFFFFFFFF</td><td class="n">0xFFFFFFFF</td><td>はい</td><td>はい</td><td class="n">0x87315576</td></tr>
+<tr><td>CRC-32Q</td><td class="n">0x814141AB</td><td class="n">0x00000000</td><td class="n">0x00000000</td><td>いいえ</td><td>いいえ</td><td class="n">0x3010BF7F</td></tr>
+<tr><td>CRC-32/BZIP2</td><td class="n">0x04C11DB7</td><td class="n">0xFFFFFFFF</td><td class="n">0xFFFFFFFF</td><td>いいえ</td><td>いいえ</td><td class="n">0xFC891918</td></tr>
+<tr><td>CRC-32/JAMCRC</td><td class="n">0x04C11DB7</td><td class="n">0xFFFFFFFF</td><td class="n">0x00000000</td><td>はい</td><td>はい</td><td class="n">0x340BC6D9</td></tr>
+<tr><td>CRC-32/MPEG-2</td><td class="n">0x04C11DB7</td><td class="n">0xFFFFFFFF</td><td class="n">0x00000000</td><td>いいえ</td><td>いいえ</td><td class="n">0x0376E6E7</td></tr>
+<tr><td>CRC-32/POSIX</td><td class="n">0x04C11DB7</td><td class="n">0x00000000</td><td class="n">0xFFFFFFFF</td><td>いいえ</td><td>いいえ</td><td class="n">0x765E7680</td></tr>
+<tr><td>CRC-32/XFER</td><td class="n">0x000000AF</td><td class="n">0x00000000</td><td class="n">0x00000000</td><td>いいえ</td><td>いいえ</td><td class="n">0xBD0BE338</td></tr>
+</tbody></table></div>
+<p class="variants-note">チェック値：9 バイト「123456789」（ASCII テキスト）の CRC。バリアントの名前とパラメーターは CRC カタログのものです。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/crc32/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
+</section>
+<section id="rows">
+<h2>フォームの行</h2>
+<div class="row" id="row-crcvariant">
+<h3>バリアント<a class="anchor" href="#row-crcvariant">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>規格や形式の名前で指定する CRC のパラメーター。「カスタム」では独自のものを使います。</p>
+<p>CRC は幅と 5 つのパラメーターで決まります（CRC カタログのモデル）：多項式、初期値、XOR 値、そして入力バイトと結果を反転するか（ビットの順序を逆にするか）。名前付きのバリアントは規格や形式が使うパラメーターの組で、この行の下の行にそのパラメーターが読み取り専用で表示されます。最初のバリアントがその幅で最も一般的なものです。</p>
+<p><b>カスタム</b>では任意のパラメーターをそれらの行に入力できます。直前に表示していたバリアントのパラメーターから始まるので、まず最も近いバリアントを選び、次にカスタムを選んで、異なる部分だけを変更してください。</p>
+<p>プログラムや文書は異なるバリアントを同じ名前（「CRC-16」「CRC-CCITT」）で呼ぶことがあります。どれなのかを決めるのは名前ではなくパラメーターです。上の表のチェック値、9 バイト <code>123456789</code> の CRC で手早く比較できます。</p>
+
+</div>
+<div class="row" id="row-crcpoly">
+<h3>多項式<a class="anchor" href="#row-crcpoly">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>最上位の項を除いた生成多項式。CRC カタログの表記どおりです。</p>
+<p>最高次の項を除いた生成多項式です。値のビット n が x<sup>n</sup> の係数です。CRC カタログの書き方で書かれ、反転型の CRC でも同じです。資料によっては代わりに逆順の形、つまり同じビットを逆の順に並べたものが示されます。</p>
+<p>CRC-32 (ISO-HDLC) の <code>0x04C11DB7</code> は x<sup>32</sup> + x<sup>26</sup> + x<sup>23</sup> + … + x + 1 です。逆順の形は <code>0xEDB88320</code> です。</p>
+</div>
+<div class="row" id="row-crcinit">
+<h3>初期値<a class="anchor" href="#row-crcinit">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>最初のバイトの前の CRC レジスタの値。</p>
+<p>最初のバイトの前の CRC レジスタの値です。0 なら、データ先頭のゼロバイトは CRC を変えません。0 以外の値ではそれらも結果に影響します。</p>
+
+</div>
+<div class="row" id="row-crcxor">
+<h3>最終 XOR<a class="anchor" href="#row-crcxor">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>最後に結果と XOR する値。</p>
+<p>最後に結果と XOR する値です。すべて 1 なら結果が反転します。</p>
+<p>CRC-32 (ISO-HDLC) と CRC-32/JAMCRC の違いはこれだけです。チェック値 <code>0xCBF4 3926</code> と <code>0x340B C6D9</code> は互いに反転した値です。</p>
+</div>
+<div class="row" id="row-crcir">
+<h3>入力を反転<a class="anchor" href="#row-crcir">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>各入力バイトを最下位ビットから読むかどうか。</p>
+<p>はい：各バイトを最下位ビットから読みます。シリアル回線（UART）が送る順序です。多くの CRC は入力と結果の両方を反転するか、どちらも反転しません。</p>
+
+</div>
+<div class="row" id="row-crcrr">
+<h3>出力を反転<a class="anchor" href="#row-crcrr">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>XOR 値の前に結果のビットを反転するかどうか。</p>
+<p>はい：XOR 値を適用する前に結果のビットを逆順にします。通常は<a class="ref" href="#row-crcir">入力を反転</a>と同じです。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>実行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>選択したバイトに対してアルゴリズムを実行します。選択範囲がない場合、入力は空です。「バイト」以外の表示方法では、ファイル全体が入力になります。</p>
+<p>ボタンには入力が表示されます。ファイルの一部なら <i>9 Bytes に実行</i>、すべてを選択したとき、またはファイルを画像・テキストなど
+        「バイト」以外の表示方法で表示しているときは <i>ファイル全体に実行、9 Bytes</i>、選択範囲がなければ <i>空の入力で実行</i> です。
+        空の入力のチェックサムはアルゴリズムの初期値で、実装を手早く確かめるのに使えます。</p>
+
+</div>
+<div class="row" id="row-result">
+<h3>結果<a class="anchor" href="#row-result">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>チェックサムを 16 進数で表示します。上位の桁から順に、4 桁ごとに区切ります。</p>
+<p>この値は読み取り専用です。ほかのプログラムでは同じ数値が小文字で、<code>0x</code> やスペースなしで、
+        または 10 進数で表示されることがあります。</p>
+<p>CRC-32 は 4 バイトで、最上位バイトから表示されます。形式によっては逆の順序で保存されます。PNG は最上位バイトから、ZIP と gzip は最下位バイトから保存します。</p>
+</div>
+</section>
+<section id="examples">
+<h2>例</h2>
+<div class="example" id="example-check">
+<h3>チェック値<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc32/#check" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>バリアント</dt><dd><code>CRC-32 (ISO-HDLC)</code></dd></dl>
+<ol>
+<li>テキスト <code>123456789</code>（9 バイト）のファイルを開き、そのバイトをすべて選択します。</li>
+<li>「アルゴリズム」セクションで <b>CRC-32</b> を選びます。</li>
+<li><a class="ref" href="#row-crcvariant">バリアント</a> で <b>CRC-32 (ISO-HDLC)</b> を選びます。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result">0xCBF4 3926</code></p>
+<p>上の表にあるそのバリアントのチェック値です。</p>
+</div>
+<div class="example" id="example-png">
+<h3>PNG チャンクの CRC<a class="anchor" href="#example-png">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc32/#png" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">00 00 00 00 49 45 4E 44 AE 42 60 82</span></dd><dt>選択範囲</dt><dd>オフセット 4、サイズ 4: <span class="mono">49 45 4E 44</span></dd><dt>バリアント</dt><dd><code>CRC-32 (ISO-HDLC)</code></dd></dl>
+<ol>
+<li>バイト <code>00 00 00 00 49 45 4E 44 AE 42 60 82</code> のファイルを開きます。PNG ファイルの最後のチャンク（長さ 0、タイプ <code>IEND</code>、CRC）です。</li>
+<li>タイプ <code>IEND</code> の 4 バイトを選択します（オフセット 4 から）。</li>
+<li>「アルゴリズム」セクションで <b>CRC-32</b> を選びます。</li>
+<li><a class="ref" href="#row-crcvariant">バリアント</a> で <b>CRC-32 (ISO-HDLC)</b> を選びます。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result">0xAE42 6082</code></p>
+<p>チャンクの最後の 4 バイトです。PNG はチャンクのタイプとデータの CRC をその後ろに最上位バイトから保存します。すべての PNG ファイルはこの 12 バイトで終わります。</p>
+</div>
+<div class="example" id="example-crc32c">
+<h3>別のバリアント：CRC-32C<a class="anchor" href="#example-crc32c">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc32/#crc32c" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>バリアント</dt><dd><code>CRC-32C</code></dd></dl>
+<ol>
+<li>テキスト <code>123456789</code>（9 バイト）のファイルを開き、そのバイトをすべて選択します。</li>
+<li>「アルゴリズム」セクションで <b>CRC-32</b> を選びます。</li>
+<li><a class="ref" href="#row-crcvariant">バリアント</a> で <b>CRC-32C</b> を選びます。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result">0xE306 9283</code></p>
+<p>同じバイトでも、多項式が違えば CRC も違います。上の表にあるそのバリアントのチェック値です。</p>
+</div>
+<div class="example" id="example-custom">
+<h3>リストにない CRC<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc32/#custom" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>バリアント</dt><dd><code>カスタム</code></dd><dt>多項式</dt><dd><code>0xF4ACFB13</code></dd><dt>初期値</dt><dd><code>0xFFFFFFFF</code></dd><dt>最終 XOR</dt><dd><code>0xFFFFFFFF</code></dd><dt>入力を反転</dt><dd><code>はい</code></dd><dt>出力を反転</dt><dd><code>はい</code></dd></dl>
+<ol>
+<li>テキスト <code>123456789</code>（9 バイト）のファイルを開き、そのバイトをすべて選択します。</li>
+<li>「アルゴリズム」セクションで <b>CRC-32</b> を選びます。</li>
+<li><a class="ref" href="#row-crcvariant">バリアント</a> で <b>カスタム</b> を選び、<a class="ref" href="#row-crcpoly">多項式</a> を <code>F4ACFB13</code>、<a class="ref" href="#row-crcinit">初期値</a> と <a class="ref" href="#row-crcxor">最終 XOR</a> を <code>FFFFFFFF</code>、<a class="ref" href="#row-crcir">入力を反転</a> と <a class="ref" href="#row-crcrr">出力を反転</a> を <b>はい</b> にします。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x1697 D06A</code></p>
+<p>CRC カタログの CRC-32/AUTOSAR のチェック値です。これはバリアントにありませんが、この幅の CRC ならどれでもこうして設定できます。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考資料</h2>
+<ul>
+<li><a href="https://ja.wikipedia.org/wiki/%E5%B7%A1%E5%9B%9E%E5%86%97%E9%95%B7%E6%A4%9C%E6%9F%BB">Wikipedia の巡回冗長検査</a></li>
+<li><a href="https://reveng.sourceforge.io/crc-catalogue/17plus.htm">CRC カタログ：17 ビット以上の CRC（英語）</a></li>
+<li><a href="https://www.w3.org/TR/png-3/#5CRC-algorithm">PNG 仕様：チャンクの CRC（英語）</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">すべてのアルゴリズム</a> · <a href="../../">Otok Hex サポート</a></footer>
+</body>
+</html>
