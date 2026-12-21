@@ -7,8 +7,8 @@
 <title>Algorithmes · Otok Hex</title>
 <meta name="description" content="Ce que font les algorithmes de Otok Hex, ce que signifient leurs réglages et des exemples à essayer.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
-<script src="../help.js?v=a2e4a6e2a0" defer></script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
 </head>
 <body>
 <header>
@@ -32,7 +32,8 @@
 <p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
 <div class="search hidden"><input type="search" id="find" placeholder="Rechercher un algorithme" aria-label="Rechercher un algorithme"></div>
 <section class="group">
-<h2>Sommes de contrôle et CRC</h2>
+<h2><a href="checksums.html">Sommes de contrôle et CRC</a></h2>
+<p class="group">De petits nombres calculés à partir des données pour repérer les modifications accidentelles : erreurs de transmission, support endommagé, copie incomplète. <a href="checksums.html">En savoir plus…</a></p>
 <ul class="algs">
 <li data-keywords="checksum, zlib, PNG, RFC 1950, rsync, Mark Adler somme de contrôle, zlib, PNG, RFC 1950, rsync"><a class="ref" href="adler32.html">Adler-32</a><br>Une somme de contrôle 32 bits de Mark Adler, plus rapide que CRC-32 et plus faible sur les données courtes. Les flux zlib et les images PNG la placent après leurs données.</li>
 <li data-keywords="checksum, sum, cksum, Unix, BSD, GNU coreutils, rotate somme de contrôle, sum, cksum, Unix, BSD, GNU coreutils, rotation"><a class="ref" href="bsd.html">BSD checksum</a><br>La somme de contrôle 16 bits de la commande Unix sum : avant chaque octet ajouté, la somme est tournée d&#x27;un bit vers la droite.</li>

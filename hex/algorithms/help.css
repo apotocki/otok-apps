@@ -68,11 +68,15 @@ section.intro p { margin: 0 0 6px; } section.intro .stores { margin: 0; font-wei
   padding: 4px 6px; margin-top: 4px; }
 .cxx-tag:hover { border-color: var(--brass); }
 ul.algs { list-style: none; padding: 0; margin: 0; } ul.algs li { margin-bottom: 10px; }
-/* a CRC's variants (<variants/>): scrolls sideways on a narrow screen */
-.variants { overflow-x: auto; margin: 12px 0 4px; }
-.variants table { border-collapse: collapse; font-size: 14px; }
+h2 a { color: inherit; text-decoration: none; } h2 a:hover { color: var(--teal); }
+p.group { color: var(--muted); } p.group a { white-space: nowrap; }
+/* a CRC's variants (<variants/>) and a text's table (<table>): scroll sideways on a narrow screen */
+.variants, .table { overflow-x: auto; margin: 12px 0 4px; }
+.variants table, .table table { border-collapse: collapse; font-size: 14px; }
 .variants th, .variants td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
-.variants th { color: var(--muted); font-weight: 600; white-space: normal; vertical-align: bottom; }
+.table th, .table td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table td:first-child { white-space: nowrap; }
+.variants th, .table th { color: var(--muted); font-weight: 600; white-space: normal; vertical-align: bottom; }
 .variants td.n { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--code-text); }
 .variants tbody tr:first-child td { font-weight: 600; }
 .variants-note { font-size: 14px; color: var(--muted); }

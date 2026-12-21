@@ -7,8 +7,8 @@
 <title>Algoritmos · Otok Hex</title>
 <meta name="description" content="Qué hacen los algoritmos de Otok Hex, qué significan sus ajustes y ejemplos para probar.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
-<script src="../help.js?v=a2e4a6e2a0" defer></script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
 </head>
 <body>
 <header>
@@ -32,7 +32,8 @@
 <p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
 <div class="search hidden"><input type="search" id="find" placeholder="Buscar un algoritmo" aria-label="Buscar un algoritmo"></div>
 <section class="group">
-<h2>Sumas de comprobación y CRC</h2>
+<h2><a href="checksums.html">Sumas de comprobación y CRC</a></h2>
+<p class="group">Pequeños números calculados a partir de los datos para detectar cambios accidentales: errores de transmisión, un soporte dañado, una copia incompleta. <a href="checksums.html">Más información…</a></p>
 <ul class="algs">
 <li data-keywords="checksum, zlib, PNG, RFC 1950, rsync, Mark Adler suma de comprobación, zlib, PNG, RFC 1950, rsync"><a class="ref" href="adler32.html">Adler-32</a><br>Una suma de comprobación de 32 bits de Mark Adler, más rápida que CRC-32 y más débil con datos cortos. Los flujos zlib y las imágenes PNG la llevan tras sus datos.</li>
 <li data-keywords="checksum, sum, cksum, Unix, BSD, GNU coreutils, rotate suma de comprobación, sum, cksum, Unix, BSD, GNU coreutils, rotación"><a class="ref" href="bsd.html">BSD checksum</a><br>La suma de comprobación de 16 bits del comando Unix sum: antes de sumar cada byte, la suma se rota un bit a la derecha.</li>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="checksums">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checksums &amp; CRCs · Otok Hex algorithms</title>
+<meta name="description" content="Small numbers computed from data to find accidental changes: transmission errors, damaged storage, an incomplete copy.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a></div>
+  <h1>Checksums &amp; CRCs</h1>
+  <p class="summary">Small numbers computed from data to find accidental changes: transmission errors, damaged storage, an incomplete copy.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="hash">
+<h2>A checksum or a hash?</h2>
+<p>A change of the data almost always changes its checksum: compare the checksum stored with the data, or
+            published next to a file, with the one computed again, and an error in between shows up. Checksums are
+            small, 8 to 64 bits, and quick to compute; they are made to catch accidents: noise on a line, a bad sector,
+            a file cut short.</p>
+<p>They don&#x27;t protect against deliberate changes: whoever changes the data can compute its new checksum,
+            and for a CRC even a change that keeps the old one is easy to find. To make sure a file is the one its
+            author published, compare a cryptographic hash such as SHA-256, taken from a trusted source.</p>
+</section>
+<section id="compare">
+<h2>How they compare</h2>
+<div class="table"><table><tr><th>Algorithm</th><th>Size</th><th>Used by</th></tr><tr><td><a class="ref" href="adler32.html">Adler-32</a></td><td>32 bits</td><td>zlib streams (RFC 1950), inside PNG images too; rsync</td></tr><tr><td><a class="ref" href="bsd.html">BSD checksum</a></td><td>16 bits</td><td>the <code>sum</code> command of Unix</td></tr><tr><td><a class="ref" href="crc8.html">CRC-8</a></td><td>8 bits</td><td>SMBus, 1-Wire devices, ATM cell headers</td></tr><tr><td><a class="ref" href="crc16.html">CRC-16</a></td><td>16 bits</td><td>Modbus, XMODEM, Kermit, USB, HDLC, contactless cards</td></tr><tr><td><a class="ref" href="crc32.html">CRC-32</a></td><td>32 bits</td><td>ZIP, gzip, PNG, Ethernet; CRC-32C: iSCSI, ext4, Btrfs</td></tr><tr><td><a class="ref" href="crc64.html">CRC-64</a></td><td>64 bits</td><td>XZ archives, DLT tapes</td></tr></table></div>
+<p>A CRC is the strongest of them: it finds every error burst no longer than its width, and another error
+            goes unnoticed about once in 2<sup>n</sup> times for an n-bit CRC. Adler-32 and the BSD checksum are sums,
+            simple to compute but weaker, on short data especially.</p>
+</section>
+<section id="choose">
+<h2>Which one to take</h2>
+<p>To check the data of a known format or protocol, take the algorithm and the variant its specification
+            names: the CRC-32 of a ZIP entry, the Adler-32 at the end of a zlib stream, the CRC-16/MODBUS of a Modbus
+            frame. The CRCs&#x27; pages list their variants with a check value, the CRC of the text <code>123456789</code>,
+            to tell which one a program or a document means.</p>
+<p>For data of your own, CRC-32 is the usual choice for files and packets; CRC-64 for very large data or very
+            many items, where one in 4 billion is not rare enough; CRC-8 or CRC-16 for short messages where every byte
+            counts.</p>
+</section>
+<section id="algorithms">
+<h2>Algorithms</h2>
+<ul class="algs">
+<li><a class="ref" href="adler32.html">Adler-32</a><br>A 32-bit checksum by Mark Adler, faster than CRC-32 and weaker on short data. zlib streams and PNG images carry it after their data.</li>
+<li><a class="ref" href="bsd.html">BSD checksum</a><br>The 16-bit checksum of the Unix sum command: the sum is rotated right by one bit before each byte is added.</li>
+<li><a class="ref" href="crc8.html">CRC-8</a><br>8-bit cyclic redundancy checks of SMBus, 1-Wire, ATM and more: the Variant row picks the standard&#x27;s parameters.</li>
+<li><a class="ref" href="crc16.html">CRC-16</a><br>16-bit cyclic redundancy checks of Modbus, XMODEM, X.25, USB and more: the Variant row picks the standard&#x27;s parameters.</li>
+<li><a class="ref" href="crc32.html">CRC-32</a><br>The 32-bit CRC of ZIP, gzip, PNG and Ethernet, and its variants: CRC-32C of iSCSI and ext4, BZIP2, MPEG-2 and more.</li>
+<li><a class="ref" href="crc64.html">CRC-64</a><br>64-bit cyclic redundancy checks: ECMA-182 and the CRC-64 of XZ files; the Variant row picks the parameters.</li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>

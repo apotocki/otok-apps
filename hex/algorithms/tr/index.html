@@ -7,8 +7,8 @@
 <title>Algoritmalar · Otok Hex</title>
 <meta name="description" content="Otok Hex algoritmalarının ne yaptığı, ayarlarının ne anlama geldiği ve denenecek örnekler.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
-<script src="../help.js?v=a2e4a6e2a0" defer></script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
 </head>
 <body>
 <header>
@@ -32,7 +32,8 @@
 <p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
 <div class="search hidden"><input type="search" id="find" placeholder="Algoritma bul" aria-label="Algoritma bul"></div>
 <section class="group">
-<h2>Sağlama Toplamları ve CRC&#x27;ler</h2>
+<h2><a href="checksums.html">Sağlama Toplamları ve CRC&#x27;ler</a></h2>
+<p class="group">Verilerden hesaplanan ve kazara oluşan değişiklikleri bulmaya yarayan küçük sayılar: iletim hataları, hasarlı depolama, eksik bir kopya. <a href="checksums.html">Daha fazla…</a></p>
 <ul class="algs">
 <li data-keywords="checksum, zlib, PNG, RFC 1950, rsync, Mark Adler sağlama toplamı, zlib, PNG, RFC 1950, rsync"><a class="ref" href="adler32.html">Adler-32</a><br>Mark Adler&#x27;in 32 bitlik sağlama toplamı: CRC-32&#x27;den hızlı, kısa verilerde daha zayıf. zlib akışları ve PNG görüntüleri onu verilerinin sonunda taşır.</li>
 <li data-keywords="checksum, sum, cksum, Unix, BSD, GNU coreutils, rotate sağlama toplamı, sum, cksum, Unix, BSD, GNU coreutils, döndürme"><a class="ref" href="bsd.html">BSD checksum</a><br>Unix sum komutunun 16 bitlik sağlama toplamı: her bayt eklenmeden önce toplam bir bit sağa döndürülür.</li>

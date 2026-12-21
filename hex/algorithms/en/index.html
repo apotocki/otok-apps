@@ -7,8 +7,8 @@
 <title>Algorithms · Otok Hex</title>
 <meta name="description" content="What the algorithms of Otok Hex do, what their settings mean, and examples to try.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
-<script src="../help.js?v=a2e4a6e2a0" defer></script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
 </head>
 <body>
 <header>
@@ -32,7 +32,8 @@
 <p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
 <div class="search hidden"><input type="search" id="find" placeholder="Find an algorithm" aria-label="Find an algorithm"></div>
 <section class="group">
-<h2>Checksums &amp; CRCs</h2>
+<h2><a href="checksums.html">Checksums &amp; CRCs</a></h2>
+<p class="group">Small numbers computed from data to find accidental changes: transmission errors, damaged storage, an incomplete copy. <a href="checksums.html">More…</a></p>
 <ul class="algs">
 <li data-keywords="checksum, zlib, PNG, RFC 1950, rsync, Mark Adler"><a class="ref" href="adler32.html">Adler-32</a><br>A 32-bit checksum by Mark Adler, faster than CRC-32 and weaker on short data. zlib streams and PNG images carry it after their data.</li>
 <li data-keywords="checksum, sum, cksum, Unix, BSD, GNU coreutils, rotate"><a class="ref" href="bsd.html">BSD checksum</a><br>The 16-bit checksum of the Unix sum command: the sum is rotated right by one bit before each byte is added.</li>

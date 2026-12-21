@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="tr" data-page="checksums">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sağlama Toplamları ve CRC&#x27;ler · Otok Hex algoritmaları</title>
+<meta name="description" content="Verilerden hesaplanan ve kazara oluşan değişiklikleri bulmaya yarayan küçük sayılar: iletim hataları, hasarlı depolama, eksik bir kopya.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a></div>
+  <h1>Sağlama Toplamları ve CRC&#x27;ler</h1>
+  <p class="summary">Verilerden hesaplanan ve kazara oluşan değişiklikleri bulmaya yarayan küçük sayılar: iletim hataları, hasarlı depolama, eksik bir kopya.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex, iPhone, iPad ve Android için bir hex düzenleyicidir: bir dosyanın her baytını gösterir ve düzenler, bir seçim üzerinde sağlama toplamları, özetler, şifreler ve sıkıştırıcılar çalıştırır. Bu sayfalar, uygulamada denenebilecek örneklerle algoritmalarını anlatır.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="hash">
+<h2>Sağlama toplamı mı, özet mi?</h2>
+<p>Verideki bir değişiklik neredeyse her zaman sağlama toplamını da değiştirir: veriyle birlikte saklanan ya da bir dosyanın yanında yayımlanan sağlama toplamını yeniden hesaplananla karşılaştırın, aradaki bir hata ortaya çıkar. Sağlama toplamları küçüktür, 8 ila 64 bit, ve hızla hesaplanır; kazaları yakalamak için yapılmıştır: hattaki parazit, bozuk bir sektör, yarım kalmış bir dosya.</p>
+<p>Kasıtlı değişikliklere karşı koruma sağlamazlar: veriyi değiştiren, yeni sağlama toplamını da hesaplayabilir; bir CRC için eski toplamı koruyan bir değişiklik bulmak bile kolaydır. Bir dosyanın yazarının yayımladığı dosya olduğundan emin olmak için güvenilir bir kaynaktan alınan SHA-256 gibi bir kriptografik özeti karşılaştırın.</p>
+</section>
+<section id="compare">
+<h2>Karşılaştırma</h2>
+<div class="table"><table><tr><th>Algoritma</th><th>Boyut</th><th>Kullananlar</th></tr><tr><td><a class="ref" href="adler32.html">Adler-32</a></td><td>32 bit</td><td>zlib akışları (RFC 1950), PNG görüntülerinin içinde de; rsync</td></tr><tr><td><a class="ref" href="bsd.html">BSD checksum</a></td><td>16 bit</td><td>Unix&#x27;in <code>sum</code> komutu</td></tr><tr><td><a class="ref" href="crc8.html">CRC-8</a></td><td>8 bit</td><td>SMBus, 1-Wire aygıtları, ATM hücre başlıkları</td></tr><tr><td><a class="ref" href="crc16.html">CRC-16</a></td><td>16 bit</td><td>Modbus, XMODEM, Kermit, USB, HDLC, temassız kartlar</td></tr><tr><td><a class="ref" href="crc32.html">CRC-32</a></td><td>32 bit</td><td>ZIP, gzip, PNG, Ethernet; CRC-32C: iSCSI, ext4, Btrfs</td></tr><tr><td><a class="ref" href="crc64.html">CRC-64</a></td><td>64 bit</td><td>XZ arşivleri, DLT bantları</td></tr></table></div>
+<p>Aralarında en güçlüsü CRC&#x27;dir: genişliğinden uzun olmayan her hata patlamasını bulur, başka bir hata ise n bitlik bir CRC&#x27;de yaklaşık 2<sup>n</sup> seferde bir fark edilmez. Adler-32 ve BSD sağlama toplamı birer toplamdır; hesaplaması basit ama daha zayıftır, özellikle kısa verilerde.</p>
+</section>
+<section id="choose">
+<h2>Hangisini seçmeli</h2>
+<p>Bilinen bir biçimin ya da protokolün verisini denetlemek için belirtiminin adını verdiği algoritmayı ve varyantı kullanın: bir ZIP girdisinin CRC-32&#x27;si, bir zlib akışının sonundaki Adler-32, bir Modbus çerçevesinin CRC-16/MODBUS&#x27;u. CRC sayfaları varyantlarını bir denetim değeriyle, yani <code>123456789</code> metninin CRC&#x27;siyle listeler; bir programın ya da belgenin hangisini kastettiği buradan anlaşılır.</p>
+<p>Kendi verileriniz için dosyalarda ve paketlerde olağan seçim CRC-32&#x27;dir; 4 milyarda birin yeterince seyrek olmadığı çok büyük veriler ya da çok sayıda öğe için CRC-64; her baytın önemli olduğu kısa iletiler için CRC-8 ya da CRC-16.</p>
+</section>
+<section id="algorithms">
+<h2>Algoritmalar</h2>
+<ul class="algs">
+<li><a class="ref" href="adler32.html">Adler-32</a><br>Mark Adler&#x27;in 32 bitlik sağlama toplamı: CRC-32&#x27;den hızlı, kısa verilerde daha zayıf. zlib akışları ve PNG görüntüleri onu verilerinin sonunda taşır.</li>
+<li><a class="ref" href="bsd.html">BSD checksum</a><br>Unix sum komutunun 16 bitlik sağlama toplamı: her bayt eklenmeden önce toplam bir bit sağa döndürülür.</li>
+<li><a class="ref" href="crc8.html">CRC-8</a><br>SMBus, 1-Wire, ATM ve diğerlerinin 8 bitlik döngüsel artıklık denetimleri: “Varyant” satırı standardın parametrelerini seçer.</li>
+<li><a class="ref" href="crc16.html">CRC-16</a><br>Modbus, XMODEM, X.25, USB ve diğerlerinin 16 bitlik döngüsel artıklık denetimleri: “Varyant” satırı standardın parametrelerini seçer.</li>
+<li><a class="ref" href="crc32.html">CRC-32</a><br>ZIP, gzip, PNG ve Ethernet&#x27;in 32 bitlik CRC&#x27;si ve varyantları: iSCSI ve ext4&#x27;ün CRC-32C&#x27;si, BZIP2, MPEG-2 ve diğerleri.</li>
+<li><a class="ref" href="crc64.html">CRC-64</a><br>64 bitlik döngüsel artıklık denetimleri: ECMA-182 ve XZ dosyalarının CRC-64&#x27;ü; “Varyant” satırı parametreleri seçer.</li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tüm algoritmalar</a> · <a href="../../">Otok Hex desteği</a></footer>
+</body>
+</html>

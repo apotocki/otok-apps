@@ -7,8 +7,8 @@
 <title>算法 · Otok Hex</title>
 <meta name="description" content="Otok Hex 的各个算法做什么、其设置的含义，以及可以尝试的示例。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=a2e4a6e2a0">
-<script src="../help.js?v=a2e4a6e2a0" defer></script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
 </head>
 <body>
 <header>
@@ -32,7 +32,8 @@
 <p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
 <div class="search hidden"><input type="search" id="find" placeholder="查找算法" aria-label="查找算法"></div>
 <section class="group">
-<h2>校验和与 CRC</h2>
+<h2><a href="checksums.html">校验和与 CRC</a></h2>
+<p class="group">根据数据计算出的小数值，用来发现意外的改动：传输错误、存储介质损坏、复制不完整。 <a href="checksums.html">了解更多…</a></p>
 <ul class="algs">
 <li data-keywords="checksum, zlib, PNG, RFC 1950, rsync, Mark Adler 校验和, zlib, PNG, RFC 1950, rsync"><a class="ref" href="adler32.html">Adler-32</a><br>Mark Adler 设计的 32 位校验和，比 CRC-32 更快，但对短数据较弱。zlib 数据流和 PNG 图像在数据之后附带它。</li>
 <li data-keywords="checksum, sum, cksum, Unix, BSD, GNU coreutils, rotate 校验和, sum, cksum, Unix, BSD, GNU coreutils, 循环移位"><a class="ref" href="bsd.html">BSD checksum</a><br>Unix sum 命令的 16 位校验和：每加一个字节之前，先将和循环右移一位。</li>
