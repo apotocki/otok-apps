@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="skein">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKEIN · Algorithmes de Otok Hex</title>
+<meta name="description" content="Le finaliste SHA-3 de Schneier et ses collègues, bâti sur Threefish : états de 256, 512, 1024 bits, sortie de toute taille, une clé (MAC).">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a> › <a href="hashes.html">Hachages</a></div>
+  <h1>SKEIN</h1>
+  <p class="summary">Le finaliste SHA-3 de Schneier et ses collègues, bâti sur Threefish : états de 256, 512, 1024 bits, sortie de toute taille, une clé (MAC).</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Description</h2>
+<p>Skein est le hachage de Niels Ferguson, Stefan Lucks, Bruce Schneier et leurs collègues, l’un des cinq finalistes du concours SHA-3. Il repose sur Threefish, un chiffrement par blocs que ses auteurs ont conçu pour lui : une configuration, la clé et l’entrée sont hachées tour à tour dans l’état, et la sortie est tirée de l’état, de toute longueur. La version ici est Skein 1.3 de 2010, la dernière du concours ; les versions 1.1 et 1.2 donnent d’autres hachages.</p>
+<div class="table"><table><tr><th>Algorithme</th><th>État</th><th>Hachage d’abord</th><th>Notes</th></tr><tr><td>Skein-256</td><td>32 octets</td><td>32 octets</td><td>pour les petits processeurs</td></tr><tr><td>Skein-512</td><td>64 octets</td><td>64 octets</td><td>le principal</td></tr><tr><td>Skein-1024</td><td>128 octets</td><td>128 octets</td><td>la plus grande marge</td></tr></table></div>
+<p>Skein n’est pas cassé : les attaques connues n’atteignent que des versions à moins de tours. Il a perdu le concours face à Keccak, aujourd’hui <a class="ref" href="sha3.html">SHA-3</a>, en 2012 et il est depuis peu utilisé, bien qu’il soit rapide sur les processeurs 64 bits. Un nom comme Skein-512-256 donne l’état et la taille du hachage.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/skein/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
+</section>
+<section id="rows">
+<h2>Les lignes</h2>
+<div class="row" id="row-skeintype">
+<h3>Type<a class="anchor" href="#row-skeintype">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>L’état : 256, 512 ou 1024 bits, et la taille du hachage quand les bits du hachage sont vides. Skein-512 est le principal.</p>
+<p>La taille de l’état de Skein : 256, 512 ou 1024 bits, le bloc de son chiffre Threefish, et la taille du hachage quand <a class="ref" href="#row-skeinbits">Longueur du hachage (bits)</a> est vide. Skein-512 est choisi d’abord : la variante principale de ses auteurs, celle de la finale SHA-3. Skein-256 est fait pour les petits processeurs, Skein-1024 pour la plus grande marge de sécurité ; chacune donne d’autres hachages.</p>
+
+</div>
+<div class="row" id="row-skeinbits">
+<h3>Longueur du hachage (bits)<a class="anchor" href="#row-skeinbits">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La taille du hachage, un multiple de 8 jusqu’à 65536 bits ; vide : celle de l’état. Chaque taille est un hachage à part.</p>
+<p>La taille du hachage en bits, un multiple de 8 de 8 à 65536 ; vide – celle de l’état, 512 pour Skein-512. Elle peut dépasser l’état : Skein produit autant de blocs de sortie qu’il faut. Chaque taille est un hachage à part, pas une partie d’un plus long, car la taille entre dans la configuration de Skein : Skein-512-256 est Skein-512 avec 256 bits.</p>
+
+</div>
+<div class="row" id="row-skeinkey">
+<h3>Clé<a class="anchor" href="#row-skeinkey">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Une clé fait du hachage un Skein-MAC ; vide : le hachage simple.</p>
+<p>Avec une clé, le hachage est Skein-MAC, une étiquette que seul un détenteur de la clé peut calculer – le mode à clé propre à Skein, sans HMAC. Ici jusqu’à 256 octets ; vide – le hachage simple. La clé se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Exécuter<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Exécute l’algorithme sur les octets sélectionnés. Sans sélection, l’entrée est vide ; dans une vue autre que « Octets », c’est tout le fichier.</p>
+<p>Le bouton nomme son entrée : <i>Exécuter sur 9 Bytes</i> pour une partie du fichier, <i>Exécuter sur tout le fichier, 9 Bytes</i>
+        quand tout est sélectionné ou que le fichier est affiché comme image, comme texte ou dans une autre vue que « Octets »,
+        <i>Exécuter sur une entrée vide</i> sans sélection.
+        La somme de contrôle de l’entrée vide est la valeur initiale de l’algorithme : un test rapide d’une implémentation.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Résultat (nouvel onglet)<a class="anchor" href="#row-document">#</a></h3>
+<p>Le résultat est un document à part : il s’ouvre dans un nouvel onglet, nommé d’après l’entrée avec l’extension de l’algorithme – <code>notes.txt.sha256</code>, ou <code>notes.txt[7:9].sha256</code> pour les 9 octets à partir du décalage 7. Ses octets sont la valeur ; d’autres programmes les affichent sur une ligne de chiffres hexadécimaux, généralement en minuscules.</p>
+<p>Skein-512 fait 64 octets. L’extension du document nomme l’état et la taille : <code>.skein512-512</code>, <code>.skein512-256</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemples</h2>
+<div class="example" id="example-abc">
+<h3>Le hachage d’un texte<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#abc" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>abc</code> (3 octets).</li>
+<li>Sélectionnez tous ses octets.</li>
+<li>Dans la section Algorithme, choisissez <b>SKEIN</b> (groupe Hachages) ; <a class="ref" href="#row-skeintype">Type</a> vaut Skein-512, les autres lignes sont vides.</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a> : le hachage s’ouvre dans un nouvel onglet.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">8F 5D D9 EC 79 81 52 66 8E 35 12 94 96 B0 29 A9 60 C9 A9 B8 86 62 F7 F9 48 2F 11 0B 31 F9 F9 38 93 EC FB 25 C0 09 BA AD 9E 46 73 71 97 D5 63 03 79 81 6A 88 6A A0 55 26 D3 A7 0D F2 72 D9 6E 75</span></p>
+<p>Skein-512-512, le Skein de la plupart des outils.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Le hachage d’une partie d’un fichier<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#part" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Sélection</dt><dd>décalage 7, taille 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>Hello, abc!</code>.</li>
+<li>Sélectionnez les 3 octets de <code>abc</code> : à partir du décalage 7.</li>
+<li>Choisissez <b>SKEIN</b> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">8F 5D D9 EC 79 81 52 66 8E 35 12 94 96 B0 29 A9 60 C9 A9 B8 86 62 F7 F9 48 2F 11 0B 31 F9 F9 38 93 EC FB 25 C0 09 BA AD 9E 46 73 71 97 D5 63 03 79 81 6A 88 6A A0 55 26 D3 A7 0D F2 72 D9 6E 75</span></p>
+<p>Seuls les octets sélectionnés comptent : le résultat est celui du premier exemple.</p>
+</div>
+<div class="example" id="example-paper">
+<h3>L’exemple de l’article de Skein<a class="anchor" href="#example-paper">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#paper" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">FF</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">FF</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le seul octet <code>FF</code> et sélectionnez-le.</li>
+<li>Choisissez <b>SKEIN</b> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">71 B7 BC E6 FE 64 52 22 7B 9C ED 60 14 24 9E 5B F9 A9 75 4C 3A D6 18 CC C4 E0 AA E1 6B 31 6C C8 CA 69 8D 86 43 07 ED 3E 80 B6 EF 15 70 81 2A C5 27 2D C4 09 B5 A0 12 DF 2A 57 91 02 F3 40 61 7A</span></p>
+<p>Le premier vecteur de test de l’article de Skein 1.3 : une vérification d’une implémentation.</p>
+</div>
+<div class="example" id="example-bits256">
+<h3>Skein-512-256<a class="anchor" href="#example-bits256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#bits256" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">61 62 63</span></dd><dt>Longueur du hachage (bits)</dt><dd><code>256</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>abc</code> et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>SKEIN</b>, saisissez 256 dans <a class="ref" href="#row-skeinbits">Longueur du hachage (bits)</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">09 77 B3 39 C3 C8 59 27 07 18 05 58 4D 54 60 D8 F2 0D A8 38 9B BE 97 C5 9B 1C FA C2 91 FE 95 27</span></p>
+<p>L’état de Skein-512 avec un hachage de 32 octets : pas le début de celui du premier exemple.</p>
+</div>
+<div class="example" id="example-skein256">
+<h3>Skein-256<a class="anchor" href="#example-skein256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#skein256" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">61 62 63</span></dd><dt>Type</dt><dd><code>Skein-256</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>abc</code> et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>SKEIN</b>, réglez <a class="ref" href="#row-skeintype">Type</a> sur Skein-256 et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">25 8B DE C3 43 B9 FD E1 63 92 21 A5 AE 01 44 A9 6E 55 2E 52 88 75 3C 5F EC 76 C0 5F C2 FC 18 70</span></p>
+<p>Skein-256-256 : 32 octets aussi, mais un autre hachage que Skein-512-256.</p>
+</div>
+<div class="example" id="example-skein1024">
+<h3>Skein-1024<a class="anchor" href="#example-skein1024">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#skein1024" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">61 62 63</span></dd><dt>Type</dt><dd><code>Skein-1024</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>abc</code> et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>SKEIN</b>, réglez <a class="ref" href="#row-skeintype">Type</a> sur Skein-1024 et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">35 A5 99 A0 F9 1A BC DB 4C B7 3C 19 B8 CB 8D 94 77 42 D8 2C 30 91 37 A7 CA ED 29 E8 E0 A2 CA 7A 9F F9 A9 0C 34 C1 90 8C C7 E7 FD 99 BB 15 03 2F B8 6E 76 DF 21 B7 26 28 39 9B 5F 7C 3C C2 09 D7 BB 31 C9 9C D4 E1 94 65 62 2A 04 9A FB B8 7C 03 B5 CE 38 88 D1 7E 6E 66 72 79 EC 0A A9 B3 E2 71 26 24 C0 1B 5F 5B BE 1A 56 42 20 BD CF 69 90 AF 0C 25 39 01 9F 31 3F DD 74 06 CC A3 89 2A 1F 1F</span></p>
+<p>Skein-1024-1024 : un hachage de 128 octets.</p>
+</div>
+<div class="example" id="example-keyed">
+<h3>Un MAC avec une clé<a class="anchor" href="#example-keyed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#keyed" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">61 62 63</span></dd><dt>Clé</dt><dd><code>secret</code> · <span class="mono">73 65 63 72 65 74</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>abc</code> et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>SKEIN</b>.</li>
+<li>Passez <a class="ref" href="#row-skeinkey">Clé</a> en texte avec son bouton, saisissez <code>secret</code> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">99 08 BB 5F 43 DA B4 B5 FA 7B A8 98 F1 45 A9 99 F8 B4 35 03 4C 7C 9F 20 6F F7 C1 EF A3 7A E5 6F B9 71 51 26 B2 AC 7A BC CB 34 79 9A 33 C5 42 25 64 BD F6 6C BE EF 90 AA A4 54 B4 18 D0 F1 63 89</span></p>
+<p>Skein-MAC avec la clé <code>secret</code> ; une autre clé donne une étiquette tout autre.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>L’entrée vide<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#empty" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Sélection</dt><dd>aucune (entrée vide)</dd></dl>
+<ol>
+<li>Désélectionnez tout.</li>
+<li>Choisissez <b>SKEIN</b> et touchez <a class="ref" href="#row-run">Exécuter</a> : le bouton indique <i>Exécuter sur une entrée vide</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">BC 5B 4C 50 92 55 19 C2 90 CC 63 42 77 AE 3D 62 57 21 23 95 CB A7 33 BB AD 37 A4 AF 0F A0 6A F4 1F CA 79 03 D0 65 64 FE A7 A2 D3 73 0D BD B8 0C 1F 85 56 2D FC C0 70 33 4E A4 D1 D9 E7 2C BA 7A</span></p>
+<p>Le Skein-512-512 d’un fichier vide : <code>bc5b4c50…e72cba7a</code> signifie que le fichier était vide.</p>
+</div>
+</section>
+<section id="references">
+<h2>Références</h2>
+<ul>
+<li><a href="https://www.schneier.com/academic/skein/">Skein : la page de ses auteurs (en anglais)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Skein_(hash_function)">Skein sur Wikipédia (en anglais)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>

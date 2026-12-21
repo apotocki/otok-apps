@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="skein">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKEIN · Otok Hex 算法</title>
+<meta name="description" content="Schneier 等人设计的 SHA-3 决赛算法，基于 Threefish：状态为 256、512、1024 位，输出长度任意，可带密钥（MAC）。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › <a href="hashes.html">哈希</a></div>
+  <h1>SKEIN</h1>
+  <p class="summary">Schneier 等人设计的 SHA-3 决赛算法，基于 Threefish：状态为 256、512、1024 位，输出长度任意，可带密钥（MAC）。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>Skein 是 Niels Ferguson、Stefan Lucks、Bruce Schneier 及其同事设计的哈希，是 SHA-3 竞赛的五个决赛算法之一。它基于作者为其专门设计的分组密码 Threefish：配置、密钥和输入依次被哈希进状态，输出则从状态中取出，长度任意。这里是 2010 年的 Skein 1.3，即竞赛的最终版本；1.1 和 1.2 版给出不同的哈希。</p>
+<div class="table"><table><tr><th>算法</th><th>状态</th><th>默认哈希</th><th>说明</th></tr><tr><td>Skein-256</td><td>32 字节</td><td>32 字节</td><td>面向小型处理器</td></tr><tr><td>Skein-512</td><td>64 字节</td><td>64 字节</td><td>主要版本</td></tr><tr><td>Skein-1024</td><td>128 字节</td><td>128 字节</td><td>安全余量最大</td></tr></table></div>
+<p>Skein 未被攻破：已知攻击只针对轮数减少的版本。2012 年它在竞赛中输给了 Keccak（即现在的 <a class="ref" href="sha3.html">SHA-3</a>），此后很少使用，尽管它在 64 位处理器上很快。Skein-512-256 这样的名称给出状态和哈希的长度。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/skein/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-skeintype">
+<h3>类型<a class="anchor" href="#row-skeintype">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>状态：256、512 或 1024 位；哈希位数为空时也是哈希的长度。Skein-512 是主要版本。</p>
+<p>Skein 的状态大小：256、512 或 1024 位，即其分组密码 Threefish 的分组；<a class="ref" href="#row-skeinbits">哈希长度（位）</a> 为空时也是哈希的长度。默认 Skein-512：作者的主要版本，也是 SHA-3 决赛的版本。Skein-256 面向小型处理器，Skein-1024 安全余量最大；各自给出不同的哈希。</p>
+
+</div>
+<div class="row" id="row-skeinbits">
+<h3>哈希长度（位）<a class="anchor" href="#row-skeinbits">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>哈希的长度，8 的倍数，最多 65536 位；为空则与状态相同。每种长度都是独立的哈希。</p>
+<p>哈希的位数，8 的倍数，8 到 65536；留空即与状态相同，Skein-512 为 512。它可以大于状态：Skein 按需生成任意多个输出块。每种长度都是独立的哈希，而不是更长哈希的一部分，因为长度写入 Skein 的配置：Skein-512-256 就是输出 256 位的 Skein-512。</p>
+
+</div>
+<div class="row" id="row-skeinkey">
+<h3>密钥<a class="anchor" href="#row-skeinkey">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>带密钥时哈希即为 Skein-MAC；为空则是普通哈希。</p>
+<p>带密钥时哈希即为 Skein-MAC，只有持有密钥者才能算出的标签——这是 Skein 自带的密钥模式，无需 HMAC。这里最多 256 字节；留空即普通哈希。密钥以十六进制字节输入，或用该行中的按钮切换为文本输入。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>结果（新标签页）<a class="anchor" href="#row-document">#</a></h3>
+<p>结果是一个单独的文档：它在新标签页中打开，名称为输入的名称加上算法的扩展名——<code>notes.txt.sha256</code>，从偏移 7 开始的 9 个字节则为 <code>notes.txt[7:9].sha256</code>。它的字节就是结果值；其他程序把它们打印成一行十六进制数字，通常为小写。</p>
+<p>Skein-512 为 64 字节。文档的扩展名标出状态和长度：<code>.skein512-512</code>, <code>.skein512-256</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-abc">
+<h3>文本的哈希<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#abc" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>打开内容为 <code>abc</code> 的文件（3 个字节）。</li>
+<li>选中它的全部字节。</li>
+<li>在“算法”部分选择 <b>SKEIN</b>（“哈希”组）；<a class="ref" href="#row-skeintype">类型</a> 为 Skein-512，其余各行为空。</li>
+<li>点击 <a class="ref" href="#row-run">运行</a>：哈希在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">8F 5D D9 EC 79 81 52 66 8E 35 12 94 96 B0 29 A9 60 C9 A9 B8 86 62 F7 F9 48 2F 11 0B 31 F9 F9 38 93 EC FB 25 C0 09 BA AD 9E 46 73 71 97 D5 63 03 79 81 6A 88 6A A0 55 26 D3 A7 0D F2 72 D9 6E 75</span></p>
+<p>Skein-512-512，大多数工具所说的 Skein。</p>
+</div>
+<div class="example" id="example-part">
+<h3>文件一部分的哈希<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>选区</dt><dd>偏移 7，大小 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>打开内容为 <code>Hello, abc!</code> 的文件。</li>
+<li>选中 <code>abc</code> 的 3 个字节：从偏移 7 开始。</li>
+<li>选择 <b>SKEIN</b> 并点击 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">8F 5D D9 EC 79 81 52 66 8E 35 12 94 96 B0 29 A9 60 C9 A9 B8 86 62 F7 F9 48 2F 11 0B 31 F9 F9 38 93 EC FB 25 C0 09 BA AD 9E 46 73 71 97 D5 63 03 79 81 6A 88 6A A0 55 26 D3 A7 0D F2 72 D9 6E 75</span></p>
+<p>只计算选中的字节：结果与第一个示例相同。</p>
+</div>
+<div class="example" id="example-paper">
+<h3>Skein 论文中的示例<a class="anchor" href="#example-paper">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#paper" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">FF</span></dd><dt>选区</dt><dd>全部: <span class="mono">FF</span></dd></dl>
+<ol>
+<li>打开只含一个字节 <code>FF</code> 的文件并选中它。</li>
+<li>选择 <b>SKEIN</b> 并点击 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">71 B7 BC E6 FE 64 52 22 7B 9C ED 60 14 24 9E 5B F9 A9 75 4C 3A D6 18 CC C4 E0 AA E1 6B 31 6C C8 CA 69 8D 86 43 07 ED 3E 80 B6 EF 15 70 81 2A C5 27 2D C4 09 B5 A0 12 DF 2A 57 91 02 F3 40 61 7A</span></p>
+<p>Skein 1.3 论文的第一个测试向量：用于检验实现。</p>
+</div>
+<div class="example" id="example-bits256">
+<h3>Skein-512-256<a class="anchor" href="#example-bits256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#bits256" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd><dt>哈希长度（位）</dt><dd><code>256</code></dd></dl>
+<ol>
+<li>打开内容为 <code>abc</code> 的文件并选中它的全部字节。</li>
+<li>选择 <b>SKEIN</b>，在 <a class="ref" href="#row-skeinbits">哈希长度（位）</a> 中输入 256，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">09 77 B3 39 C3 C8 59 27 07 18 05 58 4D 54 60 D8 F2 0D A8 38 9B BE 97 C5 9B 1C FA C2 91 FE 95 27</span></p>
+<p>Skein-512 的状态，输出 32 字节的哈希：并不是第一个示例哈希的开头。</p>
+</div>
+<div class="example" id="example-skein256">
+<h3>Skein-256<a class="anchor" href="#example-skein256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#skein256" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd><dt>类型</dt><dd><code>Skein-256</code></dd></dl>
+<ol>
+<li>打开内容为 <code>abc</code> 的文件并选中它的全部字节。</li>
+<li>选择 <b>SKEIN</b>，把 <a class="ref" href="#row-skeintype">类型</a> 设为 Skein-256，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">25 8B DE C3 43 B9 FD E1 63 92 21 A5 AE 01 44 A9 6E 55 2E 52 88 75 3C 5F EC 76 C0 5F C2 FC 18 70</span></p>
+<p>Skein-256-256：同样是 32 字节，但与 Skein-512-256 是不同的哈希。</p>
+</div>
+<div class="example" id="example-skein1024">
+<h3>Skein-1024<a class="anchor" href="#example-skein1024">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#skein1024" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd><dt>类型</dt><dd><code>Skein-1024</code></dd></dl>
+<ol>
+<li>打开内容为 <code>abc</code> 的文件并选中它的全部字节。</li>
+<li>选择 <b>SKEIN</b>，把 <a class="ref" href="#row-skeintype">类型</a> 设为 Skein-1024，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">35 A5 99 A0 F9 1A BC DB 4C B7 3C 19 B8 CB 8D 94 77 42 D8 2C 30 91 37 A7 CA ED 29 E8 E0 A2 CA 7A 9F F9 A9 0C 34 C1 90 8C C7 E7 FD 99 BB 15 03 2F B8 6E 76 DF 21 B7 26 28 39 9B 5F 7C 3C C2 09 D7 BB 31 C9 9C D4 E1 94 65 62 2A 04 9A FB B8 7C 03 B5 CE 38 88 D1 7E 6E 66 72 79 EC 0A A9 B3 E2 71 26 24 C0 1B 5F 5B BE 1A 56 42 20 BD CF 69 90 AF 0C 25 39 01 9F 31 3F DD 74 06 CC A3 89 2A 1F 1F</span></p>
+<p>Skein-1024-1024：128 字节的哈希。</p>
+</div>
+<div class="example" id="example-keyed">
+<h3>带密钥的 MAC<a class="anchor" href="#example-keyed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#keyed" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd><dt>密钥</dt><dd><code>secret</code> · <span class="mono">73 65 63 72 65 74</span></dd></dl>
+<ol>
+<li>打开内容为 <code>abc</code> 的文件并选中它的全部字节。</li>
+<li>选择 <b>SKEIN</b>。</li>
+<li>用 <a class="ref" href="#row-skeinkey">密钥</a> 的按钮切换为文本，输入 <code>secret</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">99 08 BB 5F 43 DA B4 B5 FA 7B A8 98 F1 45 A9 99 F8 B4 35 03 4C 7C 9F 20 6F F7 C1 EF A3 7A E5 6F B9 71 51 26 B2 AC 7A BC CB 34 79 9A 33 C5 42 25 64 BD F6 6C BE EF 90 AA A4 54 B4 18 D0 F1 63 89</span></p>
+<p>密钥为 <code>secret</code> 的 Skein-MAC；换一个密钥，标签完全不同。</p>
+</div>
+<div class="example" id="example-empty">
+<h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd></dl>
+<ol>
+<li>取消选择。</li>
+<li>选择 <b>SKEIN</b> 并点击 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">BC 5B 4C 50 92 55 19 C2 90 CC 63 42 77 AE 3D 62 57 21 23 95 CB A7 33 BB AD 37 A4 AF 0F A0 6A F4 1F CA 79 03 D0 65 64 FE A7 A2 D3 73 0D BD B8 0C 1F 85 56 2D FC C0 70 33 4E A4 D1 D9 E7 2C BA 7A</span></p>
+<p>空文件的 Skein-512-512：<code>bc5b4c50…e72cba7a</code> 表示该文件是空的。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://www.schneier.com/academic/skein/">Skein：作者的页面（英文）</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Skein_(hash_function)">维基百科上的 Skein（英文）</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>
