@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="de" data-page="sm3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SM3 (GB/T 32905-2016) · Algorithmen von Otok Hex</title>
+<meta name="description" content="Chinas 32-Byte-Standard-Hash (GB/T 32905, ISO/IEC 10118-3), gebaut wie SHA-256; der von SM2, TLS (RFC 8998), TPM. Nicht gebrochen.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Sprache <select id="lang"><option value="en">English</option><option value="de" selected>Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thema <select id="theme"><option value="auto">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmen</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>SM3 (GB/T 32905-2016)</h1>
+  <p class="summary">Chinas 32-Byte-Standard-Hash (GB/T 32905, ISO/IEC 10118-3), gebaut wie SHA-256; der von SM2, TLS (RFC 8998), TPM. Nicht gebrochen.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex ist ein Hex-Editor für iPhone, iPad und Android: Er zeigt und bearbeitet jedes Byte einer Datei und wendet Prüfsummen, Hashes, Chiffren und Kompressoren auf eine Auswahl an. Diese Seiten beschreiben seine Algorithmen, mit Beispielen zum Ausprobieren in der App.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Beschreibung</h2>
+<p>SM3 ist der Hash der kommerziellen Kryptografie Chinas, 2010 von der staatlichen Kryptografieverwaltung veröffentlicht und vom Team von Wang Xiaoyun entworfen: ein Standard Chinas (GB/T 32905-2016) und von ISO/IEC 10118-3. Er arbeitet wie SHA-256 von <a class="ref" href="sha2.html">SHA-2</a> – Blöcke von 64 Bytes, Wörter von 32 Bits, ein Hash von 32 Bytes, 64 Runden –, mit einer anderen Rundenfunktion und einer stärkeren Erweiterung des Eingabeblocks. Er ist der Hash der SM2-Signaturen und -Zertifikate, der chinesischen Cipher-Suites von TLS (RFC 8998), der TPM-2.0-Chips und chinesischer Bankkarten: Wo diese geprüft werden, ist der Hash SM3.</p>
+<p>SM3 ist nicht gebrochen: Die bekannten Angriffe erreichen nur Versionen mit weniger Runden. Außerhalb der chinesischen Standards ist SHA-256 die übliche Wahl derselben Größe.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/sm3/">In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind</a></p>
+</section>
+<section id="rows">
+<h2>Die Zeilen</h2>
+<div class="row" id="row-run">
+<h3>Ausführen<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Führt den Algorithmus auf den ausgewählten Bytes aus. Ohne Auswahl ist die Eingabe leer; in einer anderen Ansicht als „Bytes“ ist es die ganze Datei.</p>
+<p>Die Schaltfläche nennt ihre Eingabe: <i>Auf 9 Bytes ausführen</i> für einen Teil der Datei, <i>Auf ganze Datei ausführen, 9 Bytes</i>,
+        wenn alles ausgewählt ist oder die Datei als Bild, als Text oder in einer anderen Ansicht als „Bytes“ gezeigt wird,
+        <i>Auf leere Eingabe ausführen</i> ohne Auswahl.
+        Die Prüfsumme der leeren Eingabe ist der Startwert des Algorithmus: ein schneller Test einer Implementierung.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Ergebnis (neuer Tab)<a class="anchor" href="#row-document">#</a></h3>
+<p>Das Ergebnis ist ein eigenes Dokument: Es öffnet sich in einem neuen Tab, benannt nach der Eingabe mit der Endung des Algorithmus – <code>notes.txt.sha256</code> oder <code>notes.txt[7:9].sha256</code> für die 9 Bytes ab Offset 7. Seine Bytes sind der Wert; andere Programme geben sie als eine Zeile Hexadezimalziffern aus, meist in Kleinbuchstaben.</p>
+<p>Der Hash ist 32 Bytes lang: <code>openssl dgst -sm3</code> gibt den des ersten Beispiels als <code>66c7f0f462eeedd9…8f4ba8e0</code> aus. Die Endung des Dokuments ist <code>.sm3</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Beispiele</h2>
+<div class="example" id="example-abc">
+<h3>Der Hash eines Textes<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sm3/#abc" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>abc</code> (3 Bytes).</li>
+<li>Wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie im Abschnitt „Algorithmus“ <b>SM3 (GB/T 32905-2016)</b> (Gruppe „Hashes“).</li>
+<li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Der Hash öffnet sich in einem neuen Tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">66 C7 F0 F4 62 EE ED D9 D1 F2 D4 6B DC 10 E4 E2 41 67 C4 87 5C F2 F7 A2 29 7D A0 2B 8F 4B A8 E0</span></p>
+<p>Das erste Beispiel des Standards: eine schnelle Prüfung einer Implementierung.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Der Hash eines Teils einer Datei<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sm3/#part" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Auswahl</dt><dd>Offset 7, Größe 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>Hello, abc!</code>.</li>
+<li>Wählen Sie die 3 Bytes von <code>abc</code> aus: ab Offset 7.</li>
+<li>Wählen Sie <b>SM3 (GB/T 32905-2016)</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">66 C7 F0 F4 62 EE ED D9 D1 F2 D4 6B DC 10 E4 E2 41 67 C4 87 5C F2 F7 A2 29 7D A0 2B 8F 4B A8 E0</span></p>
+<p>Nur die ausgewählten Bytes zählen: Das Ergebnis ist das des ersten Beispiels.</p>
+</div>
+<div class="example" id="example-block">
+<h3>Ein ganzer Block<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sm3/#block" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd</code> · <span class="mono">61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>abcd</code>, 16-mal wiederholt (64 Bytes), und markieren Sie alle ihre Bytes.</li>
+<li>Wählen Sie <b>SM3 (GB/T 32905-2016)</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">DE BE 9F F9 22 75 B8 A1 38 60 48 89 C1 8E 5A 4D 6F DB 70 E5 38 7E 57 65 29 3D CB A3 9C 0C 57 32</span></p>
+<p>Das zweite Beispiel des Standards: 64 Bytes füllen einen Block, also braucht das Auffüllen einen zweiten.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>Die leere Eingabe<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sm3/#empty" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd></dl>
+<ol>
+<li>Heben Sie die Auswahl auf.</li>
+<li>Wählen Sie <b>SM3 (GB/T 32905-2016)</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Die Schaltfläche zeigt <i>Auf leere Eingabe ausführen</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">1A B2 1D 83 55 CF A1 7F 8E 61 19 48 31 E8 1A 8F 22 BE C8 C7 28 FE FB 74 7E D0 35 EB 50 82 AA 2B</span></p>
+<p>Der SM3 einer leeren Datei: <code>1ab21d83…5082aa2b</code> bedeutet, dass die Datei leer war.</p>
+</div>
+</section>
+<section id="references">
+<h2>Quellen</h2>
+<ul>
+<li><a href="https://datatracker.ietf.org/doc/html/draft-sca-cfrg-sm3-02">Die Hashfunktion SM3: ihre Spezifikation auf Englisch (ein IETF-Entwurf)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/SM3_(hash_function)">SM3 in der Wikipedia (auf Englisch)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Alle Algorithmen</a> · <a href="../../">Support für Otok Hex</a></footer>
+</body>
+</html>

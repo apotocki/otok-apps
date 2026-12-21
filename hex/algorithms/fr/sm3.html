@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="sm3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SM3 (GB/T 32905-2016) · Algorithmes de Otok Hex</title>
+<meta name="description" content="Le hachage standard chinois de 32 octets (GB/T 32905, ISO/IEC 10118-3), construit comme SHA-256 ; celui de SM2, TLS (RFC 8998), TPM. Non cassé.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a> › <a href="hashes.html">Hachages</a></div>
+  <h1>SM3 (GB/T 32905-2016)</h1>
+  <p class="summary">Le hachage standard chinois de 32 octets (GB/T 32905, ISO/IEC 10118-3), construit comme SHA-256 ; celui de SM2, TLS (RFC 8998), TPM. Non cassé.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Description</h2>
+<p>SM3 est le hachage de la cryptographie commerciale chinoise, publié en 2010 par son administration nationale de la cryptographie et conçu par l’équipe de Wang Xiaoyun : une norme de la Chine (GB/T 32905-2016) et de l’ISO/IEC 10118-3. Il fonctionne comme le SHA-256 de <a class="ref" href="sha2.html">SHA-2</a> – blocs de 64 octets, mots de 32 bits, un hachage de 32 octets, 64 tours –, avec une autre fonction de tour et une expansion plus forte du bloc d’entrée. C’est le hachage des signatures et certificats SM2, des suites chinoises de TLS (RFC 8998), des puces TPM 2.0 et des cartes bancaires chinoises : là où on les vérifie, le hachage est SM3.</p>
+<p>SM3 n’est pas cassé : les attaques connues n’atteignent que des versions à moins de tours. Hors des normes chinoises, SHA-256 est le choix habituel de même taille.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/sm3/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
+</section>
+<section id="rows">
+<h2>Les lignes</h2>
+<div class="row" id="row-run">
+<h3>Exécuter<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Exécute l’algorithme sur les octets sélectionnés. Sans sélection, l’entrée est vide ; dans une vue autre que « Octets », c’est tout le fichier.</p>
+<p>Le bouton nomme son entrée : <i>Exécuter sur 9 Bytes</i> pour une partie du fichier, <i>Exécuter sur tout le fichier, 9 Bytes</i>
+        quand tout est sélectionné ou que le fichier est affiché comme image, comme texte ou dans une autre vue que « Octets »,
+        <i>Exécuter sur une entrée vide</i> sans sélection.
+        La somme de contrôle de l’entrée vide est la valeur initiale de l’algorithme : un test rapide d’une implémentation.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Résultat (nouvel onglet)<a class="anchor" href="#row-document">#</a></h3>
+<p>Le résultat est un document à part : il s’ouvre dans un nouvel onglet, nommé d’après l’entrée avec l’extension de l’algorithme – <code>notes.txt.sha256</code>, ou <code>notes.txt[7:9].sha256</code> pour les 9 octets à partir du décalage 7. Ses octets sont la valeur ; d’autres programmes les affichent sur une ligne de chiffres hexadécimaux, généralement en minuscules.</p>
+<p>Le hachage fait 32 octets : <code>openssl dgst -sm3</code> affiche celui du premier exemple ainsi : <code>66c7f0f462eeedd9…8f4ba8e0</code>. L’extension du document est <code>.sm3</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemples</h2>
+<div class="example" id="example-abc">
+<h3>Le hachage d’un texte<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sm3/#abc" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>abc</code> (3 octets).</li>
+<li>Sélectionnez tous ses octets.</li>
+<li>Dans la section « Algorithme », choisissez <b>SM3 (GB/T 32905-2016)</b> (groupe « Hachages »).</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a> : le hachage s’ouvre dans un nouvel onglet.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">66 C7 F0 F4 62 EE ED D9 D1 F2 D4 6B DC 10 E4 E2 41 67 C4 87 5C F2 F7 A2 29 7D A0 2B 8F 4B A8 E0</span></p>
+<p>Le premier exemple de la norme : une vérification rapide d’une implémentation.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Le hachage d’une partie d’un fichier<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sm3/#part" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Sélection</dt><dd>décalage 7, taille 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>Hello, abc!</code>.</li>
+<li>Sélectionnez les 3 octets de <code>abc</code> : à partir du décalage 7.</li>
+<li>Choisissez <b>SM3 (GB/T 32905-2016)</b> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">66 C7 F0 F4 62 EE ED D9 D1 F2 D4 6B DC 10 E4 E2 41 67 C4 87 5C F2 F7 A2 29 7D A0 2B 8F 4B A8 E0</span></p>
+<p>Seuls les octets sélectionnés comptent : le résultat est celui du premier exemple.</p>
+</div>
+<div class="example" id="example-block">
+<h3>Un bloc entier<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sm3/#block" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd</code> · <span class="mono">61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64 61 62 63 64</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>abcd</code> répété 16 fois (64 octets) et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>SM3 (GB/T 32905-2016)</b> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">DE BE 9F F9 22 75 B8 A1 38 60 48 89 C1 8E 5A 4D 6F DB 70 E5 38 7E 57 65 29 3D CB A3 9C 0C 57 32</span></p>
+<p>Le deuxième exemple de la norme : 64 octets remplissent un bloc, le remplissage en prend donc un second.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>L’entrée vide<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sm3/#empty" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Sélection</dt><dd>aucune (entrée vide)</dd></dl>
+<ol>
+<li>Désélectionnez tout.</li>
+<li>Choisissez <b>SM3 (GB/T 32905-2016)</b> et touchez <a class="ref" href="#row-run">Exécuter</a> : le bouton indique <i>Exécuter sur une entrée vide</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">1A B2 1D 83 55 CF A1 7F 8E 61 19 48 31 E8 1A 8F 22 BE C8 C7 28 FE FB 74 7E D0 35 EB 50 82 AA 2B</span></p>
+<p>Le SM3 d’un fichier vide : <code>1ab21d83…5082aa2b</code> signifie que le fichier était vide.</p>
+</div>
+</section>
+<section id="references">
+<h2>Références</h2>
+<ul>
+<li><a href="https://datatracker.ietf.org/doc/html/draft-sca-cfrg-sm3-02">La fonction de hachage SM3 : sa spécification en anglais (un projet de l’IETF)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/SM3_(hash_function)">SM3 sur Wikipédia (en anglais)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>
