@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="bsd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSD checksum · Otok Hex algorithms</title>
+<meta name="description" content="The 16-bit checksum of the Unix sum command: the sum is rotated right by one bit before each byte is added.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=a6b009159b">
+<script src="../help.js?v=a6b009159b" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a> › Checksums &amp; CRCs</div>
+  <h1>BSD checksum</h1>
+  <p class="summary">The 16-bit checksum of the Unix sum command: the sum is rotated right by one bit before each byte is added.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>About</h2>
+<p>The BSD checksum is the 16-bit checksum of the Unix <code>sum</code> command. It starts at 0; before
+            each byte is added, the sum is rotated right by one bit (its lowest bit moves to bit 15), and it is kept
+            modulo 65536. GNU and BSD <code>sum</code> compute it by default (<code>sum -r</code>; <code>sum -s</code>
+            is the System V checksum, another algorithm), the BSDs&#x27; <code>cksum -o 1</code> too.</p>
+<p><code>sum</code> prints the checksum in decimal, then the file&#x27;s size in 1 KiB blocks: for a file with
+            the text <code>Wikipedia</code> it prints <code>15816 1</code>, and 15816 is <code>0x3DC8</code>, the
+            first example below.</p>
+<p>The rotation makes the order of the bytes count: <code>ab</code> and <code>ba</code> give different
+            checksums, while a plain sum of the bytes is the same for both. Still, 16 bits are few: a random change of
+            the data goes unnoticed once in 65536 times. Use CRC-32 or a hash to check a download.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/bsd/">In C++: the dataforge library, examples that are its tests</a></p>
+</section>
+<section id="rows">
+<h2>The rows</h2>
+<div class="row" id="row-run">
+<h3>Run<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Runs the algorithm on the selected bytes. Without a selection the input is empty; outside the bytes view it is the whole file.</p>
+<p>The button names its input: <i>Run on 9 Bytes</i> for a part of the file, <i>Run on Whole File, 9 Bytes</i>
+        when all of it is selected or the file is shown as a picture, a text or another presentation than the bytes,
+        <i>Run on Empty Input</i> without a selection.
+        A checksum of the empty input is the algorithm&#x27;s start value: a quick check of an implementation.</p>
+
+</div>
+<div class="row" id="row-result">
+<h3>Result<a class="anchor" href="#row-result">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The checksum as a hexadecimal number, the most significant digits first, grouped by 4 digits.</p>
+<p>The value is read only. Other programs may print the same number in lower case or without the space:
+        <code>11e60398</code> is <code>0x11E6 0398</code>.</p>
+<p>The BSD checksum is 2 bytes: <code>0x3DC8</code> is 15816 in decimal, as <code>sum</code> prints
+            it.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="example" id="example-text">
+<h3>The checksum of a text<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#text" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>Wikipedia</code> · <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd><dt>Selection</dt><dd>all: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>Wikipedia</code> (9 bytes).</li>
+<li>Select all of its bytes.</li>
+<li>In the Algorithm section choose <b>BSD checksum</b> (group Checksums).</li>
+<li>Tap <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Whole File, 9 Bytes</i>.</li>
+</ol>
+<p><a class="ref" href="#row-result">Result</a>: <code class="result">0x3DC8</code></p>
+<p><code>sum</code> prints 15816 for this file: the same number in decimal.</p>
+</div>
+<div class="example" id="example-part">
+<h3>The checksum of a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>Hello, Wikipedia!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 57 69 6B 69 70 65 64 69 61 21</span></dd><dt>Selection</dt><dd>offset 7, size 9: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>Hello, Wikipedia!</code>.</li>
+<li>Select the 9 bytes of <code>Wikipedia</code>: from offset 7.</li>
+<li>Choose <b>BSD checksum</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-result">Result</a>: <code class="result">0x3DC8</code></p>
+<p>Only the selected bytes count: the result is the first example&#x27;s.</p>
+</div>
+<div class="example" id="example-order">
+<h3>The order of the bytes<a class="anchor" href="#example-order">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#order" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>ab</code> · <span class="mono">61 62</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>ab</code> (2 bytes) and select both bytes.</li>
+<li>Choose <b>BSD checksum</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-result">Result</a>: <code class="result">0x8092</code></p>
+<p>The text <code>ba</code> gives <code>0x0092</code>: <code>a</code> (0x61) is rotated before
+            <code>b</code> (0x62) is added, its lowest bit goes to the top. A plain sum gives 0x00C3 for both.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>Wikipedia</code> · <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd><dt>Selection</dt><dd>none (the empty input)</dd></dl>
+<ol>
+<li>Clear the selection.</li>
+<li>Choose <b>BSD checksum</b> and tap <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Empty Input</i>.</li>
+</ol>
+<p><a class="ref" href="#row-result">Result</a>: <code class="result">0x0000</code></p>
+<p>The start value of the sum.</p>
+</div>
+</section>
+<section id="references">
+<h2>References</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/BSD_checksum">BSD checksum on Wikipedia</a></li>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/sum-invocation.html">GNU coreutils: sum</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>

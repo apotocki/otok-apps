@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ja" data-page="bsd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BSD checksum · Otok Hex のアルゴリズム</title>
+<meta name="description" content="Unix の sum コマンドの 16 ビットのチェックサム。各バイトを加える前に、合計を右に 1 ビット循環シフトします。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=a6b009159b">
+<script src="../help.js?v=a6b009159b" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>言語 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja" selected>日本語</option><option value="zh">中文</option></select></label><label>テーマ <select id="theme"><option value="auto">システム</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">アルゴリズム</a> › チェックサムとCRC</div>
+  <h1>BSD checksum</h1>
+  <p class="summary">Unix の sum コマンドの 16 ビットのチェックサム。各バイトを加える前に、合計を右に 1 ビット循環シフトします。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex は iPhone、iPad、Android 用の16進エディタです。ファイルのすべてのバイトを表示・編集し、選択範囲にチェックサム、ハッシュ、暗号、圧縮を実行できます。このページでは、そのアルゴリズムをアプリで試せる例とともに説明します。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>概要</h2>
+<p>BSD checksum は Unix の <code>sum</code> コマンドの 16 ビットのチェックサムです。0 から始まり、各バイトを加える前に合計を右に
+            1 ビット循環シフトし（最下位ビットはビット 15 に移ります）、65536 を法として保持します。GNU と BSD の <code>sum</code>
+            はデフォルトでこれを計算します（<code>sum -r</code>。<code>sum -s</code> は System V のチェックサムで、別のアルゴリズムです）。BSD
+            系の <code>cksum -o 1</code> も同じです。</p>
+<p><code>sum</code> はチェックサムを 10 進数で表示し、続いてファイルのサイズを 1 KiB ブロック単位で表示します。テキスト
+            <code>Wikipedia</code> のファイルでは <code>15816 1</code> と表示され、15816 は下の最初の例の <code>0x3DC8</code> です。</p>
+<p>循環シフトによってバイトの順序が結果に影響します。<code>ab</code> と <code>ba</code> は異なるチェックサムになりますが、バイトの単純な和は
+            どちらも同じです。それでも 16 ビットは少なく、データのランダムな変更は 65536 回に 1 回見逃されます。ダウンロードの確認には CRC-32
+            またはハッシュを使ってください。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/bsd/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
+</section>
+<section id="rows">
+<h2>フォームの行</h2>
+<div class="row" id="row-run">
+<h3>実行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>選択したバイトに対してアルゴリズムを実行します。選択範囲がない場合、入力は空です。「バイト」以外の表示方法では、ファイル全体が入力になります。</p>
+<p>ボタンには入力が表示されます。ファイルの一部なら <i>9 Bytes に実行</i>、すべてを選択したとき、またはファイルを画像・テキストなど
+        「バイト」以外の表示方法で表示しているときは <i>ファイル全体に実行、9 Bytes</i>、選択範囲がなければ <i>空の入力で実行</i> です。
+        空の入力のチェックサムはアルゴリズムの初期値で、実装を手早く確かめるのに使えます。</p>
+
+</div>
+<div class="row" id="row-result">
+<h3>結果<a class="anchor" href="#row-result">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>チェックサムを 16 進数で表示します。上位の桁から順に、4 桁ごとに区切ります。</p>
+<p>この値は読み取り専用です。ほかのプログラムでは同じ数値が小文字やスペースなしで表示されることがあります。
+        <code>11e60398</code> は <code>0x11E6 0398</code> と同じです。</p>
+<p>BSD checksum は 2 バイトです。<code>0x3DC8</code> は 10 進数で 15816 で、<code>sum</code> の表示と同じです。</p>
+</div>
+</section>
+<section id="examples">
+<h2>例</h2>
+<div class="example" id="example-text">
+<h3>テキストのチェックサム<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#text" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>Wikipedia</code> · <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
+<ol>
+<li>テキスト <code>Wikipedia</code>（9 バイト）のファイルを開きます。</li>
+<li>そのバイトをすべて選択します。</li>
+<li>「アルゴリズム」セクションで <b>BSD checksum</b>（グループ「チェックサムとCRC」）を選びます。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>ファイル全体に実行、9 Bytes</i> と表示されます。</li>
+</ol>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x3DC8</code></p>
+<p>このファイルに対して <code>sum</code> は 15816 と表示します。同じ数の 10 進表記です。</p>
+</div>
+<div class="example" id="example-part">
+<h3>ファイルの一部のチェックサム<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>Hello, Wikipedia!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 57 69 6B 69 70 65 64 69 61 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 9: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
+<ol>
+<li>テキスト <code>Hello, Wikipedia!</code> のファイルを開きます。</li>
+<li><code>Wikipedia</code> の 9 バイトを選択します（オフセット 7 から）。</li>
+<li><b>BSD checksum</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x3DC8</code></p>
+<p>選択したバイトだけが対象です。結果は最初の例と同じです。</p>
+</div>
+<div class="example" id="example-order">
+<h3>バイトの順序<a class="anchor" href="#example-order">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#order" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>ab</code> · <span class="mono">61 62</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62</span></dd></dl>
+<ol>
+<li>テキスト <code>ab</code>（2 バイト）のファイルを開き、両方のバイトを選択します。</li>
+<li><b>BSD checksum</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x8092</code></p>
+<p>テキスト <code>ba</code> では <code>0x0092</code> になります。<code>a</code>（0x61）は <code>b</code>（0x62）が加えられる前に循環シフトされ、最下位ビットが最上位に移ります。単純な和はどちらも 0x00C3 です。</p>
+</div>
+<div class="example" id="example-empty">
+<h3>空の入力<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#empty" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>Wikipedia</code> · <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
+<ol>
+<li>選択を解除します。</li>
+<li><b>BSD checksum</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>空の入力で実行</i> と表示されます。</li>
+</ol>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x0000</code></p>
+<p>合計の初期値です。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考資料</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/BSD_checksum">Wikipedia の BSD checksum（英語）</a></li>
+<li><a href="https://www.gnu.org/software/coreutils/manual/html_node/sum-invocation.html">GNU coreutils：sum（英語）</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">すべてのアルゴリズム</a> · <a href="../../">Otok Hex サポート</a></footer>
+</body>
+</html>
