@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="whirlpool">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whirlpool · Otok Hex 算法</title>
+<meta name="description" content="Rijmen 与 Barreto 的 64 字节哈希（2000），ISO/IEC 10118-3，基于类似 AES 的分组密码；VeraCrypt 的密钥派生。未被攻破。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › <a href="hashes.html">哈希</a></div>
+  <h1>Whirlpool</h1>
+  <p class="summary">Rijmen 与 Barreto 的 64 字节哈希（2000），ISO/IEC 10118-3，基于类似 AES 的分组密码；VeraCrypt 的密钥派生。未被攻破。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>Whirlpool 是 AES 的两位设计者之一 Vincent Rijmen 与 Paulo Barreto 于 2000 年设计的哈希：一个 64 字节的哈希，建立在一个与 AES 十分相似的 512 位分组密码之上，以目前的哈希值作为密钥（Miyaguchi-Preneel 结构）。欧洲 NESSIE 项目选中了它，它与 SHA-2、RIPEMD-160 同为 ISO/IEC 10118-3 的标准。在需要 NIST 之外的哈希时会用到它：TrueCrypt 和 VeraCrypt 卷头的密钥派生（PBKDF2 配 HMAC-Whirlpool），以及一些归档和备份工具的校验和。</p>
+<p>该算法有过三个版本：Whirlpool-0（2000）、Whirlpool-T（2001，更快的 S 盒）和最终版 Whirlpool（2003，修正了扩散矩阵）。这里是最终版；三个版本给出的哈希各不相同，所以旧程序的值可能来自更早的版本。Whirlpool 没有被攻破——已知攻击都针对缩减轮数的版本——但比同样长度的 <a class="ref" href="sha2.html">SHA-2</a> SHA-512 慢；新的用途请选 SHA-512 或 <a class="ref" href="sha3.html">SHA-3</a>。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/whirlpool/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>结果（新标签页）<a class="anchor" href="#row-document">#</a></h3>
+<p>结果是一个单独的文档：它在新标签页中打开，名称为输入的名称加上算法的扩展名——<code>notes.txt.sha256</code>，从偏移 7 开始的 9 个字节则为 <code>notes.txt[7:9].sha256</code>。它的字节就是结果值；其他程序把它们打印成一行十六进制数字，通常为小写。</p>
+<p>哈希为 64 字节：<code>rhash --whirlpool</code> 把第一个示例的哈希打印为 <code>4e2448a4c6f486bb…76d4eef5</code>。文档的扩展名为 <code>.whirlpool</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-abc">
+<h3>文本的哈希<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/whirlpool/#abc" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>打开内容为 <code>abc</code> 的文件（3 个字节）。</li>
+<li>选中它的全部字节。</li>
+<li>在“算法”部分选择 <b>Whirlpool</b>（“哈希”组）。</li>
+<li>点击 <a class="ref" href="#row-run">运行</a>：哈希在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">4E 24 48 A4 C6 F4 86 BB 16 B6 56 2C 73 B4 02 0B F3 04 3E 3A 73 1B CE 72 1A E1 B3 03 D9 7E 6D 4C 71 81 EE BD B6 C5 7E 27 7D 0E 34 95 71 14 CB D6 C7 97 FC 9D 95 D8 B5 82 D2 25 29 20 76 D4 EE F5</span></p>
+<p>ISO/IEC 10118-3 测试向量中的一个示例：快速检查实现是否正确。</p>
+</div>
+<div class="example" id="example-part">
+<h3>文件一部分的哈希<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/whirlpool/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>选区</dt><dd>偏移 7，大小 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>打开内容为 <code>Hello, abc!</code> 的文件。</li>
+<li>选中 <code>abc</code> 的 3 个字节：从偏移 7 开始。</li>
+<li>选择 <b>Whirlpool</b> 并点击 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">4E 24 48 A4 C6 F4 86 BB 16 B6 56 2C 73 B4 02 0B F3 04 3E 3A 73 1B CE 72 1A E1 B3 03 D9 7E 6D 4C 71 81 EE BD B6 C5 7E 27 7D 0E 34 95 71 14 CB D6 C7 97 FC 9D 95 D8 B5 82 D2 25 29 20 76 D4 EE F5</span></p>
+<p>只计算选中的字节：结果与第一个示例相同。</p>
+</div>
+<div class="example" id="example-fox">
+<h3>一个句子<a class="anchor" href="#example-fox">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/whirlpool/#fox" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
+<ol>
+<li>打开一个含有文本 <code>The quick brown fox jumps over the lazy dog</code>（43 字节）的文件，并选中它的全部字节。</li>
+<li>选择 <b>Whirlpool</b> 并点击 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">B9 7D E5 12 E9 1E 38 28 B4 0D 2B 0F DC E9 CE B3 C4 A7 1F 9B EA 8D 88 E7 5C 4F A8 54 DF 36 72 5F D2 B5 2E B6 54 4E DC AC D6 F8 BE DD FE A4 03 CB 55 AE 31 F0 3A D6 2A 5E F5 4E 42 EE 82 C3 FB 35</span></p>
+<p>大多数资料给出的示例；多一个或少一个字母，每个字节都会改变。</p>
+</div>
+<div class="example" id="example-empty">
+<h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/whirlpool/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd></dl>
+<ol>
+<li>取消选择。</li>
+<li>选择 <b>Whirlpool</b> 并点击 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">19 FA 61 D7 55 22 A4 66 9B 44 E3 9C 1D 2E 17 26 C5 30 23 21 30 D4 07 F8 9A FE E0 96 49 97 F7 A7 3E 83 BE 69 8B 28 8F EB CF 88 E3 E0 3C 4F 07 57 EA 89 64 E5 9B 63 D9 37 08 B1 38 CC 42 A6 6E B3</span></p>
+<p>空文件的 Whirlpool：<code>19fa61d7…42a66eb3</code> 表示该文件是空的。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://web.archive.org/web/20171129084214/http://www.larc.usp.br/~pbarreto/WhirlpoolPage.html">作者的 Whirlpool 页面（存档，英文）</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Whirlpool_(hash_function)">维基百科上的 Whirlpool（英文）</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>
