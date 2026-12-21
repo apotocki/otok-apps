@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="streebog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STREEBOG (Стрибог, ГОСТ 34.11-2018) · Otok Hex 算法</title>
+<meta name="description" content="俄罗斯标准 GOST R 34.11-2012（RFC 6986）的哈希，32 或 64 字节：GOST 签名和证书所用的哈希。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › <a href="hashes.html">哈希</a></div>
+  <h1>STREEBOG (Стрибог, ГОСТ 34.11-2018)</h1>
+  <p class="summary">俄罗斯标准 GOST R 34.11-2012（RFC 6986）的哈希，32 或 64 字节：GOST 签名和证书所用的哈希。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>Streebog 以斯拉夫风神命名，是俄罗斯标准 GOST R 34.11-2012 的哈希，自 2018 年起为跨国标准 GOST 34.11-2018，也是 ISO/IEC 10118-3 的标准；RFC 6986 用英文描述了它。它取代了 GOST R 34.11-94，是俄罗斯签名（GOST R 34.10-2012）、俄罗斯证书以及 TLS 的 GOST 密码套件所用的哈希。它的压缩函数是一个作用于 64 字节分组、类似 AES 的 12 轮密码，同时还维护所有分组之和及其计数：Streebog-256 和 Streebog-512 是同一设计的两个哈希。</p>
+<p>这里的哈希是按算法写出顺序排列的字节，即 OpenSSL 的 gost 引擎和大多数工具的顺序。标准把示例写成数字，最后一个字节在前：第一个示例的哈希在标准中写作 <code>00557be5…ef1e159d</code>。Streebog 未被攻破；2016 年有人证明它的 S 盒具有设计者未曾说明的隐藏结构，但尚无由此而来的已知攻击。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/streebog/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-streebog_bits">
+<h3>位数<a class="anchor" href="#row-streebog_bits">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>256 或 512 位；两者是各自独立的哈希，并非彼此的一部分。</p>
+<p>哈希的长度：256 或 512 位（32 或 64 字节）。两者各自独立，并非彼此的一部分：Streebog-256 从另一个初始值开始。默认 256，这是大多数用途的长度（使用 256 位密钥的 GOST R 34.10-2012 签名）。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>结果（新标签页）<a class="anchor" href="#row-document">#</a></h3>
+<p>结果是一个单独的文档：它在新标签页中打开，名称为输入的名称加上算法的扩展名——<code>notes.txt.sha256</code>，从偏移 7 开始的 9 个字节则为 <code>notes.txt[7:9].sha256</code>。它的字节就是结果值；其他程序把它们打印成一行十六进制数字，通常为小写。</p>
+<p>文档的扩展名标出长度：<code>.streebog256</code>, <code>.streebog512</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-m1">
+<h3>标准中的示例<a class="anchor" href="#example-m1">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#m1" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>012345678901234567890123456789012345678901234567890123456789012</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>选区</dt><dd>全部: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd></dl>
+<ol>
+<li>打开一个含有 63 个数字 <code>0123456789012…9012</code> 的文件：文本 <code>01234567890</code> 依此类推，与标准中相同。</li>
+<li>选中它的全部字节。</li>
+<li>在“算法”部分选择 <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b>（“哈希”组）；<a class="ref" href="#row-streebog_bits">位数</a> 为 256。</li>
+<li>点击 <a class="ref" href="#row-run">运行</a>：哈希在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">9D 15 1E EF D8 59 0B 89 DA A6 BA 6C B7 4A F9 27 5D D0 51 02 6B B1 49 A4 52 FD 84 E5 E5 7B 55 00</span></p>
+<p>GOST R 34.11-2012 的第一个示例，哈希按字节顺序排列（标准从末尾开始打印）。</p>
+</div>
+<div class="example" id="example-part">
+<h3>文件一部分的哈希<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>M1 = 012345678901234567890123456789012345678901234567890123456789012;</code> · <span class="mono">4D 31 20 3D 20 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 3B</span></dd><dt>选区</dt><dd>偏移 5，大小 63: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd></dl>
+<ol>
+<li>打开一个文本为 <code>M1 = 0123…9012;</code> 的文件。</li>
+<li>选中这 63 个数字：从偏移 5 开始。</li>
+<li>选择 <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b> 并点击 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">9D 15 1E EF D8 59 0B 89 DA A6 BA 6C B7 4A F9 27 5D D0 51 02 6B B1 49 A4 52 FD 84 E5 E5 7B 55 00</span></p>
+<p>只计算选中的字节：结果与第一个示例相同。</p>
+</div>
+<div class="example" id="example-m1bits512">
+<h3>Streebog-512<a class="anchor" href="#example-m1bits512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#m1bits512" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>012345678901234567890123456789012345678901234567890123456789012</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>选区</dt><dd>全部: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>位数</dt><dd><code>512</code></dd></dl>
+<ol>
+<li>打开含有这 63 个数字的文件，并选中它的全部字节。</li>
+<li>选择 <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b>，把 <a class="ref" href="#row-streebog_bits">位数</a> 设为 512，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">1B 54 D0 1A 4A F5 B9 D5 CC 3D 86 D6 8D 28 54 62 B1 9A BC 24 75 22 2F 35 C0 85 12 2B E4 BA 1F FA 00 AD 30 F8 76 7B 3A 82 38 4C 65 74 F0 24 C3 11 E2 A4 81 33 2B 08 EF 7F 41 79 78 91 C1 64 6F 48</span></p>
+<p>同一个标准示例取 512 位：一个独立的哈希，而不是更长的 Streebog-256。</p>
+</div>
+<div class="example" id="example-m2">
+<h3>第二个示例：《伊戈尔远征记》<a class="anchor" href="#example-m2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#m2" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">D1 E5 20 E2 E5 F2 F0 E8 2C 20 D1 F2 F0 E8 E1 EE E6 E8 20 E2 ED F3 F6 E8 2C 20 E2 E5 FE F2 FA 20 F1 20 EC EE F0 FF 20 F1 F2 F0 E5 EB E0 EC E8 20 ED E0 20 F5 F0 E0 E1 F0 FB FF 20 EF EB FA EA FB 20 C8 E3 EE F0 E5 E2 FB</span></dd><dt>选区</dt><dd>全部: <span class="mono">D1 E5 20 E2 E5 F2 F0 E8 2C 20 D1 F2 F0 E8 E1 EE E6 E8 20 E2 ED F3 F6 E8 2C 20 E2 E5 FE F2 FA 20 F1 20 EC EE F0 FF 20 F1 F2 F0 E5 EB E0 EC E8 20 ED E0 20 F5 F0 E0 E1 F0 FB FF 20 EF EB FA EA FB 20 C8 E3 EE F0 E5 E2 FB</span></dd></dl>
+<ol>
+<li>打开一个含有文件下方所示 72 字节的文件：《伊戈尔远征记》中的一行，采用 Windows-1251 编码，<i>Се ветри, Стрибожи внуци, веютъ с моря стрелами…</i>（这里的风是斯特里博格的孙子）。</li>
+<li>选中它的全部字节，选择 <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">9D D2 FE 4E 90 40 9E 5D A8 7F 53 97 6D 74 05 B0 C0 CA C6 28 FC 66 9A 74 1D 50 06 3C 55 7E 8F 50</span></p>
+<p>标准中的第二个示例：72 字节，超过一个分组。</p>
+</div>
+<div class="example" id="example-empty">
+<h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd></dl>
+<ol>
+<li>取消选择。</li>
+<li>选择 <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b> 并点击 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">3F 53 9A 21 3E 97 C8 02 CC 22 9D 47 4C 6A A3 2A 82 5A 36 0B 2A 93 3A 94 9F D9 25 20 8D 9C E1 BB</span></p>
+<p>空文件的 Streebog-256：<code>3f539a21…8d9ce1bb</code> 表示该文件是空的。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6986">RFC 6986：GOST R 34.11-2012 哈希函数（英文）</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Streebog">维基百科上的 Streebog（英文）</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>

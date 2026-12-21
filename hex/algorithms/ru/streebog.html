@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ru" data-page="streebog">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STREEBOG (Стрибог, ГОСТ 34.11-2018) · алгоритмы Otok Hex</title>
+<meta name="description" content="Хеш российского стандарта ГОСТ Р 34.11-2012 (RFC 6986), 32 или 64 байта: хеш подписей и сертификатов ГОСТ.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru" selected>Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a> › <a href="hashes.html">Хеши</a></div>
+  <h1>STREEBOG (Стрибог, ГОСТ 34.11-2018)</h1>
+  <p class="summary">Хеш российского стандарта ГОСТ Р 34.11-2012 (RFC 6986), 32 или 64 байта: хеш подписей и сертификатов ГОСТ.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex — hex-редактор для iPhone, iPad и Android: он показывает и правит каждый байт файла и запускает на выделении контрольные суммы, хеши, шифры и компрессоры. Эти страницы описывают его алгоритмы, с примерами, которые можно повторить в приложении.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Описание</h2>
+<p>Стрибог, названный по славянскому богу ветров, — хеш российского стандарта ГОСТ Р 34.11-2012, с 2018 года межгосударственного ГОСТ 34.11-2018, а также стандарт ISO/IEC 10118-3; по-английски его описывает RFC 6986. Он сменил ГОСТ Р 34.11-94 и служит хешем российских подписей (ГОСТ Р 34.10-2012), российских сертификатов и наборов шифров ГОСТ в TLS. Его сжатие — 12-раундовый шифр, похожий на AES, на блоках по 64 байта; кроме того, он ведёт сумму всех блоков и их счётчик. Стрибог-256 и Стрибог-512 — два хеша одной конструкции.</p>
+<p>Хеши здесь — байты в том порядке, в каком их пишет алгоритм: так их печатают gost-движок OpenSSL и большинство программ. Стандарт записывает свои примеры числами, последним байтом вперёд: хеш первого примера там — <code>00557be5…ef1e159d</code>. Стрибог не взломан; в 2016 году показали, что у его S-блока есть скрытая структура, о которой разработчики не сообщали, но атаки на её основе не известно.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/streebog/">На C++: библиотека dataforge, примеры, которые являются её тестами</a></p>
+</section>
+<section id="rows">
+<h2>Строки формы</h2>
+<div class="row" id="row-streebog_bits">
+<h3>Биты<a class="anchor" href="#row-streebog_bits">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>256 или 512 бит; каждый — отдельный хеш, а не часть другого.</p>
+<p>Размер хеша: 256 или 512 бит (32 или 64 байта). Каждый — отдельный хеш, а не часть другого: Стрибог-256 начинает с другого начального значения. По умолчанию 256 — размер большинства применений (подписи ГОСТ Р 34.10-2012 с 256-битными ключами).</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Выполнить<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Выполняет алгоритм для выделенных байтов. Без выделения входные данные пусты; в виде, отличном от «Байты», — весь файл.</p>
+<p>Кнопка называет свой вход: <i>Выполнить для 9 Bytes</i> для части файла, <i>Выполнить для всего файла, 9 Bytes</i>,
+        когда выделен весь файл или он показан как изображение, текст или в другом виде, кроме «Байты»,
+        <i>Выполнить для пустых данных</i> без выделения.
+        Контрольная сумма пустых данных — начальное значение алгоритма: быстрая проверка реализации.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Результат (новая вкладка)<a class="anchor" href="#row-document">#</a></h3>
+<p>Результат — отдельный документ: он открывается в новой вкладке, названной по входным данным с расширением алгоритма, — <code>notes.txt.sha256</code> или <code>notes.txt[7:9].sha256</code> для 9 байтов со смещения 7. Его байты и есть значение; другие программы печатают их одной строкой шестнадцатеричных цифр, обычно строчными.</p>
+<p>Расширение документа называет размер: <code>.streebog256</code>, <code>.streebog512</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Примеры</h2>
+<div class="example" id="example-m1">
+<h3>Пример стандарта<a class="anchor" href="#example-m1">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#m1" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>012345678901234567890123456789012345678901234567890123456789012</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd></dl>
+<ol>
+<li>Откройте файл с 63 цифрами <code>0123456789012…9012</code>: текст <code>01234567890</code> и так далее, как в стандарте.</li>
+<li>Выделите все его байты.</li>
+<li>В разделе «Алгоритм» выберите <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b> (группа «Хеши»); <a class="ref" href="#row-streebog_bits">Биты</a> — 256.</li>
+<li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: хеш откроется в новой вкладке.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">9D 15 1E EF D8 59 0B 89 DA A6 BA 6C B7 4A F9 27 5D D0 51 02 6B B1 49 A4 52 FD 84 E5 E5 7B 55 00</span></p>
+<p>Первый пример ГОСТ Р 34.11-2012, его хеш в порядке байтов (стандарт печатает его с конца).</p>
+</div>
+<div class="example" id="example-part">
+<h3>Хеш части файла<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#part" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>M1 = 012345678901234567890123456789012345678901234567890123456789012;</code> · <span class="mono">4D 31 20 3D 20 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 3B</span></dd><dt>Выделение</dt><dd>смещение 5, размер 63: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>M1 = 0123…9012;</code>.</li>
+<li>Выделите 63 цифры: со смещения 5.</li>
+<li>Выберите <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">9D 15 1E EF D8 59 0B 89 DA A6 BA 6C B7 4A F9 27 5D D0 51 02 6B B1 49 A4 52 FD 84 E5 E5 7B 55 00</span></p>
+<p>Учитываются только выделенные байты: результат тот же, что в первом примере.</p>
+</div>
+<div class="example" id="example-m1bits512">
+<h3>Streebog-512<a class="anchor" href="#example-m1bits512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#m1bits512" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>012345678901234567890123456789012345678901234567890123456789012</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Биты</dt><dd><code>512</code></dd></dl>
+<ol>
+<li>Откройте файл с 63 цифрами и выделите все его байты.</li>
+<li>Выберите <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b>, поставьте <a class="ref" href="#row-streebog_bits">Биты</a> в 512 и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">1B 54 D0 1A 4A F5 B9 D5 CC 3D 86 D6 8D 28 54 62 B1 9A BC 24 75 22 2F 35 C0 85 12 2B E4 BA 1F FA 00 AD 30 F8 76 7B 3A 82 38 4C 65 74 F0 24 C3 11 E2 A4 81 33 2B 08 EF 7F 41 79 78 91 C1 64 6F 48</span></p>
+<p>Тот же пример стандарта с 512 битами: отдельный хеш, а не удлинённый Стрибог-256.</p>
+</div>
+<div class="example" id="example-m2">
+<h3>Второй пример: «Слово о полку Игореве»<a class="anchor" href="#example-m2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#m2" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">D1 E5 20 E2 E5 F2 F0 E8 2C 20 D1 F2 F0 E8 E1 EE E6 E8 20 E2 ED F3 F6 E8 2C 20 E2 E5 FE F2 FA 20 F1 20 EC EE F0 FF 20 F1 F2 F0 E5 EB E0 EC E8 20 ED E0 20 F5 F0 E0 E1 F0 FB FF 20 EF EB FA EA FB 20 C8 E3 EE F0 E5 E2 FB</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">D1 E5 20 E2 E5 F2 F0 E8 2C 20 D1 F2 F0 E8 E1 EE E6 E8 20 E2 ED F3 F6 E8 2C 20 E2 E5 FE F2 FA 20 F1 20 EC EE F0 FF 20 F1 F2 F0 E5 EB E0 EC E8 20 ED E0 20 F5 F0 E0 E1 F0 FB FF 20 EF EB FA EA FB 20 C8 E3 EE F0 E5 E2 FB</span></dd></dl>
+<ol>
+<li>Откройте файл с 72 байтами, показанными под файлом: строка «Слова о полку Игореве» в кодировке Windows-1251, <i>Се ветри, Стрибожи внуци, веютъ с моря стрелами…</i> (ветры здесь — внуки Стрибога).</li>
+<li>Выделите все его байты, выберите <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">9D D2 FE 4E 90 40 9E 5D A8 7F 53 97 6D 74 05 B0 C0 CA C6 28 FC 66 9A 74 1D 50 06 3C 55 7E 8F 50</span></p>
+<p>Второй пример стандарта: 72 байта, больше одного блока.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>Пустые данные<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#empty" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>нет (пустые данные)</dd></dl>
+<ol>
+<li>Снимите выделение.</li>
+<li>Выберите <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b> и нажмите <a class="ref" href="#row-run">Выполнить</a>: на кнопке написано <i>Выполнить для пустых данных</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">3F 53 9A 21 3E 97 C8 02 CC 22 9D 47 4C 6A A3 2A 82 5A 36 0B 2A 93 3A 94 9F D9 25 20 8D 9C E1 BB</span></p>
+<p>Streebog-256 пустого файла: <code>3f539a21…8d9ce1bb</code> означает, что файл был пустым.</p>
+</div>
+</section>
+<section id="references">
+<h2>Ссылки</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6986">RFC 6986: ГОСТ Р 34.11-2012, функция хеширования (на английском)</a></li>
+<li><a href="https://ru.wikipedia.org/wiki/Стрибог_(хеш-функция)">Стрибог в Википедии</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Все алгоритмы</a> · <a href="../../">Поддержка Otok Hex</a></footer>
+</body>
+</html>
