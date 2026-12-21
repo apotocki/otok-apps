@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="hmac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMAC · Algorithmes de Otok Hex</title>
+<meta name="description" content="Un MAC à partir d’un hachage (RFC 2104) : une étiquette que seul un détenteur de la clé peut calculer ; HMAC-SHA256 signe les JWT, les requêtes d’API, TLS 1.2.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a> › <a href="hashes.html">Hachages</a></div>
+  <h1>HMAC</h1>
+  <p class="summary">Un MAC à partir d’un hachage (RFC 2104) : une étiquette que seul un détenteur de la clé peut calculer ; HMAC-SHA256 signe les JWT, les requêtes d’API, TLS 1.2.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Description</h2>
+<p>HMAC (Bellare, Canetti et Krawczyk, 1996 ; RFC 2104, FIPS 198-1) fait d’un hachage un MAC : une étiquette des données que seul un détenteur de la clé secrète peut calculer ; une étiquette concordante montre donc que les données viennent de lui et n’ont pas été modifiées. Il hache deux fois, la clé mêlée aux deux passes : <code>H((K ⊕ opad) ‖ H((K ⊕ ipad) ‖ données))</code>. Un hachage seul ne le peut pas – avec SHA-256, <code>H(clé ‖ données)</code> permet à n’importe qui d’ajouter aux données et de calculer le nouveau hachage.</p>
+<p>HMAC est partout où une clé partagée signe des données : les jetons JWT (HS256), les signatures d’API d’Amazon, TLS 1.2, IPsec, les codes à usage unique des applications d’authentification (HOTP, TOTP : HMAC-SHA1), et dans PBKDF2 et HKDF. Il reste sûr même sur des hachages cassés pour les collisions : HMAC-MD5 et HMAC-SHA1 ne sont pas cassés comme MAC, mais pour tout nouvel usage prenez SHA-256 ou mieux. Comparez les étiquettes en temps constant, pas octet par octet avec sortie anticipée.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/hmac/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
+</section>
+<section id="rows">
+<h2>Les lignes</h2>
+<div class="row" id="row-hmachash">
+<h3>Type de hachage<a class="anchor" href="#row-hmachash">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le hachage sur lequel HMAC est bâti ; l’étiquette a sa taille. SHA-256 est l’habituel.</p>
+<p>Le hachage sur lequel HMAC est bâti : tout hachage de la liste sauf MD6 et SHAKE, groupés par famille. L’étiquette a la taille du hachage. SHA-256 est choisi d’abord, le HMAC du HS256 des JWT, des signatures de requêtes d’Amazon et de TLS 1.2 ; prenez le hachage qu’utilise l’autre partie. STREEBOG donne le HMAC de la RFC 7836, BELT-HASH celui de STB 34.101.47.</p>
+
+</div>
+<div class="row" id="row-hmackey">
+<h3>Clé<a class="anchor" href="#row-hmackey">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La clé secrète, de toute longueur ; une clé plus longue que le bloc du hachage est d’abord hachée.</p>
+<p>La clé secrète, de toute longueur jusqu’à 256 octets ici. Une clé plus longue que le bloc du hachage (64 octets pour SHA-256, 128 pour SHA-512) est d’abord hachée, une plus courte complétée par des zéros ; prenez au moins autant d’octets que le hachage en donne. La clé se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Exécuter<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Exécute l’algorithme sur les octets sélectionnés. Sans sélection, l’entrée est vide ; dans une vue autre que « Octets », c’est tout le fichier.</p>
+<p>Le bouton nomme son entrée : <i>Exécuter sur 9 Bytes</i> pour une partie du fichier, <i>Exécuter sur tout le fichier, 9 Bytes</i>
+        quand tout est sélectionné ou que le fichier est affiché comme image, comme texte ou dans une autre vue que « Octets »,
+        <i>Exécuter sur une entrée vide</i> sans sélection.
+        La somme de contrôle de l’entrée vide est la valeur initiale de l’algorithme : un test rapide d’une implémentation.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Résultat (nouvel onglet)<a class="anchor" href="#row-document">#</a></h3>
+<p>Le résultat est un document à part : il s’ouvre dans un nouvel onglet, nommé d’après l’entrée avec l’extension de l’algorithme – <code>notes.txt.sha256</code>, ou <code>notes.txt[7:9].sha256</code> pour les 9 octets à partir du décalage 7. Ses octets sont la valeur ; d’autres programmes les affichent sur une ligne de chiffres hexadécimaux, généralement en minuscules.</p>
+<p>L’étiquette a la taille du hachage, 32 octets pour SHA-256 : <code>hmac.new(b&quot;Jefe&quot;, b&quot;what do ya want for nothing?&quot;, &quot;sha256&quot;).hexdigest()</code> de Python donne celle du premier exemple. L’extension nomme le hachage : <code>.hmac.sha256</code>, <code>.hmac.md5</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemples</h2>
+<div class="example" id="example-jefe">
+<h3>L’exemple de la RFC 4231<a class="anchor" href="#example-jefe">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hmac/#jefe" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>what do ya want for nothing?</code> · <span class="mono">77 68 61 74 20 64 6F 20 79 61 20 77 61 6E 74 20 66 6F 72 20 6E 6F 74 68 69 6E 67 3F</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">77 68 61 74 20 64 6F 20 79 61 20 77 61 6E 74 20 66 6F 72 20 6E 6F 74 68 69 6E 67 3F</span></dd><dt>Clé</dt><dd><code>Jefe</code> · <span class="mono">4A 65 66 65</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>what do ya want for nothing?</code> et sélectionnez tous ses octets.</li>
+<li>Dans la section Algorithme, choisissez <b>HMAC</b> (groupe Hachages) ; <a class="ref" href="#row-hmachash">Type de hachage</a> vaut SHA-256.</li>
+<li>Passez <a class="ref" href="#row-hmackey">Clé</a> en texte avec son bouton et saisissez <code>Jefe</code>.</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a> : l’étiquette s’ouvre dans un nouvel onglet.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">5B DC C1 46 BF 60 75 4E 6A 04 24 26 08 95 75 C7 5A 00 3F 08 9D 27 39 83 9D EC 58 B9 64 EC 38 43</span></p>
+<p>Le cas de test 2 de la RFC 4231, HMAC-SHA256 : une vérification rapide d’une implémentation.</p>
+</div>
+<div class="example" id="example-hithere">
+<h3>Une clé d’octets<a class="anchor" href="#example-hithere">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hmac/#hithere" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>Hi There</code> · <span class="mono">48 69 20 54 68 65 72 65</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">48 69 20 54 68 65 72 65</span></dd><dt>Clé</dt><dd><span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>Hi There</code> et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>HMAC</b>, saisissez les 20 octets <code>0B 0B … 0B</code> dans <a class="ref" href="#row-hmackey">Clé</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">B0 34 4C 61 D8 DB 38 53 5C A8 AF CE AF 0B F1 2B 88 1D C2 00 C9 83 3D A7 26 E9 37 6C 2E 32 CF F7</span></p>
+<p>Le cas de test 1 de la RFC 4231 : la clé saisie en octets hexadécimaux.</p>
+</div>
+<div class="example" id="example-part">
+<h3>L’étiquette d’une partie d’un fichier<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hmac/#part" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>Message: Hi There.</code> · <span class="mono">4D 65 73 73 61 67 65 3A 20 48 69 20 54 68 65 72 65 2E</span></dd><dt>Sélection</dt><dd>décalage 9, taille 8: <span class="mono">48 69 20 54 68 65 72 65</span></dd><dt>Clé</dt><dd><span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>Message: Hi There.</code>.</li>
+<li>Sélectionnez les 8 octets de <code>Hi There</code> : à partir du décalage 9.</li>
+<li>Choisissez <b>HMAC</b>, saisissez les 20 octets <code>0B 0B … 0B</code> dans <a class="ref" href="#row-hmackey">Clé</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">B0 34 4C 61 D8 DB 38 53 5C A8 AF CE AF 0B F1 2B 88 1D C2 00 C9 83 3D A7 26 E9 37 6C 2E 32 CF F7</span></p>
+<p>Seuls les octets sélectionnés comptent : le résultat est celui de l’exemple précédent.</p>
+</div>
+<div class="example" id="example-sha512">
+<h3>HMAC-SHA-512<a class="anchor" href="#example-sha512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hmac/#sha512" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>what do ya want for nothing?</code> · <span class="mono">77 68 61 74 20 64 6F 20 79 61 20 77 61 6E 74 20 66 6F 72 20 6E 6F 74 68 69 6E 67 3F</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">77 68 61 74 20 64 6F 20 79 61 20 77 61 6E 74 20 66 6F 72 20 6E 6F 74 68 69 6E 67 3F</span></dd><dt>Type de hachage</dt><dd><code>SHA-512</code></dd><dt>Clé</dt><dd><code>Jefe</code> · <span class="mono">4A 65 66 65</span></dd></dl>
+<ol>
+<li>Ouvrez le fichier du premier exemple et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>HMAC</b>, prenez SHA-512 dans <a class="ref" href="#row-hmachash">Type de hachage</a>, saisissez la clé <code>Jefe</code> en texte et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">16 4B 7A 7B FC F8 19 E2 E3 95 FB E7 3B 56 E0 A3 87 BD 64 22 2E 83 1F D6 10 27 0C D7 EA 25 05 54 97 58 BF 75 C0 5A 99 4A 6D 03 4F 65 F8 F0 E6 FD CA EA B1 A3 4D 4A 6B 4B 63 6E 07 0A 38 BC E7 37</span></p>
+<p>Le même cas de test avec SHA-512 : une étiquette de 64 octets.</p>
+</div>
+<div class="example" id="example-md5">
+<h3>HMAC-MD5<a class="anchor" href="#example-md5">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hmac/#md5" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>what do ya want for nothing?</code> · <span class="mono">77 68 61 74 20 64 6F 20 79 61 20 77 61 6E 74 20 66 6F 72 20 6E 6F 74 68 69 6E 67 3F</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">77 68 61 74 20 64 6F 20 79 61 20 77 61 6E 74 20 66 6F 72 20 6E 6F 74 68 69 6E 67 3F</span></dd><dt>Type de hachage</dt><dd><code>MD5</code></dd><dt>Clé</dt><dd><code>Jefe</code> · <span class="mono">4A 65 66 65</span></dd></dl>
+<ol>
+<li>Ouvrez le fichier du premier exemple et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>HMAC</b>, prenez MD5 dans <a class="ref" href="#row-hmachash">Type de hachage</a>, saisissez la clé <code>Jefe</code> en texte et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">75 0C 78 3E 6A B0 B5 03 EA A8 6E 31 0A 5D B7 38</span></p>
+<p>Le cas de test 2 de la RFC 2202 : HMAC-MD5, encore présent dans de vieux protocoles.</p>
+</div>
+<div class="example" id="example-longkey">
+<h3>Une clé plus longue que le bloc<a class="anchor" href="#example-longkey">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hmac/#longkey" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>Test Using Larger Than Block-Size Key - Hash Key First</code> · <span class="mono">54 65 73 74 20 55 73 69 6E 67 20 4C 61 72 67 65 72 20 54 68 61 6E 20 42 6C 6F 63 6B 2D 53 69 7A 65 20 4B 65 79 20 2D 20 48 61 73 68 20 4B 65 79 20 46 69 72 73 74</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 65 73 74 20 55 73 69 6E 67 20 4C 61 72 67 65 72 20 54 68 61 6E 20 42 6C 6F 63 6B 2D 53 69 7A 65 20 4B 65 79 20 2D 20 48 61 73 68 20 4B 65 79 20 46 69 72 73 74</span></dd><dt>Clé</dt><dd><span class="mono">AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA AA</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>Test Using Larger Than Block-Size Key - Hash Key First</code> et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>HMAC</b>, saisissez les 131 octets <code>AA AA … AA</code> dans <a class="ref" href="#row-hmackey">Clé</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">60 E4 31 59 1E E0 B6 7F 0D 8A 26 AA CB F5 B7 7F 8E 0B C6 21 37 28 C5 14 05 46 04 0F 0E E3 7F 54</span></p>
+<p>Le cas de test 6 de la RFC 4231 : la clé est plus longue que le bloc de 64 octets de SHA-256, HMAC utilise donc son SHA-256 à la place – cette clé de 32 octets donne la même étiquette.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>L’entrée vide<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hmac/#empty" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Sélection</dt><dd>aucune (entrée vide)</dd><dt>Clé</dt><dd><code>Jefe</code> · <span class="mono">4A 65 66 65</span></dd></dl>
+<ol>
+<li>Désélectionnez tout.</li>
+<li>Choisissez <b>HMAC</b>, saisissez la clé <code>Jefe</code> en texte et touchez <a class="ref" href="#row-run">Exécuter</a> : le bouton indique <i>Exécuter sur une entrée vide</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">92 35 98 CA 6D 64 AF 2A 5D BA 79 DC D0 21 A8 A0 FE 5C 5F 55 75 19 AD AA F0 AD 53 2D 45 06 DD 30</span></p>
+<p>L’étiquette de rien dépend quand même de la clé : un message vide peut aussi être authentifié.</p>
+</div>
+</section>
+<section id="references">
+<h2>Références</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc2104">RFC 2104 : HMAC, le hachage à clé pour l’authentification des messages (en anglais)</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4231">RFC 4231 : les vecteurs de test de HMAC-SHA-2 (en anglais)</a></li>
+<li><a href="https://fr.wikipedia.org/wiki/HMAC">HMAC sur Wikipédia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>
