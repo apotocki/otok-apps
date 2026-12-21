@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="sha3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHA-3 · Otok Hex algorithms</title>
+<meta name="description" content="The Keccak hash family of FIPS 202: SHA3-224, SHA3-256, SHA3-384 and SHA3-512. Built unlike SHA-2, the reserve in case it falls.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a> › Hashes</div>
+  <h1>SHA-3</h1>
+  <p class="summary">The Keccak hash family of FIPS 202: SHA3-224, SHA3-256, SHA3-384 and SHA3-512. Built unlike SHA-2, the reserve in case it falls.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>About</h2>
+<p>SHA-3 is the family of hash functions of the US standard FIPS 202 (2015), the winner of NIST&#x27;s open
+            competition: the Keccak algorithm of Guido Bertoni, Joan Daemen, Michaël Peeters and Gilles Van Assche. It
+            was chosen as a reserve in case <a class="ref" href="sha2.html">SHA-2</a> fell, and is built in a wholly different way - a sponge:
+            the data is mixed into a state of 200 bytes a block at a time, and the hash is squeezed out of it. SHA-2 is
+            not broken, so SHA-3 is used less, but it is in every modern library and in the standards that want an
+            alternative to SHA-2, and the post-quantum signatures (ML-DSA, SLH-DSA) are built on its sponge.</p>
+<div class="table"><table><tr><th>Algorithm</th><th>Hash</th><th>Block</th><th>Notes</th></tr><tr><td>SHA3-224</td><td>28 bytes</td><td>144 bytes</td><td>the counterpart of SHA-224</td></tr><tr><td>SHA3-256</td><td>32 bytes</td><td>136 bytes</td><td>the most used member</td></tr><tr><td>SHA3-384</td><td>48 bytes</td><td>104 bytes</td><td>the counterpart of SHA-384</td></tr><tr><td>SHA3-512</td><td>64 bytes</td><td>72 bytes</td><td>the largest hash, the slowest member</td></tr></table></div>
+<p>The block (the sponge&#x27;s rate) is the part of the state the data goes into: the longer the hash, the
+            smaller the block and the slower the hash. SHA-3 has the sizes of SHA-2, but nothing else in common: SHA3-256
+            and SHA-256 of the same data differ. Nor is it the Keccak-256 of Ethereum: that one is the Keccak of the
+            competition, before FIPS 202 changed its padding, and gives other hashes. The same standard defines the
+            extendable-output functions SHAKE128 and SHAKE256, separate algorithms in the list.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/sha3/">In C++: the dataforge library, examples that are its tests</a></p>
+</section>
+<section id="rows">
+<h2>The rows</h2>
+<div class="row" id="row-run">
+<h3>Run<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Runs the algorithm on the selected bytes. Without a selection the input is empty; outside the bytes view it is the whole file.</p>
+<p>The button names its input: <i>Run on 9 Bytes</i> for a part of the file, <i>Run on Whole File, 9 Bytes</i>
+        when all of it is selected or the file is shown as a picture, a text or another presentation than the bytes,
+        <i>Run on Empty Input</i> without a selection.
+        A checksum of the empty input is the algorithm&#x27;s start value: a quick check of an implementation.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Result (a new tab)<a class="anchor" href="#row-document">#</a></h3>
+<p>The result is a document of its own: it opens in a new tab, named after the input with the algorithm&#x27;s
+        extension - <code>notes.txt.sha256</code>, or <code>notes.txt[7:9].sha256</code> for the 9 bytes from offset 7.
+        Its bytes are the value; other programs print them as one line of hex digits, usually in lower case.</p>
+<p>SHA3-256 is 32 bytes: <code>sha3sum -a 256</code> or <code>openssl dgst -sha3-256</code> prints the first
+            example&#x27;s as <code>3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="example" id="example-abc">
+<h3>The hash of a text<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#abc" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>Algorithm</dt><dd><code>SHA3-256</code></dd><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>abc</code> (3 bytes).</li>
+<li>Select all of its bytes.</li>
+<li>In the Algorithm section choose <b>SHA3-256</b> (group Hashes).</li>
+<li>Tap <a class="ref" href="#row-run">Run</a>: the hash opens in a new tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
+<p>The example of NIST&#x27;s test vectors: a quick check of an implementation.</p>
+</div>
+<div class="example" id="example-part">
+<h3>The hash of a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>Algorithm</dt><dd><code>SHA3-256</code></dd><dt>File</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selection</dt><dd>offset 7, size 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>Hello, abc!</code>.</li>
+<li>Select the 3 bytes of <code>abc</code>: from offset 7.</li>
+<li>Choose <b>SHA3-256</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
+<p>Only the selected bytes count: the result is the first example&#x27;s.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>Algorithm</dt><dd><code>SHA3-256</code></dd><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd></dl>
+<ol>
+<li>Clear the selection.</li>
+<li>Choose <b>SHA3-256</b> and tap <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Empty Input</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">A7 FF C6 F8 BF 1E D7 66 51 C1 47 56 A0 61 D6 62 F5 80 FF 4D E4 3B 49 FA 82 D8 0A 4B 80 F8 43 4A</span></p>
+<p>The hash of an empty file: <code>a7ffc6f8…80f8434a</code> in a checksum file means the file was empty.</p>
+</div>
+<div class="example" id="example-sha3512">
+<h3>Another member: SHA3-512<a class="anchor" href="#example-sha3512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#sha3512" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>Algorithm</dt><dd><code>SHA3-512</code></dd><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>abc</code> and select all of its bytes.</li>
+<li>Choose <b>SHA3-512</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">B7 51 85 0B 1A 57 16 8A 56 93 CD 92 4B 6B 09 6E 08 F6 21 82 74 44 F7 0D 88 4F 5D 02 40 D2 71 2E 10 E1 16 E9 19 2A F3 C9 1A 7E C5 76 47 E3 93 40 57 34 0B 4C F4 08 D5 A5 65 92 F8 27 4E EC 53 F0</span></p>
+<p>64 bytes, and nothing in common with the SHA3-256 of the same text, nor with its SHA-512.</p>
+</div>
+</section>
+<section id="references">
+<h2>References</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/fips/202/final">FIPS 202: the SHA-3 standard</a></li>
+<li><a href="https://keccak.team/keccak.html">Keccak: the authors&#x27; site</a></li>
+<li><a href="https://en.wikipedia.org/wiki/SHA-3">SHA-3 on Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>

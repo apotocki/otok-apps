@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ja" data-page="sha3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHA-3 · Otok Hex のアルゴリズム</title>
+<meta name="description" content="FIPS 202 の Keccak ハッシュファミリー：SHA3-224、SHA3-256、SHA3-384、SHA3-512。SHA-2 とはまったく違う構造で、SHA-2 が破られたときの予備です。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>言語 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja" selected>日本語</option><option value="zh">中文</option></select></label><label>テーマ <select id="theme"><option value="auto">システム</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">アルゴリズム</a> › ハッシュ</div>
+  <h1>SHA-3</h1>
+  <p class="summary">FIPS 202 の Keccak ハッシュファミリー：SHA3-224、SHA3-256、SHA3-384、SHA3-512。SHA-2 とはまったく違う構造で、SHA-2 が破られたときの予備です。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex は iPhone、iPad、Android 用の16進エディタです。ファイルのすべてのバイトを表示・編集し、選択範囲にチェックサム、ハッシュ、暗号、圧縮を実行できます。このページでは、そのアルゴリズムをアプリで試せる例とともに説明します。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>概要</h2>
+<p>SHA-3 は米国標準 FIPS 202（2015 年）のハッシュ関数ファミリーで、NIST の公開コンペの勝者、Guido Bertoni、Joan Daemen、Michaël Peeters、Gilles Van Assche による Keccak アルゴリズムです。<a class="ref" href="sha2.html">SHA-2</a> が破られた場合の予備として選ばれ、まったく異なる「スポンジ」構造を持ちます。データはブロックごとに 200 バイトの状態に混ぜ込まれ、ハッシュはそこから「絞り出され」ます。SHA-2 は破られていないため SHA-3 の利用は少なめですが、あらゆる最新ライブラリと SHA-2 の代替を求める標準に含まれ、耐量子署名（ML-DSA、SLH-DSA）もそのスポンジの上に作られています。</p>
+<div class="table"><table><tr><th>アルゴリズム</th><th>ハッシュ</th><th>ブロック</th><th>備考</th></tr><tr><td>SHA3-224</td><td>28 バイト</td><td>144 バイト</td><td>SHA-224 に相当</td></tr><tr><td>SHA3-256</td><td>32 バイト</td><td>136 バイト</td><td>最もよく使われるメンバー</td></tr><tr><td>SHA3-384</td><td>48 バイト</td><td>104 バイト</td><td>SHA-384 に相当</td></tr><tr><td>SHA3-512</td><td>64 バイト</td><td>72 バイト</td><td>最長のハッシュ、最も遅いメンバー</td></tr></table></div>
+<p>ブロック（スポンジのレート）は状態のうちデータが入る部分で、ハッシュが長いほどブロックは小さく、ハッシュは遅くなります。SHA-3 のサイズは SHA-2 と同じですが、ほかに共通点はなく、同じデータの SHA3-256 と SHA-256 は異なります。Ethereum の Keccak-256 とも違います。こちらは FIPS 202 がパディングを変える前のコンペ版 Keccak で、別のハッシュになります。同じ標準は可変長出力関数 SHAKE128 と SHAKE256 も定めており、リストでは別のアルゴリズムです。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/sha3/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
+</section>
+<section id="rows">
+<h2>フォームの行</h2>
+<div class="row" id="row-run">
+<h3>実行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>選択したバイトに対してアルゴリズムを実行します。選択範囲がない場合、入力は空です。「バイト」以外の表示方法では、ファイル全体が入力になります。</p>
+<p>ボタンには入力が表示されます。ファイルの一部なら <i>9 Bytes に実行</i>、すべてを選択したとき、またはファイルを画像・テキストなど
+        「バイト」以外の表示方法で表示しているときは <i>ファイル全体に実行、9 Bytes</i>、選択範囲がなければ <i>空の入力で実行</i> です。
+        空の入力のチェックサムはアルゴリズムの初期値で、実装を手早く確かめるのに使えます。</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>結果（新しいタブ）<a class="anchor" href="#row-document">#</a></h3>
+<p>結果は独立したドキュメントです。入力の名前にアルゴリズムの拡張子を付けた名前の新しいタブで開きます。<code>notes.txt.sha256</code>、オフセット 7 からの 9 バイトなら <code>notes.txt[7:9].sha256</code> です。そのバイト列が値で、ほかのプログラムは通常、小文字の 16 進数 1 行で表示します。</p>
+<p>SHA3-256 は 32 バイトです。<code>sha3sum -a 256</code> や <code>openssl dgst -sha3-256</code> は最初の例のハッシュを <code>3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532</code> と表示します。</p>
+</div>
+</section>
+<section id="examples">
+<h2>例</h2>
+<div class="example" id="example-abc">
+<h3>テキストのハッシュ<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#abc" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>アルゴリズム</dt><dd><code>SHA3-256</code></dd><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>テキスト <code>abc</code>（3 バイト）のファイルを開きます。</li>
+<li>そのバイトをすべて選択します。</li>
+<li>「アルゴリズム」セクションで <b>SHA3-256</b>（グループ「ハッシュ」）を選びます。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。ハッシュが新しいタブで開きます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
+<p>NIST のテストベクターの例で、実装の簡単な確認になります。</p>
+</div>
+<div class="example" id="example-part">
+<h3>ファイルの一部のハッシュ<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>アルゴリズム</dt><dd><code>SHA3-256</code></dd><dt>ファイル</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>テキスト <code>Hello, abc!</code> のファイルを開きます。</li>
+<li><code>abc</code> の 3 バイトを選択します（オフセット 7 から）。</li>
+<li><b>SHA3-256</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
+<p>選択したバイトだけが対象です。結果は最初の例と同じです。</p>
+</div>
+<div class="example" id="example-empty">
+<h3>空の入力<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#empty" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>アルゴリズム</dt><dd><code>SHA3-256</code></dd><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
+<ol>
+<li>選択を解除します。</li>
+<li><b>SHA3-256</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>空の入力で実行</i> と表示されます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">A7 FF C6 F8 BF 1E D7 66 51 C1 47 56 A0 61 D6 62 F5 80 FF 4D E4 3B 49 FA 82 D8 0A 4B 80 F8 43 4A</span></p>
+<p>空のファイルのハッシュです。チェックサムファイルに <code>a7ffc6f8…80f8434a</code> があれば、そのファイルは空でした。</p>
+</div>
+<div class="example" id="example-sha3512">
+<h3>別のメンバー：SHA3-512<a class="anchor" href="#example-sha3512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#sha3512" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>アルゴリズム</dt><dd><code>SHA3-512</code></dd><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>テキスト <code>abc</code> のファイルを開き、すべてのバイトを選択します。</li>
+<li><b>SHA3-512</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">B7 51 85 0B 1A 57 16 8A 56 93 CD 92 4B 6B 09 6E 08 F6 21 82 74 44 F7 0D 88 4F 5D 02 40 D2 71 2E 10 E1 16 E9 19 2A F3 C9 1A 7E C5 76 47 E3 93 40 57 34 0B 4C F4 08 D5 A5 65 92 F8 27 4E EC 53 F0</span></p>
+<p>64 バイトで、同じテキストの SHA3-256 とも SHA-512 とも何の共通点もありません。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考資料</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/fips/202/final">FIPS 202：SHA-3 標準（英語）</a></li>
+<li><a href="https://keccak.team/keccak.html">Keccak：作者のサイト（英語）</a></li>
+<li><a href="https://ja.wikipedia.org/wiki/SHA-3">ウィキペディアの SHA-3</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">すべてのアルゴリズム</a> · <a href="../../">Otok Hex サポート</a></footer>
+</body>
+</html>

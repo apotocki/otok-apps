@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="es" data-page="md">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MD2/MD4/MD5 · Algoritmos de Otok Hex</title>
+<meta name="description" content="Los hashes de 16 bytes de Ron Rivest, RFC 1319-1321. MD5 está en todas partes (md5sum, ETags) pero roto: sirve contra daños accidentales, no contra falsificaciones.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › Hashes</div>
+  <h1>MD2/MD4/MD5</h1>
+  <p class="summary">Los hashes de 16 bytes de Ron Rivest, RFC 1319-1321. MD5 está en todas partes (md5sum, ETags) pero roto: sirve contra daños accidentales, no contra falsificaciones.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex es un editor hexadecimal para iPhone, iPad y Android: muestra y edita cada byte de un archivo y aplica sumas de verificación, hashes, cifrados y compresores a una selección. Estas páginas describen sus algoritmos, con ejemplos para probar en la app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descripción</h2>
+<p>MD2, MD4 y MD5 son las funciones hash «message digest» que Ron Rivest diseñó en RSA en 1989-1992 (RFC 1319, 1320 y 1321): cada una convierte datos de cualquier tamaño en 16 bytes. MD5 se convirtió en el hash de los años noventa y sigue en todas partes: los archivos <code>md5sum</code> junto a las descargas, los ETags de los servidores web, la búsqueda de archivos duplicados, las sumas de comprobación de copias de seguridad y bases de datos.</p>
+<div class="table"><table><tr><th>Algoritmo</th><th>Hash</th><th>Bloque</th><th>Notas</th></tr><tr><td>MD2</td><td>16 bytes</td><td>16 bytes</td><td>hecho para procesadores de 8 bits, lento; certificados antiguos</td></tr><tr><td>MD4</td><td>16 bytes</td><td>64 bytes</td><td>rápido; hashes de contraseñas NTLM de Windows, enlaces eD2k</td></tr><tr><td>MD5</td><td>16 bytes</td><td>64 bytes</td><td>MD4 con una cuarta ronda; md5sum, ETags</td></tr></table></div>
+<p>Los tres están rotos. Dos entradas con el mismo MD5 se obtienen en segundos en un portátil (las primeras se publicaron en 2004), y en 2012 el malware Flame se hizo pasar por una actualización de Microsoft con un certificado falsificado mediante una colisión de MD5; las colisiones de MD4 se encuentran a mano. Lo que aún resiste es el hash de un archivo que ya existe: nadie sabe crear otra entrada con un MD5 dado.</p>
+<p>Así que MD5 todavía indica si una copia se dañó por accidente, por un disco o una transferencia, y sirve para comparar con el MD5 que publica un sitio; no prueba nada frente a quien pudo preparar el archivo. Para todo lo nuevo, tome SHA-256 de la familia <a class="ref" href="sha2.html">SHA-2</a>.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/md/">En C++: la biblioteca dataforge, ejemplos que son sus pruebas</a></p>
+</section>
+<section id="rows">
+<h2>Las filas</h2>
+<div class="row" id="row-mdtype">
+<h3>Tipo de hash<a class="anchor" href="#row-mdtype">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Qué hash se ejecuta: MD2, MD4 o MD5. Todos dan 16 bytes, pero distintos; MD5 es el que se usa.</p>
+<p>Cuál de los tres hashes de Ron Rivest se ejecuta: MD2 (1989), MD4 (1990) o MD5 (1992, un MD4 reforzado). Los tres dan 16 bytes, pero de los mismos datos tres valores sin relación: elija el que produjo el hash con el que compara. MD5 viene elegido: es el que aún se usa.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ejecutar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Ejecuta el algoritmo sobre los bytes seleccionados. Sin selección, la entrada está vacía; en una vista distinta de «Bytes», es todo el archivo.</p>
+<p>El botón nombra su entrada: <i>Ejecutar en 9 Bytes</i> para una parte del archivo, <i>Ejecutar en todo el archivo, 9 Bytes</i>
+        cuando está todo seleccionado o el archivo se muestra como imagen, como texto o en una vista distinta de «Bytes»,
+        <i>Ejecutar con entrada vacía</i> sin selección.
+        La suma de comprobación de la entrada vacía es el valor inicial del algoritmo: una prueba rápida de una implementación.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Resultado (pestaña nueva)<a class="anchor" href="#row-document">#</a></h3>
+<p>El resultado es un documento propio: se abre en una pestaña nueva, con el nombre de la entrada y la extensión del algoritmo: <code>notes.txt.sha256</code>, o <code>notes.txt[7:9].sha256</code> para los 9 bytes desde el desplazamiento 7. Sus bytes son el valor; otros programas los muestran en una línea de dígitos hexadecimales, normalmente en minúsculas.</p>
+<p>El hash tiene 16 bytes: <code>md5sum</code> imprime el del primer ejemplo como <code>900150983cd24fb0d6963f7d28e17f72</code>. La extensión del documento es la del tipo: <code>.md5</code>, <code>.md4</code>, <code>.md2</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Ejemplos</h2>
+<div class="example" id="example-abc">
+<h3>El MD5 de un texto<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#abc" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>abc</code> (3 bytes).</li>
+<li>Seleccione todos sus bytes.</li>
+<li>En la sección Algoritmo elija <b>MD2/MD4/MD5</b> (grupo Hashes); <a class="ref" href="#row-mdtype">Tipo de hash</a> es MD5.</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el hash se abre en una pestaña nueva.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">90 01 50 98 3C D2 4F B0 D6 96 3F 7D 28 E1 7F 72</span></p>
+<p>Un ejemplo del RFC 1321: una comprobación rápida de una implementación.</p>
+</div>
+<div class="example" id="example-part">
+<h3>El MD5 de una parte de un archivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#part" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selección</dt><dd>desplazamiento 7, tamaño 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>Hello, abc!</code>.</li>
+<li>Seleccione los 3 bytes de <code>abc</code>: desde el desplazamiento 7.</li>
+<li>Elija <b>MD2/MD4/MD5</b> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">90 01 50 98 3C D2 4F B0 D6 96 3F 7D 28 E1 7F 72</span></p>
+<p>Solo cuentan los bytes seleccionados: el resultado es el del primer ejemplo.</p>
+</div>
+<div class="example" id="example-md4">
+<h3>MD4<a class="anchor" href="#example-md4">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#md4" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Tipo de hash</dt><dd><code>MD4</code></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>abc</code> y seleccione todos sus bytes.</li>
+<li>Elija <b>MD2/MD4/MD5</b>, ponga <a class="ref" href="#row-mdtype">Tipo de hash</a> en MD4 y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">A4 48 01 7A AF 21 D8 52 5F C1 0A E8 7A A6 72 9D</span></p>
+<p>El ejemplo del RFC 1320: otra vez 16 bytes, sin nada en común con el MD5 del mismo texto.</p>
+</div>
+<div class="example" id="example-md2">
+<h3>MD2<a class="anchor" href="#example-md2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#md2" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Tipo de hash</dt><dd><code>MD2</code></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>abc</code> y seleccione todos sus bytes.</li>
+<li>Elija <b>MD2/MD4/MD5</b>, ponga <a class="ref" href="#row-mdtype">Tipo de hash</a> en MD2 y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">DA 85 3B 0D 3F 88 D9 9B 30 28 3A 69 E6 DE D6 BB</span></p>
+<p>El ejemplo del RFC 1319.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>La entrada vacía<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#empty" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd></dl>
+<ol>
+<li>Quite la selección.</li>
+<li>Elija <b>MD2/MD4/MD5</b> y toque <a class="ref" href="#row-run">Ejecutar</a>: el botón dice <i>Ejecutar con entrada vacía</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">D4 1D 8C D9 8F 00 B2 04 E9 80 09 98 EC F8 42 7E</span></p>
+<p>El MD5 de un archivo vacío: <code>d41d8cd9…ecf8427e</code> en un archivo de sumas de comprobación o una base de datos significa que el archivo estaba vacío.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referencias</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1321">RFC 1321: el algoritmo MD5 (en inglés)</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1320">RFC 1320: MD4 (en inglés)</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1319">RFC 1319: MD2 (en inglés)</a></li>
+<li><a href="https://es.wikipedia.org/wiki/MD5">MD5 en Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos los algoritmos</a> · <a href="../../">Soporte de Otok Hex</a></footer>
+</body>
+</html>
