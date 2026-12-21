@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ja" data-page="blake3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLAKE3 · Otok Hex のアルゴリズム</title>
+<meta name="description" content="2020 年の非常に高速な並列ハッシュ：任意の長さのハッシュ、鍵付きの MAC、鍵導出（b3sum）。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>言語 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja" selected>日本語</option><option value="zh">中文</option></select></label><label>テーマ <select id="theme"><option value="auto">システム</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">アルゴリズム</a> › <a href="hashes.html">ハッシュ</a></div>
+  <h1>BLAKE3</h1>
+  <p class="summary">2020 年の非常に高速な並列ハッシュ：任意の長さのハッシュ、鍵付きの MAC、鍵導出（b3sum）。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex は iPhone、iPad、Android 用の16進エディタです。ファイルのすべてのバイトを表示・編集し、選択範囲にチェックサム、ハッシュ、暗号、圧縮を実行できます。このページでは、そのアルゴリズムをアプリで試せる例とともに説明します。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>概要</h2>
+<p>BLAKE3（2020 年）は BLAKE2s を並列化したもので、Jack O&#x27;Connor、Jean-Philippe Aumasson、Samuel Neves、Zooko Wilcox-O&#x27;Hearn によるものです。データを 1 KiB のチャンクに分けて別々にハッシュし、それらのハッシュを木構造でまとめるので、プロセッサーのすべてのコアとベクトルユニットが同時に働きます。BLAKE2s の 10 ラウンドに対して 7 ラウンドで、SHA-256 の何倍も速く、安全性は同等です。1 つのアルゴリズムで、任意の長さのハッシュ、鍵付きの MAC、鍵導出のすべてができます。</p>
+<div class="table"><table><tr><th>モード</th><th>入力</th><th>得られるもの</th></tr><tr><td>Hash</td><td>データ</td><td>ハッシュ。既定は 32 バイト、任意の長さも可</td></tr><tr><td>Keyed</td><td>データと 32 バイトの鍵</td><td>MAC：鍵を持つ人だけが計算できるタグ</td></tr><tr><td>Derive Key</td><td>鍵の材料とコンテキストのテキスト</td><td>コンテキストが示す用途のための鍵</td></tr></table></div>
+<p><code>b3sum</code> コマンド、バックアップや同期のツール（Bao、Iroh ネットワーク）、ビルドシステム、ファイルの重複排除などで使われています。NIST や IETF の標準はまだなく、作者の仕様だけです。標準が求められる場面では <a class="ref" href="sha2.html">SHA-2</a> を選んでください。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/blake3/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
+</section>
+<section id="rows">
+<h2>フォームの行</h2>
+<div class="row" id="row-blake3mode">
+<h3>モード<a class="anchor" href="#row-blake3mode">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>Hash：通常のハッシュ。Keyed：32 バイト鍵による MAC。Derive Key：コンテキストの用途のために入力から鍵を導出。</p>
+<p>BLAKE3 の 3 つのモード：<b>Hash</b>――通常のハッシュ。<b>Keyed</b>――32 バイトの <a class="ref" href="#row-blake3key">鍵</a> による MAC。<b>Derive Key</b>――<a class="ref" href="#row-blake3context">Info</a> が示す用途のために、入力（鍵の材料）から導出する鍵。モードごとに同じデータから別の値になります。既定は Hash です。</p>
+
+</div>
+<div class="row" id="row-blake3key">
+<h3>鍵<a class="anchor" href="#row-blake3key">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>Keyed モードの鍵：32 バイト。短い鍵はゼロで埋められます。</p>
+<p>Keyed モードの鍵：32 バイト。短い鍵はゼロで埋められます。16 進のバイトで入力するか、行のボタンでテキストに切り替えて入力します。</p>
+
+</div>
+<div class="row" id="row-blake3context">
+<h3>Info<a class="anchor" href="#row-blake3context">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>Derive Key のコンテキスト：アプリと鍵の用途を示す固定のテキスト。コンテキストが違えば鍵も違います。</p>
+<p>Derive Key モードのコンテキスト：アプリと鍵の用途を示す固定のテキストで、たとえば <code>example.com 2026-12-21 session key</code> です。別のコンテキストからは、同じ材料でも無関係な鍵ができます。通常はテキストなので、行のボタンでテキストに切り替えます。</p>
+
+</div>
+<div class="row" id="row-blake3bits">
+<h3>ハッシュ長 (ビット)<a class="anchor" href="#row-blake3bits">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>出力のビット長、8〜65536。標準は 256。短い出力は長い出力の先頭部分です。</p>
+<p>出力のビット長、8〜65536 で 8 の倍数。標準は 256（32 バイト）です。BLAKE3 は任意の長さの出力を出し、短い出力は長い出力の先頭部分です。128 ビットは 256 ビットの最初の 16 バイトです。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>実行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>選択したバイトに対してアルゴリズムを実行します。選択範囲がない場合、入力は空です。「バイト」以外の表示方法では、ファイル全体が入力になります。</p>
+<p>ボタンには入力が表示されます。ファイルの一部なら <i>9 Bytes に実行</i>、すべてを選択したとき、またはファイルを画像・テキストなど
+        「バイト」以外の表示方法で表示しているときは <i>ファイル全体に実行、9 Bytes</i>、選択範囲がなければ <i>空の入力で実行</i> です。
+        空の入力のチェックサムはアルゴリズムの初期値で、実装を手早く確かめるのに使えます。</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>結果（新しいタブ）<a class="anchor" href="#row-document">#</a></h3>
+<p>結果は独立したドキュメントです。入力の名前にアルゴリズムの拡張子を付けた名前の新しいタブで開きます。<code>notes.txt.sha256</code>、オフセット 7 からの 9 バイトなら <code>notes.txt[7:9].sha256</code> です。そのバイト列が値で、ほかのプログラムは通常、小文字の 16 進数 1 行で表示します。</p>
+<p>ハッシュは 32 バイトです。<code>b3sum</code> は最初の例のハッシュを <code>6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85</code> と表示します。ドキュメントの拡張子はモードに応じて <code>.blake3</code>、<code>.blake3-keyed</code>、<code>.blake3-derive</code> です。</p>
+</div>
+</section>
+<section id="examples">
+<h2>例</h2>
+<div class="example" id="example-abc">
+<h3>テキストのハッシュ<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#abc" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>テキスト <code>abc</code>（3 バイト）のファイルを開きます。</li>
+<li>そのバイトをすべて選択します。</li>
+<li>「アルゴリズム」セクションで <b>BLAKE3</b>（「ハッシュ」グループ）を選びます。<a class="ref" href="#row-blake3mode">モード</a> は Hash、<a class="ref" href="#row-blake3bits">ハッシュ長 (ビット)</a> は 256 です。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。ハッシュが新しいタブで開きます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85</span></p>
+<p>このファイルの <code>b3sum</code> も同じ値を表示します。</p>
+</div>
+<div class="example" id="example-part">
+<h3>ファイルの一部のハッシュ<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>テキスト <code>Hello, abc!</code> のファイルを開きます。</li>
+<li><code>abc</code> の 3 バイトを選択します（オフセット 7 から）。</li>
+<li><b>BLAKE3</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85</span></p>
+<p>選択したバイトだけが対象です。結果は最初の例と同じです。</p>
+</div>
+<div class="example" id="example-long">
+<h3>より長い出力<a class="anchor" href="#example-long">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#long" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>ハッシュ長 (ビット)</dt><dd><code>512</code></dd></dl>
+<ol>
+<li>テキスト <code>abc</code> のファイルを開き、すべてのバイトを選択します。</li>
+<li><b>BLAKE3</b> を選び、<a class="ref" href="#row-blake3bits">ハッシュ長 (ビット)</a> を 512 にして <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85 1F B2 50 AE 73 93 F5 D0 28 13 B6 5D 52 1A 0D 49 2D 9B A0 9C F7 CE 7F 4C FF D9 00 F2 33 74 BF 0B</span></p>
+<p>64 バイトで、最初の 32 バイトは最初の例のハッシュです：<code>b3sum --length 64</code>。</p>
+</div>
+<div class="example" id="example-keyed">
+<h3>鍵付きの MAC<a class="anchor" href="#example-keyed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#keyed" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>モード</dt><dd><code>Keyed</code></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd></dl>
+<ol>
+<li>テキスト <code>abc</code> のファイルを開き、すべてのバイトを選択します。</li>
+<li><b>BLAKE3</b> を選び、<a class="ref" href="#row-blake3mode">モード</a> を Keyed にします。</li>
+<li><a class="ref" href="#row-blake3key">鍵</a> に 32 バイト <code>00 01 02 … 1F</code> を入力し、<a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">6D A5 44 95 D8 15 2F 2B CB A8 7B D7 28 2D F7 09 01 CD B6 6B 44 48 ED 5F 4C 7B D2 85 2B 8B 55 32</span></p>
+<p>鍵が違えばタグはまったく別の値になり、通常のハッシュとも似ていません。</p>
+</div>
+<div class="example" id="example-derive">
+<h3>鍵の導出<a class="anchor" href="#example-derive">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#derive" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>モード</dt><dd><code>Derive Key</code></dd><dt>Info</dt><dd><code>example.com 2026-12-21 session key</code> · <span class="mono">65 78 61 6D 70 6C 65 2E 63 6F 6D 20 32 30 32 36 2D 31 32 2D 32 31 20 73 65 73 73 69 6F 6E 20 6B 65 79</span></dd></dl>
+<ol>
+<li>鍵の材料（ここではテキスト <code>abc</code>）を含むファイルを開き、そのバイトをすべて選択します。</li>
+<li><b>BLAKE3</b> を選び、<a class="ref" href="#row-blake3mode">モード</a> を Derive Key にします。</li>
+<li><a class="ref" href="#row-blake3context">Info</a> をボタンでテキストに切り替え、<code>example.com 2026-12-21 session key</code> と入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">E1 86 8E 0C 77 B9 0E 88 68 30 D9 E5 95 B5 BE 24 E6 1A E4 24 A6 F0 3D 87 AE 21 42 39 14 A6 0F E3</span></p>
+<p>32 バイトの鍵です。コンテキストが違えば、同じ材料から別の鍵になります。</p>
+</div>
+<div class="example" id="example-empty">
+<h3>空の入力<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#empty" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
+<ol>
+<li>選択を解除します。</li>
+<li><b>BLAKE3</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>空の入力で実行</i> と表示されます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">AF 13 49 B9 F5 F9 A1 A6 A0 40 4D EA 36 DC C9 49 9B CB 25 C9 AD C1 12 B7 CC 9A 93 CA E4 1F 32 62</span></p>
+<p>空のファイルの BLAKE3 です。チェックサムファイルに <code>af1349b9…e41f3262</code> があれば、そのファイルは空でした。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考資料</h2>
+<ul>
+<li><a href="https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf">BLAKE3 の仕様（英語）</a></li>
+<li><a href="https://github.com/BLAKE3-team/BLAKE3">BLAKE3：作者の実装と b3sum（英語）</a></li>
+<li><a href="https://ja.wikipedia.org/wiki/BLAKE">ウィキペディアの BLAKE3</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">すべてのアルゴリズム</a> · <a href="../../">Otok Hex サポート</a></footer>
+</body>
+</html>

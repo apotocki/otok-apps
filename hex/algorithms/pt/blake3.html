@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="pt" data-page="blake3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLAKE3 · Algoritmos do Otok Hex</title>
+<meta name="description" content="Um hash muito rápido de 2020, paralelo: um hash de qualquer tamanho, um MAC com chave, uma derivação de chaves (b3sum).">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt" selected>Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>BLAKE3</h1>
+  <p class="summary">Um hash muito rápido de 2020, paralelo: um hash de qualquer tamanho, um MAC com chave, uma derivação de chaves (b3sum).</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex é um editor hexadecimal para iPhone, iPad e Android: mostra e edita cada byte de um arquivo e executa somas de verificação, hashes, cifras e compressores em uma seleção. Estas páginas descrevem seus algoritmos, com exemplos para experimentar no app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descrição</h2>
+<p>O BLAKE3 (2020) é o BLAKE2s tornado paralelo, de Jack O&#x27;Connor, Jean-Philippe Aumasson, Samuel Neves e Zooko Wilcox-O&#x27;Hearn: os dados são cortados em pedaços de 1 KiB resumidos separadamente, e os seus hashes juntam-se numa árvore, de modo que todos os núcleos de um processador e as suas unidades vetoriais trabalham ao mesmo tempo. Com 7 rodadas em vez das 10 do BLAKE2s é muitas vezes mais rápido que o SHA-256, e igualmente seguro. Um só algoritmo faz tudo: um hash de qualquer tamanho, um MAC com chave, uma derivação de chaves.</p>
+<div class="table"><table><tr><th>Modo</th><th>Entrada</th><th>O que dá</th></tr><tr><td>Hash</td><td>os dados</td><td>o hash, 32 bytes por padrão, ou de qualquer tamanho</td></tr><tr><td>Keyed</td><td>os dados e uma chave de 32 bytes</td><td>um MAC: uma etiqueta que só quem tem a chave consegue calcular</td></tr><tr><td>Derive Key</td><td>o material de chave e um texto de contexto</td><td>uma chave para o fim que o contexto nomeia</td></tr></table></div>
+<p>É usado pelo comando <code>b3sum</code>, por ferramentas de backup e sincronização (Bao, a rede Iroh), sistemas de build e a deduplicação de arquivos. Ainda não tem um padrão do NIST nem do IETF, só a especificação dos seus autores: onde for exigido um padrão, use o <a class="ref" href="sha2.html">SHA-2</a>.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/blake3/">Em C++: a biblioteca dataforge, exemplos que são os seus testes</a></p>
+</section>
+<section id="rows">
+<h2>As linhas</h2>
+<div class="row" id="row-blake3mode">
+<h3>Modo<a class="anchor" href="#row-blake3mode">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Hash: o hash simples; Keyed: um MAC com uma chave de 32 bytes; Derive Key: uma chave da entrada para o fim do contexto.</p>
+<p>Os três modos do BLAKE3: <b>Hash</b>, o hash simples; <b>Keyed</b>, um MAC com uma <a class="ref" href="#row-blake3key">Chave</a> de 32 bytes; <b>Derive Key</b>, uma chave derivada da entrada, o material de chave, para o fim que <a class="ref" href="#row-blake3context">Info</a> nomeia. Cada modo dá outros valores dos mesmos dados. Hash vem escolhido.</p>
+
+</div>
+<div class="row" id="row-blake3key">
+<h3>Chave<a class="anchor" href="#row-blake3key">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>A chave do modo Keyed: 32 bytes; uma mais curta é completada com zeros.</p>
+<p>A chave do modo Keyed: 32 bytes; uma mais curta é completada com zeros. Digita-se em bytes hexadecimais, ou como texto com o botão da linha.</p>
+
+</div>
+<div class="row" id="row-blake3context">
+<h3>Info<a class="anchor" href="#row-blake3context">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O contexto de Derive Key: um texto fixo que nomeia a aplicação e o fim da chave. Outro contexto, outra chave.</p>
+<p>O contexto do modo Derive Key: um texto fixo que nomeia a aplicação e o fim da chave, como <code>example.com 2026-12-21 session key</code>. Outros contextos dão, do mesmo material, chaves sem relação. Costuma ser texto: mude a linha para texto com o seu botão.</p>
+
+</div>
+<div class="row" id="row-blake3bits">
+<h3>Comprimento do hash (bits)<a class="anchor" href="#row-blake3bits">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O tamanho da saída em bits, de 8 a 65536; 256 é o padrão. Uma saída mais curta é o início de uma mais longa.</p>
+<p>O tamanho da saída em bits, de 8 a 65536, múltiplo de 8; 256 (32 bytes) é o padrão. O BLAKE3 dá uma saída de qualquer tamanho, e uma mais curta é o início de uma mais longa: 128 bits são os primeiros 16 bytes dos 256.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Executar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Executa o algoritmo nos bytes selecionados. Sem seleção, a entrada fica vazia; em uma visualização diferente de “Bytes”, é o arquivo inteiro.</p>
+<p>O botão nomeia sua entrada: <i>Executar em 9 Bytes</i> para uma parte do arquivo, <i>Executar no arquivo inteiro, 9 Bytes</i>
+        quando tudo está selecionado ou o arquivo é exibido como imagem, como texto ou em uma visualização diferente de “Bytes”,
+        <i>Executar com entrada vazia</i> sem seleção.
+        A soma de verificação da entrada vazia é o valor inicial do algoritmo: um teste rápido de uma implementação.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Resultado (nova aba)<a class="anchor" href="#row-document">#</a></h3>
+<p>O resultado é um documento próprio: abre numa nova aba, com o nome da entrada e a extensão do algoritmo – <code>notes.txt.sha256</code>, ou <code>notes.txt[7:9].sha256</code> para os 9 bytes a partir do deslocamento 7. Os seus bytes são o valor; outros programas mostram-nos numa linha de dígitos hexadecimais, geralmente em minúsculas.</p>
+<p>O hash tem 32 bytes: o <code>b3sum</code> imprime o do primeiro exemplo como <code>6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85</code>. A extensão do documento é a do modo: <code>.blake3</code>, <code>.blake3-keyed</code>, <code>.blake3-derive</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemplos</h2>
+<div class="example" id="example-abc">
+<h3>O hash de um texto<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#abc" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>abc</code> (3 bytes).</li>
+<li>Selecione todos os seus bytes.</li>
+<li>Na seção Algoritmo escolha <b>BLAKE3</b> (grupo Hashes); <a class="ref" href="#row-blake3mode">Modo</a> é Hash, <a class="ref" href="#row-blake3bits">Comprimento do hash (bits)</a> 256.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>: o hash abre numa nova aba.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85</span></p>
+<p>O <code>b3sum</code> do arquivo imprime o mesmo.</p>
+</div>
+<div class="example" id="example-part">
+<h3>O hash de uma parte de um arquivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#part" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Seleção</dt><dd>deslocamento 7, tamanho 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>Hello, abc!</code>.</li>
+<li>Selecione os 3 bytes de <code>abc</code>: a partir do deslocamento 7.</li>
+<li>Escolha <b>BLAKE3</b> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85</span></p>
+<p>Só os bytes selecionados contam: o resultado é o do primeiro exemplo.</p>
+</div>
+<div class="example" id="example-long">
+<h3>Uma saída mais longa<a class="anchor" href="#example-long">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#long" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd><dt>Comprimento do hash (bits)</dt><dd><code>512</code></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>abc</code> e selecione todos os seus bytes.</li>
+<li>Escolha <b>BLAKE3</b>, defina <a class="ref" href="#row-blake3bits">Comprimento do hash (bits)</a> como 512 e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85 1F B2 50 AE 73 93 F5 D0 28 13 B6 5D 52 1A 0D 49 2D 9B A0 9C F7 CE 7F 4C FF D9 00 F2 33 74 BF 0B</span></p>
+<p>64 bytes, e os primeiros 32 são o hash do primeiro exemplo: <code>b3sum --length 64</code>.</p>
+</div>
+<div class="example" id="example-keyed">
+<h3>Um MAC com chave<a class="anchor" href="#example-keyed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#keyed" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd><dt>Modo</dt><dd><code>Keyed</code></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>abc</code> e selecione todos os seus bytes.</li>
+<li>Escolha <b>BLAKE3</b> e defina <a class="ref" href="#row-blake3mode">Modo</a> como Keyed.</li>
+<li>Digite os 32 bytes <code>00 01 02 … 1F</code> em <a class="ref" href="#row-blake3key">Chave</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">6D A5 44 95 D8 15 2F 2B CB A8 7B D7 28 2D F7 09 01 CD B6 6B 44 48 ED 5F 4C 7B D2 85 2B 8B 55 32</span></p>
+<p>Com outra chave a etiqueta é totalmente diferente, e nada parecida com o hash simples.</p>
+</div>
+<div class="example" id="example-derive">
+<h3>Derivar uma chave<a class="anchor" href="#example-derive">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#derive" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd><dt>Modo</dt><dd><code>Derive Key</code></dd><dt>Info</dt><dd><code>example.com 2026-12-21 session key</code> · <span class="mono">65 78 61 6D 70 6C 65 2E 63 6F 6D 20 32 30 32 36 2D 31 32 2D 32 31 20 73 65 73 73 69 6F 6E 20 6B 65 79</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o material de chave, aqui o texto <code>abc</code>, e selecione todos os seus bytes.</li>
+<li>Escolha <b>BLAKE3</b> e defina <a class="ref" href="#row-blake3mode">Modo</a> como Derive Key.</li>
+<li>Mude <a class="ref" href="#row-blake3context">Info</a> para texto com o seu botão, digite <code>example.com 2026-12-21 session key</code> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">E1 86 8E 0C 77 B9 0E 88 68 30 D9 E5 95 B5 BE 24 E6 1A E4 24 A6 F0 3D 87 AE 21 42 39 14 A6 0F E3</span></p>
+<p>Uma chave de 32 bytes; outro contexto dá outra chave do mesmo material.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>A entrada vazia<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#empty" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>nenhuma (entrada vazia)</dd></dl>
+<ol>
+<li>Desfaça a seleção.</li>
+<li>Escolha <b>BLAKE3</b> e toque em <a class="ref" href="#row-run">Executar</a>: o botão diz <i>Executar com entrada vazia</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">AF 13 49 B9 F5 F9 A1 A6 A0 40 4D EA 36 DC C9 49 9B CB 25 C9 AD C1 12 B7 CC 9A 93 CA E4 1F 32 62</span></p>
+<p>O BLAKE3 de um arquivo vazio: <code>af1349b9…e41f3262</code> num arquivo de somas significa que o arquivo estava vazio.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referências</h2>
+<ul>
+<li><a href="https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf">A especificação do BLAKE3 (em inglês)</a></li>
+<li><a href="https://github.com/BLAKE3-team/BLAKE3">BLAKE3: a implementação dos autores e o b3sum (em inglês)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/BLAKE_(hash_function)#BLAKE3">BLAKE3 na Wikipédia (em inglês)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos os algoritmos</a> · <a href="../../">Suporte do Otok Hex</a></footer>
+</body>
+</html>

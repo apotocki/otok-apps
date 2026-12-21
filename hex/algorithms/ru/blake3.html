@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ru" data-page="blake3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLAKE3 · алгоритмы Otok Hex</title>
+<meta name="description" content="Очень быстрый параллельный хеш 2020 года: хеш любой длины, MAC с ключом, выработка ключа (b3sum).">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru" selected>Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a> › <a href="hashes.html">Хеши</a></div>
+  <h1>BLAKE3</h1>
+  <p class="summary">Очень быстрый параллельный хеш 2020 года: хеш любой длины, MAC с ключом, выработка ключа (b3sum).</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex — hex-редактор для iPhone, iPad и Android: он показывает и правит каждый байт файла и запускает на выделении контрольные суммы, хеши, шифры и компрессоры. Эти страницы описывают его алгоритмы, с примерами, которые можно повторить в приложении.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Описание</h2>
+<p>BLAKE3 (2020) — это BLAKE2s, ставший параллельным; авторы — Джек О’Коннор, Жан-Филипп Омассон, Самуэль Невес и Зуко Уилкокс-О’Хирн. Данные режутся на куски по 1 КиБ, которые хешируются независимо, а их хеши соединяются в дерево, так что одновременно работают все ядра процессора и его векторные блоки. С 7 раундами вместо 10 у BLAKE2s он в разы быстрее SHA-256 и столь же надёжен. Один алгоритм умеет всё: хеш любой длины, MAC с ключом, выработку ключа.</p>
+<div class="table"><table><tr><th>Режим</th><th>Вход</th><th>Что даёт</th></tr><tr><td>Hash</td><td>данные</td><td>хеш, по умолчанию 32 байта, или любой длины</td></tr><tr><td>Keyed</td><td>данные и 32-байтовый ключ</td><td>MAC: метку, которую может вычислить только владелец ключа</td></tr><tr><td>Derive Key</td><td>ключевой материал и текст контекста</td><td>ключ для цели, которую называет контекст</td></tr></table></div>
+<p>Его используют команда <code>b3sum</code>, программы резервного копирования и синхронизации (Bao, сеть Iroh), системы сборки и дедупликация файлов. Стандарта NIST или IETF у него пока нет, только спецификация авторов: где требуется стандарт, берите <a class="ref" href="sha2.html">SHA-2</a>.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/blake3/">На C++: библиотека dataforge, примеры, которые являются её тестами</a></p>
+</section>
+<section id="rows">
+<h2>Строки формы</h2>
+<div class="row" id="row-blake3mode">
+<h3>Режим<a class="anchor" href="#row-blake3mode">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Hash — обычный хеш; Keyed — MAC под 32-байтовым ключом; Derive Key — ключ из входных данных для цели, названной контекстом.</p>
+<p>Три режима BLAKE3: <b>Hash</b> — обычный хеш; <b>Keyed</b> — MAC под 32-байтовым ключом (<a class="ref" href="#row-blake3key">Ключ</a>); <b>Derive Key</b> — ключ, выработанный из входных данных (ключевого материала) для цели, которую называет <a class="ref" href="#row-blake3context">Info</a>. Каждый режим даёт от одних данных другие значения. По умолчанию выбран Hash.</p>
+
+</div>
+<div class="row" id="row-blake3key">
+<h3>Ключ<a class="anchor" href="#row-blake3key">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Ключ режима Keyed: 32 байта; более короткий дополняется нулями.</p>
+<p>Ключ режима Keyed: 32 байта; более короткий дополняется нулями. Вводится байтами в hex или, кнопкой в строке, текстом.</p>
+
+</div>
+<div class="row" id="row-blake3context">
+<h3>Info<a class="anchor" href="#row-blake3context">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Контекст режима Derive Key: постоянный текст с названием приложения и назначением ключа. Другой контекст — другой ключ.</p>
+<p>Контекст режима Derive Key: постоянный текст с названием приложения и назначением ключа, например <code>example.com 2026-12-21 session key</code>. Другие контексты дают из того же материала не связанные между собой ключи. Обычно это текст: переключите строку на текст её кнопкой.</p>
+
+</div>
+<div class="row" id="row-blake3bits">
+<h3>Длина хеша (бит)<a class="anchor" href="#row-blake3bits">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Длина результата в битах, от 8 до 65536; стандартная — 256. Более короткий результат — начало более длинного.</p>
+<p>Длина результата в битах, от 8 до 65536, кратная 8; стандартная — 256 (32 байта). BLAKE3 даёт результат любой длины, и более короткий — это начало более длинного: 128 бит — первые 16 байт из 256.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Выполнить<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Выполняет алгоритм для выделенных байтов. Без выделения входные данные пусты; в виде, отличном от «Байты», — весь файл.</p>
+<p>Кнопка называет свой вход: <i>Выполнить для 9 Bytes</i> для части файла, <i>Выполнить для всего файла, 9 Bytes</i>,
+        когда выделен весь файл или он показан как изображение, текст или в другом виде, кроме «Байты»,
+        <i>Выполнить для пустых данных</i> без выделения.
+        Контрольная сумма пустых данных — начальное значение алгоритма: быстрая проверка реализации.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Результат (новая вкладка)<a class="anchor" href="#row-document">#</a></h3>
+<p>Результат — отдельный документ: он открывается в новой вкладке, названной по входным данным с расширением алгоритма, — <code>notes.txt.sha256</code> или <code>notes.txt[7:9].sha256</code> для 9 байтов со смещения 7. Его байты и есть значение; другие программы печатают их одной строкой шестнадцатеричных цифр, обычно строчными.</p>
+<p>Хеш — это 32 байта: <code>b3sum</code> печатает хеш первого примера как <code>6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85</code>. Расширение документа — по режиму: <code>.blake3</code>, <code>.blake3-keyed</code>, <code>.blake3-derive</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Примеры</h2>
+<div class="example" id="example-abc">
+<h3>Хеш текста<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#abc" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>abc</code> (3 байта).</li>
+<li>Выделите все его байты.</li>
+<li>В разделе «Алгоритм» выберите <b>BLAKE3</b> (группа «Хеши»); <a class="ref" href="#row-blake3mode">Режим</a> — Hash, <a class="ref" href="#row-blake3bits">Длина хеша (бит)</a> — 256.</li>
+<li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: хеш откроется в новой вкладке.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85</span></p>
+<p><code>b3sum</code> для этого файла печатает то же.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Хеш части файла<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#part" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Выделение</dt><dd>смещение 7, размер 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>Hello, abc!</code>.</li>
+<li>Выделите 3 байта <code>abc</code>: со смещения 7.</li>
+<li>Выберите <b>BLAKE3</b> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85</span></p>
+<p>Учитываются только выделенные байты: результат тот же, что в первом примере.</p>
+</div>
+<div class="example" id="example-long">
+<h3>Более длинный результат<a class="anchor" href="#example-long">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#long" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">61 62 63</span></dd><dt>Длина хеша (бит)</dt><dd><code>512</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>abc</code> и выделите все его байты.</li>
+<li>Выберите <b>BLAKE3</b>, поставьте <a class="ref" href="#row-blake3bits">Длина хеша (бит)</a> в 512 и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85 1F B2 50 AE 73 93 F5 D0 28 13 B6 5D 52 1A 0D 49 2D 9B A0 9C F7 CE 7F 4C FF D9 00 F2 33 74 BF 0B</span></p>
+<p>64 байта, и первые 32 из них — хеш первого примера: <code>b3sum --length 64</code>.</p>
+</div>
+<div class="example" id="example-keyed">
+<h3>MAC с ключом<a class="anchor" href="#example-keyed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#keyed" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">61 62 63</span></dd><dt>Режим</dt><dd><code>Keyed</code></dd><dt>Ключ</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>abc</code> и выделите все его байты.</li>
+<li>Выберите <b>BLAKE3</b> и поставьте <a class="ref" href="#row-blake3mode">Режим</a> в Keyed.</li>
+<li>Введите 32 байта <code>00 01 02 … 1F</code> в <a class="ref" href="#row-blake3key">Ключ</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">6D A5 44 95 D8 15 2F 2B CB A8 7B D7 28 2D F7 09 01 CD B6 6B 44 48 ED 5F 4C 7B D2 85 2B 8B 55 32</span></p>
+<p>С другим ключом метка совсем другая и ничем не похожа на обычный хеш.</p>
+</div>
+<div class="example" id="example-derive">
+<h3>Выработка ключа<a class="anchor" href="#example-derive">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#derive" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">61 62 63</span></dd><dt>Режим</dt><dd><code>Derive Key</code></dd><dt>Info</dt><dd><code>example.com 2026-12-21 session key</code> · <span class="mono">65 78 61 6D 70 6C 65 2E 63 6F 6D 20 32 30 32 36 2D 31 32 2D 32 31 20 73 65 73 73 69 6F 6E 20 6B 65 79</span></dd></dl>
+<ol>
+<li>Откройте файл с ключевым материалом, здесь — с текстом <code>abc</code>, и выделите все его байты.</li>
+<li>Выберите <b>BLAKE3</b> и поставьте <a class="ref" href="#row-blake3mode">Режим</a> в Derive Key.</li>
+<li>Переключите <a class="ref" href="#row-blake3context">Info</a> на текст её кнопкой, введите <code>example.com 2026-12-21 session key</code> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">E1 86 8E 0C 77 B9 0E 88 68 30 D9 E5 95 B5 BE 24 E6 1A E4 24 A6 F0 3D 87 AE 21 42 39 14 A6 0F E3</span></p>
+<p>Ключ длиной 32 байта; другой контекст даёт из того же материала другой ключ.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>Пустые данные<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#empty" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>нет (пустые данные)</dd></dl>
+<ol>
+<li>Снимите выделение.</li>
+<li>Выберите <b>BLAKE3</b> и нажмите <a class="ref" href="#row-run">Выполнить</a>: на кнопке написано <i>Выполнить для пустых данных</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">AF 13 49 B9 F5 F9 A1 A6 A0 40 4D EA 36 DC C9 49 9B CB 25 C9 AD C1 12 B7 CC 9A 93 CA E4 1F 32 62</span></p>
+<p>BLAKE3 пустого файла: <code>af1349b9…e41f3262</code> в файле контрольных сумм означает, что файл был пустым.</p>
+</div>
+</section>
+<section id="references">
+<h2>Ссылки</h2>
+<ul>
+<li><a href="https://github.com/BLAKE3-team/BLAKE3-specs/blob/master/blake3.pdf">Спецификация BLAKE3 (на английском)</a></li>
+<li><a href="https://github.com/BLAKE3-team/BLAKE3">BLAKE3: реализация авторов и b3sum (на английском)</a></li>
+<li><a href="https://ru.wikipedia.org/wiki/BLAKE_(хеш-функция)">BLAKE3 в Википедии</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Все алгоритмы</a> · <a href="../../">Поддержка Otok Hex</a></footer>
+</body>
+</html>

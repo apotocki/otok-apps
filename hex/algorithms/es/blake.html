@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="es" data-page="blake">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLAKE/BLAKE2 · Algoritmos de Otok Hex</title>
+<meta name="description" content="BLAKE, finalista de SHA-3, y su sucesor más rápido BLAKE2 (BLAKE2s, BLAKE2b; b2sum, Argon2, WireGuard). BLAKE2 admite una clave: un MAC.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>BLAKE/BLAKE2</h1>
+  <p class="summary">BLAKE, finalista de SHA-3, y su sucesor más rápido BLAKE2 (BLAKE2s, BLAKE2b; b2sum, Argon2, WireGuard). BLAKE2 admite una clave: un MAC.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex es un editor hexadecimal para iPhone, iPad y Android: muestra y edita cada byte de un archivo y aplica sumas de verificación, hashes, cifrados y compresores a una selección. Estas páginas describen sus algoritmos, con ejemplos para probar en la app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descripción</h2>
+<p>BLAKE es el hash que Jean-Philippe Aumasson, Luca Henzen, Willi Meier y Raphael C.-W. Phan presentaron al concurso SHA-3 del NIST en 2008; llegó a los cinco finalistas, y Keccak se convirtió en <a class="ref" href="sha3.html">SHA-3</a>. Su sucesor BLAKE2 (2012, RFC 7693), de Aumasson, Samuel Neves, Zooko Wilcox-O&#x27;Hearn y Christian Winnerlein, tiene menos rondas y es más rápido que MD5 en software, con la seguridad de SHA-3. El que se usa es BLAKE2: el comando <code>b2sum</code>, el hash de contraseñas Argon2, WireGuard, libsodium, Zcash.</p>
+<div class="table"><table><tr><th>Algoritmo</th><th>Hash</th><th>Bloque</th><th>Notas</th></tr><tr><td>BLAKE-224, BLAKE-256</td><td>28, 32 bytes</td><td>64 bytes</td><td>el finalista de SHA-3, 14 rondas de palabras de 32 bits</td></tr><tr><td>BLAKE-384, BLAKE-512</td><td>48, 64 bytes</td><td>128 bytes</td><td>16 rondas de palabras de 64 bits</td></tr><tr><td>BLAKE2s-224, BLAKE2s-256</td><td>28, 32 bytes</td><td>64 bytes</td><td>para procesadores de 32 bits; WireGuard</td></tr><tr><td>BLAKE2b-384, BLAKE2b-512</td><td>48, 64 bytes</td><td>128 bytes</td><td>para procesadores de 64 bits; <code>b2sum</code>, Argon2</td></tr></table></div>
+<p>Ninguno está roto. BLAKE2 tiene clave propia: con ella el hash es un MAC, sin HMAC alrededor. Los tamaños de BLAKE2 son su parámetro de longitud de salida, así que BLAKE2b-384 no es una parte de BLAKE2b-512: cada tamaño da su propio hash. El más rápido <a class="ref" href="blake3.html">BLAKE3</a> es otro algoritmo de la lista.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/blake/">En C++: la biblioteca dataforge, ejemplos que son sus pruebas</a></p>
+</section>
+<section id="rows">
+<h2>Las filas</h2>
+<div class="row" id="row-blaketype">
+<h3>Tipo de hash<a class="anchor" href="#row-blaketype">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>BLAKE, el original de 2008, o BLAKE2, el que usan los programas. Dan hashes distintos de los mismos datos.</p>
+<p>BLAKE es el hash original de 2008, finalista del concurso SHA-3; BLAKE2 (2012) es su sucesor más rápido, el que usan los programas: <code>b2sum</code>, Argon2, WireGuard, libsodium. Los dos dan hashes distintos de los mismos datos. BLAKE2 viene elegido.</p>
+
+</div>
+<div class="row" id="row-blakebits">
+<h3>Bits<a class="anchor" href="#row-blakebits">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>El tamaño del hash. En BLAKE2, 224 y 256 son BLAKE2s, 384 y 512 BLAKE2b; b2sum muestra BLAKE2b con 512.</p>
+<p>El tamaño del hash en bits: 224 o 256 (28 o 32 bytes), 384 o 512 (48 o 64 bytes). En BLAKE2 el tamaño también elige la variante: 224 y 256 son BLAKE2s, hecho para procesadores de 32 bits; 384 y 512 son BLAKE2b, para los de 64 bits. Cada tamaño es un hash propio, no una parte de uno más largo. 256 viene elegido; <code>b2sum</code> muestra BLAKE2b con 512.</p>
+
+</div>
+<div class="row" id="row-blakekey">
+<h3>Clave<a class="anchor" href="#row-blakekey">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Solo BLAKE2: con una clave el hash es un MAC. Como mucho 32 bytes en BLAKE2s, 64 en BLAKE2b; vacía, el hash simple.</p>
+<p>Solo BLAKE2: con una clave el hash es un MAC, una etiqueta que solo quien tiene la clave puede calcular: el modo con clave propio de BLAKE2, sin HMAC. Como mucho 32 bytes en BLAKE2s (224 y 256 bits), 64 en BLAKE2b; vacía, el hash simple. La clave se escribe en bytes hexadecimales, o como texto con el botón de la fila.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ejecutar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Ejecuta el algoritmo sobre los bytes seleccionados. Sin selección, la entrada está vacía; en una vista distinta de «Bytes», es todo el archivo.</p>
+<p>El botón nombra su entrada: <i>Ejecutar en 9 Bytes</i> para una parte del archivo, <i>Ejecutar en todo el archivo, 9 Bytes</i>
+        cuando está todo seleccionado o el archivo se muestra como imagen, como texto o en una vista distinta de «Bytes»,
+        <i>Ejecutar con entrada vacía</i> sin selección.
+        La suma de comprobación de la entrada vacía es el valor inicial del algoritmo: una prueba rápida de una implementación.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Resultado (pestaña nueva)<a class="anchor" href="#row-document">#</a></h3>
+<p>El resultado es un documento propio: se abre en una pestaña nueva, con el nombre de la entrada y la extensión del algoritmo: <code>notes.txt.sha256</code>, o <code>notes.txt[7:9].sha256</code> para los 9 bytes desde el desplazamiento 7. Sus bytes son el valor; otros programas los muestran en una línea de dígitos hexadecimales, normalmente en minúsculas.</p>
+<p>BLAKE2b-512 tiene 64 bytes: <code>b2sum</code> imprime el del ejemplo BLAKE2b como <code>ba80a53f981c4d0d…d4009923</code>. La extensión del documento sigue al tipo y al tamaño: <code>.blake2-256</code>, <code>.blake2-512</code>, <code>.blake-256</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Ejemplos</h2>
+<div class="example" id="example-abc">
+<h3>El hash de un texto<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#abc" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>abc</code> (3 bytes).</li>
+<li>Seleccione todos sus bytes.</li>
+<li>En la sección Algoritmo elija <b>BLAKE/BLAKE2</b> (grupo Hashes); <a class="ref" href="#row-blaketype">Tipo de hash</a> es BLAKE2, <a class="ref" href="#row-blakebits">Bits</a> 256.</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el hash se abre en una pestaña nueva.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">50 8C 5E 8C 32 7C 14 E2 E1 A7 2B A3 4E EB 45 2F 37 45 8B 20 9E D6 3A 29 4D 99 9B 4C 86 67 59 82</span></p>
+<p>El ejemplo del RFC 7693: BLAKE2s-256, el hash de WireGuard.</p>
+</div>
+<div class="example" id="example-part">
+<h3>El hash de una parte de un archivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#part" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selección</dt><dd>desplazamiento 7, tamaño 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>Hello, abc!</code>.</li>
+<li>Seleccione los 3 bytes de <code>abc</code>: desde el desplazamiento 7.</li>
+<li>Elija <b>BLAKE/BLAKE2</b> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">50 8C 5E 8C 32 7C 14 E2 E1 A7 2B A3 4E EB 45 2F 37 45 8B 20 9E D6 3A 29 4D 99 9B 4C 86 67 59 82</span></p>
+<p>Solo cuentan los bytes seleccionados: el resultado es el del primer ejemplo.</p>
+</div>
+<div class="example" id="example-blake2b">
+<h3>BLAKE2b, como b2sum<a class="anchor" href="#example-blake2b">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake2b" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Bits</dt><dd><code>512</code></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>abc</code> y seleccione todos sus bytes.</li>
+<li>Elija <b>BLAKE/BLAKE2</b> y ponga <a class="ref" href="#row-blakebits">Bits</a> en 512.</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">BA 80 A5 3F 98 1C 4D 0D 6A 27 97 B6 9F 12 F6 E9 4C 21 2F 14 68 5A C4 B7 4B 12 BB 6F DB FF A2 D1 7D 87 C5 39 2A AB 79 2D C2 52 D5 DE 45 33 CC 95 18 D3 8A A8 DB F1 92 5A B9 23 86 ED D4 00 99 23</span></p>
+<p>El ejemplo del RFC 7693; <code>b2sum</code> del archivo imprime lo mismo.</p>
+</div>
+<div class="example" id="example-keyed">
+<h3>Un MAC con clave<a class="anchor" href="#example-keyed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#keyed" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Bits</dt><dd><code>512</code></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F 20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>abc</code> y seleccione todos sus bytes.</li>
+<li>Elija <b>BLAKE/BLAKE2</b> y ponga <a class="ref" href="#row-blakebits">Bits</a> en 512.</li>
+<li>Escriba los 64 bytes <code>00 01 02 … 3F</code> en <a class="ref" href="#row-blakekey">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">06 BB C3 DE DF 13 A3 11 39 49 86 55 25 1B 75 88 CC D3 BB 5A AA 07 1B 2D 44 D8 E0 A0 40 95 57 9E D5 90 FB FD CF 94 1F 43 70 CE 5C E6 23 62 4E 7A 76 D3 3E 7A 81 09 DC DA 9B 57 D7 2F 8F 8E FA 51</span></p>
+<p><code>hashlib.blake2b(b&quot;abc&quot;, key=bytes(range(64)))</code> de Python da la misma etiqueta; con otra clave es completamente distinta.</p>
+</div>
+<div class="example" id="example-blake">
+<h3>El BLAKE original<a class="anchor" href="#example-blake">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Tipo de hash</dt><dd><code>BLAKE</code></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>abc</code> y seleccione todos sus bytes.</li>
+<li>Elija <b>BLAKE/BLAKE2</b>, ponga <a class="ref" href="#row-blaketype">Tipo de hash</a> en BLAKE (<a class="ref" href="#row-blakebits">Bits</a> sigue en 256) y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">18 33 A9 FA 7C F4 08 6B D5 FD A7 3D A3 2E 5A 1D 75 B4 C3 F8 9D 5C 43 63 69 F9 D7 8B B2 DA 5C 28</span></p>
+<p>BLAKE-256, el hash del concurso SHA-3: nada en común con el BLAKE2s-256 del mismo texto.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>La entrada vacía<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#empty" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd></dl>
+<ol>
+<li>Quite la selección.</li>
+<li>Elija <b>BLAKE/BLAKE2</b> y toque <a class="ref" href="#row-run">Ejecutar</a>: el botón dice <i>Ejecutar con entrada vacía</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">69 21 7A 30 79 90 80 94 E1 11 21 D0 42 35 4A 7C 1F 55 B6 48 2C A1 A5 1E 1B 25 0D FD 1E D0 EE F9</span></p>
+<p>El BLAKE2s-256 de un archivo vacío: <code>69217a30…1ed0eef9</code> significa que el archivo estaba vacío.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referencias</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7693">RFC 7693: el hash criptográfico y MAC BLAKE2 (en inglés)</a></li>
+<li><a href="https://www.blake2.net/">BLAKE2: el sitio de los autores (en inglés)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/BLAKE_(hash_function)">BLAKE en Wikipedia (en inglés)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos los algoritmos</a> · <a href="../../">Soporte de Otok Hex</a></footer>
+</body>
+</html>

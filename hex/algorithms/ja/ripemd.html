@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ja" data-page="ripemd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIPEMD-128/160/256/320 · Otok Hex のアルゴリズム</title>
+<meta name="description" content="ISO/IEC 10118-3 の RIPEMD-160（Bitcoin アドレスのハッシュ）と、128・256・320 のサイズ。破られていません。これを使う形式向けです。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>言語 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja" selected>日本語</option><option value="zh">中文</option></select></label><label>テーマ <select id="theme"><option value="auto">システム</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">アルゴリズム</a> › <a href="hashes.html">ハッシュ</a></div>
+  <h1>RIPEMD-128/160/256/320</h1>
+  <p class="summary">ISO/IEC 10118-3 の RIPEMD-160（Bitcoin アドレスのハッシュ）と、128・256・320 のサイズ。破られていません。これを使う形式向けです。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex は iPhone、iPad、Android 用の16進エディタです。ファイルのすべてのバイトを表示・編集し、選択範囲にチェックサム、ハッシュ、暗号、圧縮を実行できます。このページでは、そのアルゴリズムをアプリで試せる例とともに説明します。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>概要</h2>
+<p>RIPEMD-160 は、Hans Dobbertin、Antoon Bosselaers、Bart Preneel が 1996 年に設計したハッシュで、欧州の RIPE プロジェクトの RIPEMD を強化したものです。MD4 風のラウンドの 2 本の並列ラインを最後に合わせます。ISO/IEC 10118-3 の標準で、SHA-1 に対する欧州の学術界からの答えでした。今いちばん知られた用途は Bitcoin で、アドレスは公開鍵の SHA-256 の RIPEMD-160（HASH160）です。OpenPGP も署名用ハッシュの 1 つに挙げています。</p>
+<div class="table"><table><tr><th>アルゴリズム</th><th>ハッシュ</th><th>ブロック</th><th>備考</th></tr><tr><td>RIPEMD-128</td><td>16 バイト</td><td>64 バイト</td><td>短いバリアント。今では短すぎる</td></tr><tr><td>RIPEMD-160</td><td>20 バイト</td><td>64 バイト</td><td>使われているもの。Bitcoin、OpenPGP</td></tr><tr><td>RIPEMD-256</td><td>32 バイト</td><td>64 バイト</td><td>結果を長くした RIPEMD-128</td></tr><tr><td>RIPEMD-320</td><td>40 バイト</td><td>64 バイト</td><td>結果を長くした RIPEMD-160</td></tr></table></div>
+<p>RIPEMD-160 は破られていません。見つかった衝突はラウンドを減らした版のものです。1992 年のオリジナルの RIPEMD は破られており（2004 年）、リストにはありません。RIPEMD-256 と -320 は 2 本のラインを分けたままにして長いハッシュを出しますが、安全性は RIPEMD-128 と -160 と同じです。新しい用途には <a class="ref" href="sha2.html">SHA-2</a> か <a class="ref" href="sha3.html">SHA-3</a> を選んでください。RIPEMD-160 はそれを使う形式のためのものです。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/ripemd/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
+</section>
+<section id="rows">
+<h2>フォームの行</h2>
+<div class="row" id="row-bits">
+<h3>ビット数<a class="anchor" href="#row-bits">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>ハッシュのサイズ：RIPEMD-128、-160、-256、-320。使われているのは 160 です。256 と 320 は長いだけで、強くはありません。</p>
+<p>RIPEMD ハッシュのビット数：RIPEMD-128、-160、-256、-320（16、20、32、40 バイト）。各サイズは独立したハッシュで、長いハッシュの一部ではありません。既定は 160 で、使われているのは RIPEMD-160 です。RIPEMD-256 と -320 は値が長くなるだけで、安全性は RIPEMD-128 と -160 と変わりません。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>実行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>選択したバイトに対してアルゴリズムを実行します。選択範囲がない場合、入力は空です。「バイト」以外の表示方法では、ファイル全体が入力になります。</p>
+<p>ボタンには入力が表示されます。ファイルの一部なら <i>9 Bytes に実行</i>、すべてを選択したとき、またはファイルを画像・テキストなど
+        「バイト」以外の表示方法で表示しているときは <i>ファイル全体に実行、9 Bytes</i>、選択範囲がなければ <i>空の入力で実行</i> です。
+        空の入力のチェックサムはアルゴリズムの初期値で、実装を手早く確かめるのに使えます。</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>結果（新しいタブ）<a class="anchor" href="#row-document">#</a></h3>
+<p>結果は独立したドキュメントです。入力の名前にアルゴリズムの拡張子を付けた名前の新しいタブで開きます。<code>notes.txt.sha256</code>、オフセット 7 からの 9 バイトなら <code>notes.txt[7:9].sha256</code> です。そのバイト列が値で、ほかのプログラムは通常、小文字の 16 進数 1 行で表示します。</p>
+<p>RIPEMD-160 は 20 バイトです。<code>openssl dgst -ripemd160</code> は最初の例のハッシュを <code>8eb208f7e05d987a9b044a8e98c6b087f15a0bfc</code> と表示します。ドキュメントの拡張子はサイズに応じて <code>.ripemd160</code>、<code>.ripemd128</code>、<code>.ripemd256</code>、<code>.ripemd320</code> です。</p>
+</div>
+</section>
+<section id="examples">
+<h2>例</h2>
+<div class="example" id="example-abc">
+<h3>テキストのハッシュ<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#abc" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>テキスト <code>abc</code>（3 バイト）のファイルを開きます。</li>
+<li>そのバイトをすべて選択します。</li>
+<li>「アルゴリズム」セクションで <b>RIPEMD-128/160/256/320</b>（「ハッシュ」グループ）を選びます。<a class="ref" href="#row-bits">ビット数</a> は 160 です。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。ハッシュが新しいタブで開きます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">8E B2 08 F7 E0 5D 98 7A 9B 04 4A 8E 98 C6 B0 87 F1 5A 0B FC</span></p>
+<p>RIPEMD-160 の作者によるテストベクターの 1 つで、実装の簡単な確認になります。</p>
+</div>
+<div class="example" id="example-part">
+<h3>ファイルの一部のハッシュ<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>テキスト <code>Hello, abc!</code> のファイルを開きます。</li>
+<li><code>abc</code> の 3 バイトを選択します（オフセット 7 から）。</li>
+<li><b>RIPEMD-128/160/256/320</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">8E B2 08 F7 E0 5D 98 7A 9B 04 4A 8E 98 C6 B0 87 F1 5A 0B FC</span></p>
+<p>選択したバイトだけが対象です。結果は最初の例と同じです。</p>
+</div>
+<div class="example" id="example-ripemd128">
+<h3>RIPEMD-128<a class="anchor" href="#example-ripemd128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#ripemd128" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>ビット数</dt><dd><code>128</code></dd></dl>
+<ol>
+<li>テキスト <code>abc</code> のファイルを開き、すべてのバイトを選択します。</li>
+<li><b>RIPEMD-128/160/256/320</b> を選び、<a class="ref" href="#row-bits">ビット数</a> を 128 にして <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">C1 4A 12 19 9C 66 E4 BA 84 63 6B 0F 69 14 4C 77</span></p>
+<p>16 バイトで、同じテキストの RIPEMD-160 とはまったく共通点がありません。</p>
+</div>
+<div class="example" id="example-ripemd320">
+<h3>RIPEMD-320<a class="anchor" href="#example-ripemd320">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#ripemd320" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>a</code> · <span class="mono">61</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61</span></dd><dt>ビット数</dt><dd><code>320</code></dd></dl>
+<ol>
+<li>テキスト <code>a</code>（1 バイト）のファイルを開き、それを選択します。</li>
+<li><b>RIPEMD-128/160/256/320</b> を選び、<a class="ref" href="#row-bits">ビット数</a> を 320 にして <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">CE 78 85 06 38 F9 26 58 A5 A5 85 09 75 79 92 6D DA 66 7A 57 16 56 2C FC F6 FB E7 7F 63 54 2F 99 B0 47 05 D6 97 0D FF 5D</span></p>
+<p>40 バイト、作者のテストベクターです。安全性は RIPEMD-160 と同じで、長いだけです。</p>
+</div>
+<div class="example" id="example-empty">
+<h3>空の入力<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#empty" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
+<ol>
+<li>選択を解除します。</li>
+<li><b>RIPEMD-128/160/256/320</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>空の入力で実行</i> と表示されます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">9C 11 85 A5 C5 E9 FC 54 61 28 08 97 7E E8 F5 48 B2 25 8D 31</span></p>
+<p>空のファイルの RIPEMD-160 です。<code>9c1185a5…b2258d31</code> なら、そのファイルは空でした。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考資料</h2>
+<ul>
+<li><a href="https://homes.esat.kuleuven.be/~bosselae/ripemd160.html">作者による RIPEMD-160 のページ（英語）</a></li>
+<li><a href="https://ja.wikipedia.org/wiki/RIPEMD">ウィキペディアの RIPEMD</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">すべてのアルゴリズム</a> · <a href="../../">Otok Hex サポート</a></footer>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="ripemd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIPEMD-128/160/256/320 · Otok Hex 算法</title>
+<meta name="description" content="ISO/IEC 10118-3 的 RIPEMD-160（比特币地址所用的哈希）及其 128、256、320 位版本。未被攻破；用于使用它的格式。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › <a href="hashes.html">哈希</a></div>
+  <h1>RIPEMD-128/160/256/320</h1>
+  <p class="summary">ISO/IEC 10118-3 的 RIPEMD-160（比特币地址所用的哈希）及其 128、256、320 位版本。未被攻破；用于使用它的格式。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>RIPEMD-160 是 Hans Dobbertin、Antoon Bosselaers 和 Bart Preneel 于 1996 年设计的哈希，是欧洲 RIPE 项目中 RIPEMD 的加强版：两条并行的类 MD4 轮函数线路，最后合并。它是 ISO/IEC 10118-3 的标准，也是欧洲学术界对 SHA-1 的回应。如今它最著名的用途是比特币：地址就是公钥的 SHA-256 再取 RIPEMD-160（HASH160）；OpenPGP 也把它列为签名哈希之一。</p>
+<div class="table"><table><tr><th>算法</th><th>哈希</th><th>块</th><th>说明</th></tr><tr><td>RIPEMD-128</td><td>16 字节</td><td>64 字节</td><td>短版本，如今太短</td></tr><tr><td>RIPEMD-160</td><td>20 字节</td><td>64 字节</td><td>实际使用的；比特币、OpenPGP</td></tr><tr><td>RIPEMD-256</td><td>32 字节</td><td>64 字节</td><td>结果更长的 RIPEMD-128</td></tr><tr><td>RIPEMD-320</td><td>40 字节</td><td>64 字节</td><td>结果更长的 RIPEMD-160</td></tr></table></div>
+<p>RIPEMD-160 没有被攻破：已找到的碰撞针对的是缩减轮数的版本。1992 年的原版 RIPEMD 已被攻破（2004），不在列表中。RIPEMD-256 和 -320 让两条线路保持分开以给出更长的哈希，但安全性与 RIPEMD-128 和 -160 相同。新的用途请选 <a class="ref" href="sha2.html">SHA-2</a> 或 <a class="ref" href="sha3.html">SHA-3</a>；RIPEMD-160 用于使用它的格式。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/ripemd/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-bits">
+<h3>位数<a class="anchor" href="#row-bits">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>哈希的长度：RIPEMD-128、-160、-256 或 -320。常用的是 160；256 和 320 只是更长，并不更强。</p>
+<p>RIPEMD 哈希的位数：RIPEMD-128、-160、-256 或 -320（16、20、32 或 40 字节）。每种长度都是独立的哈希，而不是更长哈希的一部分。默认选 160：实际使用的是 RIPEMD-160。RIPEMD-256 和 -320 只是给出更长的值，安全性并不比 RIPEMD-128 和 -160 更高。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>结果（新标签页）<a class="anchor" href="#row-document">#</a></h3>
+<p>结果是一个单独的文档：它在新标签页中打开，名称为输入的名称加上算法的扩展名——<code>notes.txt.sha256</code>，从偏移 7 开始的 9 个字节则为 <code>notes.txt[7:9].sha256</code>。它的字节就是结果值；其他程序把它们打印成一行十六进制数字，通常为小写。</p>
+<p>RIPEMD-160 为 20 字节：<code>openssl dgst -ripemd160</code> 把第一个示例的哈希打印为 <code>8eb208f7e05d987a9b044a8e98c6b087f15a0bfc</code>。文档的扩展名随长度而定：<code>.ripemd160</code>、<code>.ripemd128</code>、<code>.ripemd256</code>、<code>.ripemd320</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-abc">
+<h3>文本的哈希<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#abc" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>打开内容为 <code>abc</code> 的文件（3 个字节）。</li>
+<li>选中它的全部字节。</li>
+<li>在“算法”部分选择 <b>RIPEMD-128/160/256/320</b>（“哈希”组）；<a class="ref" href="#row-bits">位数</a> 为 160。</li>
+<li>点击 <a class="ref" href="#row-run">运行</a>：哈希在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">8E B2 08 F7 E0 5D 98 7A 9B 04 4A 8E 98 C6 B0 87 F1 5A 0B FC</span></p>
+<p>RIPEMD-160 作者测试向量中的一个示例：快速检查实现是否正确。</p>
+</div>
+<div class="example" id="example-part">
+<h3>文件一部分的哈希<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>选区</dt><dd>偏移 7，大小 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>打开内容为 <code>Hello, abc!</code> 的文件。</li>
+<li>选中 <code>abc</code> 的 3 个字节：从偏移 7 开始。</li>
+<li>选择 <b>RIPEMD-128/160/256/320</b> 并点击 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">8E B2 08 F7 E0 5D 98 7A 9B 04 4A 8E 98 C6 B0 87 F1 5A 0B FC</span></p>
+<p>只计算选中的字节：结果与第一个示例相同。</p>
+</div>
+<div class="example" id="example-ripemd128">
+<h3>RIPEMD-128<a class="anchor" href="#example-ripemd128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#ripemd128" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd><dt>位数</dt><dd><code>128</code></dd></dl>
+<ol>
+<li>打开内容为 <code>abc</code> 的文件并选中它的全部字节。</li>
+<li>选择 <b>RIPEMD-128/160/256/320</b>，把 <a class="ref" href="#row-bits">位数</a> 设为 128，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">C1 4A 12 19 9C 66 E4 BA 84 63 6B 0F 69 14 4C 77</span></p>
+<p>16 字节，与同一文本的 RIPEMD-160 毫无共同之处。</p>
+</div>
+<div class="example" id="example-ripemd320">
+<h3>RIPEMD-320<a class="anchor" href="#example-ripemd320">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#ripemd320" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>a</code> · <span class="mono">61</span></dd><dt>选区</dt><dd>全部: <span class="mono">61</span></dd><dt>位数</dt><dd><code>320</code></dd></dl>
+<ol>
+<li>打开一个含有文本 <code>a</code>（1 字节）的文件并选中它。</li>
+<li>选择 <b>RIPEMD-128/160/256/320</b>，把 <a class="ref" href="#row-bits">位数</a> 设为 320，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">CE 78 85 06 38 F9 26 58 A5 A5 85 09 75 79 92 6D DA 66 7A 57 16 56 2C FC F6 FB E7 7F 63 54 2F 99 B0 47 05 D6 97 0D FF 5D</span></p>
+<p>40 字节，作者的一个测试向量；与 RIPEMD-160 一样安全，只是更长。</p>
+</div>
+<div class="example" id="example-empty">
+<h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd></dl>
+<ol>
+<li>取消选择。</li>
+<li>选择 <b>RIPEMD-128/160/256/320</b> 并点击 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">9C 11 85 A5 C5 E9 FC 54 61 28 08 97 7E E8 F5 48 B2 25 8D 31</span></p>
+<p>空文件的 RIPEMD-160：<code>9c1185a5…b2258d31</code> 表示该文件是空的。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://homes.esat.kuleuven.be/~bosselae/ripemd160.html">作者的 RIPEMD-160 页面（英文）</a></li>
+<li><a href="https://zh.wikipedia.org/wiki/RIPEMD">维基百科上的 RIPEMD</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>
