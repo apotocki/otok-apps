@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="tr" data-page="qrcode">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code · Otok Hex algoritmaları</title>
+<meta name="description" content="Seçili baytları, en çok 2331 bayt, QR kodu olarak çizer: her telefonun kamerasının okuyabildiği bir PNG resmi.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=7af3ba3da2">
+<script src="../help.js?v=7af3ba3da2" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a> › Dışa Aktarma</div>
+  <h1>QR Code</h1>
+  <p class="summary">Seçili baytları, en çok 2331 bayt, QR kodu olarak çizer: her telefonun kamerasının okuyabildiği bir PNG resmi.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex, iPhone, iPad ve Android için bir hex düzenleyicidir: bir dosyanın her baytını gösterir ve düzenler, bir seçim üzerinde sağlama toplamları, özetler, şifreler ve sıkıştırıcılar çalıştırır. Bu sayfalar, uygulamada denenebilecek örneklerle algoritmalarını anlatır.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Açıklama</h2>
+<p>QR kodu verileri siyah ve beyaz karelerden oluşan bir karede tutar; kamera onu ekrandan ya da kâğıttan okur. Masahiro Hara 1994’te Japon Denso Wave şirketinde geliştirdi. Burada seçili baytlar böyle bir resme dönüşür: bir bağlantıyı, parolayı ya da kısa bir metni kablosuz ve ağsız başka bir telefona geçirmenin yolu.</p>
+<p>Bayt arttıkça desen incelir: 21 × 21 kare 14 bayt, 57 × 57 kare 213 bayt, en büyüğü olan 177 × 177 ise 2331 bayt alır. Elde tutulan bir kamera için birkaç yüz baytı aşmayın. Kod yedek veri de taşır (düzeltme düzeyi M): yaklaşık %15’i kirlense ya da örtülse de okunur.</p>
+<p>Telefonlar kodda UTF-8 metin bekler ve <code>https://</code>, <code>WIFI:</code>, <code>mailto:</code> gibi başlangıçları tanır. Metin olmayan baytlar anlamsız çıkar ya da hiç çıkmaz: önce <a class="ref" href="base32.html">Base32</a> ya da <a class="ref" href="base64.html">Base64</a> ile kodlayın, kodu sonuçtan yapın. QR kodu hiçbir şeyi gizlemez: resmi gören herkes onu okuyabilir.</p>
+</section>
+<section id="rows">
+<h2>Satırlar</h2>
+<div class="row" id="row-run">
+<h3>Çalıştır<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Algoritmayı seçili baytlar üzerinde çalıştırır. Seçim yoksa girdi boştur; “Baytlar” dışındaki bir gösterimde girdi tüm dosyadır.</p>
+<p>Düğme girdisini adlandırır: dosyanın bir kısmı için <i>9 Bytes üzerinde çalıştır</i>, tamamı seçiliyken ya da dosya
+        görüntü, metin veya “Baytlar” dışında bir gösterimle gösterildiğinde <i>Tüm dosyada çalıştır, 9 Bytes</i>,
+        seçim yokken <i>Boş girdiyle çalıştır</i>.
+        Boş girdinin sağlama toplamı algoritmanın başlangıç değeridir: bir gerçekleştirimin hızlı bir sınaması.</p>
+<p>Bu algoritma yalnızca seçili baytları alır, 1–2331 bayt. Dosya resim olarak ya da oynatıcıda gösterilirken listede yoktur.</p>
+</div>
+<div class="row" id="row-newdoc">
+<h3>Sonuç (yeni sekme)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Sonuç ayrı bir belgedir ve yeni bir sekmede açılır; girdi değişmez. Adı, girdinin adına bir uzantı eklenerek oluşur; dosyanın seçili bir bölümünde uzantıdan önce yeri yazılır: <code>notes.txt[7:9]</code>, 7 konumundan başlayan 9 bayttır.</p>
+<p>Burada sonuç yaklaşık 1000 piksel genişliğinde bir PNG resmidir; adına <code>.png</code> eklenir ve resim olarak açılır. Beyaz kenar kodun parçasıdır, kesmeyin.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Örnekler</h2>
+<div class="example" id="example-link">
+<h3>Başka bir telefona bağlantı<a class="anchor" href="#example-link">#</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>https://apps.otok-dev.com/hex/</code> · <span class="mono">68 74 74 70 73 3A 2F 2F 61 70 70 73 2E 6F 74 6F 6B 2D 64 65 76 2E 63 6F 6D 2F 68 65 78 2F</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">68 74 74 70 73 3A 2F 2F 61 70 70 73 2E 6F 74 6F 6B 2D 64 65 76 2E 63 6F 6D 2F 68 65 78 2F</span></dd></dl>
+<ol>
+<li><code>https://apps.otok-dev.com/hex/</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
+<li>Algoritma bölümünde <b>QR Code</b> algoritmasını seçin (“Dışa Aktarma” grubu) ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: resim yeni bir sekmede açılır.</li>
+<li>Başka bir telefonun kamerasını resme tutun: bağlantıyı açmayı önerir.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: </p>
+<svg class="qr" role="img" aria-label="Sonuç" viewBox="0 0 37 37" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM12 4h1v1h-1zM14 4h1v1h-1zM17 4h3v1h-3zM22 4h3v1h-3zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h2v1h-2zM17 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h2v1h-2zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h3v1h-3zM16 7h1v1h-1zM18 7h2v1h-2zM21 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM23 8h2v1h-2zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM19 9h5v1h-5zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h2v1h-2zM16 11h1v1h-1zM19 11h5v1h-5zM4 12h1v1h-1zM6 12h2v1h-2zM9 12h3v1h-3zM14 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h4v1h-4zM26 12h1v1h-1zM29 12h1v1h-1zM31 12h2v1h-2zM4 13h2v1h-2zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM16 13h4v1h-4zM21 13h6v1h-6zM28 13h1v1h-1zM32 13h1v1h-1zM6 14h1v1h-1zM9 14h3v1h-3zM16 14h2v1h-2zM20 14h3v1h-3zM25 14h2v1h-2zM28 14h1v1h-1zM30 14h2v1h-2zM4 15h2v1h-2zM8 15h1v1h-1zM11 15h1v1h-1zM15 15h1v1h-1zM20 15h1v1h-1zM22 15h3v1h-3zM32 15h1v1h-1zM6 16h3v1h-3zM10 16h3v1h-3zM14 16h1v1h-1zM16 16h1v1h-1zM18 16h2v1h-2zM21 16h2v1h-2zM27 16h1v1h-1zM29 16h2v1h-2zM4 17h3v1h-3zM9 17h1v1h-1zM12 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM26 17h1v1h-1zM30 17h3v1h-3zM5 18h1v1h-1zM7 18h1v1h-1zM10 18h3v1h-3zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h5v1h-5zM25 18h1v1h-1zM30 18h3v1h-3zM4 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM13 19h4v1h-4zM18 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM7 20h2v1h-2zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM18 20h3v1h-3zM22 20h1v1h-1zM24 20h2v1h-2zM28 20h2v1h-2zM31 20h1v1h-1zM5 21h1v1h-1zM8 21h1v1h-1zM13 21h2v1h-2zM18 21h1v1h-1zM20 21h2v1h-2zM24 21h2v1h-2zM27 21h1v1h-1zM29 21h3v1h-3zM4 22h1v1h-1zM7 22h1v1h-1zM9 22h2v1h-2zM12 22h1v1h-1zM14 22h2v1h-2zM17 22h4v1h-4zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM14 23h1v1h-1zM16 23h3v1h-3zM21 23h1v1h-1zM27 23h1v1h-1zM30 23h1v1h-1zM5 24h1v1h-1zM7 24h2v1h-2zM10 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h2v1h-2zM20 24h3v1h-3zM24 24h7v1h-7zM12 25h1v1h-1zM19 25h2v1h-2zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h5v1h-5zM4 26h7v1h-7zM12 26h2v1h-2zM16 26h1v1h-1zM18 26h2v1h-2zM21 26h4v1h-4zM26 26h1v1h-1zM28 26h2v1h-2zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM15 27h5v1h-5zM22 27h3v1h-3zM28 27h2v1h-2zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM21 28h1v1h-1zM24 28h5v1h-5zM30 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h2v1h-2zM17 29h1v1h-1zM22 29h2v1h-2zM25 29h1v1h-1zM28 29h2v1h-2zM31 29h1v1h-1zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h1v1h-1zM14 30h1v1h-1zM16 30h1v1h-1zM23 30h2v1h-2zM27 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h4v1h-4zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM15 32h1v1h-1zM18 32h2v1h-2zM23 32h5v1h-5zM31 32h1v1h-1z"/></svg>
+<p>30 bayt 29 × 29 kare tutar. Sizin resminizde başka kareler siyah olabilir: program verinin üzerine koymak için sekiz desenden birini seçer. Okunan aynıdır.</p>
+</div>
+<div class="example" id="example-wifi">
+<h3>Dosyanın bir bölümünden Wi-Fi parolası<a class="anchor" href="#example-wifi">#</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>Guests: WIFI:T:WPA;S:Guest;P:hello-2026;;</code> · <span class="mono">47 75 65 73 74 73 3A 20 57 49 46 49 3A 54 3A 57 50 41 3B 53 3A 47 75 65 73 74 3B 50 3A 68 65 6C 6C 6F 2D 32 30 32 36 3B 3B</span></dd><dt>Seçim</dt><dd>ofset 8, boyut 33: <span class="mono">57 49 46 49 3A 54 3A 57 50 41 3B 53 3A 47 75 65 73 74 3B 50 3A 68 65 6C 6C 6F 2D 32 30 32 36 3B 3B</span></dd></dl>
+<ol>
+<li><code>Guests: WIFI:T:WPA;S:Guest;P:hello-2026;;</code> metnini içeren bir dosya açın ve <code>WIFI:</code> ile başlayan son 33 baytı seçin.</li>
+<li>Algoritma bölümünde <b>QR Code</b> algoritmasını seçin (“Dışa Aktarma” grubu) ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: resim yeni bir sekmede açılır.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: </p>
+<svg class="qr" role="img" aria-label="Sonuç" viewBox="0 0 37 37" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h3v1h-3zM17 5h3v1h-3zM22 5h2v1h-2zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h1v1h-1zM16 6h2v1h-2zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h6v1h-6zM21 7h4v1h-4zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM13 8h6v1h-6zM20 8h1v1h-1zM22 8h2v1h-2zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h7v1h-7zM21 9h4v1h-4zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM14 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM23 11h2v1h-2zM4 12h1v1h-1zM7 12h1v1h-1zM9 12h2v1h-2zM12 12h2v1h-2zM19 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM14 13h2v1h-2zM18 13h2v1h-2zM21 13h3v1h-3zM26 13h1v1h-1zM32 13h1v1h-1zM5 14h2v1h-2zM8 14h3v1h-3zM12 14h1v1h-1zM14 14h2v1h-2zM20 14h3v1h-3zM24 14h2v1h-2zM28 14h2v1h-2zM31 14h2v1h-2zM8 15h2v1h-2zM11 15h1v1h-1zM13 15h2v1h-2zM18 15h2v1h-2zM21 15h1v1h-1zM26 15h2v1h-2zM30 15h1v1h-1zM32 15h1v1h-1zM6 16h1v1h-1zM9 16h2v1h-2zM13 16h1v1h-1zM15 16h2v1h-2zM20 16h1v1h-1zM24 16h3v1h-3zM29 16h1v1h-1zM4 17h1v1h-1zM8 17h2v1h-2zM14 17h1v1h-1zM19 17h1v1h-1zM21 17h3v1h-3zM26 17h6v1h-6zM7 18h1v1h-1zM9 18h5v1h-5zM15 18h2v1h-2zM19 18h2v1h-2zM22 18h5v1h-5zM30 18h3v1h-3zM4 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM16 19h3v1h-3zM20 19h3v1h-3zM25 19h3v1h-3zM30 19h1v1h-1zM4 20h1v1h-1zM7 20h2v1h-2zM10 20h1v1h-1zM12 20h4v1h-4zM17 20h3v1h-3zM21 20h5v1h-5zM27 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM5 21h1v1h-1zM8 21h1v1h-1zM11 21h2v1h-2zM19 21h1v1h-1zM23 21h2v1h-2zM30 21h3v1h-3zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h8v1h-8zM17 22h1v1h-1zM20 22h3v1h-3zM25 22h4v1h-4zM30 22h1v1h-1zM32 22h1v1h-1zM7 23h2v1h-2zM11 23h1v1h-1zM16 23h2v1h-2zM19 23h4v1h-4zM24 23h1v1h-1zM29 23h1v1h-1zM4 24h1v1h-1zM6 24h2v1h-2zM9 24h2v1h-2zM12 24h1v1h-1zM14 24h1v1h-1zM18 24h1v1h-1zM21 24h2v1h-2zM24 24h5v1h-5zM30 24h1v1h-1zM12 25h1v1h-1zM16 25h2v1h-2zM21 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM30 25h1v1h-1zM4 26h7v1h-7zM13 26h2v1h-2zM17 26h6v1h-6zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h2v1h-2zM22 27h3v1h-3zM28 27h1v1h-1zM30 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM13 28h1v1h-1zM15 28h2v1h-2zM18 28h1v1h-1zM21 28h8v1h-8zM30 28h3v1h-3zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h2v1h-2zM17 29h2v1h-2zM20 29h2v1h-2zM23 29h4v1h-4zM28 29h1v1h-1zM31 29h2v1h-2zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM13 30h2v1h-2zM17 30h3v1h-3zM22 30h1v1h-1zM25 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM21 31h3v1h-3zM28 31h1v1h-1zM31 31h2v1h-2zM4 32h7v1h-7zM12 32h1v1h-1zM17 32h2v1h-2zM21 32h1v1h-1zM24 32h3v1h-3zM28 32h1v1h-1z"/></svg>
+<p>Onu tarayan telefon <code>Guest</code> ağına bağlanmayı önerir. <code>T:</code> sonrasında koruma türü, <code>S:</code> sonrasında ağın adı, <code>P:</code> sonrasında parolası yazar.</p>
+</div>
+</section>
+<section id="references">
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://www.qrcode.com/en/">Denso Wave’in QR kodu sitesi</a></li>
+<li><a href="https://www.iso.org/standard/83389.html">ISO/IEC 18004:2024</a></li>
+<li><a href="https://tr.wikipedia.org/wiki/Karekod">Vikipedi’de QR kodu</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tüm algoritmalar</a> · <a href="../../">Otok Hex desteği</a></footer>
+</body>
+</html>

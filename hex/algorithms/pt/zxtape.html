@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="pt" data-page="zxtape">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZX Spectrum Tape · Algoritmos do Otok Hex</title>
+<meta name="description" content="Transforma bytes em uma fita do ZX Spectrum, como som (WAV) ou arquivo TAP, e os lê de volta.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=7af3ba3da2">
+<script src="../help.js?v=7af3ba3da2" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt" selected>Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › Exportar</div>
+  <h1>ZX Spectrum Tape</h1>
+  <p class="summary">Transforma bytes em uma fita do ZX Spectrum, como som (WAV) ou arquivo TAP, e os lê de volta.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex é um editor hexadecimal para iPhone, iPad e Android: mostra e edita cada byte de um arquivo e executa somas de verificação, hashes, cifras e compressores em uma seleção. Estas páginas descrevem seus algoritmos, com exemplos para experimentar no app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descrição</h2>
+<p>O ZX Spectrum, um computador doméstico britânico de 1982, guardava programas e imagens em fitas cassete comuns, como som. Codificar faz uma fita dessas com os seus bytes e a abre no reprodutor. Um TAP aparece ali com a tela do Spectrum e sua borda listrada; os bytes para o endereço 16384 desenham a imagem à medida que chegam.</p>
+<p>A fita tem dois blocos: um cabeçalho com o nome, o endereço inicial e o tamanho, e depois os dados. Cada um termina com um byte de verificação, o XOR dos bytes anteriores. Num Spectrum, <code>LOAD &quot;&quot; CODE</code> carrega essa fita. É tão lenta quanto na época: 10 segundos para poucos bytes, uns 50 para uma imagem de 6912 bytes, 5 minutos para 49152 bytes.</p>
+<p>Decodificar tira os dados de um bloco de um TAP ou WAV. As fitas do próprio app são lidas sem erros. A gravação de uma fita real precisa ser limpa: se o byte de verificação não bater, a execução termina com um erro.</p>
+</section>
+<section id="rows">
+<h2>As linhas</h2>
+<div class="row" id="row-operation_type">
+<h3>Modo<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>A direção: de ida (Codificar, Cifrar, Comprimir) ou de volta (Decodificar, Decifrar, Descomprimir).</p>
+<p>A direção da execução. A primeira opção, escolhida de início, vai para a frente: “Codificar”, “Cifrar”, “Comprimir”. A segunda desfaz: “Decodificar”, “Decifrar”, “Descomprimir”. Quando o arquivo é mostrado como texto, imagem ou outra apresentação que não os bytes, a linha não aparece: o arquivo inteiro só vai para a frente.</p>
+<p>Aqui a linha aparece só quando o próprio arquivo é uma fita, TAP ou WAV, e então também no reprodutor. Decodificar lê sempre o arquivo inteiro, seja qual for a seleção.</p>
+</div>
+<div class="row" id="row-zxout">
+<h3>Saída<a class="anchor" href="#row-zxout">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>A fita como som (WAV) ou como arquivo pequeno para emuladores (TAP).</p>
+<p><b>WAV</b> é o som da fita, para tocar para um Spectrum ou um emulador. <b>TAP</b> é um arquivo pequeno com os bytes da fita, para emuladores. No início está escolhido WAV.</p>
+
+</div>
+<div class="row" id="row-zxaddr">
+<h3>Endereço inicial<a class="anchor" href="#row-zxaddr">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Onde o Spectrum carrega os bytes: 16384 é a tela; para outros dados, por exemplo, 32768.</p>
+<p>Em que lugar da memória do Spectrum os bytes são carregados; o cabeçalho traz isso. 16384, escolhido no início, é a tela: 6912 bytes a partir dali são uma imagem. Abaixo fica a ROM, onde não se pode gravar. Para outros dados use, por exemplo, 32768. Os bytes precisam caber entre o endereço e o fim da memória, 65535: a partir de 16384 são no máximo 49152 bytes.</p>
+
+</div>
+<div class="row" id="row-zxname">
+<h3>Nome da fita<a class="anchor" href="#row-zxname">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O nome que um Spectrum mostra ao carregar: no máximo 10 caracteres ASCII.</p>
+<p>O nome no cabeçalho; um Spectrum o mostra ao carregar, como <code>Bytes: hello</code>. Tem no máximo 10 caracteres ASCII: um nome maior é cortado, e <code>?</code> substitui cada byte de outras letras. Se ficar vazio, é <code>OtokHex</code>.</p>
+
+</div>
+<div class="row" id="row-zxrate">
+<h3>Taxa de amostragem<a class="anchor" href="#row-zxrate">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Para WAV: 44100 valores por segundo como num CD, ou 48000 como em vídeo.</p>
+<p>Para WAV: quantos valores por segundo o arquivo de som contém. 44100, escolhida no início, é a taxa de um CD; 48000, a da maioria dos vídeos. A fita soa igual e dura o mesmo; use a taxa que o reprodutor ou o emulador pedir.</p>
+
+</div>
+<div class="row" id="row-zxblock">
+<h3>Número do bloco<a class="anchor" href="#row-zxblock">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Para Decodificar: que bloco de dados usar, a partir de 1, sem os cabeçalhos.</p>
+<p>Para Decodificar: que bloco de dados usar quando a fita tem vários, contando a partir de 1. Os cabeçalhos não contam. Um número que não existe na fita dá erro.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Executar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Executa o algoritmo nos bytes selecionados. Sem seleção, a entrada fica vazia; em uma visualização diferente de “Bytes”, é o arquivo inteiro.</p>
+<p>O botão nomeia sua entrada: <i>Executar em 9 Bytes</i> para uma parte do arquivo, <i>Executar no arquivo inteiro, 9 Bytes</i>
+        quando tudo está selecionado ou o arquivo é exibido como imagem, como texto ou em uma visualização diferente de “Bytes”,
+        <i>Executar com entrada vazia</i> sem seleção.
+        A soma de verificação da entrada vazia é o valor inicial do algoritmo: um teste rápido de uma implementação.</p>
+<p>Codificar precisa de pelo menos um byte.</p>
+</div>
+<div class="row" id="row-newdoc">
+<h3>Resultado (nova aba)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>O resultado é um documento próprio e abre em uma nova aba; a entrada não muda. Ele tem o nome da entrada com uma extensão acrescentada; se foi selecionada uma parte do arquivo, antes dela vem o lugar: <code>notes.txt[7:9]</code> são os 9 bytes a partir do deslocamento 7.</p>
+<p>Codificar acrescenta <code>.wav</code> ou <code>.tap</code>; Decodificar tira.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemplos</h2>
+<div class="example" id="example-tap">
+<h3>Um texto como arquivo TAP<a class="anchor" href="#example-tap">#</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Saída</dt><dd><code>TAP</code></dd><dt>Endereço inicial</dt><dd><code>32768</code></dd><dt>Nome da fita</dt><dd><code>hello</code></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>Hello World!</code> e selecione todos os seus bytes.</li>
+<li>Na seção Algoritmo escolha <b>ZX Spectrum Tape</b> (grupo Exportar) e ponha <a class="ref" href="#row-zxout">Saída</a> em TAP, <a class="ref" href="#row-zxaddr">Endereço inicial</a> em 32768 e <a class="ref" href="#row-zxname">Nome da fita</a> em <code>hello</code>.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>: a fita abre no reprodutor.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></p>
+<p>Antes de cada bloco vem o seu tamanho, com o byte baixo primeiro. <code>13 00</code>: 19 bytes de cabeçalho com o nome <code>hello</code>, o tamanho <code>0C 00</code> e o endereço <code>00 80</code>. <code>0E 00</code>: 14 bytes, <code>FF</code> para dados, os 12 bytes do texto e o byte de verificação <code>FE</code>.</p>
+</div>
+<div class="example" id="example-back">
+<h3>E de volta<a class="anchor" href="#example-back">#</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>hello.txt.tap</code> · <span class="mono">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd></dl>
+<ol>
+<li>Abra a fita, um arquivo com os bytes mostrados acima, ou fique no reprodutor depois do primeiro exemplo. Não é preciso selecionar nada.</li>
+<li>Escolha <b>ZX Spectrum Tape</b>, ponha <a class="ref" href="#row-operation_type">Modo</a> em “Decodificar” e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text">Hello World!</code></p>
+<p>Mude um byte do texto na fita e Decodificar termina com um erro: o byte de verificação já não bate.</p>
+</div>
+<div class="example" id="example-second">
+<h3>O segundo bloco de uma fita<a class="anchor" href="#example-second">#</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>two.tap</code> · <span class="mono">13 00 00 03 6F 6E 65 20 20 20 20 20 20 20 05 00 00 80 00 80 42 07 00 FF 46 69 72 73 74 A5 13 00 00 03 74 77 6F 20 20 20 20 20 20 20 06 00 00 80 00 80 49 08 00 FF 53 65 63 6F 6E 64 CF</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd><dt>Número do bloco</dt><dd><code>2</code></dd></dl>
+<ol>
+<li>Abra a fita, um arquivo com os bytes mostrados acima.</li>
+<li>Escolha <b>ZX Spectrum Tape</b>, ponha <a class="ref" href="#row-operation_type">Modo</a> em Decodificar e <a class="ref" href="#row-zxblock">Número do bloco</a> em 2, e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text">Second</code></p>
+<p>Arquivos TAP podem ser juntados um após o outro em uma só fita. Esta são dois deles, com os textos First e Second.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referências</h2>
+<ul>
+<li><a href="https://sinclair.wiki.zxnet.co.uk/wiki/TAP_format">O formato TAP</a></li>
+<li><a href="https://sinclair.wiki.zxnet.co.uk/wiki/Spectrum_tape_interface">O som da fita: pulsos e tempos</a></li>
+<li><a href="https://pt.wikipedia.org/wiki/ZX_Spectrum">ZX Spectrum na Wikipédia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos os algoritmos</a> · <a href="../../">Suporte do Otok Hex</a></footer>
+</body>
+</html>

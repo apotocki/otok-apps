@@ -52,6 +52,7 @@ dl.io dt { color: var(--muted); } dl.io dd { margin: 0; }
 ol { margin: 0 0 10px; padding-left: 24px; }
 .result { font-size: 18px; }
 .result-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+svg.qr { display: block; width: 100%; max-width: 260px; margin: 6px 0 10px; border-radius: 6px; }
 pre.result-text { padding: 6px 10px; margin: 6px 0 10px; }
 .ref { font-weight: 600; }
 /* what the app is, for the visitors from elsewhere than the app (THEME_SCRIPT: data-from) */

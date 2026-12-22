@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="zxtape">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZX Spectrum Tape · Algorithmes de Otok Hex</title>
+<meta name="description" content="Transforme des octets en cassette de ZX Spectrum, en son (WAV) ou en fichier TAP, et les relit.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=7af3ba3da2">
+<script src="../help.js?v=7af3ba3da2" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a> › Exportation</div>
+  <h1>ZX Spectrum Tape</h1>
+  <p class="summary">Transforme des octets en cassette de ZX Spectrum, en son (WAV) ou en fichier TAP, et les relit.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Description</h2>
+<p>Le ZX Spectrum, un ordinateur familial britannique de 1982, gardait programmes et images sur des cassettes ordinaires, sous forme de son. Encoder fait une telle bande de vos octets et l’ouvre dans le lecteur. Un TAP y est montré avec l’écran du Spectrum et sa bordure rayée ; les octets destinés à l’adresse 16384 dessinent l’image à mesure qu’ils arrivent.</p>
+<p>La bande contient deux blocs : un en-tête avec le nom, l’adresse de début et la longueur, puis les données. Chacun finit par un octet de contrôle, le XOR des octets qui précèdent. Sur un Spectrum, <code>LOAD &quot;&quot; CODE</code> charge une telle bande. C’est aussi lent qu’à l’époque : 10 secondes pour quelques octets, environ 50 pour une image de 6912 octets, 5 minutes pour 49152 octets.</p>
+<p>Décoder extrait les données d’un bloc d’un TAP ou d’un WAV. Les bandes faites par l’app se relisent sans erreur. L’enregistrement d’une vraie cassette doit être propre : si l’octet de contrôle ne correspond pas, l’exécution se termine par une erreur.</p>
+</section>
+<section id="rows">
+<h2>Les lignes</h2>
+<div class="row" id="row-operation_type">
+<h3>Mode<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le sens : à l’aller (Encoder, Chiffrer, Compresser) ou au retour (Décoder, Déchiffrer, Décompresser).</p>
+<p>Le sens de l’exécution. Le premier choix, sélectionné au départ, va à l’aller : « Encoder », « Chiffrer », « Compresser ». Le second fait le retour : « Décoder », « Déchiffrer », « Décompresser ». Quand le fichier est affiché comme texte, image ou autre présentation que les octets, la ligne n’est pas là : le fichier entier ne va qu’à l’aller.</p>
+<p>Ici, la ligne n’apparaît que si le fichier est lui-même une bande, TAP ou WAV, et alors aussi dans le lecteur. Décoder lit toujours tout le fichier, quelle que soit la sélection.</p>
+</div>
+<div class="row" id="row-zxout">
+<h3>Sortie<a class="anchor" href="#row-zxout">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La bande sous forme de son (WAV) ou de petit fichier pour émulateurs (TAP).</p>
+<p><b>WAV</b> est le son de la bande, à jouer à un Spectrum ou à un émulateur. <b>TAP</b> est un petit fichier contenant les octets de la bande, pour les émulateurs. WAV est choisi au départ.</p>
+
+</div>
+<div class="row" id="row-zxaddr">
+<h3>Adresse de début<a class="anchor" href="#row-zxaddr">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Où le Spectrum charge les octets : 16384 est l’écran ; pour d’autres données, par exemple 32768.</p>
+<p>L’endroit de la mémoire du Spectrum où les octets sont chargés ; l’en-tête l’indique. 16384, choisi au départ, est l’écran : 6912 octets à partir de là forment une image. En dessous se trouve la ROM, où l’on ne peut pas écrire. Pour d’autres données, prenez par exemple 32768. Les octets doivent tenir entre l’adresse et la fin de la mémoire, 65535 : à partir de 16384, cela fait 49152 octets au plus.</p>
+
+</div>
+<div class="row" id="row-zxname">
+<h3>Nom de la bande<a class="anchor" href="#row-zxname">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le nom qu’un Spectrum affiche au chargement : 10 caractères ASCII au plus.</p>
+<p>Le nom inscrit dans l’en-tête ; un Spectrum l’affiche au chargement, comme <code>Bytes: hello</code>. Il compte au plus 10 caractères ASCII : un nom plus long est coupé, et <code>?</code> remplace chaque octet des autres lettres. Laissé vide, c’est <code>OtokHex</code>.</p>
+
+</div>
+<div class="row" id="row-zxrate">
+<h3>Fréquence d&#x27;échantillonnage<a class="anchor" href="#row-zxrate">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Pour WAV : 44100 valeurs par seconde comme sur un CD, ou 48000 comme en vidéo.</p>
+<p>Pour WAV : combien de valeurs par seconde contient le fichier son. 44100, choisi au départ, est la fréquence d’un CD, 48000 celle de la plupart des vidéos. La bande sonne pareil et dure autant ; prenez la fréquence que demande le lecteur ou l’émulateur.</p>
+
+</div>
+<div class="row" id="row-zxblock">
+<h3>Numéro de bloc<a class="anchor" href="#row-zxblock">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Pour Décoder : quel bloc de données prendre, à partir de 1, sans les en-têtes.</p>
+<p>Pour Décoder : quel bloc de données prendre quand la bande en contient plusieurs, à partir de 1. Les en-têtes ne comptent pas. Un numéro absent de la bande donne une erreur.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Exécuter<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Exécute l’algorithme sur les octets sélectionnés. Sans sélection, l’entrée est vide ; dans une vue autre que « Octets », c’est tout le fichier.</p>
+<p>Le bouton nomme son entrée : <i>Exécuter sur 9 Bytes</i> pour une partie du fichier, <i>Exécuter sur tout le fichier, 9 Bytes</i>
+        quand tout est sélectionné ou que le fichier est affiché comme image, comme texte ou dans une autre vue que « Octets »,
+        <i>Exécuter sur une entrée vide</i> sans sélection.
+        La somme de contrôle de l’entrée vide est la valeur initiale de l’algorithme : un test rapide d’une implémentation.</p>
+<p>Encoder demande au moins un octet.</p>
+</div>
+<div class="row" id="row-newdoc">
+<h3>Résultat (nouvel onglet)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Le résultat est un document à part et s’ouvre dans un nouvel onglet ; l’entrée ne change pas. Il porte le nom de l’entrée avec une extension ajoutée ; pour une partie sélectionnée du fichier, l’emplacement la précède : <code>notes.txt[7:9]</code>, ce sont les 9 octets à partir du décalage 7.</p>
+<p>Encoder ajoute <code>.wav</code> ou <code>.tap</code>, Décoder l’enlève.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemples</h2>
+<div class="example" id="example-tap">
+<h3>Un texte en fichier TAP<a class="anchor" href="#example-tap">#</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Sortie</dt><dd><code>TAP</code></dd><dt>Adresse de début</dt><dd><code>32768</code></dd><dt>Nom de la bande</dt><dd><code>hello</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>Hello World!</code> et sélectionnez tous ses octets.</li>
+<li>Dans la section Algorithme, choisissez <b>ZX Spectrum Tape</b> (groupe Exportation) et réglez <a class="ref" href="#row-zxout">Sortie</a> sur TAP, <a class="ref" href="#row-zxaddr">Adresse de début</a> sur 32768 et <a class="ref" href="#row-zxname">Nom de la bande</a> sur <code>hello</code>.</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a> : la bande s’ouvre dans le lecteur.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></p>
+<p>Avant chaque bloc vient sa longueur, octet de poids faible en premier. <code>13 00</code> : 19 octets d’en-tête avec le nom <code>hello</code>, la longueur <code>0C 00</code> et l’adresse <code>00 80</code>. <code>0E 00</code> : 14 octets, <code>FF</code> pour des données, les 12 octets du texte et l’octet de contrôle <code>FE</code>.</p>
+</div>
+<div class="example" id="example-back">
+<h3>Et retour<a class="anchor" href="#example-back">#</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>hello.txt.tap</code> · <span class="mono">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></dd><dt>Mode</dt><dd><code>Décoder</code></dd></dl>
+<ol>
+<li>Ouvrez la bande, un fichier contenant les octets ci-dessus, ou restez dans le lecteur après le premier exemple. Il n’y a rien à sélectionner.</li>
+<li>Choisissez <b>ZX Spectrum Tape</b>, réglez <a class="ref" href="#row-operation_type">Mode</a> sur « Décoder », puis touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <code class="result-text">Hello World!</code></p>
+<p>Changez un octet du texte sur la bande, et Décoder se termine par une erreur : l’octet de contrôle ne correspond plus.</p>
+</div>
+<div class="example" id="example-second">
+<h3>Le deuxième bloc d’une bande<a class="anchor" href="#example-second">#</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>two.tap</code> · <span class="mono">13 00 00 03 6F 6E 65 20 20 20 20 20 20 20 05 00 00 80 00 80 42 07 00 FF 46 69 72 73 74 A5 13 00 00 03 74 77 6F 20 20 20 20 20 20 20 06 00 00 80 00 80 49 08 00 FF 53 65 63 6F 6E 64 CF</span></dd><dt>Mode</dt><dd><code>Décoder</code></dd><dt>Numéro de bloc</dt><dd><code>2</code></dd></dl>
+<ol>
+<li>Ouvrez la bande, un fichier contenant les octets ci-dessus.</li>
+<li>Choisissez <b>ZX Spectrum Tape</b>, réglez <a class="ref" href="#row-operation_type">Mode</a> sur Décoder et <a class="ref" href="#row-zxblock">Numéro de bloc</a> sur 2, puis touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <code class="result-text">Second</code></p>
+<p>On peut mettre des fichiers TAP bout à bout pour en faire une seule bande. Celle-ci en réunit deux, avec les textes First et Second.</p>
+</div>
+</section>
+<section id="references">
+<h2>Références</h2>
+<ul>
+<li><a href="https://sinclair.wiki.zxnet.co.uk/wiki/TAP_format">Le format TAP</a></li>
+<li><a href="https://sinclair.wiki.zxnet.co.uk/wiki/Spectrum_tape_interface">Le son de la bande : impulsions et durées</a></li>
+<li><a href="https://fr.wikipedia.org/wiki/ZX_Spectrum">ZX Spectrum sur Wikipédia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>

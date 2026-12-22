@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ru" data-page="zxtape">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZX Spectrum Tape · алгоритмы Otok Hex</title>
+<meta name="description" content="Превращает байты в кассету ZX Spectrum — звук (WAV) или файл TAP — и читает их с неё обратно.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=7af3ba3da2">
+<script src="../help.js?v=7af3ba3da2" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru" selected>Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a> › Экспорт</div>
+  <h1>ZX Spectrum Tape</h1>
+  <p class="summary">Превращает байты в кассету ZX Spectrum — звук (WAV) или файл TAP — и читает их с неё обратно.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex — hex-редактор для iPhone, iPad и Android: он показывает и правит каждый байт файла и запускает на выделении контрольные суммы, хеши, шифры и компрессоры. Эти страницы описывают его алгоритмы, с примерами, которые можно повторить в приложении.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Описание</h2>
+<p>ZX Spectrum, британский домашний компьютер 1982 года, хранил программы и картинки на обычных кассетах в виде звука. «Кодировать» делает из ваших байтов такую ленту и открывает её в плеере. TAP показан там с экраном Spectrum и полосатой рамкой; байты для адреса 16384 рисуют картинку по мере загрузки.</p>
+<p>На ленте два блока: заголовок с именем, начальным адресом и длиной, затем данные. В конце каждого — контрольный байт, XOR всех байтов перед ним. На Spectrum такую ленту загружает <code>LOAD &quot;&quot; CODE</code>. Она такая же медленная, как тогда: 10 секунд на несколько байт, около 50 на картинку в 6912 байт, 5 минут на 49152 байта.</p>
+<p>«Декодировать» достаёт данные блока из TAP или WAV. Ленты самого приложения читаются без ошибок. Запись с настоящей кассеты должна быть чистой: если контрольный байт не сошёлся, запуск кончится ошибкой.</p>
+</section>
+<section id="rows">
+<h2>Строки формы</h2>
+<div class="row" id="row-operation_type">
+<h3>Режим<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Направление: прямое (кодировать, зашифровать, сжать) или обратное (декодировать, расшифровать, распаковать).</p>
+<p>Направление запуска. Первый вариант, выбранный сначала, — прямой: «Кодировать», «Зашифровать», «Сжать». Второй — обратный: «Декодировать», «Расшифровать», «Распаковать». Когда файл показан как текст, картинка или в другом представлении, а не байтами, этой строки нет: весь файл обрабатывается только в прямом направлении.</p>
+<p>Здесь строка видна, только если сам файл — лента, TAP или WAV, но тогда и в плеере. «Декодировать» всегда читает весь файл, что бы ни было выделено.</p>
+</div>
+<div class="row" id="row-zxout">
+<h3>Вывод<a class="anchor" href="#row-zxout">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Лента как звук (WAV) или как небольшой файл для эмуляторов (TAP).</p>
+<p><b>WAV</b> — звук ленты, его проигрывают Spectrum или эмулятору. <b>TAP</b> — небольшой файл с байтами ленты, для эмуляторов. Сначала выбран WAV.</p>
+
+</div>
+<div class="row" id="row-zxaddr">
+<h3>Начальный адрес<a class="anchor" href="#row-zxaddr">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Куда Spectrum загрузит байты: 16384 — экран, для других данных — например, 32768.</p>
+<p>Куда в память Spectrum загрузятся байты; адрес записан в заголовке. 16384, выбранный сначала, — это экран: 6912 байт оттуда — картинка. Ниже лежит ПЗУ, в него записать нельзя. Для других данных возьмите, например, 32768. Байты должны поместиться от адреса до конца памяти, 65535: с 16384 это не больше 49152 байт.</p>
+
+</div>
+<div class="row" id="row-zxname">
+<h3>Имя ленты<a class="anchor" href="#row-zxname">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Имя, которое Spectrum показывает при загрузке: не больше 10 символов ASCII.</p>
+<p>Имя в заголовке; Spectrum показывает его при загрузке: <code>Bytes: hello</code>. В нём не больше 10 символов ASCII: длинное обрезается, а вместо каждого байта других букв стоит <code>?</code>. Если оставить пустым, будет <code>OtokHex</code>.</p>
+
+</div>
+<div class="row" id="row-zxrate">
+<h3>Частота дискретизации<a class="anchor" href="#row-zxrate">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Для WAV: 44100 значений в секунду, как на компакт-диске, или 48000, как в видео.</p>
+<p>Для WAV: сколько значений в секунду в звуковом файле. 44100, выбранная сначала, — частота компакт-диска, 48000 — большинства видео. Лента звучит так же и длится столько же; берите ту частоту, которую просит плеер или эмулятор.</p>
+
+</div>
+<div class="row" id="row-zxblock">
+<h3>Номер блока<a class="anchor" href="#row-zxblock">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Для декодирования: какой блок данных взять, считая с 1 без заголовков.</p>
+<p>Для режима «Декодировать»: какой блок данных взять, если на ленте их несколько, считая с 1. Заголовки не считаются. Если такого номера на ленте нет, будет ошибка.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Выполнить<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Выполняет алгоритм для выделенных байтов. Без выделения входные данные пусты; в виде, отличном от «Байты», — весь файл.</p>
+<p>Кнопка называет свой вход: <i>Выполнить для 9 Bytes</i> для части файла, <i>Выполнить для всего файла, 9 Bytes</i>,
+        когда выделен весь файл или он показан как изображение, текст или в другом виде, кроме «Байты»,
+        <i>Выполнить для пустых данных</i> без выделения.
+        Контрольная сумма пустых данных — начальное значение алгоритма: быстрая проверка реализации.</p>
+<p>Для «Кодировать» нужен хотя бы один байт.</p>
+</div>
+<div class="row" id="row-newdoc">
+<h3>Результат (новая вкладка)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Результат — отдельный документ, он открывается в новой вкладке; входные данные не меняются. Он называется как входной файл, с добавленным расширением; для выделенной части файла перед расширением стоит её место: <code>notes.txt[7:9]</code> — это 9 байт со смещения 7.</p>
+<p>«Кодировать» добавляет <code>.wav</code> или <code>.tap</code>, «Декодировать» убирает.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Примеры</h2>
+<div class="example" id="example-tap">
+<h3>Текст в виде файла TAP<a class="anchor" href="#example-tap">#</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Вывод</dt><dd><code>TAP</code></dd><dt>Начальный адрес</dt><dd><code>32768</code></dd><dt>Имя ленты</dt><dd><code>hello</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>Hello World!</code> и выделите все его байты.</li>
+<li>В разделе «Алгоритм» выберите <b>ZX Spectrum Tape</b> (группа «Экспорт»), задайте <a class="ref" href="#row-zxout">Вывод</a> — TAP, <a class="ref" href="#row-zxaddr">Начальный адрес</a> — 32768, <a class="ref" href="#row-zxname">Имя ленты</a> — <code>hello</code>.</li>
+<li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: лента откроется в плеере.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></p>
+<p>Перед каждым блоком стоит его длина, младший байт первым. <code>13 00</code>: 19 байт заголовка с именем <code>hello</code>, длиной <code>0C 00</code> и адресом <code>00 80</code>. <code>0E 00</code>: 14 байт — <code>FF</code>, знак данных, 12 байт текста и контрольный байт <code>FE</code>.</p>
+</div>
+<div class="example" id="example-back">
+<h3>И обратно<a class="anchor" href="#example-back">#</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>hello.txt.tap</code> · <span class="mono">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd></dl>
+<ol>
+<li>Откройте ленту, файл с байтами, показанными выше, или останьтесь в плеере после первого примера. Выделять ничего не нужно.</li>
+<li>Выберите <b>ZX Spectrum Tape</b>, задайте <a class="ref" href="#row-operation_type">Режим</a> — «Декодировать» и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">Hello World!</code></p>
+<p>Измените на ленте один байт текста, и декодирование кончится ошибкой: контрольный байт больше не сходится.</p>
+</div>
+<div class="example" id="example-second">
+<h3>Второй блок ленты<a class="anchor" href="#example-second">#</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>two.tap</code> · <span class="mono">13 00 00 03 6F 6E 65 20 20 20 20 20 20 20 05 00 00 80 00 80 42 07 00 FF 46 69 72 73 74 A5 13 00 00 03 74 77 6F 20 20 20 20 20 20 20 06 00 00 80 00 80 49 08 00 FF 53 65 63 6F 6E 64 CF</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd><dt>Номер блока</dt><dd><code>2</code></dd></dl>
+<ol>
+<li>Откройте ленту, файл с байтами, показанными выше.</li>
+<li>Выберите <b>ZX Spectrum Tape</b>, задайте <a class="ref" href="#row-operation_type">Режим</a> — «Декодировать», <a class="ref" href="#row-zxblock">Номер блока</a> — 2 и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">Second</code></p>
+<p>Файлы TAP можно склеить один за другим в одну ленту. Эта — из двух, с текстами First и Second.</p>
+</div>
+</section>
+<section id="references">
+<h2>Ссылки</h2>
+<ul>
+<li><a href="https://sinclair.wiki.zxnet.co.uk/wiki/TAP_format">Формат TAP</a></li>
+<li><a href="https://sinclair.wiki.zxnet.co.uk/wiki/Spectrum_tape_interface">Звук ленты: импульсы и длительности</a></li>
+<li><a href="https://ru.wikipedia.org/wiki/ZX_Spectrum">ZX Spectrum в Википедии</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Все алгоритмы</a> · <a href="../../">Поддержка Otok Hex</a></footer>
+</body>
+</html>

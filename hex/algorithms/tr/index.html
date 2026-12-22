@@ -7,8 +7,8 @@
 <title>Algoritmalar · Otok Hex</title>
 <meta name="description" content="Otok Hex algoritmalarının ne yaptığı, ayarlarının ne anlama geldiği ve denenecek örnekler.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=bea2c79228">
-<script src="../help.js?v=bea2c79228" defer></script>
+<link rel="stylesheet" href="../help.css?v=7af3ba3da2">
+<script src="../help.js?v=7af3ba3da2" defer></script>
 </head>
 <body>
 <header>
@@ -174,6 +174,13 @@
 <li data-keywords="RSA, OAEP, RSAES-OAEP, PKCS#1 v1.5, MGF1, X25519, crypto_box, crypto_box_seal, sealed box, NaCl, libsodium, SM2, SM9, C1C3C2, OpenSSL, pkeyutl, .pke, asymmetric encryption, encrypt with a public key, decrypt with a private key RSA, OAEP, RSAES-OAEP, PKCS#1 v1.5, MGF1, X25519, crypto_box, crypto_box_seal, sealed box, NaCl, libsodium, SM2, SM9, C1C3C2, OpenSSL, pkeyutl, .pke, asimetrik şifreleme, açık anahtarla şifreleme, özel anahtarla çözme"><a class="ref" href="pubkeyenc.html">PUBLIC KEY ENCRYPTION</a><br>Kısa bir iletiyi yalnızca bir özel anahtarın sahibi okuyabilecek biçimde şifreler: RSA, X25519 (libsodium), SM2 ve SM9.</li>
 <li data-keywords="ECDH, X25519, X448, Curve25519, P-256, secp256k1, Diffie-Hellman, DH, DHX, VKO, GOST R 34.10, UKM, SM2, SM9, GM/T 0003, GM/T 0044, OpenSSL, pkeyutl -derive, .shared-secret, key agreement, key exchange, shared secret, ephemeral key ECDH, X25519, X448, Curve25519, P-256, secp256k1, Diffie-Hellman, DH, DHX, VKO, GOST R 34.10, UKM, SM2, SM9, GM/T 0003, GM/T 0044, OpenSSL, pkeyutl -derive, .shared-secret, anahtar anlaşması, anahtar değişimi, ortak gizli değer, geçici anahtar"><a class="ref" href="keyagreement.html">KEY AGREEMENT</a><br>İki taraf kendi özel anahtarından ve ötekinin açık anahtarından aynı gizli değeri hesaplar: ECDH, X25519, DH, GOST, SM2, SM9.</li>
 <li data-keywords="KEM, ML-KEM, ML-KEM-512, ML-KEM-768, ML-KEM-1024, Kyber, CRYSTALS-Kyber, FIPS 203, X-Wing, RSA-KEM, KDF3, SM9, OpenSSL, pkeyutl -encap, .kem, .shared-secret, key encapsulation, post-quantum cryptography, quantum computer, shared secret KEM, ML-KEM, ML-KEM-512, ML-KEM-768, ML-KEM-1024, Kyber, CRYSTALS-Kyber, FIPS 203, X-Wing, RSA-KEM, KDF3, SM9, OpenSSL, pkeyutl -encap, .kem, .shared-secret, anahtar kapsülleme, kuantum sonrası kriptografi, kuantum bilgisayar, ortak gizli değer"><a class="ref" href="kem.html">KEM</a><br>Yalnızca bir anahtarın sahibinin geri alabileceği gizli bir değer üretir: kuantum bilgisayarlara karşı ML-KEM, X-Wing, RSA-KEM, SM9.</li>
+</ul>
+</section>
+<section class="group">
+<h2>Dışa Aktarma</h2>
+<ul class="algs">
+<li data-keywords="QR, QR code, QR-code, ISO 18004, Denso Wave, .png, PNG, barcode, 2D code, scan, WIFI:, Wi-Fi, error correction, picture QR, QR code, QR-code, ISO 18004, Denso Wave, .png, PNG, barcode, 2D code, scan, WIFI:, Wi-Fi, error correction, karekod, barkod, tarama, resim"><a class="ref" href="qrcode.html">QR Code</a><br>Seçili baytları, en çok 2331 bayt, QR kodu olarak çizer: her telefonun kamerasının okuyabildiği bir PNG resmi.</li>
+<li data-keywords="ZX Spectrum, Sinclair, Speccy, TAP, .tap, WAV, .wav, tape, cassette, LOAD &quot;&quot; CODE, SCREEN$, 16384, 6912, emulator, retro, 8-bit, Z80, home computer ZX Spectrum, Sinclair, Speccy, TAP, .tap, WAV, .wav, tape, cassette, LOAD &quot;&quot; CODE, SCREEN$, 16384, 6912, emulator, retro, 8-bit, Z80, kaset, öykünücü, Sinclair, ev bilgisayarı"><a class="ref" href="zxtape.html">ZX Spectrum Tape</a><br>Baytları ZX Spectrum kasetine, ses (WAV) ya da TAP dosyası olarak dönüştürür ve geri okur.</li>
 </ul>
 </section>
 <p class="none hidden" id="none">Algoritma bulunamadı</p>
