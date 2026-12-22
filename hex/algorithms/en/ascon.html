@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="ascon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASCON · Otok Hex algorithms</title>
+<meta name="description" content="NIST&#x27;s hash for small devices (SP 800-232): sensors, smart cards, microcontrollers; 32 bytes or an output of any size.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>ASCON</h1>
+  <p class="summary">NIST&#x27;s hash for small devices (SP 800-232): sensors, smart cards, microcontrollers; 32 bytes or an output of any size.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>About</h2>
+<p>ASCON is the hash for small devices: sensors, smart cards, RFID tags, microcontrollers. NIST chose the Ascon
+            family in 2023 after a competition for lightweight cryptography and published it in 2025 as SP 800-232. The same
+            permutation of a 40-byte state serves the hash, the functions with an output of any size, as those of
+            <a class="ref" href="shake.html">SHAKE</a>, and the cipher Ascon-AEAD128, which this app has as <b>ASCON-AEAD128</b> (group Encryption).</p>
+<div class="table"><table><tr><th>Type</th><th>Output</th><th>Customization string</th><th>Security</th></tr><tr><td>Ascon-Hash256</td><td>32 bytes</td><td>no</td><td>128 bits</td></tr><tr><td>Ascon-XOF128</td><td>any size</td><td>no</td><td>up to 128 bits</td></tr><tr><td>Ascon-CXOF128</td><td>any size</td><td>up to 256 bytes</td><td>up to 128 bits</td></tr></table></div>
+<p>On a computer or a phone there is no need for it: <a class="ref" href="sha2.html">SHA-2</a> and <a class="ref" href="blake3.html">BLAKE3</a> are faster there.
+            Take ASCON to check what a device made with it.</p>
+<p>The Ascon-Hash and Ascon-Xof of the competition (version 1.2) give other values than the standard: if a hash
+            from an older library doesn&#x27;t match, that is the likely reason.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/ascon/">In C++: the dataforge library, examples that are its tests</a></p>
+</section>
+<section id="rows">
+<h2>The rows</h2>
+<div class="row" id="row-ascontype">
+<h3>Type<a class="anchor" href="#row-ascontype">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The hash of 32 bytes, or a function with an output of any size; CXOF also takes a customization string.</p>
+<p>Ascon-Hash256, a hash of 32 bytes, chosen first; Ascon-XOF128, with an output of any size; Ascon-CXOF128, the same
+        with a customization string. They are three separate functions: 32 bytes of the XOF aren&#x27;t the hash, and the CXOF
+        with an empty string isn&#x27;t the XOF.</p>
+
+</div>
+<div class="row" id="row-asconbits">
+<h3>Hash Length (bits)<a class="anchor" href="#row-asconbits">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The output&#x27;s size, a multiple of 8 up to 65536 bits; a shorter output is the beginning of a longer one.</p>
+<p>The size of the output of Ascon-XOF128 and Ascon-CXOF128 in bits, a multiple of 8 from 8 to 65536 (1 to 8192 bytes);
+        256 (32 bytes) first. A shorter output is the beginning of a longer one. More than 256 bits give a longer value, not more
+        security: it is 128 bits at most.</p>
+
+</div>
+<div class="row" id="row-asconcustom">
+<h3>Customization<a class="anchor" href="#row-asconcustom">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The customization string: a name of the use, so the same data gives unrelated outputs. Up to 256 bytes.</p>
+<p>The customization string of Ascon-CXOF128, up to 256 bytes, empty if none: a name of the application or of the use, so
+        that the same data gives unrelated outputs in two places. It is not secret. It is typed as hex bytes, or as text with the
+        button in the row, in the encoding of the row that comes with it.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Run<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Runs the algorithm on the selected bytes. Without a selection the input is empty; outside the bytes view it is the whole file.</p>
+<p>The button names its input: <i>Run on 9 Bytes</i> for a part of the file, <i>Run on Whole File, 9 Bytes</i>
+        when all of it is selected or the file is shown as a picture, a text or another presentation than the bytes,
+        <i>Run on Empty Input</i> without a selection.
+        A checksum of the empty input is the algorithm&#x27;s start value: a quick check of an implementation.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Result (a new tab)<a class="anchor" href="#row-document">#</a></h3>
+<p>The result is a document of its own: it opens in a new tab, named after the input with the algorithm&#x27;s
+        extension - <code>notes.txt.sha256</code>, or <code>notes.txt[7:9].sha256</code> for the 9 bytes from offset 7.
+        Its bytes are the value; other programs print them as one line of hex digits, usually in lower case.</p>
+<p>ASCON: the hash or the output, as long as <a class="ref" href="#row-asconbits">Hash Length (bits)</a> says. The extension names the type:
+            <code>.ascon-hash256</code>, <code>.ascon-xof128</code> or <code>.ascon-cxof128</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="example" id="example-abc">
+<h3>The hash of a text<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#abc" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>abc</code> (3 bytes).</li>
+<li>Select all of its bytes.</li>
+<li>In the Algorithm section choose <b>ASCON</b> (group Hashes); <a class="ref" href="#row-ascontype">Type</a> is Ascon-Hash256.</li>
+<li>Tap <a class="ref" href="#row-run">Run</a>: the hash opens in a new tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">45 AA 03 43 1C 3C 82 9B 3B 06 6F 33 E8 44 B0 CC 4D 20 A4 5A F9 2D 3D CF DF 34 F4 0F C2 09 35 CF</span></p>
+<p>32 bytes, as the reference implementation ascon-c gives them.</p>
+</div>
+<div class="example" id="example-part">
+<h3>The hash of a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selection</dt><dd>offset 7, size 3: <span class="mono">61 62 63</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>Hello, abc!</code>.</li>
+<li>Select the 3 bytes of <code>abc</code>: from offset 7.</li>
+<li>Choose <b>ASCON</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">45 AA 03 43 1C 3C 82 9B 3B 06 6F 33 E8 44 B0 CC 4D 20 A4 5A F9 2D 3D CF DF 34 F4 0F C2 09 35 CF</span></p>
+<p>Only the selected bytes count: the result is the first example&#x27;s.</p>
+</div>
+<div class="example" id="example-xof">
+<h3>An output of 32 bytes<a class="anchor" href="#example-xof">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#xof" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Type</dt><dd><code>Ascon-XOF128</code></dd></dl>
+<ol>
+<li>Open a file with the text <code>abc</code> and select all of its bytes.</li>
+<li>Choose <b>ASCON</b> and pick Ascon-XOF128 in <a class="ref" href="#row-ascontype">Type</a>; <a class="ref" href="#row-asconbits">Hash Length (bits)</a> is 256. Tap
+            <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">B8 71 98 61 3D 72 42 32 50 5B AA 68 18 7F 92 57 08 C0 09 FE 6E C1 3D 19 CE 3C 7A A6 B2 0B 2F 0B</span></p>
+<p>As long as the hash of the first example, but another function: nothing in common.</p>
+</div>
+<div class="example" id="example-longer">
+<h3>A longer output<a class="anchor" href="#example-longer">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#longer" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Type</dt><dd><code>Ascon-XOF128</code></dd><dt>Hash Length (bits)</dt><dd><code>512</code></dd></dl>
+<ol>
+<li>Open a file with the text <code>abc</code> and select all of its bytes.</li>
+<li>Choose <b>ASCON</b>, pick Ascon-XOF128 in <a class="ref" href="#row-ascontype">Type</a>, type 512 into <a class="ref" href="#row-asconbits">Hash Length (bits)</a> and tap
+            <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">B8 71 98 61 3D 72 42 32 50 5B AA 68 18 7F 92 57 08 C0 09 FE 6E C1 3D 19 CE 3C 7A A6 B2 0B 2F 0B 23 B7 AA 1A 12 D7 D7 B2 F5 B4 AB 65 4B 14 27 11 BA 3A CF DD C0 2B C9 F5 D4 67 C6 C5 A7 74 54 62</span></p>
+<p>The first 32 bytes are the previous example&#x27;s: a shorter output is the beginning of a longer one.</p>
+</div>
+<div class="example" id="example-custom">
+<h3>A customization string<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#custom" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Type</dt><dd><code>Ascon-CXOF128</code></dd><dt>Customization</dt><dd><code>app</code> · <span class="mono">61 70 70</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>abc</code> and select all of its bytes.</li>
+<li>Choose <b>ASCON</b> and pick Ascon-CXOF128 in <a class="ref" href="#row-ascontype">Type</a>.</li>
+<li>Switch <a class="ref" href="#row-asconcustom">Customization</a> to text with its button, type <code>app</code> and tap
+            <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">48 12 2E C7 70 07 7B 0E E9 DB 40 22 10 30 C5 E1 3A 1D B3 36 9B 7F 86 BC 63 29 FA 31 DE 53 35 36</span></p>
+<p>With the string <code>backup</code> the output is <code>A2 B4 E5 06 … 89 0B</code>: each use has its own.</p>
+</div>
+<div class="example" id="example-vector">
+<h3>A test vector of the authors<a class="anchor" href="#example-vector">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#vector" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><span class="mono">00 01 02 03</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 01 02 03</span></dd><dt>Type</dt><dd><code>Ascon-CXOF128</code></dd><dt>Hash Length (bits)</dt><dd><code>512</code></dd><dt>Customization</dt><dd><span class="mono">10 11 12 13</span></dd></dl>
+<ol>
+<li>Open a file with the 4 bytes <code>00 01 02 03</code> and select all of them.</li>
+<li>Choose <b>ASCON</b>, pick Ascon-CXOF128 in <a class="ref" href="#row-ascontype">Type</a> and type 512 into
+            <a class="ref" href="#row-asconbits">Hash Length (bits)</a>.</li>
+<li>Type <code>10 11 12 13</code> into <a class="ref" href="#row-asconcustom">Customization</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">03 9E 4A 77 79 7D 5A E8 6D 7E 3F F5 F7 3E 06 42 85 A1 AD 01 D4 9B 2E 82 CC FF 8D 1E A2 75 D8 43 4D 2B 29 DC E1 05 83 05 48 FE 61 9E 35 92 7D 67 40 1C 57 7E A9 8A 4F 94 F6 71 BF 06 99 70 AE C5</span></p>
+<p>One of the known answers in the ascon-c repository, for checking an implementation.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd></dl>
+<ol>
+<li>Clear the selection.</li>
+<li>Choose <b>ASCON</b> and tap <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Empty Input</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">0B 3B E5 85 0F 2F 6B 98 CA F2 9F 8F DE A8 9B 64 A1 FA 70 AA 24 9B 8F 83 9B D5 3B AA 30 4D 92 B2</span></p>
+<p>The Ascon-Hash256 of an empty file: <code>0b3be585…304d92b2</code> means the file was empty.</p>
+</div>
+</section>
+<section id="references">
+<h2>References</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/232/final">NIST SP 800-232: the standard of the Ascon family</a></li>
+<li><a href="https://ascon.isec.tugraz.at/">Ascon: the site of its authors</a></li>
+<li><a href="https://github.com/ascon/ascon-c">ascon-c: the reference implementation and its test vectors</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Ascon_(cipher)">Ascon on Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>
