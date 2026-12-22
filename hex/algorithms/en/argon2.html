@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="argon2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARGON2 · Otok Hex algorithms</title>
+<meta name="description" content="A key from a password, the first choice today (RFC 9106): time and memory are set apart. Argon2id, Argon2i, Argon2d.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>ARGON2</h1>
+  <p class="summary">A key from a password, the first choice today (RFC 9106): time and memory are set apart. Argon2id, Argon2i, Argon2d.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>About</h2>
+<p>Argon2 (Biryukov, Dinu, Khovratovich; RFC 9106) won the Password Hashing Competition in 2015 and is the first
+            choice for new programs. Like <a class="ref" href="scrypt.html">SCRYPT</a> it takes memory as well as time, so guessing on graphics cards
+            gains little, but the time and the memory are set apart from each other. The selected bytes are the password, the
+            result is the key.</p>
+<p>It opens LUKS2 disks and KeePass databases, and many sites store their users&#x27; passwords with it. RFC 9106
+            advises Argon2id with 3 passes, 64 MiB and 4 lanes, which is what is chosen here, or one pass over 2 GiB;
+            OWASP&#x27;s least for a site is 2 passes, 19 MiB and 1 lane. The type and every number are a part of the recipe:
+            change one and the key is another.</p>
+<p>This is version 1.3 of Argon2, <code>v=19</code> in the stored strings. The result is the bytes of the key, not
+            the string <code>$argon2id$...</code>.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/argon2/">In C++: the dataforge library, examples that are its tests</a></p>
+</section>
+<section id="rows">
+<h2>The rows</h2>
+<div class="row" id="row-argon2type">
+<h3>Type<a class="anchor" href="#row-argon2type">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Argon2id is the recommended one; Argon2d and Argon2i are its two halves.</p>
+<p>Which of the three. Argon2d reads its memory in an order that depends on the password: the hardest for graphics
+        cards, but a program on the same machine may learn something from the timing. Argon2i reads in a fixed order and
+        gives nothing away, and is weaker against guessing. Argon2id begins as Argon2i and goes on as Argon2d; it is the one
+        RFC 9106 recommends, and it is chosen first.</p>
+
+</div>
+<div class="row" id="row-kdfsalt">
+<h3>Salt<a class="anchor" href="#row-kdfsalt">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Bytes that make one input give another key: not secret, best random.</p>
+<p>The salt: bytes mixed into the derivation, so that one input gives another key with another salt. It is not
+        secret and is kept or sent beside the result; random bytes are best. The salt is typed as hex bytes, or as text
+        with the button in the row.</p>
+<p>ARGON2: 8 to 1024 bytes; take 16 random ones, new for each password.</p>
+</div>
+<div class="row" id="row-argon2t">
+<h3>Passes<a class="anchor" href="#row-argon2t">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>How many times the memory is gone over; it multiplies the time.</p>
+<p>Argon2&#x27;s t: how many times the whole memory is gone over, 1 to 16. It multiplies the time and leaves the memory as
+        it is. 3 is chosen first.</p>
+
+</div>
+<div class="row" id="row-argon2m">
+<h3>Memory (KiB)<a class="anchor" href="#row-argon2m">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The memory in KiB: 65536 is 64 MiB. At least 8 for each lane.</p>
+<p>Argon2&#x27;s m: the memory in KiB. 65536, chosen first, is 64 MiB; the most here is 1048576, 1 GiB. At least 8 for each
+        lane. The <code>argon2</code> command takes the power of two instead: <code>-m 16</code> is
+        65536.</p>
+
+</div>
+<div class="row" id="row-argon2p">
+<h3>Parallelism<a class="anchor" href="#row-argon2p">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Into how many lanes the memory is divided; another number gives another key.</p>
+<p>Argon2&#x27;s p: into how many lanes the memory is divided, 1 to 16. Another number gives another key. Here the lanes are
+        computed one after another, so more of them don&#x27;t make the run faster. 4 is chosen first.</p>
+
+</div>
+<div class="row" id="row-kdfsize">
+<h3>Key Length (bytes)<a class="anchor" href="#row-kdfsize">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>How many bytes to derive; 32 make an AES-256 key.</p>
+<p>How many bytes to derive. 32 is chosen first, the size of an AES-256 key.</p>
+<p>ARGON2: 4 to 1024 bytes. The length is mixed in too: a shorter key is not the start of a longer one.</p>
+</div>
+<div class="row" id="row-argon2k">
+<h3>Secret<a class="anchor" href="#row-argon2k">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>An optional secret (a pepper) kept apart from the stored hashes; usually empty.</p>
+<p>An optional secret K, up to 256 bytes, also called a pepper: a program keeps it apart from the stored hashes, and
+        without it a stolen list can&#x27;t be guessed at. Most programs don&#x27;t use it: leave it empty.</p>
+
+</div>
+<div class="row" id="row-argon2x">
+<h3>Associated Data<a class="anchor" href="#row-argon2x">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Optional data mixed into the key; usually empty.</p>
+<p>Optional data X, up to 1024 bytes, mixed into the key, such as a user&#x27;s name. It is rarely used: leave it empty.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Run<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Runs the algorithm on the selected bytes. Without a selection the input is empty; outside the bytes view it is the whole file.</p>
+<p>The button names its input: <i>Run on 9 Bytes</i> for a part of the file, <i>Run on Whole File, 9 Bytes</i>
+        when all of it is selected or the file is shown as a picture, a text or another presentation than the bytes,
+        <i>Run on Empty Input</i> without a selection.
+        A checksum of the empty input is the algorithm&#x27;s start value: a quick check of an implementation.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Result (a new tab)<a class="anchor" href="#row-document">#</a></h3>
+<p>The result is a document of its own: it opens in a new tab, named after the input with the algorithm&#x27;s
+        extension - <code>notes.txt.sha256</code>, or <code>notes.txt[7:9].sha256</code> for the 9 bytes from offset 7.
+        Its bytes are the value; other programs print them as one line of hex digits, usually in lower case.</p>
+<p>The derived bytes. The command of the reference implementation, <code>echo -n password | argon2 somesalt -id -t 3 -m 16 -p 4 -r</code>, prints the first
+            example&#x27;s. The extension is the type: <code>.argon2id</code>, <code>.argon2i</code> or
+            <code>.argon2d</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="example" id="example-argon2id">
+<h3>A key from a password<a class="anchor" href="#example-argon2id">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#argon2id" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Selection</dt><dd>all: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Salt</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>password</code> and select all of its bytes.</li>
+<li>In the Algorithm section choose <b>ARGON2</b> (group Hashes); <a class="ref" href="#row-argon2type">Type</a> is Argon2id,
+            <a class="ref" href="#row-argon2t">Passes</a> 3, <a class="ref" href="#row-argon2m">Memory (KiB)</a> 65536 and <a class="ref" href="#row-argon2p">Parallelism</a> 4.</li>
+<li>Switch <a class="ref" href="#row-kdfsalt">Salt</a> to text with its button and type <code>somesalt</code>.</li>
+<li>Tap <a class="ref" href="#row-run">Run</a>: the key opens in a new tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
+<p>These are the numbers RFC 9106 advises where 2 GiB of memory is too much.</p>
+</div>
+<div class="example" id="example-part">
+<h3>The password as a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>password=password;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Selection</dt><dd>offset 9, size 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Salt</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>password=password;</code>.</li>
+<li>Select the second <code>password</code>, 8 bytes: from offset 9.</li>
+<li>Choose <b>ARGON2</b>, type <code>somesalt</code> as text into <a class="ref" href="#row-kdfsalt">Salt</a> and tap
+            <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
+<p>Only the selected bytes count: the result is the first example&#x27;s.</p>
+</div>
+<div class="example" id="example-command">
+<h3>What the argon2 command prints<a class="anchor" href="#example-command">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#command" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Selection</dt><dd>all: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Type</dt><dd><code>Argon2i</code></dd><dt>Salt</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd><dt>Passes</dt><dd><code>2</code></dd><dt>Key Length (bytes)</dt><dd><code>24</code></dd></dl>
+<ol>
+<li>Open a file with the text <code>password</code> and select all of its bytes.</li>
+<li>Choose <b>ARGON2</b>, set <a class="ref" href="#row-argon2type">Type</a> to Argon2i and type <code>somesalt</code> as text into
+            <a class="ref" href="#row-kdfsalt">Salt</a>.</li>
+<li>Type 2 into <a class="ref" href="#row-argon2t">Passes</a> and 24 into <a class="ref" href="#row-kdfsize">Key Length (bytes)</a>; <a class="ref" href="#row-argon2m">Memory (KiB)</a> stays 65536 and
+            <a class="ref" href="#row-argon2p">Parallelism</a> 4. Tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">45 D7 AC 72 E7 6F 24 2B 20 B7 7B 9B F9 BF 9D 59 15 89 4E 66 9A 24 E6 C6</span></p>
+<p>The example of the reference implementation: <code>echo -n password | argon2 somesalt -t 2 -m 16 -p 4 -l 24</code>. Without <code>-id</code> the command takes
+            Argon2i.</p>
+</div>
+<div class="example" id="example-stored">
+<h3>Checking a password against a stored string<a class="anchor" href="#example-stored">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#stored" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Selection</dt><dd>all: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Salt</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd><dt>Passes</dt><dd><code>2</code></dd><dt>Memory (KiB)</dt><dd><code>19456</code></dd><dt>Parallelism</dt><dd><code>1</code></dd></dl>
+<ol>
+<li>The stored string is <code>$argon2id$v=19$m=19456,t=2,p=1$c29tZXNhbHQ$PL01amPyeUuxG7H0vIr5X+qHkZvWnHmGBGXFYvh8z2E</code>: the type, the version, the memory, the passes, the lanes, then
+            the salt and the key in Base64.</li>
+<li>Open a file with the text <code>password</code> and select all of its bytes.</li>
+<li>Choose <b>ARGON2</b>; <code>c29tZXNhbHQ</code> is <code>somesalt</code> in Base64: type it as text into
+            <a class="ref" href="#row-kdfsalt">Salt</a>.</li>
+<li>Type 2 into <a class="ref" href="#row-argon2t">Passes</a>, 19456 into <a class="ref" href="#row-argon2m">Memory (KiB)</a> and 1 into <a class="ref" href="#row-argon2p">Parallelism</a>, and tap
+            <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">3C BD 35 6A 63 F2 79 4B B1 1B B1 F4 BC 8A F9 5F EA 87 91 9B D6 9C 79 86 04 65 C5 62 F8 7C CF 61</span></p>
+<p>The last part of the string is these bytes in Base64, so the password is right. The numbers are OWASP&#x27;s
+            least for a site.</p>
+</div>
+<div class="example" id="example-rfc9106">
+<h3>With a secret and associated data<a class="anchor" href="#example-rfc9106">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#rfc9106" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><span class="mono">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>Selection</dt><dd>all: <span class="mono">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>Salt</dt><dd><span class="mono">02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02</span></dd><dt>Memory (KiB)</dt><dd><code>32</code></dd><dt>Secret</dt><dd><span class="mono">03 03 03 03 03 03 03 03</span></dd><dt>Associated Data</dt><dd><span class="mono">04 04 04 04 04 04 04 04 04 04 04 04</span></dd></dl>
+<ol>
+<li>Open a file of 32 bytes <code>01</code> and select all of them.</li>
+<li>Choose <b>ARGON2</b>, type 16 bytes <code>02</code> into <a class="ref" href="#row-kdfsalt">Salt</a> and 32 into
+            <a class="ref" href="#row-argon2m">Memory (KiB)</a>.</li>
+<li>Type 8 bytes <code>03</code> into <a class="ref" href="#row-argon2k">Secret</a> and 12 bytes <code>04</code> into
+            <a class="ref" href="#row-argon2x">Associated Data</a>, and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">0D 64 0D F5 8D 78 76 6C 08 C0 37 A3 4A 8B 53 C9 D0 1E F0 45 2D 75 B6 5E B5 25 20 E9 6B 01 E6 59</span></p>
+<p>The Argon2id vector of RFC 9106: 32 KiB is the least for 4 lanes.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd><dt>Salt</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<ol>
+<li>Clear the selection.</li>
+<li>Choose <b>ARGON2</b>, type <code>somesalt</code> as text into <a class="ref" href="#row-kdfsalt">Salt</a> and tap
+            <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Empty Input</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">5D F1 C6 36 D7 25 DA 11 66 7A 10 EE F7 EF C4 AF 28 7A DF 51 FF 24 34 D1 B3 23 42 00 36 6E 07 CC</span></p>
+<p>The key of an empty password. The salt can&#x27;t be empty: ARGON2 needs at least 8 bytes.</p>
+</div>
+</section>
+<section id="references">
+<h2>References</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9106.html">RFC 9106, Argon2</a></li>
+<li><a href="https://github.com/P-H-C/phc-winner-argon2">The reference implementation and the argon2 command</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP on storing passwords</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Argon2">Argon2 on Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>

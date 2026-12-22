@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="argon2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARGON2 · Algorithmes de Otok Hex</title>
+<meta name="description" content="Une clé à partir d’un mot de passe, le premier choix aujourd’hui (RFC 9106) : temps et mémoire se règlent séparément. Argon2id, Argon2i, Argon2d.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a> › <a href="hashes.html">Hachages</a></div>
+  <h1>ARGON2</h1>
+  <p class="summary">Une clé à partir d’un mot de passe, le premier choix aujourd’hui (RFC 9106) : temps et mémoire se règlent séparément. Argon2id, Argon2i, Argon2d.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Description</h2>
+<p>Argon2 (Biryukov, Dinu, Khovratovich ; RFC 9106) a gagné la Password Hashing Competition en 2015 et c’est le premier choix pour les nouveaux programmes. Comme <a class="ref" href="scrypt.html">SCRYPT</a>, il coûte de la mémoire autant que du temps, si bien qu’essayer des mots de passe sur des cartes graphiques rapporte peu, mais le temps et la mémoire se règlent séparément. Les octets sélectionnés sont le mot de passe, le résultat est la clé.</p>
+<p>Il ouvre les disques LUKS2 et les bases KeePass, et beaucoup de sites stockent ainsi les mots de passe de leurs utilisateurs. La RFC 9106 conseille Argon2id avec 3 passes, 64 Mio et 4 voies, ce qui est choisi ici, ou une passe sur 2 Gio ; le minimum de l’OWASP pour un site est de 2 passes, 19 Mio et 1 voie. Le type et chaque nombre font partie de la recette : changez-en un et la clé est autre.</p>
+<p>C’est la version 1.3 d’Argon2, <code>v=19</code> dans les chaînes stockées. Le résultat est fait des octets de la clé, pas de la chaîne <code>$argon2id$...</code>.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/argon2/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
+</section>
+<section id="rows">
+<h2>Les lignes</h2>
+<div class="row" id="row-argon2type">
+<h3>Type<a class="anchor" href="#row-argon2type">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Argon2id est le type conseillé ; Argon2d et Argon2i en sont les deux moitiés.</p>
+<p>Laquelle des trois variantes. Argon2d lit sa mémoire dans un ordre qui dépend du mot de passe : c’est la plus dure pour les cartes graphiques, mais un programme sur la même machine peut apprendre quelque chose des temps d’accès. Argon2i lit dans un ordre fixe et ne trahit rien, mais résiste moins aux essais. Argon2id commence comme Argon2i et continue comme Argon2d ; c’est celle que la RFC 9106 conseille, et elle est choisie d’abord.</p>
+
+</div>
+<div class="row" id="row-kdfsalt">
+<h3>Sel<a class="anchor" href="#row-kdfsalt">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Des octets grâce auxquels une même entrée donne une autre clé : pas secrets, de préférence aléatoires.</p>
+<p>Le sel : des octets mêlés à la dérivation, si bien qu’une même entrée donne une autre clé avec un autre sel. Il n’est pas secret et se conserve ou s’envoie à côté du résultat ; le mieux est de prendre des octets aléatoires. Le sel se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne.</p>
+<p>ARGON2 : de 8 à 1024 octets ; prenez-en 16 aléatoires, nouveaux pour chaque mot de passe.</p>
+</div>
+<div class="row" id="row-argon2t">
+<h3>Passes<a class="anchor" href="#row-argon2t">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Combien de fois la mémoire est parcourue ; cela multiplie le temps.</p>
+<p>Le t d’Argon2 : combien de fois toute la mémoire est parcourue, de 1 à 16. Il multiplie le temps sans changer la mémoire. 3 est choisi d’abord.</p>
+
+</div>
+<div class="row" id="row-argon2m">
+<h3>Mémoire (Kio)<a class="anchor" href="#row-argon2m">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La mémoire en Kio : 65536 font 64 Mio. Au moins 8 par voie.</p>
+<p>Le m d’Argon2 : la mémoire en Kio. 65536, choisi d’abord, fait 64 Mio ; le maximum ici est 1048576, soit 1 Gio. Au moins 8 par voie. La commande <code>argon2</code> prend plutôt la puissance de deux : <code>-m 16</code> vaut 65536.</p>
+
+</div>
+<div class="row" id="row-argon2p">
+<h3>Parallélisme<a class="anchor" href="#row-argon2p">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>En combien de voies la mémoire est divisée ; un autre nombre donne une autre clé.</p>
+<p>Le p d’Argon2 : en combien de voies la mémoire est divisée, de 1 à 16. Un autre nombre donne une autre clé. Ici les voies sont calculées l’une après l’autre : en avoir plus n’accélère pas l’exécution. 4 est choisi d’abord.</p>
+
+</div>
+<div class="row" id="row-kdfsize">
+<h3>Longueur de la clé (octets)<a class="anchor" href="#row-kdfsize">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le nombre d’octets à dériver ; 32 font une clé AES-256.</p>
+<p>Le nombre d’octets à dériver. 32 est choisi d’abord, la taille d’une clé AES-256.</p>
+<p>ARGON2 : de 4 à 1024 octets. La longueur entre aussi dans le calcul : une clé plus courte n’est pas le début d’une plus longue.</p>
+</div>
+<div class="row" id="row-argon2k">
+<h3>Secret<a class="anchor" href="#row-argon2k">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Un secret facultatif (poivre), gardé à part des hachages stockés ; vide le plus souvent.</p>
+<p>Un secret facultatif K, jusqu’à 256 octets, appelé aussi poivre : un programme le garde à part des hachages stockés, et sans lui on ne peut rien deviner dans une liste volée. La plupart des programmes ne l’utilisent pas : laissez-le vide.</p>
+
+</div>
+<div class="row" id="row-argon2x">
+<h3>Données associées<a class="anchor" href="#row-argon2x">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Des données facultatives mêlées à la clé ; vides le plus souvent.</p>
+<p>Des données facultatives X, jusqu’à 1024 octets, mêlées à la clé, comme le nom d’un utilisateur. Elles servent rarement : laissez la ligne vide.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Exécuter<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Exécute l’algorithme sur les octets sélectionnés. Sans sélection, l’entrée est vide ; dans une vue autre que « Octets », c’est tout le fichier.</p>
+<p>Le bouton nomme son entrée : <i>Exécuter sur 9 Bytes</i> pour une partie du fichier, <i>Exécuter sur tout le fichier, 9 Bytes</i>
+        quand tout est sélectionné ou que le fichier est affiché comme image, comme texte ou dans une autre vue que « Octets »,
+        <i>Exécuter sur une entrée vide</i> sans sélection.
+        La somme de contrôle de l’entrée vide est la valeur initiale de l’algorithme : un test rapide d’une implémentation.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Résultat (nouvel onglet)<a class="anchor" href="#row-document">#</a></h3>
+<p>Le résultat est un document à part : il s’ouvre dans un nouvel onglet, nommé d’après l’entrée avec l’extension de l’algorithme – <code>notes.txt.sha256</code>, ou <code>notes.txt[7:9].sha256</code> pour les 9 octets à partir du décalage 7. Ses octets sont la valeur ; d’autres programmes les affichent sur une ligne de chiffres hexadécimaux, généralement en minuscules.</p>
+<p>Les octets dérivés. La commande de l’implémentation de référence, <code>echo -n password | argon2 somesalt -id -t 3 -m 16 -p 4 -r</code>, affiche ceux du premier exemple. L’extension est le type : <code>.argon2id</code>, <code>.argon2i</code> ou <code>.argon2d</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemples</h2>
+<div class="example" id="example-argon2id">
+<h3>Une clé à partir d’un mot de passe<a class="anchor" href="#example-argon2id">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#argon2id" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sel</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier avec le texte <code>password</code> et sélectionnez tous ses octets.</li>
+<li>Dans la section Algorithme, choisissez <b>ARGON2</b> (groupe Hachages) ; <a class="ref" href="#row-argon2type">Type</a> vaut Argon2id, <a class="ref" href="#row-argon2t">Passes</a> 3, <a class="ref" href="#row-argon2m">Mémoire (Kio)</a> 65536 et <a class="ref" href="#row-argon2p">Parallélisme</a> 4.</li>
+<li>Passez <a class="ref" href="#row-kdfsalt">Sel</a> en texte avec son bouton et saisissez <code>somesalt</code>.</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a> : la clé s’ouvre dans un nouvel onglet.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
+<p>Ce sont les nombres que la RFC 9106 conseille quand 2 Gio de mémoire sont trop.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Le mot de passe comme partie d’un fichier<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#part" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>password=password;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Sélection</dt><dd>décalage 9, taille 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sel</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier avec le texte <code>password=password;</code>.</li>
+<li>Sélectionnez le second <code>password</code>, 8 octets : à partir du décalage 9.</li>
+<li>Choisissez <b>ARGON2</b>, saisissez <code>somesalt</code> en texte dans <a class="ref" href="#row-kdfsalt">Sel</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
+<p>Seuls les octets sélectionnés comptent : le résultat est celui du premier exemple.</p>
+</div>
+<div class="example" id="example-command">
+<h3>Ce qu’affiche la commande argon2<a class="anchor" href="#example-command">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#command" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Type</dt><dd><code>Argon2i</code></dd><dt>Sel</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd><dt>Passes</dt><dd><code>2</code></dd><dt>Longueur de la clé (octets)</dt><dd><code>24</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier avec le texte <code>password</code> et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>ARGON2</b>, mettez <a class="ref" href="#row-argon2type">Type</a> sur Argon2i et saisissez <code>somesalt</code> en texte dans <a class="ref" href="#row-kdfsalt">Sel</a>.</li>
+<li>Saisissez 2 dans <a class="ref" href="#row-argon2t">Passes</a> et 24 dans <a class="ref" href="#row-kdfsize">Longueur de la clé (octets)</a> ; <a class="ref" href="#row-argon2m">Mémoire (Kio)</a> reste à 65536 et <a class="ref" href="#row-argon2p">Parallélisme</a> à 4. Touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">45 D7 AC 72 E7 6F 24 2B 20 B7 7B 9B F9 BF 9D 59 15 89 4E 66 9A 24 E6 C6</span></p>
+<p>L’exemple de l’implémentation de référence : <code>echo -n password | argon2 somesalt -t 2 -m 16 -p 4 -l 24</code>. Sans <code>-id</code>, la commande prend Argon2i.</p>
+</div>
+<div class="example" id="example-stored">
+<h3>Vérifier un mot de passe avec une chaîne stockée<a class="anchor" href="#example-stored">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#stored" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sel</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd><dt>Passes</dt><dd><code>2</code></dd><dt>Mémoire (Kio)</dt><dd><code>19456</code></dd><dt>Parallélisme</dt><dd><code>1</code></dd></dl>
+<ol>
+<li>La chaîne stockée est <code>$argon2id$v=19$m=19456,t=2,p=1$c29tZXNhbHQ$PL01amPyeUuxG7H0vIr5X+qHkZvWnHmGBGXFYvh8z2E</code> : le type, la version, la mémoire, les passes, les voies, puis le sel et la clé en Base64.</li>
+<li>Ouvrez un fichier avec le texte <code>password</code> et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>ARGON2</b> ; <code>c29tZXNhbHQ</code> est <code>somesalt</code> en Base64 : saisissez <code>somesalt</code> en texte dans <a class="ref" href="#row-kdfsalt">Sel</a>.</li>
+<li>Saisissez 2 dans <a class="ref" href="#row-argon2t">Passes</a>, 19456 dans <a class="ref" href="#row-argon2m">Mémoire (Kio)</a> et 1 dans <a class="ref" href="#row-argon2p">Parallélisme</a>, puis touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">3C BD 35 6A 63 F2 79 4B B1 1B B1 F4 BC 8A F9 5F EA 87 91 9B D6 9C 79 86 04 65 C5 62 F8 7C CF 61</span></p>
+<p>La dernière partie de la chaîne est faite de ces octets en Base64 : le mot de passe est donc le bon. Les nombres sont le minimum de l’OWASP pour un site.</p>
+</div>
+<div class="example" id="example-rfc9106">
+<h3>Avec un secret et des données associées<a class="anchor" href="#example-rfc9106">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#rfc9106" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>Sel</dt><dd><span class="mono">02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02</span></dd><dt>Mémoire (Kio)</dt><dd><code>32</code></dd><dt>Secret</dt><dd><span class="mono">03 03 03 03 03 03 03 03</span></dd><dt>Données associées</dt><dd><span class="mono">04 04 04 04 04 04 04 04 04 04 04 04</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier de 32 octets <code>01</code> et sélectionnez-les tous.</li>
+<li>Choisissez <b>ARGON2</b>, saisissez 16 octets <code>02</code> dans <a class="ref" href="#row-kdfsalt">Sel</a> et 32 dans <a class="ref" href="#row-argon2m">Mémoire (Kio)</a>.</li>
+<li>Saisissez 8 octets <code>03</code> dans <a class="ref" href="#row-argon2k">Secret</a> et 12 octets <code>04</code> dans <a class="ref" href="#row-argon2x">Données associées</a>, puis touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">0D 64 0D F5 8D 78 76 6C 08 C0 37 A3 4A 8B 53 C9 D0 1E F0 45 2D 75 B6 5E B5 25 20 E9 6B 01 E6 59</span></p>
+<p>Le vecteur Argon2id de la RFC 9106 : 32 Kio sont le minimum pour 4 voies.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>L’entrée vide<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#empty" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Sélection</dt><dd>aucune (entrée vide)</dd><dt>Sel</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<ol>
+<li>Désélectionnez tout.</li>
+<li>Choisissez <b>ARGON2</b>, saisissez <code>somesalt</code> en texte dans <a class="ref" href="#row-kdfsalt">Sel</a> et touchez <a class="ref" href="#row-run">Exécuter</a> : le bouton indique <i>Exécuter sur une entrée vide</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">5D F1 C6 36 D7 25 DA 11 66 7A 10 EE F7 EF C4 AF 28 7A DF 51 FF 24 34 D1 B3 23 42 00 36 6E 07 CC</span></p>
+<p>La clé d’un mot de passe vide. Le sel, lui, ne peut pas être vide : ARGON2 demande au moins 8 octets.</p>
+</div>
+</section>
+<section id="references">
+<h2>Références</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9106.html">RFC 9106, Argon2 (en anglais)</a></li>
+<li><a href="https://github.com/P-H-C/phc-winner-argon2">L’implémentation de référence et la commande argon2 (en anglais)</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">L’OWASP sur le stockage des mots de passe (en anglais)</a></li>
+<li><a href="https://fr.wikipedia.org/wiki/Argon2">Argon2 sur Wikipédia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>
