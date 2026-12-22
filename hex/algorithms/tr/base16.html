@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="tr" data-page="base16">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base16 · Otok Hex algoritmaları</title>
+<meta name="description" content="Onaltılık: her bayt iki rakamla yazılır, 0-9 ve A-F. Özetler ve anahtarlar genellikle böyle yazılır; metin verinin iki katı uzunluktadır.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a> › Kodlayıcılar</div>
+  <h1>Base16</h1>
+  <p class="summary">Onaltılık: her bayt iki rakamla yazılır, 0-9 ve A-F. Özetler ve anahtarlar genellikle böyle yazılır; metin verinin iki katı uzunluktadır.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex, iPhone, iPad ve Android için bir hex düzenleyicidir: bir dosyanın her baytını gösterir ve düzenler, bir seçim üzerinde sağlama toplamları, özetler, şifreler ve sıkıştırıcılar çalıştırır. Bu sayfalar, uygulamada denenebilecek örneklerle algoritmalarını anlatır.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Açıklama</h2>
+<p>Base16 onaltılık gösterimdir, kısaca hex: her bayt iki rakamla yazılır, 0-9 ve A-F. Böylece baytlar yalnızca metnin girebildiği yerlere konabilir: bir iletiye, kaynak koda, bir yapılandırmaya. Özetler, anahtarlar ve renkler genellikle böyle yazılır. Metin verinin iki katı uzunluktadır.</p>
+<p>Bu bir gösterimdir, şifreleme değil: herkes geri çevirebilir, anahtar gerekmez.</p>
+<p>Kod çözmede yalnızca rakamlar geçerlidir. Bir boşluk, satır sonu, iki nokta ya da <code>0x</code> içindeki <code>x</code>, çalıştırmayı karakteri bildiren bir hatayla durdurur; rakam sayısının tek olması da hatadır. İçinde böyle karakterler olan bir dosyada kesintisiz bir rakam dizisi seçin.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/base16/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
+</section>
+<section id="rows">
+<h2>Satırlar</h2>
+<div class="row" id="row-operation_type">
+<h3>Mod<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Yön: ileri (kodlama, şifreleme, sıkıştırma) ya da geri (kod çözme, şifre çözme, açma).</p>
+<p>Çalıştırmanın yönü. Önce seçili olan ilk seçenek ileri gider: kodlama, şifreleme, sıkıştırma. İkincisi geri alır: kod çözme, şifre çözme, açma. Dosya metin, resim ya da baytlardan başka bir görünümde gösterildiğinde bu satır yoktur: dosyanın tamamı yalnızca ileri yönde işlenir.</p>
+
+</div>
+<div class="row" id="row-case">
+<h3>Harf Durumu<a class="anchor" href="#row-case">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Kodlamada yazılan A-F rakamlarının büyük ya da küçük olması. Kod çözmede ikisi de geçerlidir.</p>
+<p>Kodlamada A-F rakamlarının yazılışı: önce seçili olan “Büyük Harf”, RFC 4648&#x27;deki gibi; “Küçük Harf”, çoğu programın özetleri yazdırdığı gibi. Kod çözmede burada ne seçili olursa olsun ikisi de geçerlidir.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Çalıştır<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Algoritmayı seçili baytlar üzerinde çalıştırır. Seçim yoksa girdi boştur; “Baytlar” dışındaki bir gösterimde girdi tüm dosyadır.</p>
+<p>Düğme girdisini adlandırır: dosyanın bir kısmı için <i>9 Bytes üzerinde çalıştır</i>, tamamı seçiliyken ya da dosya
+        görüntü, metin veya “Baytlar” dışında bir gösterimle gösterildiğinde <i>Tüm dosyada çalıştır, 9 Bytes</i>,
+        seçim yokken <i>Boş girdiyle çalıştır</i>.
+        Boş girdinin sağlama toplamı algoritmanın başlangıç değeridir: bir gerçekleştirimin hızlı bir sınaması.</p>
+
+</div>
+<div class="row" id="row-coded">
+<h3>Sonuç (yeni sekme)<a class="anchor" href="#row-coded">#</a></h3>
+<p>Sonuç ayrı bir belgedir ve yeni bir sekmede açılır. Kodlama, girdinin adına kodlamanın uzantısını ekler: <code>notes.txt</code> dosyasından <code>notes.txt.base64</code> çıkar. Kod çözme onu geri kaldırır; uzantısı olmayan bir ada <code>.decoded</code> ekler. Kodlanmış belge tek satırlık metindir, sonunda satır sonu yoktur.</p>
+<p>Base16: uzantı <code>.base16</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Örnekler</h2>
+<div class="example" id="example-text">
+<h3>Bir metni kodlama<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base16/#text" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<ol>
+<li><code>foobar</code> metnini içeren bir dosya açın (6 bayt) ve tüm baytlarını seçin.</li>
+<li>Algoritma bölümünde <b>Base16</b> algoritmasını seçin (“Kodlayıcılar” grubu); <a class="ref" href="#row-operation_type">Mod</a> “Kodla”, <a class="ref" href="#row-case">Harf Durumu</a> “Büyük Harf” durumundadır.</li>
+<li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: metin yeni bir sekmede açılır.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">666F6F626172</code></p>
+<p>RFC 4648&#x27;in bir test vektörü: 6 bayt 12 rakam verir.</p>
+</div>
+<div class="example" id="example-lower">
+<h3>Küçük harf<a class="anchor" href="#example-lower">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base16/#lower" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Harf Durumu</dt><dd><code>Küçük Harf</code></dd></dl>
+<ol>
+<li>İlk örneğin dosyasını açın ve bütün baytlarını seçin.</li>
+<li><b>Base16</b> algoritmasını seçin, <a class="ref" href="#row-case">Harf Durumu</a> satırını “Küçük Harf” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">666f6f626172</code></p>
+<p>Aynı baytlar: yalnızca harfler farklıdır. Python&#x27;da <code>b&quot;foobar&quot;.hex()</code> bu metni verir.</p>
+</div>
+<div class="example" id="example-binary">
+<h3>Metin olmayan baytlar<a class="anchor" href="#example-binary">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base16/#binary" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">89 50 4E 47 0D 0A 1A 0A 00 00 00 0D</span></dd><dt>Seçim</dt><dd>ofset 0, boyut 8: <span class="mono">89 50 4E 47 0D 0A 1A 0A</span></dd></dl>
+<ol>
+<li>Bir PNG resmini bayt olarak açın ve ilk 8 baytını seçin: ofset 0&#x27;dan başlayarak.</li>
+<li><b>Base16</b> algoritmasını seçin ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">89504E470D0A1A0A</code></p>
+<p>Her PNG dosyasının başındaki imza, bir metne yapıştırılmaya hazır.</p>
+</div>
+<div class="example" id="example-decode">
+<h3>Kod çözme<a class="anchor" href="#example-decode">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base16/#decode" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>666F6F626172</code> · <span class="mono">36 36 36 46 36 46 36 32 36 31 37 32</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">36 36 36 46 36 46 36 32 36 31 37 32</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
+<ol>
+<li><code>666F6F626172</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
+<li><b>Base16</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Kodu Çöz” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">foobar</code></p>
+<p>İlk örneğin tersi. Dosya satır sonuyla bitiyorsa onu seçimin dışında bırakın.</p>
+</div>
+<div class="example" id="example-digest">
+<h3>Yazdırılmış bir özet, bayt olarak<a class="anchor" href="#example-digest">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base16/#digest" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad</code> · <span class="mono">62 61 37 38 31 36 62 66 38 66 30 31 63 66 65 61 34 31 34 31 34 30 64 65 35 64 61 65 32 32 32 33 62 30 30 33 36 31 61 33 39 36 31 37 37 61 39 63 62 34 31 30 66 66 36 31 66 32 30 30 31 35 61 64</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">62 61 37 38 31 36 62 66 38 66 30 31 63 66 65 61 34 31 34 31 34 30 64 65 35 64 61 65 32 32 32 33 62 30 30 33 36 31 61 33 39 36 31 37 37 61 39 63 62 34 31 30 66 66 36 31 66 32 30 30 31 35 61 64</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
+<ol>
+<li><code>abc</code> metninin programların yazdırdığı biçimdeki SHA-256&#x27;sı olan 64 rakamı (<code>ba7816bf…f20015ad</code>) içeren bir dosya açın ve hepsini seçin.</li>
+<li><b>Base16</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Kodu Çöz” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">BA 78 16 BF 8F 01 CF EA 41 41 40 DE 5D AE 22 23 B0 03 61 A3 96 17 7A 9C B4 10 FF 61 F2 00 15 AD</span></p>
+<p><a class="ref" href="sha2.html">SHA-2</a> algoritmasının bu metin için verdiği 32 bayt. <a class="ref" href="#row-case">Harf Durumu</a> ne olursa olsun küçük harflerin kodu çözülür.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Bir metnin içindeki rakamlar<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base16/#part" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>id=C0FFEE;</code> · <span class="mono">69 64 3D 43 30 46 46 45 45 3B</span></dd><dt>Seçim</dt><dd>ofset 3, boyut 6: <span class="mono">43 30 46 46 45 45</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
+<ol>
+<li><code>id=C0FFEE;</code> metnini içeren bir dosya açın.</li>
+<li>6 rakamı (<code>C0FFEE</code>) seçin: ofset 3&#x27;ten başlayarak.</li>
+<li><b>Base16</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Kodu Çöz” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">C0 FF EE</span></p>
+<p>Yalnızca seçili baytlar sayılır. <code>;</code> de seçilseydi çalıştırma hatayla biterdi.</p>
+</div>
+</section>
+<section id="references">
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4648.html">RFC 4648: Base16, Base32 ve Base64 (İngilizce)</a></li>
+<li><a href="https://tr.wikipedia.org/wiki/On_alt%C4%B1l%C4%B1_say%C4%B1_sistemi">Vikipedi&#x27;de on altılı sayı sistemi</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tüm algoritmalar</a> · <a href="../../">Otok Hex desteği</a></footer>
+</body>
+</html>
