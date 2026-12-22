@@ -38,7 +38,7 @@
 <section id="kinds">
 <h2>Hashes, MACs und Schlüsselableitungen</h2>
 <p>Die Gruppe enthält drei Arten von Algorithmen, die auf Hashes aufbauen:</p>
-<div class="table"><table><tr><th>Art</th><th>Schlüssel</th><th>Was sie liefert</th><th>In der Liste</th></tr><tr><td>Hash</td><td>keiner</td><td>den Fingerabdruck der Daten: Jeder kann ihn berechnen und prüfen</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>ein geheimer Schlüssel</td><td>ein Tag, das nur ein Inhaber des Schlüssels erzeugen kann: Die Daten stammen von ihm und wurden nicht verändert</td><td>HMAC, CMAC, GMAC, KMAC, Poly1305, SipHash</td></tr><tr><td>Schlüsselableitung</td><td>ein Passwort oder ein Geheimnis</td><td>Schlüssel aus einem Passwort oder einem gemeinsamen Geheimnis; für Passwörter absichtlich langsam, damit Raten teuer wird</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
+<div class="table"><table><tr><th>Art</th><th>Schlüssel</th><th>Was sie liefert</th><th>In der Liste</th></tr><tr><td>Hash</td><td>keiner</td><td>den Fingerabdruck der Daten: Jeder kann ihn berechnen und prüfen</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>ein geheimer Schlüssel</td><td>ein Tag, das nur ein Inhaber des Schlüssels erzeugen kann: Die Daten stammen von ihm und wurden nicht verändert</td><td><a class="ref" href="hmac.html">HMAC</a>, <a class="ref" href="cmac.html">CMAC</a>, <a class="ref" href="gmac.html">GMAC</a>, <a class="ref" href="kmac.html">KMAC</a>, <a class="ref" href="poly1305.html">POLY1305</a>, <a class="ref" href="siphash.html">SIPHASH</a></td></tr><tr><td>Schlüsselableitung</td><td>ein Passwort oder ein Geheimnis</td><td>Schlüssel aus einem Passwort oder einem gemeinsamen Geheimnis; für Passwörter absichtlich langsam, damit Raten teuer wird</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
 <p>Ein einfacher Hash neben den Daten schützt nur, wenn der Hash selbst aus einer vertrauenswürdigen Quelle stammt: Wer die Daten ändern kann, kann auch einen daneben gespeicherten Hash ändern. Ein MAC lässt sich ohne den Schlüssel nicht neu berechnen und darf daher mit den Daten reisen.</p>
 </section>
 <section id="compare">
@@ -78,6 +78,7 @@
 <li><a class="ref" href="gost89mac.html">GOST 28147-89 MAC</a><br>Der MAC von GOST 28147-89 (имитовставка), wie gost-mac von gost-engine: standardmäßig ein 4-Byte-Tag, die S-Box von CryptoPro.</li>
 <li><a class="ref" href="beltmac.html">BELT-MAC (СТБ 34.101.31-2020)</a><br>Der MAC von belt, der Blockchiffre von Belarus (STB 34.101.31-2020): ein CMAC-ähnliches 8-Byte-Tag.</li>
 <li><a class="ref" href="zucmac.html">ZUC MAC</a><br>Der MAC von ZUC, der Stromchiffre Chinas: 128-EIA3 von LTE und 5G (ein 4-Byte-Tag), die Tags von ZUC-256 mit 4, 8, 16 Bytes.</li>
+<li><a class="ref" href="aegismac.html">AEGISMAC</a><br>Der MAC von AEGIS, einer schnellen Chiffre aus AES-Runden (RFC 10032): ein Tag von 32 oder 16 Bytes aus Schlüssel und Nonce.</li>
 </ul>
 </section>
 </main>

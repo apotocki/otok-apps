@@ -38,7 +38,7 @@
 <section id="kinds">
 <h2>Hachages, MAC et dérivations de clés</h2>
 <p>Le groupe réunit trois sortes d’algorithmes bâtis sur des hachages :</p>
-<div class="table"><table><tr><th>Sorte</th><th>Clé</th><th>Ce qu’elle donne</th><th>Dans la liste</th></tr><tr><td>Hachage</td><td>aucune</td><td>l’empreinte des données : tout le monde peut la calculer et la vérifier</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>une clé secrète</td><td>une étiquette que seul un détenteur de la clé peut produire : les données viennent de lui et n’ont pas été modifiées</td><td>HMAC, CMAC, GMAC, KMAC, Poly1305, SipHash</td></tr><tr><td>Dérivation de clés</td><td>un mot de passe ou un secret</td><td>des clés tirées d’un mot de passe ou d’un secret partagé ; pour les mots de passe, volontairement lente, pour rendre les essais coûteux</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
+<div class="table"><table><tr><th>Sorte</th><th>Clé</th><th>Ce qu’elle donne</th><th>Dans la liste</th></tr><tr><td>Hachage</td><td>aucune</td><td>l’empreinte des données : tout le monde peut la calculer et la vérifier</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>une clé secrète</td><td>une étiquette que seul un détenteur de la clé peut produire : les données viennent de lui et n’ont pas été modifiées</td><td><a class="ref" href="hmac.html">HMAC</a>, <a class="ref" href="cmac.html">CMAC</a>, <a class="ref" href="gmac.html">GMAC</a>, <a class="ref" href="kmac.html">KMAC</a>, <a class="ref" href="poly1305.html">POLY1305</a>, <a class="ref" href="siphash.html">SIPHASH</a></td></tr><tr><td>Dérivation de clés</td><td>un mot de passe ou un secret</td><td>des clés tirées d’un mot de passe ou d’un secret partagé ; pour les mots de passe, volontairement lente, pour rendre les essais coûteux</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
 <p>Un simple hachage à côté des données ne protège que si le hachage lui-même vient d’une source de confiance : qui peut modifier les données peut modifier un hachage stocké à côté. Un MAC ne se recalcule pas sans la clé : il peut voyager avec les données.</p>
 </section>
 <section id="compare">
@@ -78,6 +78,7 @@
 <li><a class="ref" href="gost89mac.html">GOST 28147-89 MAC</a><br>Le MAC de GOST 28147-89 (имитовставка), comme le gost-mac de gost-engine : une étiquette de 4 octets par défaut, la S-box de CryptoPro.</li>
 <li><a class="ref" href="beltmac.html">BELT-MAC (СТБ 34.101.31-2020)</a><br>Le MAC de belt, le chiffrement par blocs du Bélarus (STB 34.101.31-2020) : une étiquette de 8 octets à la CMAC.</li>
 <li><a class="ref" href="zucmac.html">ZUC MAC</a><br>Le MAC de ZUC, le chiffrement par flot chinois : le 128-EIA3 de la LTE et de la 5G (une étiquette de 4 octets), les étiquettes de 4, 8, 16 octets de ZUC-256.</li>
+<li><a class="ref" href="aegismac.html">AEGISMAC</a><br>Le MAC d’AEGIS, un chiffrement rapide fait de tours d’AES (RFC 10032) : une étiquette de 32 ou 16 octets à partir d’une clé et d’un nonce.</li>
 </ul>
 </section>
 </main>

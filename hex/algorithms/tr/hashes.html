@@ -38,7 +38,7 @@
 <section id="kinds">
 <h2>Özetler, MAC&#x27;ler ve anahtar türetme</h2>
 <p>Grup, özetler üzerine kurulu üç tür algoritma içerir:</p>
-<div class="table"><table><tr><th>Tür</th><th>Anahtar</th><th>Ne verir</th><th>Listede</th></tr><tr><td>Özet</td><td>yok</td><td>verinin parmak izi: herkes hesaplayıp denetleyebilir</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>gizli bir anahtar</td><td>yalnızca anahtar sahibinin üretebileceği bir etiket: veri ondan gelmiştir ve değiştirilmemiştir</td><td>HMAC, CMAC, GMAC, KMAC, Poly1305, SipHash</td></tr><tr><td>Anahtar türetme</td><td>bir parola veya bir sır</td><td>bir paroladan veya paylaşılan bir sırdan anahtarlar; parolalar için tahmini pahalı kılmak üzere bilerek yavaş</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
+<div class="table"><table><tr><th>Tür</th><th>Anahtar</th><th>Ne verir</th><th>Listede</th></tr><tr><td>Özet</td><td>yok</td><td>verinin parmak izi: herkes hesaplayıp denetleyebilir</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>gizli bir anahtar</td><td>yalnızca anahtar sahibinin üretebileceği bir etiket: veri ondan gelmiştir ve değiştirilmemiştir</td><td><a class="ref" href="hmac.html">HMAC</a>, <a class="ref" href="cmac.html">CMAC</a>, <a class="ref" href="gmac.html">GMAC</a>, <a class="ref" href="kmac.html">KMAC</a>, <a class="ref" href="poly1305.html">POLY1305</a>, <a class="ref" href="siphash.html">SIPHASH</a></td></tr><tr><td>Anahtar türetme</td><td>bir parola veya bir sır</td><td>bir paroladan veya paylaşılan bir sırdan anahtarlar; parolalar için tahmini pahalı kılmak üzere bilerek yavaş</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
 <p>Verinin yanındaki düz bir özet, ancak özetin kendisi güvenilir bir yerden geliyorsa korur: veriyi değiştirebilen, yanında saklanan özeti de değiştirebilir. MAC anahtar olmadan yeniden hesaplanamaz, bu yüzden veriyle birlikte gidebilir.</p>
 </section>
 <section id="compare">
@@ -78,6 +78,7 @@
 <li><a class="ref" href="gost89mac.html">GOST 28147-89 MAC</a><br>GOST 28147-89&#x27;un MAC&#x27;i (имитовставка), gost-engine&#x27;in gost-mac&#x27;i gibi: varsayılan olarak 4 baytlık etiket, CryptoPro&#x27;nun S kutusu.</li>
 <li><a class="ref" href="beltmac.html">BELT-MAC (СТБ 34.101.31-2020)</a><br>Belarus&#x27;un blok şifresi belt&#x27;in MAC&#x27;i (STB 34.101.31-2020): CMAC benzeri 8 baytlık bir etiket.</li>
 <li><a class="ref" href="zucmac.html">ZUC MAC</a><br>Çin&#x27;in akış şifresi ZUC&#x27;un MAC&#x27;i: LTE ve 5G&#x27;nin 128-EIA3&#x27;ü (4 baytlık etiket), ZUC-256&#x27;nın 4, 8, 16 baytlık etiketleri.</li>
+<li><a class="ref" href="aegismac.html">AEGISMAC</a><br>AES turlarından kurulu hızlı şifre AEGIS&#x27;in MAC&#x27;i (RFC 10032): bir anahtar ve nonce&#x27;tan 32 ya da 16 baytlık etiket.</li>
 </ul>
 </section>
 </main>

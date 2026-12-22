@@ -38,7 +38,7 @@
 <section id="kinds">
 <h2>Hashes, MAC y derivaciones de claves</h2>
 <p>El grupo reúne tres tipos de algoritmos basados en hashes:</p>
-<div class="table"><table><tr><th>Tipo</th><th>Clave</th><th>Qué da</th><th>En la lista</th></tr><tr><td>Hash</td><td>ninguna</td><td>la huella de los datos: cualquiera puede calcularla y comprobarla</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>una clave secreta</td><td>una etiqueta que solo quien tiene la clave puede generar: los datos vienen de él y no se cambiaron</td><td>HMAC, CMAC, GMAC, KMAC, Poly1305, SipHash</td></tr><tr><td>Derivación de claves</td><td>una contraseña o un secreto</td><td>claves a partir de una contraseña o un secreto compartido; para contraseñas, lenta a propósito, para encarecer los intentos</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
+<div class="table"><table><tr><th>Tipo</th><th>Clave</th><th>Qué da</th><th>En la lista</th></tr><tr><td>Hash</td><td>ninguna</td><td>la huella de los datos: cualquiera puede calcularla y comprobarla</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>una clave secreta</td><td>una etiqueta que solo quien tiene la clave puede generar: los datos vienen de él y no se cambiaron</td><td><a class="ref" href="hmac.html">HMAC</a>, <a class="ref" href="cmac.html">CMAC</a>, <a class="ref" href="gmac.html">GMAC</a>, <a class="ref" href="kmac.html">KMAC</a>, <a class="ref" href="poly1305.html">POLY1305</a>, <a class="ref" href="siphash.html">SIPHASH</a></td></tr><tr><td>Derivación de claves</td><td>una contraseña o un secreto</td><td>claves a partir de una contraseña o un secreto compartido; para contraseñas, lenta a propósito, para encarecer los intentos</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
 <p>Un hash simple junto a los datos solo protege si el propio hash viene de un lugar de confianza: quien puede cambiar los datos puede cambiar un hash guardado a su lado. Un MAC no se puede recalcular sin la clave, así que puede viajar con los datos.</p>
 </section>
 <section id="compare">
@@ -78,6 +78,7 @@
 <li><a class="ref" href="gost89mac.html">GOST 28147-89 MAC</a><br>El MAC de GOST 28147-89 (имитовставка), como el gost-mac de gost-engine: una etiqueta de 4 bytes por defecto, la S-box de CryptoPro.</li>
 <li><a class="ref" href="beltmac.html">BELT-MAC (СТБ 34.101.31-2020)</a><br>El MAC de belt, el cifrado por bloques de Bielorrusia (STB 34.101.31-2020): una etiqueta de 8 bytes al estilo de CMAC.</li>
 <li><a class="ref" href="zucmac.html">ZUC MAC</a><br>El MAC de ZUC, el cifrado en flujo de China: el 128-EIA3 de LTE y 5G (una etiqueta de 4 bytes), las etiquetas de 4, 8, 16 bytes de ZUC-256.</li>
+<li><a class="ref" href="aegismac.html">AEGISMAC</a><br>El MAC de AEGIS, un cifrado rápido hecho de rondas de AES (RFC 10032): una etiqueta de 32 o 16 bytes a partir de una clave y un nonce.</li>
 </ul>
 </section>
 </main>

@@ -45,7 +45,7 @@
 <section id="kinds">
 <h2>Hashes, MACs and key derivations</h2>
 <p>The group holds three kinds of algorithms built on hashes:</p>
-<div class="table"><table><tr><th>Kind</th><th>Key</th><th>What it gives</th><th>In the list</th></tr><tr><td>Hash</td><td>none</td><td>the data&#x27;s fingerprint: anyone can compute and check it</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>a secret key</td><td>a tag only a holder of the key can make: the data came from them and wasn&#x27;t changed</td><td>HMAC, CMAC, GMAC, KMAC, Poly1305, SipHash</td></tr><tr><td>Key derivation</td><td>a password or a secret</td><td>keys from a password or a shared secret; for passwords deliberately slow, to make guessing expensive</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
+<div class="table"><table><tr><th>Kind</th><th>Key</th><th>What it gives</th><th>In the list</th></tr><tr><td>Hash</td><td>none</td><td>the data&#x27;s fingerprint: anyone can compute and check it</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>a secret key</td><td>a tag only a holder of the key can make: the data came from them and wasn&#x27;t changed</td><td><a class="ref" href="hmac.html">HMAC</a>, <a class="ref" href="cmac.html">CMAC</a>, <a class="ref" href="gmac.html">GMAC</a>, <a class="ref" href="kmac.html">KMAC</a>, <a class="ref" href="poly1305.html">POLY1305</a>, <a class="ref" href="siphash.html">SIPHASH</a></td></tr><tr><td>Key derivation</td><td>a password or a secret</td><td>keys from a password or a shared secret; for passwords deliberately slow, to make guessing expensive</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
 <p>A plain hash next to data protects only when the hash itself comes from a trusted place: whoever can
             change the data can change a hash stored beside it. A MAC can&#x27;t be recomputed without the key, so it may
             travel with the data.</p>
@@ -96,6 +96,7 @@
 <li><a class="ref" href="gost89mac.html">GOST 28147-89 MAC</a><br>The MAC of GOST 28147-89 (имитовставка), as gost-engine&#x27;s gost-mac: a 4-byte tag by default, CryptoPro&#x27;s S-box.</li>
 <li><a class="ref" href="beltmac.html">BELT-MAC (СТБ 34.101.31-2020)</a><br>The MAC of belt, Belarus&#x27;s block cipher (STB 34.101.31-2020): a CMAC-like 8-byte tag.</li>
 <li><a class="ref" href="zucmac.html">ZUC MAC</a><br>The MAC of ZUC, China&#x27;s stream cipher: 128-EIA3 of LTE and 5G (a 4-byte tag), ZUC-256&#x27;s tags of 4, 8, 16 bytes.</li>
+<li><a class="ref" href="aegismac.html">AEGISMAC</a><br>The MAC of AEGIS, a fast cipher of AES rounds (RFC 10032): a tag of 32 or 16 bytes from a key and a nonce.</li>
 </ul>
 </section>
 </main>

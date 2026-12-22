@@ -38,7 +38,7 @@
 <section id="kinds">
 <h2>ハッシュ、MAC、鍵導出</h2>
 <p>このグループには、ハッシュを基にした 3 種類のアルゴリズムがあります。</p>
-<div class="table"><table><tr><th>種類</th><th>鍵</th><th>得られるもの</th><th>リストでは</th></tr><tr><td>ハッシュ</td><td>なし</td><td>データの指紋。誰でも計算・確認できます</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>秘密鍵</td><td>鍵の持ち主だけが作れるタグ。データがその人から来て、改ざんされていないことを示します</td><td>HMAC, CMAC, GMAC, KMAC, Poly1305, SipHash</td></tr><tr><td>鍵導出</td><td>パスワードまたは秘密</td><td>パスワードや共有秘密から鍵を作ります。パスワード用は推測を高くつかせるため、わざと遅くしてあります</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
+<div class="table"><table><tr><th>種類</th><th>鍵</th><th>得られるもの</th><th>リストでは</th></tr><tr><td>ハッシュ</td><td>なし</td><td>データの指紋。誰でも計算・確認できます</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>秘密鍵</td><td>鍵の持ち主だけが作れるタグ。データがその人から来て、改ざんされていないことを示します</td><td><a class="ref" href="hmac.html">HMAC</a>, <a class="ref" href="cmac.html">CMAC</a>, <a class="ref" href="gmac.html">GMAC</a>, <a class="ref" href="kmac.html">KMAC</a>, <a class="ref" href="poly1305.html">POLY1305</a>, <a class="ref" href="siphash.html">SIPHASH</a></td></tr><tr><td>鍵導出</td><td>パスワードまたは秘密</td><td>パスワードや共有秘密から鍵を作ります。パスワード用は推測を高くつかせるため、わざと遅くしてあります</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
 <p>データの横に置いた単なるハッシュは、ハッシュ自体が信頼できる所から得たものである場合にしか守りになりません。データを変えられる者は、その横のハッシュも変えられるからです。MAC は鍵なしでは計算し直せないので、データと一緒に送れます。</p>
 </section>
 <section id="compare">
@@ -78,6 +78,7 @@
 <li><a class="ref" href="gost89mac.html">GOST 28147-89 MAC</a><br>GOST 28147-89 の MAC（имитовставка）で、gost-engine の gost-mac と同じです。既定は 4 バイトのタグ、CryptoPro の S ボックス。</li>
 <li><a class="ref" href="beltmac.html">BELT-MAC (СТБ 34.101.31-2020)</a><br>ベラルーシのブロック暗号 belt の MAC（STB 34.101.31-2020）。CMAC に似た 8 バイトのタグです。</li>
 <li><a class="ref" href="zucmac.html">ZUC MAC</a><br>中国のストリーム暗号 ZUC の MAC。LTE と 5G の 128-EIA3（4 バイトのタグ）と、ZUC-256 の 4、8、16 バイトのタグです。</li>
+<li><a class="ref" href="aegismac.html">AEGISMAC</a><br>AES のラウンドで作られた高速な暗号 AEGIS（RFC 10032）の MAC。鍵とナンスから 32 または 16 バイトのタグを作ります。</li>
 </ul>
 </section>
 </main>

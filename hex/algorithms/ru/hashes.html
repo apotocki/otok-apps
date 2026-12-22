@@ -38,7 +38,7 @@
 <section id="kinds">
 <h2>Хеши, MAC и выработка ключей</h2>
 <p>В группе три вида алгоритмов, построенных на хешах:</p>
-<div class="table"><table><tr><th>Вид</th><th>Ключ</th><th>Что даёт</th><th>В списке</th></tr><tr><td>Хеш</td><td>нет</td><td>отпечаток данных: вычислить и проверить его может каждый</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>секретный ключ</td><td>метку, которую может сделать только владелец ключа: данные пришли от него и не изменены</td><td>HMAC, CMAC, GMAC, KMAC, Poly1305, SipHash</td></tr><tr><td>Выработка ключей</td><td>пароль или секрет</td><td>ключи из пароля или общего секрета; для паролей — нарочно медленно, чтобы перебор был дорогим</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
+<div class="table"><table><tr><th>Вид</th><th>Ключ</th><th>Что даёт</th><th>В списке</th></tr><tr><td>Хеш</td><td>нет</td><td>отпечаток данных: вычислить и проверить его может каждый</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>секретный ключ</td><td>метку, которую может сделать только владелец ключа: данные пришли от него и не изменены</td><td><a class="ref" href="hmac.html">HMAC</a>, <a class="ref" href="cmac.html">CMAC</a>, <a class="ref" href="gmac.html">GMAC</a>, <a class="ref" href="kmac.html">KMAC</a>, <a class="ref" href="poly1305.html">POLY1305</a>, <a class="ref" href="siphash.html">SIPHASH</a></td></tr><tr><td>Выработка ключей</td><td>пароль или секрет</td><td>ключи из пароля или общего секрета; для паролей — нарочно медленно, чтобы перебор был дорогим</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
 <p>Простой хеш рядом с данными защищает, только если сам хеш получен из надёжного места: кто может изменить данные, может изменить и хеш, хранящийся рядом. MAC без ключа не пересчитать, поэтому он может передаваться вместе с данными.</p>
 </section>
 <section id="compare">
@@ -78,6 +78,7 @@
 <li><a class="ref" href="gost89mac.html">GOST 28147-89 MAC</a><br>Имитовставка ГОСТ 28147-89, как gost-mac из gost-engine: по умолчанию 4 байта, узел замены CryptoPro.</li>
 <li><a class="ref" href="beltmac.html">BELT-MAC (СТБ 34.101.31-2020)</a><br>Имитовставка belt, блочного шифра Беларуси (СТБ 34.101.31-2020): 8 байт, как у CMAC.</li>
 <li><a class="ref" href="zucmac.html">ZUC MAC</a><br>MAC шифра ZUC, поточного шифра Китая: 128-EIA3 в LTE и 5G (метка 4 байта), метки ZUC-256 по 4, 8, 16 байт.</li>
+<li><a class="ref" href="aegismac.html">AEGISMAC</a><br>MAC шифра AEGIS, быстрого шифра из раундов AES (RFC 10032): метка 32 или 16 байт из ключа и nonce.</li>
 </ul>
 </section>
 </main>
