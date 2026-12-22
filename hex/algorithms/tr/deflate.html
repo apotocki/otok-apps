@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="tr" data-page="deflate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deflate · Otok Hex algoritmaları</title>
+<meta name="description" content="ZIP, .gz, PNG ve web sayfalarının sıkıştırması. Inflate veriyi geri getirir.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a> › <a href="compression.html">Sıkıştırma</a></div>
+  <h1>Deflate</h1>
+  <p class="summary">ZIP, .gz, PNG ve web sayfalarının sıkıştırması. Inflate veriyi geri getirir.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex, iPhone, iPad ve Android için bir hex düzenleyicidir: bir dosyanın her baytını gösterir ve düzenler, bir seçim üzerinde sağlama toplamları, özetler, şifreler ve sıkıştırıcılar çalıştırır. Bu sayfalar, uygulamada denenebilecek örneklerle algoritmalarını anlatır.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Açıklama</h2>
+<p>En çok kullanılan sıkıştırma; Phil Katz&#x27;ın ZIP için geliştirdiği bu yöntem RFC 1951&#x27;de anlatılır. Verinin yinelenen parçaları daha önce geçtikleri yere göndermelerle değiştirilir, sık geçen baytlar daha kısa kodlar alır. ZIP ve <code>.gz</code> dosyalarında, PNG resimlerinde, PDF belgelerinde ve tarayıcıya giden web sayfalarında bulunur.</p>
+<p>Deflate sıkıştırır, Inflate aynı baytları geri getirir. Biçimler, verinin çevresine koyduklarıyla ayrılır: <code>.gz</code>, <a class="ref" href="#row-dcheader">GZIP Başlığı</a> ile seçilir; ötekiler için yalnızca sıkıştırılmış baytları seçin, öndeki başlığı ve sondaki sağlama toplamını almayın.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/deflate/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
+</section>
+<section id="rows">
+<h2>Satırlar</h2>
+<div class="row" id="row-operation_type">
+<h3>Mod<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Yön: ileri (kodlama, şifreleme, sıkıştırma) ya da geri (kod çözme, şifre çözme, açma).</p>
+<p>Çalıştırmanın yönü. Önce seçili olan ilk seçenek ileri gider: kodlama, şifreleme, sıkıştırma. İkincisi geri alır: kod çözme, şifre çözme, açma. Dosya metin, resim ya da baytlardan başka bir görünümde gösterildiğinde bu satır yoktur: dosyanın tamamı yalnızca ileri yönde işlenir.</p>
+
+</div>
+<div class="row" id="row-dcheader">
+<h3>GZIP Başlığı<a class="anchor" href="#row-dcheader">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Evet: başlığı ve sağlama toplamıyla bir .gz dosyası. Hayır: ZIP içindeki gibi yalnızca veri.</p>
+<p>Sıkıştırılmış verinin çevresinde ne olduğu. Önce seçili olan <b>Hayır</b>: hiçbir şey, yalnızca bir ZIP arşivinin içindeki gibi RFC 1951 verisi. <b>Evet</b>: gzip ile çoğu arşiv programının açtığı <code>.gz</code> dosyasının (RFC 1952) başlığı ve sağlama toplamı.</p>
+<p>Inflate için girdinin ne olduğunu söyler: yanlış seçimde çalıştırma hatayla biter. Bir <code>.gz</code> dosyasının içerebildiği dosya adı kullanılmaz, sıkıştırırken de yazılmaz.</p>
+
+</div>
+<div class="row" id="row-dclevel">
+<h3>Sıkıştırma Düzeyi<a class="anchor" href="#row-dclevel">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>1 en hızlısı, 9 en özenlisi, 0 yalnızca saklar. Boş: 6. Açarken gerekmez.</p>
+<p>Deflate için: 1 en hızlısı, 9 en özenlisi, 0 veriyi olduğu gibi saklar. Baştaki gibi boş bırakılırsa varsayılan 6 kullanılır. Inflate için gerekmez.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Çalıştır<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Algoritmayı seçili baytlar üzerinde çalıştırır. Seçim yoksa girdi boştur; “Baytlar” dışındaki bir gösterimde girdi tüm dosyadır.</p>
+<p>Düğme girdisini adlandırır: dosyanın bir kısmı için <i>9 Bytes üzerinde çalıştır</i>, tamamı seçiliyken ya da dosya
+        görüntü, metin veya “Baytlar” dışında bir gösterimle gösterildiğinde <i>Tüm dosyada çalıştır, 9 Bytes</i>,
+        seçim yokken <i>Boş girdiyle çalıştır</i>.
+        Boş girdinin sağlama toplamı algoritmanın başlangıç değeridir: bir gerçekleştirimin hızlı bir sınaması.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Sonuç (yeni sekme)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Sonuç ayrı bir belgedir ve yeni bir sekmede açılır; girdi değişmez. Adı, girdinin adına bir uzantı eklenerek oluşur; dosyanın seçili bir bölümünde uzantıdan önce yeri yazılır: <code>notes.txt[7:9]</code>, 7 konumundan başlayan 9 bayttır.</p>
+<p>Deflate, GZIP başlığıyla <code>.gz</code>, başlıksız <code>.deflated</code> ekler; Inflate bunları yeniden çıkarır ya da <code>.inflated</code> ekler.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Örnekler</h2>
+<div class="example" id="example-deflate">
+<h3>Bir metnin sıkıştırılması<a class="anchor" href="#example-deflate">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/deflate/#deflate" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<ol>
+<li><code>Hello Hello Hello Hello!</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
+<li>Algoritma bölümünde <b>Deflate</b> algoritmasını seçin (“Sıkıştırma” grubu); <a class="ref" href="#row-operation_type">Mod</a> Deflate durumundadır.</li>
+<li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: sonuç yeni bir sekmede açılır.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">F3 48 CD C9 C9 57 F0 40 27 15 01</span></p>
+<p>24 yerine 11 bayt: sözcük bir kez yazılır, gerisi ona bir göndermedir. Şifrelenmiş ya da zaten sıkıştırılmış bir dosya gibi yineleme içermeyen veri biraz uzar.</p>
+</div>
+<div class="example" id="example-inflate">
+<h3>Ve geri<a class="anchor" href="#example-inflate">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/deflate/#inflate" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>Mod</dt><dd><code>Inflate</code></dd></dl>
+<ol>
+<li><code>F3 48 CD C9 C9 57 F0 40 27 15 01</code> baytlarını içeren bir dosya açın ve hepsini seçin.</li>
+<li><b>Deflate</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını Inflate yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p>İlk örneğin sonucu geri çevrilir. Düzeyi belirtmek gerekmez: gereken her şey verinin içindedir.</p>
+</div>
+<div class="example" id="example-gzip">
+<h3>Bir .gz dosyası<a class="anchor" href="#example-gzip">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/deflate/#gzip" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">1F 8B 08 00 00 00 00 00 00 03 F3 48 CD C9 C9 57 F0 40 27 15 01 C4 E9 E8 1B 18 00 00 00</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">1F 8B 08 00 00 00 00 00 00 03 F3 48 CD C9 C9 57 F0 40 27 15 01 C4 E9 E8 1B 18 00 00 00</span></dd><dt>Mod</dt><dd><code>Inflate</code></dd><dt>GZIP Başlığı</dt><dd><code>Evet</code></dd></dl>
+<ol>
+<li><code>1F 8B 08 00 00 00 00 00 00 03 F3 48 CD C9 C9 57 F0 40 27 15 01 C4 E9 E8 1B 18 00 00 00</code> baytlarını içeren bir dosya açın ve hepsini seçin.</li>
+<li><b>Deflate</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını Inflate, <a class="ref" href="#row-dcheader">GZIP Başlığı</a> satırını Evet yapın.</li>
+<li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p>İlk 10 bayt başlıktır (<code>1F 8B</code> biçimin işaretidir), son 8 bayt metnin CRC-32 değeri ve uzunluğudur. Inflate bunları denetler: bozuk dosyada çalıştırma hatayla biter.</p>
+</div>
+<div class="example" id="example-zip">
+<h3>ZIP arşivinin içindeki bir dosya<a class="anchor" href="#example-zip">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/deflate/#zip" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">50 4B 03 04 14 00 00 00 08 00 00 00 21 5C C4 E9 E8 1B 0B 00 00 00 18 00 00 00 05 00 00 00 61 2E 74 78 74 F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>Seçim</dt><dd>ofset 35, boyut 11: <span class="mono">F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>Mod</dt><dd><code>Inflate</code></dd></dl>
+<ol>
+<li><code>50 4B 03 04 14 00 00 00 08 00 00 00 21 5C C4 E9 E8 1B 0B 00 00 00 18 00 00 00 05 00 00 00 61 2E 74 78 74 F3 48 CD C9 C9 57 F0 40 27 15 01</code> baytlarını içeren bir dosya açın; bu, bir ZIP arşivinin başıdır.</li>
+<li>35 konumundan başlayan 11 baytı seçin: başlık 30 bayt, <code>a.txt</code> dosya adı 5 bayttır.</li>
+<li><b>Deflate</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını Inflate yapın; <a class="ref" href="#row-dcheader">GZIP Başlığı</a> Hayır durumundadır. <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p>Boyut başlıkta yazar: 18 konumundaki 4 bayt, düşük bayt önce olmak üzere <code>0B 00 00 00</code>, yani 11. 8 konumunda yöntem vardır: 8 Deflate, 0 ise sıkıştırılmadan saklanan dosyadır.</p>
+</div>
+<div class="example" id="example-zlib">
+<h3>PNG ya da PDF&#x27;teki veri<a class="anchor" href="#example-zlib">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/deflate/#zlib" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">78 9C F3 48 CD C9 C9 57 F0 40 27 15 01 69 55 08 52</span></dd><dt>Seçim</dt><dd>ofset 2, boyut 11: <span class="mono">F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>Mod</dt><dd><code>Inflate</code></dd></dl>
+<ol>
+<li><code>78 9C F3 48 CD C9 C9 57 F0 40 27 15 01 69 55 08 52</code> baytlarını içeren bir dosya açın.</li>
+<li>2 konumundan başlayan 11 baytı seçin: ilk 2 ve son 4 bayt dışarıda kalır.</li>
+<li><b>Deflate</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını Inflate yapın; <a class="ref" href="#row-dcheader">GZIP Başlığı</a> Hayır durumundadır. <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p>Bu, zlib biçimidir (RFC 1950): çoğunlukla <code>78 9C</code>, <code>78 DA</code> ya da <code>78 01</code> olan bir başlık, veri ve 4 baytlık bir Adler-32 sağlama toplamı.</p>
+</div>
+</section>
+<section id="references">
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1951.html">RFC 1951: DEFLATE veri biçimi (İngilizce)</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1952.html">RFC 1952: GZIP dosya biçimi (İngilizce)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Deflate">Vikipedi&#x27;de Deflate (İngilizce)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tüm algoritmalar</a> · <a href="../../">Otok Hex desteği</a></footer>
+</body>
+</html>

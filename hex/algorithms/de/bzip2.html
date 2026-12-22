@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="de" data-page="bzip2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BZIP2 · Algorithmen von Otok Hex</title>
+<meta name="description" content="Die .bz2-Dateien von Unix und Linux: bei Texten kleiner als Deflate, aber langsamer.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Sprache <select id="lang"><option value="en">English</option><option value="de" selected>Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thema <select id="theme"><option value="auto">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmen</a> › <a href="compression.html">Komprimierung</a></div>
+  <h1>BZIP2</h1>
+  <p class="summary">Die .bz2-Dateien von Unix und Linux: bei Texten kleiner als Deflate, aber langsamer.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex ist ein Hex-Editor für iPhone, iPad und Android: Er zeigt und bearbeitet jedes Byte einer Datei und wendet Prüfsummen, Hashes, Chiffren und Kompressoren auf eine Auswahl an. Diese Seiten beschreiben seine Algorithmen, mit Beispielen zum Ausprobieren in der App.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Beschreibung</h2>
+<p>Julian Sewards Komprimierung von 1996, die <code>.bz2</code>-Dateien von Unix und Linux. Sie sortiert die Daten Block für Block so, dass gleiche Bytes nebeneinander kommen (Burrows-Wheeler-Transformation), und gibt ihnen dann kurze Codes. Texte werden kleiner als mit <a class="ref" href="deflate.html">Deflate</a>, dafür ist sie in beiden Richtungen langsamer.</p>
+<p>Die komprimierten Daten beginnen mit <code>42 5A 68</code>, als Text <code>BZh</code>, und enthalten eine Prüfsumme jedes Blocks: Beschädigte Daten enden mit einem Fehler. Es ist eine einzelne Datei ohne Namen: Aus <code>.tar.bz2</code> wird <code>.tar</code> mit den Dateien darin.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/bzip2/">In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind</a></p>
+</section>
+<section id="rows">
+<h2>Die Zeilen</h2>
+<div class="row" id="row-operation_type">
+<h3>Modus<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Die Richtung: vorwärts (Kodieren, Verschlüsseln, Komprimieren) oder zurück (Dekodieren, Entschlüsseln, Entpacken).</p>
+<p>Die Richtung der Ausführung. Die erste Auswahl, voreingestellt, geht vorwärts: „Kodieren“, „Verschlüsseln“, „Komprimieren“. Die zweite macht es rückgängig: „Dekodieren“, „Entschlüsseln“, „Entpacken“. Wird die Datei als Text, Bild oder in einer anderen Darstellung als den Bytes gezeigt, fehlt die Zeile: Die ganze Datei geht nur vorwärts.</p>
+
+</div>
+<div class="row" id="row-bzbsz">
+<h3>Blockgröße (×100k)<a class="anchor" href="#row-bzbsz">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>1 bis 9, mal 100 000 Bytes. Größere Blöcke komprimieren große Dateien besser und brauchen mehr Speicher.</p>
+<p>Für das Komprimieren: Die Daten werden in Blöcken von so viel mal 100 000 Bytes verarbeitet, 1 bis 9; am Anfang steht 9. Größere Blöcke komprimieren eine große Datei besser und brauchen mehr Speicher, bei 9 etwa 8 MB. Bei Daten, die kürzer als ein Block sind, ändert sich nichts. Beim Entpacken steht die Größe in den Daten.</p>
+
+</div>
+<div class="row" id="row-bzwf">
+<h3>Arbeitsfaktor<a class="anchor" href="#row-bzwf">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Wann bei sich wiederholenden Daten zur langsameren, stetigen Sortierung gewechselt wird. Ändert nur die Zeit.</p>
+<p>Für das Komprimieren: wie lange die schnelle Sortierung eines Blocks bei sehr vielen Wiederholungen weiterlaufen darf, bevor eine langsamere, aber stetige übernimmt, 0 bis 250; am Anfang steht 30, und auch 0 bedeutet 30. Das ändert nur die Zeit: Die komprimierten Bytes sind bei jedem Wert dieselben.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ausführen<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Führt den Algorithmus auf den ausgewählten Bytes aus. Ohne Auswahl ist die Eingabe leer; in einer anderen Ansicht als „Bytes“ ist es die ganze Datei.</p>
+<p>Die Schaltfläche nennt ihre Eingabe: <i>Auf 9 Bytes ausführen</i> für einen Teil der Datei, <i>Auf ganze Datei ausführen, 9 Bytes</i>,
+        wenn alles ausgewählt ist oder die Datei als Bild, als Text oder in einer anderen Ansicht als „Bytes“ gezeigt wird,
+        <i>Auf leere Eingabe ausführen</i> ohne Auswahl.
+        Die Prüfsumme der leeren Eingabe ist der Startwert des Algorithmus: ein schneller Test einer Implementierung.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Ergebnis (neuer Tab)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Das Ergebnis ist ein eigenes Dokument und öffnet sich in einem neuen Tab; die Eingabe bleibt unverändert. Es heißt wie die Eingabe mit einer angehängten Endung; bei einem ausgewählten Teil der Datei steht davor die Stelle: <code>notes.txt[7:9]</code> sind die 9 Bytes ab Offset 7.</p>
+<p>Komprimieren hängt <code>.bz2</code> an, Entpacken nimmt es wieder weg oder hängt <code>.extracted</code> an.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Beispiele</h2>
+<div class="example" id="example-compress">
+<h3>Ein Text wird komprimiert<a class="anchor" href="#example-compress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bzip2/#compress" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>Hello Hello Hello Hello!</code> und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie im Abschnitt „Algorithmus“ <b>BZIP2</b> (Gruppe „Komprimierung“); <a class="ref" href="#row-operation_type">Modus</a> ist „Komprimieren“.</li>
+<li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Das Ergebnis öffnet sich in einem neuen Tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
+<p>47 Bytes, mehr als die 24 des Textes: Allein Header und Prüfsummen brauchen über 20. BZIP2 lohnt sich ab einigen hundert Bytes.</p>
+</div>
+<div class="example" id="example-decompress">
+<h3>Und zurück<a class="anchor" href="#example-decompress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bzip2/#decompress" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>Modus</dt><dd><code>Entpacken</code></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit den Bytes <code>42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</code> und wählen Sie alle aus.</li>
+<li>Wählen Sie <b>BZIP2</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Entpacken“ und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p>Wählen Sie genau die komprimierten Daten aus: Übrige Bytes hinter ihrem Ende sind ein Fehler.</p>
+</div>
+<div class="example" id="example-block">
+<h3>Ein kleinerer Block<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bzip2/#block" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Blockgröße (×100k)</dt><dd><code>1</code></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>Hello Hello Hello Hello!</code> und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie <b>BZIP2</b>, stellen Sie <a class="ref" href="#row-bzbsz">Blockgröße (×100k)</a> auf 1 und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">42 5A 68 31 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
+<p>Nur das vierte Byte ist anders als im ersten Beispiel, <code>31</code> statt <code>39</code>: Die Ziffer nach <code>BZh</code> ist die Blockgröße.</p>
+</div>
+</section>
+<section id="references">
+<h2>Quellen</h2>
+<ul>
+<li><a href="https://sourceware.org/bzip2/">Die Homepage von bzip2 (auf Englisch)</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Bzip2">bzip2 in der Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Alle Algorithmen</a> · <a href="../../">Support für Otok Hex</a></footer>
+</body>
+</html>

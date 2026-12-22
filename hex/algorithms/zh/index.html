@@ -106,6 +106,23 @@
 <li data-keywords="bitwise, AND, OR, NOT, ADD, SUB, SHL, SHR, ROL, ROR, bit mask, shift, rotate, rotation, invert, complement, parity bit, modulo 256, obfuscation, CyberChef bitwise, AND, OR, NOT, ADD, SUB, SHL, SHR, ROL, ROR, CyberChef, 位掩码, 移位, 循环移位, 取反, 奇偶校验位, 模 256"><a class="ref" href="bitwise.html">BITWISE</a><br>对每个字节的简单运算：与密钥做 AND、OR、ADD、SUB，NOT，以及位的移动或循环移动。</li>
 </ul>
 </section>
+<section class="group">
+<h2><a href="compression.html">压缩</a></h2>
+<p class="group">用更少的字节保存相同的数据，并可无损还原。如何识别文件，该选哪种算法。 <a href="compression.html">了解更多…</a></p>
+<ul class="algs">
+<li data-keywords="Deflate, Inflate, gzip, gunzip, .gz, zlib, ZIP, PNG, PDF, RFC 1951, RFC 1952, compress, decompress, 1F 8B, 78 9C Deflate, Inflate, gzip, gunzip, .gz, zlib, ZIP, PNG, PDF, RFC 1951, RFC 1952, 1F 8B, 78 9C, compress, decompress, 压缩, 解压, 解压缩"><a class="ref" href="deflate.html">Deflate</a><br>ZIP、.gz、PNG 和网页使用的压缩算法。Inflate 还原数据。</li>
+<li data-keywords="BZIP2, bzip2, bunzip2, .bz2, .tar.bz2, BZh, Burrows-Wheeler, BWT, Huffman, compress, decompress BZIP2, bzip2, bunzip2, .bz2, .tar.bz2, BZh, Burrows-Wheeler, BWT, Huffman, compress, decompress, 压缩, 解压, 解压缩"><a class="ref" href="bzip2.html">BZIP2</a><br>Unix 和 Linux 的 .bz2 文件：压缩文本比 Deflate 更小，但更慢。</li>
+<li data-keywords="LZMA, LZMA2, xz, unxz, .xz, .lzma, .tar.xz, 7-Zip, 7z, Lempel-Ziv-Markov, preset, compress, decompress LZMA, LZMA2, xz, unxz, .xz, .lzma, .tar.xz, 7-Zip, 7z, Lempel-Ziv-Markov, preset, compress, decompress, 压缩, 解压, 解压缩"><a class="ref" href="lzma.html">LZMA/LZMA2</a><br>7-Zip 和 .xz 的压缩算法：结果非常小，压缩慢，解压较快。</li>
+<li data-keywords="LZ4, LZ4 HC, LZ4 Frame, .lz4, fast compression, Yann Collet, 04 22 4D 18, compress, decompress LZ4, LZ4 HC, LZ4 Frame, .lz4, Yann Collet, 04 22 4D 18, compress, decompress, 压缩, 解压, 解压缩"><a class="ref" href="lz4.html">LZ4</a><br>为速度而设计的压缩：解压几乎与复制一样快，但结果较大。</li>
+<li data-keywords="ZSTD, Zstandard, zstd, unzstd, .zst, .tar.zst, RFC 8878, Facebook, XXH64, 28 B5 2F FD, compress, decompress ZSTD, Zstandard, zstd, unzstd, .zst, .tar.zst, RFC 8878, Facebook, XXH64, 28 B5 2F FD, compress, decompress, 压缩, 解压, 解压缩"><a class="ref" href="zstd.html">ZSTD</a><br>Zstandard，.zst 文件：比 Deflate 更小也更快。用于 Linux 软件包、网页、备份。</li>
+</ul>
+</section>
+<section class="group">
+<h2>加密</h2>
+<ul class="algs">
+<li data-keywords="AES, Rijndael, AES-128, AES-192, AES-256, FIPS 197, ECB, CBC, CFB, OFB, CTR, GCM, CCM, OCB, EAX, SIV, GCM-SIV, XTS, key wrap, KW, KWP, RFC 3394, padding, PKCS7, IV, nonce, encrypt, decrypt AES, Rijndael, AES-128, AES-192, AES-256, FIPS 197, ECB, CBC, CFB, OFB, CTR, GCM, CCM, OCB, EAX, SIV, GCM-SIV, XTS, KW, KWP, RFC 3394, PKCS7, IV, nonce, 加密模式, 填充, 加密, 解密, 密钥封装"><a class="ref" href="aes.html">AES 128/192/256</a><br>使用最广的加密算法：HTTPS、Wi-Fi、磁盘、压缩包。密钥 128、192 或 256 位，支持所有常用模式。</li>
+</ul>
+</section>
 <p class="none hidden" id="none">未找到算法</p>
 </main>
 <footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>

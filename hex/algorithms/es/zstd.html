@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="es" data-page="zstd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZSTD · Algoritmos de Otok Hex</title>
+<meta name="description" content="Zstandard, archivos .zst: más pequeño que Deflate y más rápido. Paquetes de Linux, web, copias de seguridad.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › <a href="compression.html">Compresión</a></div>
+  <h1>ZSTD</h1>
+  <p class="summary">Zstandard, archivos .zst: más pequeño que Deflate y más rápido. Paquetes de Linux, web, copias de seguridad.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex es un editor hexadecimal para iPhone, iPad y Android: muestra y edita cada byte de un archivo y aplica sumas de verificación, hashes, cifrados y compresores a una selección. Estas páginas describen sus algoritmos, con ejemplos para probar en la app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descripción</h2>
+<p>Zstandard, de Yann Collet en Facebook, RFC 8878. En los niveles habituales comprime mejor que <a class="ref" href="deflate.html">Deflate</a> y es varias veces más rápido; en los altos se acerca a <a class="ref" href="lzma.html">LZMA/LZMA2</a> y se sigue descomprimiendo rápido. Lo usan los paquetes de Linux, los servidores web y navegadores, los sistemas de archivos y las copias de seguridad.</p>
+<p>Los datos comprimidos empiezan por <code>28 B5 2F FD</code>. Contienen un solo archivo sin nombre: un <code>.tar.zst</code> da un <code>.tar</code> con los archivos dentro. Los datos comprimidos con un diccionario, o con una ventana de más de 128 MB (<code>zstd --ultra --long=28</code> y superiores), no se descomprimen.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/zstd/">En C++: la biblioteca dataforge, ejemplos que son sus pruebas</a></p>
+</section>
+<section id="rows">
+<h2>Las filas</h2>
+<div class="row" id="row-operation_type">
+<h3>Modo<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>La dirección: de ida (Codificar, Cifrar, Comprimir) o de vuelta (Decodificar, Descifrar, Descomprimir).</p>
+<p>La dirección de la ejecución. La primera opción, elegida de entrada, va hacia delante: «Codificar», «Cifrar», «Comprimir». La segunda lo deshace: «Decodificar», «Descifrar», «Descomprimir». Cuando el archivo se muestra como texto, imagen u otra presentación distinta de los bytes, la fila no aparece: el archivo entero solo va hacia delante.</p>
+
+</div>
+<div class="row" id="row-zstdlevel">
+<h3>Nivel de compresión<a class="anchor" href="#row-zstdlevel">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>1 es el más rápido, 19 da el resultado más pequeño. Vacío: 3. No hace falta al descomprimir.</p>
+<p>Para comprimir: 1 es el más rápido, 19 da el resultado más pequeño. Vacío, como al principio, es el valor predeterminado, 3. Los niveles altos son muchas veces más lentos y usan más memoria; todos se descomprimen más o menos igual de rápido. Al descomprimir no hace falta.</p>
+
+</div>
+<div class="row" id="row-zstdcheck">
+<h3>Suma de verificación<a class="anchor" href="#row-zstdcheck">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Sí: 4 bytes al final con los que se detectan datos dañados al descomprimir.</p>
+<p>Para comprimir: <b>Sí</b>, elegido de entrada, añade 4 bytes al final, una parte del hash XXH64 de los datos, como hace el programa <code>zstd</code>. Al descomprimir se comprueban si están, se elija aquí lo que se elija: con datos dañados la ejecución termina con un error.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ejecutar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Ejecuta el algoritmo sobre los bytes seleccionados. Sin selección, la entrada está vacía; en una vista distinta de «Bytes», es todo el archivo.</p>
+<p>El botón nombra su entrada: <i>Ejecutar en 9 Bytes</i> para una parte del archivo, <i>Ejecutar en todo el archivo, 9 Bytes</i>
+        cuando está todo seleccionado o el archivo se muestra como imagen, como texto o en una vista distinta de «Bytes»,
+        <i>Ejecutar con entrada vacía</i> sin selección.
+        La suma de comprobación de la entrada vacía es el valor inicial del algoritmo: una prueba rápida de una implementación.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Resultado (pestaña nueva)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>El resultado es un documento propio y se abre en una pestaña nueva; la entrada no cambia. Lleva el nombre de la entrada con una extensión añadida; si se seleccionó una parte del archivo, delante va el lugar: <code>notes.txt[7:9]</code> son los 9 bytes desde el desplazamiento 7.</p>
+<p>Comprimir añade <code>.zst</code>, Descomprimir lo quita, o añade <code>.extracted</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Ejemplos</h2>
+<div class="example" id="example-compress">
+<h3>Un texto comprimido<a class="anchor" href="#example-compress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zstd/#compress" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Selección</dt><dd>todo: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>Hello Hello Hello Hello!</code> y seleccione todos sus bytes.</li>
+<li>En la sección Algoritmo elija <b>ZSTD</b> (grupo Compresión); <a class="ref" href="#row-operation_type">Modo</a> es «Comprimir».</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></p>
+<p>26 bytes para los 24 del texto: 6 del encabezado, 3 antes del bloque, 4 de la suma de verificación. El programa <code>zstd</code> escribe también la longitud del archivo en el encabezado, así que sus bytes pueden ser distintos; ambos devuelven lo mismo.</p>
+</div>
+<div class="example" id="example-nocheck">
+<h3>Sin la suma de verificación<a class="anchor" href="#example-nocheck">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zstd/#nocheck" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Selección</dt><dd>todo: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Suma de verificación</dt><dd><code>No</code></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>Hello Hello Hello Hello!</code> y seleccione todos sus bytes.</li>
+<li>Elija <b>ZSTD</b>, ponga <a class="ref" href="#row-zstdcheck">Suma de verificación</a> en «No» y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">28 B5 2F FD 00 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11</span></p>
+<p>4 bytes más corto; el quinto byte, la descripción de la trama, es <code>00</code> en lugar de <code>04</code>.</p>
+</div>
+<div class="example" id="example-decompress">
+<h3>Y de vuelta<a class="anchor" href="#example-decompress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zstd/#decompress" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></dd><dt>Selección</dt><dd>todo: <span class="mono">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></dd><dt>Modo</dt><dd><code>Descomprimir</code></dd></dl>
+<ol>
+<li>Abra un archivo con los bytes <code>28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</code> y selecciónelos todos.</li>
+<li>Elija <b>ZSTD</b>, ponga <a class="ref" href="#row-operation_type">Modo</a> en «Descomprimir» y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p>El nivel y la suma de verificación no hacen falta: los datos dicen todo lo necesario.</p>
+</div>
+<div class="example" id="example-frames">
+<h3>Dos tramas seguidas<a class="anchor" href="#example-frames">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zstd/#frames" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">28 B5 2F FD 04 58 31 00 00 48 65 6C 6C 6F 20 CB 1F 1B D7 28 B5 2F FD 04 58 31 00 00 57 6F 72 6C 64 21 9D 86 47 14</span></dd><dt>Selección</dt><dd>todo: <span class="mono">28 B5 2F FD 04 58 31 00 00 48 65 6C 6C 6F 20 CB 1F 1B D7 28 B5 2F FD 04 58 31 00 00 57 6F 72 6C 64 21 9D 86 47 14</span></dd><dt>Modo</dt><dd><code>Descomprimir</code></dd></dl>
+<ol>
+<li>Abra un archivo con los bytes <code>28 B5 2F FD 04 58 31 00 00 48 65 6C 6C 6F 20 CB 1F 1B D7 28 B5 2F FD 04 58 31 00 00 57 6F 72 6C 64 21 9D 86 47 14</code> y selecciónelos todos.</li>
+<li>Elija <b>ZSTD</b>, ponga <a class="ref" href="#row-operation_type">Modo</a> en «Descomprimir» y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">Hello World!</code></p>
+<p>Los archivos comprimidos pueden unirse en uno, y <code>pzstd</code> escribe un archivo grande en muchas tramas: al descomprimir salen sus contenidos uno tras otro.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referencias</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8878.html">RFC 8878: la compresión Zstandard (en inglés)</a></li>
+<li><a href="https://facebook.github.io/zstd/">La página principal de Zstandard (en inglés)</a></li>
+<li><a href="https://es.wikipedia.org/wiki/Zstandard">Zstandard en Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos los algoritmos</a> · <a href="../../">Soporte de Otok Hex</a></footer>
+</body>
+</html>

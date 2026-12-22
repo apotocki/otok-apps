@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="pt" data-page="aes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AES 128/192/256 · Algoritmos do Otok Hex</title>
+<meta name="description" content="A cifra mais usada: HTTPS, Wi-Fi, discos, arquivos compactados. Chaves de 128, 192 ou 256 bits, todos os modos comuns.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt" selected>Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › Criptografia</div>
+  <h1>AES 128/192/256</h1>
+  <p class="summary">A cifra mais usada: HTTPS, Wi-Fi, discos, arquivos compactados. Chaves de 128, 192 ou 256 bits, todos os modos comuns.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex é um editor hexadecimal para iPhone, iPad e Android: mostra e edita cada byte de um arquivo e executa somas de verificação, hashes, cifras e compressores em uma seleção. Estas páginas descrevem seus algoritmos, com exemplos para experimentar no app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descrição</h2>
+<p>O AES, Advanced Encryption Standard (FIPS 197, 2001), é a cifra mais usada: com ele são cifradas as páginas web em HTTPS, o Wi-Fi, os discos, os arquivos compactados e os backups. É o Rijndael, de Joan Daemen e Vincent Rijmen, escolhido num concurso aberto. Uma mesma chave secreta cifra e decifra, e ninguém conhece um modo prático de quebrá-lo sem ela.</p>
+<p>O AES em si transforma 16 bytes em outros 16. Como se cifram dados mais longos é dito por <a class="ref" href="#row-cmode">Modo de cifra</a>, e o resultado depende disso tanto quanto da chave. Para decifrar um arquivo de outro programa são precisos os mesmos chave, tamanho de chave, modo, IV e preenchimento.</p>
+<p>Se a escolha for sua, use GCM com um IV novo para cada arquivo: ao contrário de CBC e CTR, ele também nota as alterações. Com CBC ou CTR, proteja o resultado com <a class="ref" href="hmac.html">HMAC</a>.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/aes/">Em C++: a biblioteca dataforge, exemplos que são os seus testes</a></p>
+</section>
+<section id="rows">
+<h2>As linhas</h2>
+<div class="row" id="row-operation_type">
+<h3>Modo<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>A direção: de ida (Codificar, Cifrar, Comprimir) ou de volta (Decodificar, Decifrar, Descomprimir).</p>
+<p>A direção da execução. A primeira opção, escolhida de início, vai para a frente: “Codificar”, “Cifrar”, “Comprimir”. A segunda desfaz: “Decodificar”, “Decifrar”, “Descomprimir”. Quando o arquivo é mostrado como texto, imagem ou outra apresentação que não os bytes, a linha não aparece: o arquivo inteiro só vai para a frente.</p>
+
+</div>
+<div class="row" id="row-aesbsz">
+<h3>Tamanho do bloco<a class="anchor" href="#row-aesbsz">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>128 é o AES. 192 e 256 são o Rijndael, que outros programas quase não conhecem.</p>
+<p>O tamanho de um bloco em bits. O AES só tem 128, escolhido de início. 192 e 256 são o Rijndael, a cifra de que nasceu o AES: outros programas quase não os conhecem. Nos modos feitos para um bloco de 128 bits, como GCM e XTS, a linha não aparece.</p>
+
+</div>
+<div class="row" id="row-aeskeysz">
+<h3>Tamanho da chave<a class="anchor" href="#row-aeskeysz">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>AES-128, AES-192 ou AES-256: uma chave de 16, 24 ou 32 bytes.</p>
+<p>AES-128, AES-192 ou AES-256: uma chave de 16, 24 ou 32 bytes. De início está escolhido 256. Os três são considerados seguros; o tamanho deve ser o usado ao cifrar os dados.</p>
+
+</div>
+<div class="row" id="row-aeskey">
+<h3>Chave<a class="anchor" href="#row-aeskey">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>A chave secreta. Se for mais longa, é cortada no tamanho da chave; se for mais curta, é completada com zeros.</p>
+<p>A chave secreta, com tantos bytes quanto diz <a class="ref" href="#row-aeskeysz">Tamanho da chave</a>: uma mais longa é cortada, uma mais curta é completada no fim com zeros. A chave é digitada como bytes hexadecimais, ou como texto com o botão da linha. Uma senha não é uma chave: obtenha uma a partir dela com <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> ou <a class="ref" href="argon2.html">ARGON2</a>.</p>
+
+</div>
+<div class="row" id="row-cmode">
+<h3>Modo de cifra<a class="anchor" href="#row-cmode">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Como os blocos são combinados. Para dados novos, GCM; para decifrar, o modo com que foram cifrados.</p>
+<p>Como a cifra passa de um bloco ao seguinte; a lista tem os modos que este algoritmo aceita. Para decifrar é preciso o modo com que os dados foram cifrados. De início está escolhido CBC, o mais comum em arquivos antigos; para dados novos use GCM.</p>
+<p>ECB, CBC, PCBC, CFB, OFB e CTR só escondem os dados: uma alteração não é notada. O ECB cifra cada bloco separadamente, por isso blocos iguais continuam iguais; só serve para blocos isolados. CFB-8, CFB-1 e CBC-CS1, CBC-CS2, CBC-CS3 (ciphertext stealing) dispensam o preenchimento: o resultado é tão longo quanto a entrada.</p>
+<p>GCM, CCM, OCB, EAX, SIV e GCM-SIV acrescentam ainda uma tag, e Decifrar termina com um erro se a chave estiver errada ou se algo tiver mudado. XTS é para os setores de um disco; KW e KWP, para cifrar outra chave.</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O vetor de inicialização: não é secreto, mas nunca se repete com a mesma chave.</p>
+<p>O vetor de inicialização: bytes que fazem o algoritmo começar em outro estado para cada mensagem. Não precisa ser secreto, mas não pode se repetir com a mesma chave; o seu tamanho e o seu papel são os do algoritmo. O IV é digitado como bytes hexadecimais, ou como texto com o botão da linha.</p>
+<p>AES: CBC, PCBC, CFB, OFB e CTR usam 16 bytes; um IV mais curto é completado com zeros. O GCM usa em geral 12, o CCM de 7 a 13, o OCB de 1 a 15, o GCM-SIV exatamente 12; o EAX até 16, e no SIV pode ficar vazio. ECB, XTS, KW e KWP não têm. Para CBC use bytes aleatórios. Em GCM e CTR, um IV usado duas vezes com a mesma chave revela os dados.</p>
+</div>
+<div class="row" id="row-aad">
+<h3>Dados associados<a class="anchor" href="#row-aad">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Dados protegidos contra alterações, mas não cifrados. Para decifrar são precisos os mesmos bytes.</p>
+<p>Para os modos com tag: dados protegidos contra alterações, mas não cifrados, como um cabeçalho ou o número de um registro. Não estão no resultado, por isso para decifrar são precisos outra vez os mesmos bytes. Até 1024 bytes; pode ficar vazia.</p>
+
+</div>
+<div class="row" id="row-tagsz">
+<h3>Tamanho da tag (bytes)<a class="anchor" href="#row-tagsz">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O tamanho da tag que vem depois dos dados cifrados. Uma mais curta é mais fácil de falsificar.</p>
+<p>O tamanho da tag que Cifrar põe depois dos dados cifrados e que Decifrar verifica. De início está escolhida a inteira; uma mais curta é mais fácil de falsificar. Para decifrar é preciso o tamanho usado ao cifrar.</p>
+
+</div>
+<div class="row" id="row-ccmtagsz">
+<h3>Tamanho da tag (bytes)<a class="anchor" href="#row-ccmtagsz">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O tamanho da tag do CCM, de 4 a 16 bytes. Para decifrar é preciso o mesmo.</p>
+<p>O tamanho da tag do CCM: 16, escolhido de início, ou um número par até 4. Para decifrar é preciso o tamanho usado ao cifrar: no CCM outro tamanho dá outra tag, não uma parte da mais longa.</p>
+
+</div>
+<div class="row" id="row-xtskey2">
+<h3>Chave 2<a class="anchor" href="#row-xtskey2">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>XTS: a chave dos números de setor, diferente da primeira. SIV: a segunda metade da chave.</p>
+<p>Para XTS: a chave dos números de setor, tão longa quanto a primeira e diferente dela. Para SIV: a segunda metade da chave inteira, a que cifra; a primeira metade, na linha Chave, calcula a tag. Os programas costumam guardar as duas chaves como uma de tamanho duplo: corte-a ao meio.</p>
+
+</div>
+<div class="row" id="row-xtssector">
+<h3>Número do setor<a class="anchor" href="#row-xtssector">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O número do primeiro setor da entrada. Vazio: 0.</p>
+<p>Para XTS: o número do primeiro setor da entrada. Faz as vezes de IV: os mesmos dados dão outro resultado em outro setor. Vazio significa 0.</p>
+
+</div>
+<div class="row" id="row-xtssectorsz">
+<h3>Tamanho do setor (bytes)<a class="anchor" href="#row-xtssectorsz">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O tamanho de um setor, quase sempre 512 ou 4096. Vazio: toda a entrada é um setor.</p>
+<p>Para XTS: o tamanho de um setor em bytes, nos discos quase sempre 512 ou 4096, no mínimo 16. O número cresce 1 a cada setor. Vazio significa que toda a entrada é um setor.</p>
+
+</div>
+<div class="row" id="row-padding">
+<h3>Preenchimento<a class="anchor" href="#row-padding">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O que completa o último bloco. O comum é PKCS; os zeros ficam nos dados depois de decifrar.</p>
+<p>O que completa o último bloco. PKCS, escolhido de início, é o de quase todos os programas. PKCS, ISO 7816-4, ANSI X9.23 e ISO 10126 sempre acrescentam algo, até um bloco inteiro, e Decifrar o verifica e retira: um erro aqui indica quase sempre chave, IV ou modo errados.</p>
+<p>“Zeros” acrescenta bytes zero só quando o último bloco não está cheio, e Decifrar os deixa. Use-o para dados que já formam blocos inteiros. ISO 10126 acrescenta bytes aleatórios, por isso cada execução dá outro resultado.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Executar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Executa o algoritmo nos bytes selecionados. Sem seleção, a entrada fica vazia; em uma visualização diferente de “Bytes”, é o arquivo inteiro.</p>
+<p>O botão nomeia sua entrada: <i>Executar em 9 Bytes</i> para uma parte do arquivo, <i>Executar no arquivo inteiro, 9 Bytes</i>
+        quando tudo está selecionado ou o arquivo é exibido como imagem, como texto ou em uma visualização diferente de “Bytes”,
+        <i>Executar com entrada vazia</i> sem seleção.
+        A soma de verificação da entrada vazia é o valor inicial do algoritmo: um teste rápido de uma implementação.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Resultado (nova aba)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>O resultado é um documento próprio e abre em uma nova aba; a entrada não muda. Ele tem o nome da entrada com uma extensão acrescentada; se foi selecionada uma parte do arquivo, antes dela vem o lugar: <code>notes.txt[7:9]</code> são os 9 bytes a partir do deslocamento 7.</p>
+<p>Cifrar acrescenta <code>.aes</code>, Decifrar o retira, ou acrescenta <code>.decrypted</code>. O resultado só tem os dados cifrados e a tag: nem a chave nem o IV estão nele, por isso guarde também o IV.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemplos</h2>
+<div class="example" id="example-encrypt">
+<h3>Uma frase cifrada<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#encrypt" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>The quick brown fox jumps over the lazy dog</code> e selecione todos os seus bytes.</li>
+<li>Na seção Algoritmo escolha <b>AES 128/192/256</b> (grupo Criptografia); <a class="ref" href="#row-operation_type">Modo</a> é “Cifrar”, <a class="ref" href="#row-aeskeysz">Tamanho da chave</a> é 256, <a class="ref" href="#row-cmode">Modo de cifra</a> é CBC, <a class="ref" href="#row-padding">Preenchimento</a> é PKCS.</li>
+<li>Digite os 32 bytes <code>00 01 02 … 1E 1F</code> em <a class="ref" href="#row-aeskey">Chave</a> e os 16 bytes <code>F0 F1 F2 … FE FF</code> em <a class="ref" href="#row-iv">IV</a>.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>: o resultado abre-se numa nova aba.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">84 F4 74 F3 5A 30 90 A8 2A AE 84 7E FF 72 8A B2 C6 D8 DC 5C FB 36 95 E6 89 37 CB 12 EC 50 26 4E 0A 87 C1 48 AD 2F 36 A2 2C 43 52 2E 3E C5 11 A5</span></p>
+<p>43 bytes e 5 de preenchimento formam 3 blocos. O OpenSSL dá o mesmo com <code>openssl enc -aes-256-cbc -K 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f -iv f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff -in file</code>. Uma chave como esta é só para testar.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>E de volta<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#decrypt" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono">84 F4 74 F3 5A 30 90 A8 2A AE 84 7E FF 72 8A B2 C6 D8 DC 5C FB 36 95 E6 89 37 CB 12 EC 50 26 4E 0A 87 C1 48 AD 2F 36 A2 2C 43 52 2E 3E C5 11 A5</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">84 F4 74 F3 5A 30 90 A8 2A AE 84 7E FF 72 8A B2 C6 D8 DC 5C FB 36 95 E6 89 37 CB 12 EC 50 26 4E 0A 87 C1 48 AD 2F 36 A2 2C 43 52 2E 3E C5 11 A5</span></dd><dt>Modo</dt><dd><code>Decifrar</code></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>Abra o resultado do primeiro exemplo e selecione todos os seus bytes.</li>
+<li>Escolha <b>AES 128/192/256</b>, coloque <a class="ref" href="#row-operation_type">Modo</a> em “Decifrar”, digite a chave e o IV do primeiro exemplo e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Com outra chave a execução termina quase sempre com um erro de preenchimento. Com outro IV só os primeiros 16 bytes ficam errados.</p>
+</div>
+<div class="example" id="example-block">
+<h3>Um bloco, o exemplo da norma<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#block" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono">00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</span></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Modo de cifra</dt><dd><code>ECB</code></dd><dt>Preenchimento</dt><dd><code>Zeros</code></dd></dl>
+<ol>
+<li>Abra um arquivo com os bytes <code>00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</code> e selecione todos.</li>
+<li>Escolha <b>AES 128/192/256</b>, coloque <a class="ref" href="#row-cmode">Modo de cifra</a> em ECB e <a class="ref" href="#row-padding">Preenchimento</a> em “Zeros”, digite a chave do primeiro exemplo e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">8E A2 B7 CA 51 67 45 BF EA FC 49 90 4B 49 60 89</span></p>
+<p>O exemplo C.3 da FIPS 197: uma verificação rápida de qualquer programa AES. Com PKCS viria um segundo bloco, o preenchimento.</p>
+</div>
+<div class="example" id="example-ctr">
+<h3>CTR<a class="anchor" href="#example-ctr">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#ctr" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>CTR makes AES a stream of bytes.</code> · <span class="mono">43 54 52 20 6D 61 6B 65 73 20 41 45 53 20 61 20 73 74 72 65 61 6D 20 6F 66 20 62 79 74 65 73 2E</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">43 54 52 20 6D 61 6B 65 73 20 41 45 53 20 61 20 73 74 72 65 61 6D 20 6F 66 20 62 79 74 65 73 2E</span></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Modo de cifra</dt><dd><code>CTR</code></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd><dt>Preenchimento</dt><dd><code>Zeros</code></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>CTR makes AES a stream of bytes.</code> e selecione todos os seus bytes.</li>
+<li>Escolha <b>AES 128/192/256</b>, coloque <a class="ref" href="#row-cmode">Modo de cifra</a> em CTR e <a class="ref" href="#row-padding">Preenchimento</a> em “Zeros”, digite a chave e o IV do primeiro exemplo e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">D1 54 9F AD 4E F7 EB AE 29 49 A7 11 13 12 02 34 B9 2B 09 25 90 47 14 AE 08 87 37 58 3E 12 F5 A0</span></p>
+<p>O IV é um contador: cifrado repetidamente, somando 1 a cada bloco, dá os bytes com que os dados são combinados por XOR. Cifrar e Decifrar fazem aqui o mesmo.</p>
+</div>
+<div class="example" id="example-gcm">
+<h3>GCM com dados associados<a class="anchor" href="#example-gcm">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#gcm" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Modo de cifra</dt><dd><code>GCM</code></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd><dt>Dados associados</dt><dd><code>Invoice 42</code> · <span class="mono">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
+<ol>
+<li>Abra o arquivo do primeiro exemplo e selecione todos os seus bytes.</li>
+<li>Escolha <b>AES 128/192/256</b>, coloque <a class="ref" href="#row-cmode">Modo de cifra</a> em GCM e digite a chave do primeiro exemplo e os 12 bytes <code>CA FE BA BE FA CE DB AD DE CA F8 88</code> em <a class="ref" href="#row-iv">IV</a>.</li>
+<li>Digite o texto <code>Invoice 42</code> em <a class="ref" href="#row-aad">Dados associados</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">DE CB C5 06 DB 0F 26 78 2D 2B 3F AF 14 6A E7 1F 6B 4F B8 71 B5 6C 07 04 3D FF 6B 07 DB FB 45 8B C5 35 E1 2A A0 AE 30 42 42 34 4F 74 89 6C 2A 95 89 72 E8 B9 24 73 CF 90 BB E8 BA</span></p>
+<p>Os primeiros 43 bytes são a frase, os últimos 16 são a tag. Decifrar com outra chave, outro IV ou outros dados associados, ou com um único bit do arquivo mudado, termina com um erro.</p>
+</div>
+<div class="example" id="example-xts">
+<h3>XTS: um setor de um disco<a class="anchor" href="#example-xts">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#xts" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Modo de cifra</dt><dd><code>XTS</code></dd><dt>Chave 2</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>Número do setor</dt><dd><code>7</code></dd></dl>
+<ol>
+<li>Abra o arquivo do primeiro exemplo e selecione todos os seus bytes.</li>
+<li>Escolha <b>AES 128/192/256</b>, coloque <a class="ref" href="#row-cmode">Modo de cifra</a> em XTS e digite a chave do primeiro exemplo e os 32 bytes <code>20 21 22 … 3E 3F</code> em <a class="ref" href="#row-xtskey2">Chave 2</a>.</li>
+<li>Digite <code>7</code> em <a class="ref" href="#row-xtssector">Número do setor</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">B5 13 48 15 61 00 AA 2F 63 FF 21 EF 5F B1 48 DA DC 9B 12 34 78 FA E0 0A DC DE 0E 68 1F AF FA A7 42 D0 AE 64 1A 8E E7 0F AC 30 07</span></p>
+<p>Tão longo quanto a entrada, sem IV e sem tag. BitLocker, FileVault, LUKS e VeraCrypt cifram discos neste modo.</p>
+</div>
+<div class="example" id="example-keywrap">
+<h3>KW: uma chave cifrada com outra<a class="anchor" href="#example-keywrap">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#keywrap" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono">00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</span></dd><dt>Tamanho da chave</dt><dd><code>128</code></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Modo de cifra</dt><dd><code>KW</code></dd></dl>
+<ol>
+<li>Abra um arquivo com os bytes <code>00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</code>, a chave a cifrar, e selecione todos.</li>
+<li>Escolha <b>AES 128/192/256</b>, coloque <a class="ref" href="#row-aeskeysz">Tamanho da chave</a> em 128 e <a class="ref" href="#row-cmode">Modo de cifra</a> em KW, digite os 16 bytes <code>00 01 02 … 0E 0F</code> em <a class="ref" href="#row-aeskey">Chave</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">1F A6 8B 0A 81 12 B4 47 AE F3 4B D8 FB 5A 7B 82 9D 3E 86 23 71 D2 CF E5</span></p>
+<p>O exemplo 4.1 da RFC 3394. O resultado tem 8 bytes a mais, e Decifrar os verifica. O KW aceita grupos inteiros de 8 bytes, no mínimo 16; o KWP aceita qualquer tamanho.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referências</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/fips/197/final">FIPS 197: Advanced Encryption Standard</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/38/a/final">NIST SP 800-38A: os modos ECB, CBC, CFB, OFB e CTR</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/38/d/final">NIST SP 800-38D: GCM</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc3394.html">RFC 3394: AES Key Wrap</a></li>
+<li><a href="https://pt.wikipedia.org/wiki/Advanced_Encryption_Standard">AES na Wikipédia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos os algoritmos</a> · <a href="../../">Suporte do Otok Hex</a></footer>
+</body>
+</html>

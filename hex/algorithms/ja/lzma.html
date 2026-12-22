@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ja" data-page="lzma">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LZMA/LZMA2 · Otok Hex のアルゴリズム</title>
+<meta name="description" content="7-Zip や .xz の圧縮です。結果はとても小さく、圧縮は遅く、展開はそれより速く終わります。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>言語 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja" selected>日本語</option><option value="zh">中文</option></select></label><label>テーマ <select id="theme"><option value="auto">システム</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">アルゴリズム</a> › <a href="compression.html">圧縮</a></div>
+  <h1>LZMA/LZMA2</h1>
+  <p class="summary">7-Zip や .xz の圧縮です。結果はとても小さく、圧縮は遅く、展開はそれより速く終わります。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex は iPhone、iPad、Android 用の16進エディタです。ファイルのすべてのバイトを表示・編集し、選択範囲にチェックサム、ハッシュ、暗号、圧縮を実行できます。このページでは、そのアルゴリズムをアプリで試せる例とともに説明します。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>概要</h2>
+<p>Igor Pavlov の 7-Zip と、Linux の <code>.xz</code> ファイルで使われる圧縮です。データのはるか前方まで繰り返しを探し、非常に密に符号化します。多くの場合このグループで最も小さい結果になりますが、圧縮には最も時間がかかります。展開はずっと速く終わります。</p>
+<p>LZMA2 は LZMA を区切って使うもので、大きなファイルや一部がすでに圧縮されているデータに向いています。<code>.xz</code> は <code>FD 37 7A 58 5A 00</code> で、<code>.lzma</code> は多くの場合 <code>5D 00 00</code> で始まります。どちらも名前のない 1 つのファイルを含みます。<code>.7z</code> は独自の構造を持つアーカイブで、ここでは開けません。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/lzma/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
+</section>
+<section id="rows">
+<h2>フォームの行</h2>
+<div class="row" id="row-operation_type">
+<h3>モード<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>処理の向き。順方向（エンコード、暗号化、圧縮）か逆方向（デコード、復号、展開）です。</p>
+<p>処理の向きです。最初に選ばれている 1 つ目は順方向（エンコード、暗号化、圧縮）、2 つ目は元に戻す逆方向（デコード、復号、展開）です。ファイルがテキストや画像など、バイト以外の形で表示されているときは、この行はありません。ファイル全体は順方向にだけ処理できます。</p>
+
+</div>
+<div class="row" id="row-lzmatype">
+<h3>形式<a class="anchor" href="#row-lzmatype">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>LZMA2：チェックサム付きの .xz ファイル。LZMA：古い .lzma。展開ではデータの形式に合わせます。</p>
+<p>最初に選ばれている <b>LZMA2</b> は <code>.xz</code> ファイルで、ヘッダーとデータのチェックサムが付きます。<b>LZMA</b> は古い <code>.lzma</code> ファイルで、チェックサムはありません。展開ではデータの形式を選びます。違う形式を選ぶと実行はエラーで終わります。</p>
+
+</div>
+<div class="row" id="row-preset">
+<h3>プリセット<a class="anchor" href="#row-preset">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>0 が最速、9 が最も強力、e はさらに念入りです。7～9 はメモリを多く使います。</p>
+<p>圧縮で使います。0 が最速、9 が最も強力です。<code>e</code> を付けると、さらに手間と時間をかけて結果を少し小さくします。最初は 9e が選ばれています。</p>
+<p>数字は使うメモリも決めます。9 は圧縮に約 700 MB、展開に 65 MB、6 は約 95 MB と 9 MB です。6 より上で小さくなるのは 8 MB を超えるファイルだけです。メモリ不足で実行が終わる場合は 6 以下を選んでください。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>実行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>選択したバイトに対してアルゴリズムを実行します。選択範囲がない場合、入力は空です。「バイト」以外の表示方法では、ファイル全体が入力になります。</p>
+<p>ボタンには入力が表示されます。ファイルの一部なら <i>9 Bytes に実行</i>、すべてを選択したとき、またはファイルを画像・テキストなど
+        「バイト」以外の表示方法で表示しているときは <i>ファイル全体に実行、9 Bytes</i>、選択範囲がなければ <i>空の入力で実行</i> です。
+        空の入力のチェックサムはアルゴリズムの初期値で、実装を手早く確かめるのに使えます。</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>結果（新しいタブ）<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>結果は独立したドキュメントで、新しいタブで開きます。入力は変わりません。名前は入力の名前に拡張子を付けたものです。ファイルの一部を選択した場合は、拡張子の前にその位置が入ります。<code>notes.txt[7:9]</code> はオフセット 7 からの 9 バイトです。</p>
+<p>「圧縮」は LZMA2 なら <code>.xz</code>、LZMA なら <code>.lzma</code> を付けます。「展開」はどちらでも取り除くか、<code>.extracted</code> を付けます。</p>
+</div>
+</section>
+<section id="examples">
+<h2>例</h2>
+<div class="example" id="example-compress">
+<h3>テキストを圧縮する<a class="anchor" href="#example-compress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lzma/#compress" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<ol>
+<li>テキスト <code>Hello Hello Hello Hello!</code> のファイルを開き、すべてのバイトを選択します。</li>
+<li>「アルゴリズム」セクションで <b>LZMA/LZMA2</b>（「圧縮」グループ）を選びます。<a class="ref" href="#row-operation_type">モード</a> は「圧縮」です。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。結果が新しいタブで開きます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></p>
+<p>24 バイトのテキストが 72 バイトになります。大部分は <code>.xz</code> のヘッダーとチェックサムです。ファイル向けの形式です。</p>
+</div>
+<div class="example" id="example-xz">
+<h3>.xz ファイル<a class="anchor" href="#example-xz">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lzma/#xz" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></dd><dt>モード</dt><dd><code>展開</code></dd></dl>
+<ol>
+<li>バイト <code>FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</code> のファイルを開き、すべてを選択します。</li>
+<li><b>LZMA/LZMA2</b> を選び、<a class="ref" href="#row-operation_type">モード</a> を「展開」にします。<a class="ref" href="#row-lzmatype">形式</a> は LZMA2 です。<a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p>プリセットの指定は不要です。必要なことはすべてデータに含まれています。<code>.xz</code> が壊れていると実行はエラーで終わります。</p>
+</div>
+<div class="example" id="example-lzma">
+<h3>.lzma ファイル<a class="anchor" href="#example-lzma">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lzma/#lzma" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>モード</dt><dd><code>展開</code></dd><dt>形式</dt><dd><code>LZMA</code></dd></dl>
+<ol>
+<li>バイト <code>5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</code> のファイルを開き、すべてを選択します。</li>
+<li><b>LZMA/LZMA2</b> を選び、<a class="ref" href="#row-operation_type">モード</a> を「展開」、<a class="ref" href="#row-lzmatype">形式</a> を LZMA にします。<a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p>ヘッダーは 13 バイトで、パラメータ、辞書のサイズ、データの長さからなります。ここでは長さが <code>FF</code> 8 個、つまり不明で、データの終わりに終了マークがあります。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考資料</h2>
+<ul>
+<li><a href="https://tukaani.org/xz/">XZ Utils、.xz のライブラリとツール（英語）</a></li>
+<li><a href="https://ja.wikipedia.org/wiki/Lempel-Ziv-Markov_chain-Algorithm">Wikipedia の LZMA</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">すべてのアルゴリズム</a> · <a href="../../">Otok Hex サポート</a></footer>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="tr" data-page="aes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AES 128/192/256 · Otok Hex algoritmaları</title>
+<meta name="description" content="En çok kullanılan şifre: HTTPS, Wi-Fi, diskler, arşivler. 128, 192 veya 256 bitlik anahtarlar, yaygın kiplerin tümü.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a> › Şifreleme</div>
+  <h1>AES 128/192/256</h1>
+  <p class="summary">En çok kullanılan şifre: HTTPS, Wi-Fi, diskler, arşivler. 128, 192 veya 256 bitlik anahtarlar, yaygın kiplerin tümü.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex, iPhone, iPad ve Android için bir hex düzenleyicidir: bir dosyanın her baytını gösterir ve düzenler, bir seçim üzerinde sağlama toplamları, özetler, şifreler ve sıkıştırıcılar çalıştırır. Bu sayfalar, uygulamada denenebilecek örneklerle algoritmalarını anlatır.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Açıklama</h2>
+<p>AES, Advanced Encryption Standard (FIPS 197, 2001), en çok kullanılan şifredir: HTTPS üzerinden web sayfaları, Wi-Fi, diskler, arşivler ve yedekler onunla şifrelenir. Joan Daemen ile Vincent Rijmen’in Rijndael’idir ve açık bir yarışmada seçilmiştir. Tek bir gizli anahtar hem şifreler hem çözer; anahtar olmadan onu kırmanın uygulanabilir bir yolunu kimse bilmiyor.</p>
+<p>AES’in kendisi 16 baytı başka 16 bayta çevirir. Daha uzun verinin nasıl şifrelendiğini <a class="ref" href="#row-cmode">Şifreleme Modu</a> belirler ve sonuç ona da anahtar kadar bağlıdır. Başka bir programın dosyasını çözmek için aynı anahtar, anahtar boyutu, kip, IV ve dolgu gerekir.</p>
+<p>Seçim sizdeyse her dosya için yeni bir IV ile GCM kullanın: CBC ve CTR’nin tersine değişiklikleri de fark eder. CBC veya CTR ile sonucu <a class="ref" href="hmac.html">HMAC</a> ile koruyun.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/aes/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
+</section>
+<section id="rows">
+<h2>Satırlar</h2>
+<div class="row" id="row-operation_type">
+<h3>Mod<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Yön: ileri (kodlama, şifreleme, sıkıştırma) ya da geri (kod çözme, şifre çözme, açma).</p>
+<p>Çalıştırmanın yönü. Önce seçili olan ilk seçenek ileri gider: kodlama, şifreleme, sıkıştırma. İkincisi geri alır: kod çözme, şifre çözme, açma. Dosya metin, resim ya da baytlardan başka bir görünümde gösterildiğinde bu satır yoktur: dosyanın tamamı yalnızca ileri yönde işlenir.</p>
+
+</div>
+<div class="row" id="row-aesbsz">
+<h3>Blok Boyutu<a class="anchor" href="#row-aesbsz">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>128 AES’tir. 192 ve 256 Rijndael’dir, başka programlar bunları pek tanımaz.</p>
+<p>Bir bloğun bit cinsinden boyutu. AES’te yalnızca 128 vardır ve önce o seçilidir. 192 ve 256, AES’in türetildiği şifre olan Rijndael’dir: başka programlar bunları pek tanımaz. GCM ve XTS gibi 128 bitlik blok için yapılmış kiplerde bu satır görünmez.</p>
+
+</div>
+<div class="row" id="row-aeskeysz">
+<h3>Anahtar Boyutu<a class="anchor" href="#row-aeskeysz">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>AES-128, AES-192 veya AES-256: 16, 24 veya 32 baytlık bir anahtar.</p>
+<p>AES-128, AES-192 veya AES-256: 16, 24 veya 32 baytlık bir anahtar. Önce 256 seçilidir. Üçü de güvenli sayılır; boyut, verinin şifrelendiği boyut olmalıdır.</p>
+
+</div>
+<div class="row" id="row-aeskey">
+<h3>Anahtar<a class="anchor" href="#row-aeskey">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Gizli anahtar. Uzunsa anahtar boyutuna kesilir, kısaysa sıfırlarla doldurulur.</p>
+<p>Gizli anahtar, <a class="ref" href="#row-aeskeysz">Anahtar Boyutu</a> satırının söylediği kadar bayt: daha uzunu kesilir, daha kısası sonuna sıfırlar eklenerek doldurulur. Anahtar onaltılık bayt olarak ya da satırdaki düğmeyle metin olarak yazılır. Parola anahtar değildir: <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> veya <a class="ref" href="argon2.html">ARGON2</a> ile ondan bir anahtar üretin.</p>
+
+</div>
+<div class="row" id="row-cmode">
+<h3>Şifreleme Modu<a class="anchor" href="#row-cmode">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Blokların nasıl birleştirildiği. Yeni veriler için GCM; çözmek için şifrelemede kullanılan kip.</p>
+<p>Şifrenin bir bloktan ötekine nasıl geçtiği; listede bu algoritmanın yapabildiği kipler vardır. Çözmek için verinin şifrelendiği kip gerekir. Önce, eski dosyalarda en sık rastlanan CBC seçilidir; yeni veriler için GCM seçin.</p>
+<p>ECB, CBC, PCBC, CFB, OFB ve CTR veriyi yalnızca gizler: bir değişiklik fark edilmez. ECB her bloğu ayrı şifreler, bu yüzden eşit bloklar eşit kalır; yalnızca tek tek bloklar için uygundur. CFB-8, CFB-1 ve CBC-CS1, CBC-CS2, CBC-CS3 (ciphertext stealing) dolgu gerektirmez: sonuç girdi kadar uzundur.</p>
+<p>GCM, CCM, OCB, EAX, SIV ve GCM-SIV ayrıca bir etiket ekler; anahtar yanlışsa ya da bir şey değişmişse çözme hatayla biter. XTS bir diskin sektörleri içindir, KW ve KWP başka bir anahtarı şifrelemek içindir.</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>İlklendirme vektörü: gizli değildir, ama aynı anahtarla asla yinelenmez.</p>
+<p>İlklendirme vektörü: algoritmanın her iletiye başka bir durumda başlamasını sağlayan baytlar. Gizli olması gerekmez, ama aynı anahtarla yinelenmemelidir; boyutunu ve rolünü algoritma belirler. IV onaltılık bayt olarak ya da satırdaki düğmeyle metin olarak yazılır.</p>
+<p>AES: CBC, PCBC, CFB, OFB ve CTR 16 bayt alır, daha kısa bir IV sıfırlarla doldurulur. GCM genellikle 12, CCM 7–13, OCB 1–15, GCM-SIV tam 12 bayt alır; EAX en çok 16 alır, SIV’de boş olabilir. ECB, XTS, KW ve KWP’de IV yoktur. CBC için rastgele baytlar kullanın. GCM ve CTR’de bir anahtarla iki kez kullanılan IV veriyi açığa çıkarır.</p>
+</div>
+<div class="row" id="row-aad">
+<h3>İlişkili Veri<a class="anchor" href="#row-aad">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Değişikliğe karşı korunan ama şifrelenmeyen veri. Çözmek için aynı baytlar gerekir.</p>
+<p>Etiketli kipler için: bir başlık ya da kayıt numarası gibi, değişikliğe karşı korunan ama şifrelenmeyen veri. Sonuçta yer almaz, bu yüzden çözmek için aynı baytlar yeniden gerekir. En çok 1024 bayt; boş kalabilir.</p>
+
+</div>
+<div class="row" id="row-tagsz">
+<h3>Etiket Boyutu (bayt)<a class="anchor" href="#row-tagsz">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Şifreli verinin ardındaki etiketin boyutu. Kısa olanı taklit etmek daha kolaydır.</p>
+<p>Şifrelemenin şifreli verinin ardına koyduğu, çözmenin denetlediği etiketin boyutu. Önce tam boyut seçilidir; kısa olanı taklit etmek daha kolaydır. Çözmek için verinin şifrelendiği boyut gerekir.</p>
+
+</div>
+<div class="row" id="row-ccmtagsz">
+<h3>Etiket Boyutu (bayt)<a class="anchor" href="#row-ccmtagsz">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>CCM etiketinin boyutu, 4–16 bayt. Çözmek için aynı boyut gerekir.</p>
+<p>CCM etiketinin boyutu: önce seçili olan 16 ya da 4’e kadar inen bir çift sayı. Çözmek için verinin şifrelendiği boyut gerekir: CCM’de başka bir boyut, uzun etiketin bir parçasını değil, başka bir etiket verir.</p>
+
+</div>
+<div class="row" id="row-xtskey2">
+<h3>Anahtar 2<a class="anchor" href="#row-xtskey2">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>XTS: sektör numaralarının anahtarı, birincisinden farklı. SIV: anahtarın ikinci yarısı.</p>
+<p>XTS için: sektör numaralarının anahtarı, birincisi kadar uzun ve ondan farklı. SIV için: tüm anahtarın şifreleyen ikinci yarısı; Anahtar satırındaki ilk yarı etiketi hesaplar. Programlar iki anahtarı çoğu kez iki kat uzunlukta tek anahtar olarak saklar: ortadan bölün.</p>
+
+</div>
+<div class="row" id="row-xtssector">
+<h3>Sektör Numarası<a class="anchor" href="#row-xtssector">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Girdideki ilk sektörün numarası. Boşsa 0.</p>
+<p>XTS için: girdideki ilk sektörün numarası. IV’nin yerini tutar: aynı veri başka bir sektörde başka bir sonuç verir. Boş, 0 demektir.</p>
+
+</div>
+<div class="row" id="row-xtssectorsz">
+<h3>Sektör Boyutu (bayt)<a class="anchor" href="#row-xtssectorsz">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Bir sektörün boyutu, çoğunlukla 512 veya 4096. Boşsa girdinin tümü tek sektördür.</p>
+<p>XTS için: bir sektörün bayt cinsinden boyutu, disklerde çoğunlukla 512 veya 4096, en az 16. Numara her sektörde 1 artar. Boş, girdinin tümünün tek sektör olduğu anlamına gelir.</p>
+
+</div>
+<div class="row" id="row-padding">
+<h3>Dolgu<a class="anchor" href="#row-padding">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Son bloğu neyin doldurduğu. Yaygın olan PKCS’tir; sıfırlar çözüldükten sonra veride kalır.</p>
+<p>Son bloğu neyin doldurduğu. Önce seçili olan PKCS’i neredeyse bütün programlar kullanır. PKCS, ISO 7816-4, ANSI X9.23 ve ISO 10126 her zaman, en çok bir tam blok olmak üzere bir şey ekler; çözme bunu denetler ve çıkarır: buradaki bir hata çoğunlukla yanlış anahtar, IV veya kip demektir.</p>
+<p>“Sıfırlar” yalnızca son blok dolu değilse sıfır baytlar ekler ve çözme onları bırakır. Zaten tam bloklardan oluşan veriler için seçin. ISO 10126 rastgele baytlar ekler, bu yüzden her çalıştırma başka bir sonuç verir.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Çalıştır<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Algoritmayı seçili baytlar üzerinde çalıştırır. Seçim yoksa girdi boştur; “Baytlar” dışındaki bir gösterimde girdi tüm dosyadır.</p>
+<p>Düğme girdisini adlandırır: dosyanın bir kısmı için <i>9 Bytes üzerinde çalıştır</i>, tamamı seçiliyken ya da dosya
+        görüntü, metin veya “Baytlar” dışında bir gösterimle gösterildiğinde <i>Tüm dosyada çalıştır, 9 Bytes</i>,
+        seçim yokken <i>Boş girdiyle çalıştır</i>.
+        Boş girdinin sağlama toplamı algoritmanın başlangıç değeridir: bir gerçekleştirimin hızlı bir sınaması.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Sonuç (yeni sekme)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Sonuç ayrı bir belgedir ve yeni bir sekmede açılır; girdi değişmez. Adı, girdinin adına bir uzantı eklenerek oluşur; dosyanın seçili bir bölümünde uzantıdan önce yeri yazılır: <code>notes.txt[7:9]</code>, 7 konumundan başlayan 9 bayttır.</p>
+<p>Şifrele <code>.aes</code> ekler, Şifreyi Çöz onu yeniden çıkarır ya da <code>.decrypted</code> ekler. Sonuçta yalnızca şifreli veri ve etiket vardır: anahtar da IV de içinde değildir, bu yüzden IV’yi de saklayın.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Örnekler</h2>
+<div class="example" id="example-encrypt">
+<h3>Şifrelenmiş bir cümle<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#encrypt" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li><code>The quick brown fox jumps over the lazy dog</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
+<li>Algoritma bölümünde <b>AES 128/192/256</b> algoritmasını seçin (“Şifreleme” grubu); <a class="ref" href="#row-operation_type">Mod</a> “Şifrele”, <a class="ref" href="#row-aeskeysz">Anahtar Boyutu</a> 256, <a class="ref" href="#row-cmode">Şifreleme Modu</a> CBC, <a class="ref" href="#row-padding">Dolgu</a> PKCS durumundadır.</li>
+<li><a class="ref" href="#row-aeskey">Anahtar</a> satırına 32 bayt <code>00 01 02 … 1E 1F</code>, <a class="ref" href="#row-iv">IV</a> satırına 16 bayt <code>F0 F1 F2 … FE FF</code> yazın.</li>
+<li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: sonuç yeni bir sekmede açılır.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">84 F4 74 F3 5A 30 90 A8 2A AE 84 7E FF 72 8A B2 C6 D8 DC 5C FB 36 95 E6 89 37 CB 12 EC 50 26 4E 0A 87 C1 48 AD 2F 36 A2 2C 43 52 2E 3E C5 11 A5</span></p>
+<p>43 bayt ve 5 bayt dolgu 3 blok eder. OpenSSL <code>openssl enc -aes-256-cbc -K 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f -iv f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff -in file</code> ile aynı sonucu verir. Böyle bir anahtar yalnızca denemek içindir.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>Ve geri<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#decrypt" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">84 F4 74 F3 5A 30 90 A8 2A AE 84 7E FF 72 8A B2 C6 D8 DC 5C FB 36 95 E6 89 37 CB 12 EC 50 26 4E 0A 87 C1 48 AD 2F 36 A2 2C 43 52 2E 3E C5 11 A5</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">84 F4 74 F3 5A 30 90 A8 2A AE 84 7E FF 72 8A B2 C6 D8 DC 5C FB 36 95 E6 89 37 CB 12 EC 50 26 4E 0A 87 C1 48 AD 2F 36 A2 2C 43 52 2E 3E C5 11 A5</span></dd><dt>Mod</dt><dd><code>Şifreyi Çöz</code></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>İlk örneğin sonucunu açın ve bütün baytlarını seçin.</li>
+<li><b>AES 128/192/256</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Şifreyi Çöz” yapın, ilk örneğin anahtarını ve IV’sini yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Başka bir anahtarla çalıştırma neredeyse her zaman dolgu hatasıyla biter. Başka bir IV ile yalnızca ilk 16 bayt yanlış olur.</p>
+</div>
+<div class="example" id="example-block">
+<h3>Tek blok, standardın örneği<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#block" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</span></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Şifreleme Modu</dt><dd><code>ECB</code></dd><dt>Dolgu</dt><dd><code>Sıfırlar</code></dd></dl>
+<ol>
+<li><code>00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</code> baytlarını içeren bir dosya açın ve hepsini seçin.</li>
+<li><b>AES 128/192/256</b> algoritmasını seçin, <a class="ref" href="#row-cmode">Şifreleme Modu</a> satırını ECB, <a class="ref" href="#row-padding">Dolgu</a> satırını “Sıfırlar” yapın, ilk örneğin anahtarını yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">8E A2 B7 CA 51 67 45 BF EA FC 49 90 4B 49 60 89</span></p>
+<p>FIPS 197’deki C.3 örneği: her AES programı için hızlı bir sınama. PKCS ile ardından ikinci bir blok, yani dolgu gelirdi.</p>
+</div>
+<div class="example" id="example-ctr">
+<h3>CTR<a class="anchor" href="#example-ctr">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#ctr" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>CTR makes AES a stream of bytes.</code> · <span class="mono">43 54 52 20 6D 61 6B 65 73 20 41 45 53 20 61 20 73 74 72 65 61 6D 20 6F 66 20 62 79 74 65 73 2E</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">43 54 52 20 6D 61 6B 65 73 20 41 45 53 20 61 20 73 74 72 65 61 6D 20 6F 66 20 62 79 74 65 73 2E</span></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Şifreleme Modu</dt><dd><code>CTR</code></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd><dt>Dolgu</dt><dd><code>Sıfırlar</code></dd></dl>
+<ol>
+<li><code>CTR makes AES a stream of bytes.</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
+<li><b>AES 128/192/256</b> algoritmasını seçin, <a class="ref" href="#row-cmode">Şifreleme Modu</a> satırını CTR, <a class="ref" href="#row-padding">Dolgu</a> satırını “Sıfırlar” yapın, ilk örneğin anahtarını ve IV’sini yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">D1 54 9F AD 4E F7 EB AE 29 49 A7 11 13 12 02 34 B9 2B 09 25 90 47 14 AE 08 87 37 58 3E 12 F5 A0</span></p>
+<p>IV bir sayaçtır: her blokta 1 artırılıp yeniden yeniden şifrelenir ve verinin XOR’landığı baytları verir. Şifreleme ve çözme burada aynı işi yapar.</p>
+</div>
+<div class="example" id="example-gcm">
+<h3>İlişkili veriyle GCM<a class="anchor" href="#example-gcm">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#gcm" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Şifreleme Modu</dt><dd><code>GCM</code></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd><dt>İlişkili Veri</dt><dd><code>Invoice 42</code> · <span class="mono">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
+<ol>
+<li>İlk örneğin dosyasını açın ve bütün baytlarını seçin.</li>
+<li><b>AES 128/192/256</b> algoritmasını seçin, <a class="ref" href="#row-cmode">Şifreleme Modu</a> satırını GCM yapın ve ilk örneğin anahtarını, <a class="ref" href="#row-iv">IV</a> satırına da 12 bayt <code>CA FE BA BE FA CE DB AD DE CA F8 88</code> yazın.</li>
+<li><a class="ref" href="#row-aad">İlişkili Veri</a> satırına <code>Invoice 42</code> metnini yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">DE CB C5 06 DB 0F 26 78 2D 2B 3F AF 14 6A E7 1F 6B 4F B8 71 B5 6C 07 04 3D FF 6B 07 DB FB 45 8B C5 35 E1 2A A0 AE 30 42 42 34 4F 74 89 6C 2A 95 89 72 E8 B9 24 73 CF 90 BB E8 BA</span></p>
+<p>İlk 43 bayt cümledir, son 16 bayt etikettir. Başka bir anahtar, IV ya da ilişkili veriyle veya dosyanın tek bir biti değişmişken çözme hatayla biter.</p>
+</div>
+<div class="example" id="example-xts">
+<h3>XTS: bir disk sektörü<a class="anchor" href="#example-xts">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#xts" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Şifreleme Modu</dt><dd><code>XTS</code></dd><dt>Anahtar 2</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>Sektör Numarası</dt><dd><code>7</code></dd></dl>
+<ol>
+<li>İlk örneğin dosyasını açın ve bütün baytlarını seçin.</li>
+<li><b>AES 128/192/256</b> algoritmasını seçin, <a class="ref" href="#row-cmode">Şifreleme Modu</a> satırını XTS yapın ve ilk örneğin anahtarını, <a class="ref" href="#row-xtskey2">Anahtar 2</a> satırına da 32 bayt <code>20 21 22 … 3E 3F</code> yazın.</li>
+<li><a class="ref" href="#row-xtssector">Sektör Numarası</a> satırına <code>7</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">B5 13 48 15 61 00 AA 2F 63 FF 21 EF 5F B1 48 DA DC 9B 12 34 78 FA E0 0A DC DE 0E 68 1F AF FA A7 42 D0 AE 64 1A 8E E7 0F AC 30 07</span></p>
+<p>Girdi kadar uzun, IV’siz ve etiketsiz. BitLocker, FileVault, LUKS ve VeraCrypt diskleri bu kipte şifreler.</p>
+</div>
+<div class="example" id="example-keywrap">
+<h3>KW: anahtarla şifrelenmiş anahtar<a class="anchor" href="#example-keywrap">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aes/#keywrap" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</span></dd><dt>Anahtar Boyutu</dt><dd><code>128</code></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Şifreleme Modu</dt><dd><code>KW</code></dd></dl>
+<ol>
+<li>Şifrelenecek anahtar olan <code>00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</code> baytlarını içeren bir dosya açın ve hepsini seçin.</li>
+<li><b>AES 128/192/256</b> algoritmasını seçin, <a class="ref" href="#row-aeskeysz">Anahtar Boyutu</a> satırını 128, <a class="ref" href="#row-cmode">Şifreleme Modu</a> satırını KW yapın, <a class="ref" href="#row-aeskey">Anahtar</a> satırına 16 bayt <code>00 01 02 … 0E 0F</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">1F A6 8B 0A 81 12 B4 47 AE F3 4B D8 FB 5A 7B 82 9D 3E 86 23 71 D2 CF E5</span></p>
+<p>RFC 3394’teki 4.1 örneği. Sonuç 8 bayt daha uzundur ve çözme bunları denetler. KW 8 baytlık tam gruplar alır, en az 16 bayt; KWP her boyutu alır.</p>
+</div>
+</section>
+<section id="references">
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/fips/197/final">FIPS 197: Advanced Encryption Standard</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/38/a/final">NIST SP 800-38A: ECB, CBC, CFB, OFB ve CTR kipleri</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/38/d/final">NIST SP 800-38D: GCM</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc3394.html">RFC 3394: AES Key Wrap</a></li>
+<li><a href="https://tr.wikipedia.org/wiki/Geli%C5%9Fmi%C5%9F_%C5%9Eifreleme_Standard%C4%B1">Vikipedi’de AES</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tüm algoritmalar</a> · <a href="../../">Otok Hex desteği</a></footer>
+</body>
+</html>
