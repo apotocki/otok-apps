@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ru" data-page="xor">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XOR · алгоритмы Otok Hex</title>
+<meta name="description" content="Складывает данные с повторяемым ключом. Это не защита, но в играх и вредоносных программах обычно.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru" selected>Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a> › Шифрование</div>
+  <h1>XOR</h1>
+  <p class="summary">Складывает данные с повторяемым ключом. Это не защита, но в играх и вредоносных программах обычно.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex — hex-редактор для iPhone, iPad и Android: он показывает и правит каждый байт файла и запускает на выделении контрольные суммы, хеши, шифры и компрессоры. Эти страницы описывают его алгоритмы, с примерами, которые можно повторить в приложении.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Описание</h2>
+<p>XOR сравнивает каждый бит данных с битом ключа: одинаковые дают 0, разные — 1. Ключ повторяется на всю длину данных. Тот же запуск ещё раз возвращает данные.</p>
+<p>Это не защита: там, где в данных нули, виден сам ключ, а известный кусок данных выдаёт ключ, как показывает третий пример. Простые программы, игры и вредоносные программы прячут так свои тексты и файлы, чаще всего с ключом в один байт.</p>
+<p>Для защиты данных берите <a class="ref" href="aes.html">AES 128/192/256</a>. AND, OR, NOT и сдвиги — в <a class="ref" href="bitwise.html">BITWISE</a>.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/xor/">На C++: библиотека dataforge, примеры, которые являются её тестами</a></p>
+</section>
+<section id="rows">
+<h2>Строки формы</h2>
+<div class="row" id="row-operation_type">
+<h3>Режим<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Направление: прямое (кодировать, зашифровать, сжать) или обратное (декодировать, расшифровать, распаковать).</p>
+<p>Направление запуска. Первый вариант, выбранный сначала, — прямой: «Кодировать», «Зашифровать», «Сжать». Второй — обратный: «Декодировать», «Расшифровать», «Распаковать». Когда файл показан как текст, картинка или в другом представлении, а не байтами, этой строки нет: весь файл обрабатывается только в прямом направлении.</p>
+
+</div>
+<div class="row" id="row-xorkey">
+<h3>Ключ<a class="anchor" href="#row-xorkey">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Ключ, повторяется на всю длину данных. Достаточно одного байта.</p>
+<p>Ключ, от 1 до 1024 байт, повторяется на всю длину данных; без него запуск заканчивается ошибкой. Часто хватает и одного байта, <code>FF</code> обращает все биты. Для схемы «Каскадная» строки нет. Ключ вводится байтами в hex или текстом — кнопкой в строке.</p>
+
+</div>
+<div class="row" id="row-xorscheme">
+<h3>Схема<a class="anchor" href="#row-xorscheme">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Как продолжается ключ: повторяется или берётся из байтов данных или результата.</p>
+<p>Как продолжается ключ. «Стандартная», выбрана сначала: ключ повторяется, это обычный XOR. «Разностная по входу»: каждый байт данных становится следующим байтом ключа; с ключом в один байт каждый байт складывается по XOR с предыдущим. «Разностная по выходу»: то же с байтами результата. «Каскадная»: каждый байт складывается со следующим, без ключа.</p>
+<p>Названия — из CyberChef. «Расшифровать» обращает выбранную схему.</p>
+
+</div>
+<div class="row" id="row-xornull">
+<h3>Сохранять нулевые байты<a class="anchor" href="#row-xornull">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Оставляет нули и байты, равные ключу, как есть.</p>
+<p>«Да»: байт, равный 0 или своему байту ключа, остаётся как есть. Тогда цепочки нулей не показывают ключ; так делают некоторые вредоносные программы. Сначала выбрано «Нет».</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Выполнить<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Выполняет алгоритм для выделенных байтов. Без выделения входные данные пусты; в виде, отличном от «Байты», — весь файл.</p>
+<p>Кнопка называет свой вход: <i>Выполнить для 9 Bytes</i> для части файла, <i>Выполнить для всего файла, 9 Bytes</i>,
+        когда выделен весь файл или он показан как изображение, текст или в другом виде, кроме «Байты»,
+        <i>Выполнить для пустых данных</i> без выделения.
+        Контрольная сумма пустых данных — начальное значение алгоритма: быстрая проверка реализации.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Результат (новая вкладка)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Результат — отдельный документ, он открывается в новой вкладке; входные данные не меняются. Он называется как входной файл, с добавленным расширением; для выделенной части файла перед расширением стоит её место: <code>notes.txt[7:9]</code> — это 9 байт со смещения 7.</p>
+<p>«Зашифровать» добавляет <code>.xor</code>, «Расшифровать» снимает его или добавляет <code>.decrypted</code>. В результате только зашифрованные данные, той же длины, что и исходные.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Примеры</h2>
+<div class="example" id="example-encrypt">
+<h3>Зашифрованное предложение<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/xor/#encrypt" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Ключ</dt><dd><span class="mono">4B 65 79</span></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>The quick brown fox jumps over the lazy dog</code> и выделите все его байты.</li>
+<li>В разделе «Алгоритм» выберите <b>XOR</b> (группа «Шифрование»); <a class="ref" href="#row-operation_type">Режим</a> — «Зашифровать».</li>
+<li>Введите 3 байта <code>4B 65 79</code> в <a class="ref" href="#row-xorkey">Ключ</a>.</li>
+<li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: результат откроется в новой вкладке.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">1F 0D 1C 6B 14 0C 22 06 12 6B 07 0B 24 12 17 6B 03 16 33 45 13 3E 08 09 38 45 16 3D 00 0B 6B 11 11 2E 45 15 2A 1F 00 6B 01 16 2C</span></p>
+<p>Ключ — это текст «Key». Первый байт: <code>54</code>, то есть T, и <code>4B</code> дают <code>1F</code>.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>И обратно<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/xor/#decrypt" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">1F 0D 1C 6B 14 0C 22 06 12 6B 07 0B 24 12 17 6B 03 16 33 45 13 3E 08 09 38 45 16 3D 00 0B 6B 11 11 2E 45 15 2A 1F 00 6B 01 16 2C</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">1F 0D 1C 6B 14 0C 22 06 12 6B 07 0B 24 12 17 6B 03 16 33 45 13 3E 08 09 38 45 16 3D 00 0B 6B 11 11 2E 45 15 2A 1F 00 6B 01 16 2C</span></dd><dt>Режим</dt><dd><code>Расшифровать</code></dd><dt>Ключ</dt><dd><span class="mono">4B 65 79</span></dd></dl>
+<ol>
+<li>Откройте результат первого примера и выделите все его байты.</li>
+<li>Выберите <b>XOR</b>, в строке <a class="ref" href="#row-operation_type">Режим</a> — «Расшифровать», введите ключ первого примера и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>«Зашифровать» делает здесь то же самое. С другим ключом ошибки не будет, только бессмысленные байты.</p>
+</div>
+<div class="example" id="example-findkey">
+<h3>Найти ключ<a class="anchor" href="#example-findkey">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/xor/#findkey" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">1F 0D 1C 6B 14 0C 22 06 12</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">1F 0D 1C 6B 14 0C 22 06 12</span></dd><dt>Ключ</dt><dd><code>The quick</code> · <span class="mono">54 68 65 20 71 75 69 63 6B</span></dd></dl>
+<ol>
+<li>Откройте результат первого примера и выделите его первые 9 байт.</li>
+<li>Введите текст <code>The quick</code> в <a class="ref" href="#row-xorkey">Ключ</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">KeyKeyKey</code></p>
+<p>Кто знает или угадает кусок данных, получит ключ, а с ним и всё остальное. Помогают форматы файлов: PNG или ZIP всегда начинается с одних и тех же байтов.</p>
+</div>
+<div class="example" id="example-null">
+<h3>Нули остаются как есть<a class="anchor" href="#example-null">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/xor/#null" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF 00 00</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF 00 00</span></dd><dt>Ключ</dt><dd><span class="mono">5A A5</span></dd><dt>Сохранять нулевые байты</dt><dd><code>Да</code></dd></dl>
+<ol>
+<li>Откройте файл с байтами <code>4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF 00 00</code> и выделите их все.</li>
+<li>Выберите <b>XOR</b>, в строке <a class="ref" href="#row-operation_type">Режим</a> — «Зашифровать», в строке <a class="ref" href="#row-xornull">Сохранять нулевые байты</a> — «Да», введите 2 байта <code>5A A5</code> в <a class="ref" href="#row-xorkey">Ключ</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">17 FF CA 00 59 00 00 00 5E 00 00 00 A5 5A 00 00</span></p>
+<p>Начало программы Windows. Нули остаются и не показывают ключ; без этой настройки они стали бы <code>5A</code> и <code>A5</code>.</p>
+</div>
+<div class="example" id="example-differential">
+<h3>Разностная по выходу<a class="anchor" href="#example-differential">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/xor/#differential" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Ключ</dt><dd><span class="mono">4B 65 79</span></dd><dt>Схема</dt><dd><code>Разностная по выходу</code></dd></dl>
+<ol>
+<li>Откройте файл первого примера и выделите все его байты.</li>
+<li>Выберите <b>XOR</b>, в строке <a class="ref" href="#row-xorscheme">Схема</a> — «Разностная по выходу», введите ключ первого примера и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">1F 0D 1C 3F 7C 69 56 1F 02 76 7D 70 19 0A 1E 39 6C 71 41 4C 1B 34 21 6B 47 01 04 31 64 76 11 10 1E 74 30 72 15 4A 0B 35 2E 64 52</span></p>
+<p>Первые 3 байта — те же, что в первом примере; дальше каждый байт складывается по XOR с байтом результата на 3 места раньше.</p>
+</div>
+</section>
+<section id="references">
+<h2>Ссылки</h2>
+<ul>
+<li><a href="https://gchq.github.io/CyberChef/">CyberChef: те же схемы в операции XOR</a></li>
+<li><a href="https://ru.wikipedia.org/wiki/%D0%93%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5">XOR в Википедии</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Все алгоритмы</a> · <a href="../../">Поддержка Otok Hex</a></footer>
+</body>
+</html>

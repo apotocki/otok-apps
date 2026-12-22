@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="zuc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZUC · Otok Hex 算法</title>
+<meta name="description" content="中国的流密码标准（GM/T 0001-2012），也用于加密 LTE 和 5G 的无线通信。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › 加密</div>
+  <h1>ZUC</h1>
+  <p class="summary">中国的流密码标准（GM/T 0001-2012），也用于加密 LTE 和 5G 的无线通信。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>ZUC（祖冲之算法）以公元 5 世纪的数学家祖冲之命名，是中国的流密码标准（GM/T 0001-2012）。它由密钥和 IV 生成字节流，再与数据做 XOR，因此结果与输入等长。目前没有已知的可行破解方法。</p>
+<p>它以 128-EEA3（5G 中称 NEA3）的形式加密 LTE 和 5G 的无线通信，是其中三种加密算法之一。ZUC-256（2018 年）是密钥更长的版本。3GPP 的消息可以是任意位数；这里必须是整字节。用于防止改动的标签是 <a class="ref" href="zucmac.html">ZUC MAC</a>。</p>
+<p>新数据请用 <a class="ref" href="aes.html">AES 128/192/256</a>，或带 Poly1305 的 <a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a>：这里字节被改动不会被发现。用相同的密钥和 IV 加密的两个文件会互相泄露。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/zuc/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-operation_type">
+<h3>模式<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>方向：正向（编码、加密、压缩）或反向（解码、解密、解压）。</p>
+<p>运行的方向。第一项（默认）是正向：“编码”、“加密”、“压缩”。第二项是反向：“解码”、“解密”、“解压”。当文件以文本、图片或字节以外的其他形式显示时，没有这一行：整个文件只能正向处理。</p>
+
+</div>
+<div class="row" id="row-zuctype">
+<h3>类型<a class="anchor" href="#row-zuctype">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>ZUC-128、密钥更长的 ZUC-256，或 LTE 和 5G 的 128-EEA3。</p>
+<p>默认选中的 ZUC-128 使用 16 字节的密钥和 IV，ZUC-256 使用 32 字节的密钥和 25 字节的 IV。128-EEA3 是 LTE 和 5G 的加密算法：即 ZUC-128，其 IV 由无线数据包的编号构成，输入这些编号来代替 IV。只有用加密时的类型才能读取数据。</p>
+
+</div>
+<div class="row" id="row-zuckey">
+<h3>密钥<a class="anchor" href="#row-zuckey">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>密钥，16 字节（ZUC-256 为 32 字节）；较短的密钥用零补齐。</p>
+<p>密钥：ZUC-128 和 3GPP 算法为 16 字节，ZUC-256 为 32 字节。较短的密钥用零字节补齐。密钥以十六进制字节输入，或用该行的按钮以文本输入。</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>初始化向量：无需保密，但同一密钥下绝不能重复。</p>
+<p>初始化向量：让算法对每条消息从不同状态开始的字节。它无需保密，但在同一密钥下不得重复；其长度和作用由算法决定。IV 以十六进制字节输入，或用该行的按钮以文本输入。</p>
+<p>ZUC：ZUC-128 为 16 字节；ZUC-256 为 25 字节——17 个字节加 8 个 6 位的值，每字节一个——或 23 字节，即 GmSSL 的打包方式。较短的 IV 用零字节补齐。128-EEA3 时隐藏：它的 IV 由 COUNT、BEARER 和 DIRECTION 构成。</p>
+</div>
+<div class="row" id="row-zuccount">
+<h3>计数器<a class="anchor" href="#row-zuccount">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>3GPP 的 COUNT，数据包的 32 位计数器，以十进制输入。</p>
+<p>3GPP 的 COUNT：数据包的 32 位计数器，以十进制数输入（0 到 4294967295）。它与 BEARER、DIRECTION 一起构成 IV，使每个数据包都有自己的 IV；只对 3GPP 算法显示。</p>
+
+</div>
+<div class="row" id="row-zucbearer">
+<h3>承载<a class="anchor" href="#row-zucbearer">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>3GPP 的 BEARER，无线承载的标识，0 到 31。</p>
+<p>3GPP 的 BEARER：无线承载的标识，0 到 31。</p>
+
+</div>
+<div class="row" id="row-zucdirection">
+<h3>方向<a class="anchor" href="#row-zucdirection">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>3GPP 的 DIRECTION：0 为上行，1 为下行。</p>
+<p>3GPP 的 DIRECTION：0 为上行（手机发送），1 为下行（网络发送）。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>结果（新标签页）<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>结果是一个单独的文档，在新标签页中打开；输入保持不变。它的名称是输入的名称加上扩展名；若只选中了文件的一部分，扩展名前会标出位置：<code>notes.txt[7:9]</code> 表示从偏移 7 开始的 9 个字节。</p>
+<p>“加密”加上 <code>.zuc-128</code>（随类型而定），“解密”再把它去掉，或加上 <code>.decrypted</code>。结果中只有加密数据，长度与输入相同。密钥和 IV 都不在其中，因此 IV 也要保存好。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-encrypt">
+<h3>加密一句话<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zuc/#encrypt" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>打开内容为 <code>The quick brown fox jumps over the lazy dog</code> 的文件，并选中全部字节。</li>
+<li>在“算法”部分选择 <b>ZUC</b>（“加密”组）；<a class="ref" href="#row-operation_type">模式</a> 为“加密”，<a class="ref" href="#row-zuctype">类型</a> 为 ZUC-128。</li>
+<li>在 <a class="ref" href="#row-zuckey">密钥</a> 中输入这 16 个字节 <code>00 01 02 … 0E 0F</code>，在 <a class="ref" href="#row-iv">IV</a> 中输入这 16 个字节 <code>F0 F1 F2 … FE FF</code>。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">9B 3C E4 0A FE 16 75 FE C9 7E 9F 99 AF B0 B9 BB 10 1E B3 04 33 E0 84 14 CF 83 56 B5 A5 3B FC E3 87 9D 6A D6 4D E3 A4 F2 CF 3A EA</span></p>
+<p>OpenSSL 没有这种算法。这样的密钥只适合试用。</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>再还原<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zuc/#decrypt" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">9B 3C E4 0A FE 16 75 FE C9 7E 9F 99 AF B0 B9 BB 10 1E B3 04 33 E0 84 14 CF 83 56 B5 A5 3B FC E3 87 9D 6A D6 4D E3 A4 F2 CF 3A EA</span></dd><dt>选区</dt><dd>全部: <span class="mono">9B 3C E4 0A FE 16 75 FE C9 7E 9F 99 AF B0 B9 BB 10 1E B3 04 33 E0 84 14 CF 83 56 B5 A5 3B FC E3 87 9D 6A D6 4D E3 A4 F2 CF 3A EA</span></dd><dt>模式</dt><dd><code>解密</code></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>打开第一个示例的结果，并选中全部字节。</li>
+<li>选择 <b>ZUC</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解密”，输入第一个示例的密钥和 IV，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>“加密”在这里做的是同一件事。换用其他密钥时不会报错，只会得到无意义的字节。</p>
+</div>
+<div class="example" id="example-known">
+<h3>已公布的示例<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zuc/#known" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">00 00 00 00 00 00 00 00</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 00 00 00 00 00 00 00</span></dd><dt>密钥</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<ol>
+<li>打开包含字节 <code>00 00 00 00 00 00 00 00</code> 的文件并全部选中。</li>
+<li>选择 <b>ZUC</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“加密”，输入密钥：在 <a class="ref" href="#row-zuckey">密钥</a> 中填入这 16 个字节 <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code>。</li>
+<li>将 <a class="ref" href="#row-iv">IV</a> 留空，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">27 BE DE 74 01 80 82 DA</span></p>
+<p>规范的第一个示例，即密钥流的开头，可快速检验任何 ZUC 程序。留空的 IV 即 16 个零。</p>
+</div>
+<div class="example" id="example-eea3">
+<h3>128-EEA3<a class="anchor" href="#example-eea3">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zuc/#eea3" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>类型</dt><dd><code>128-EEA3</code></dd><dt>密钥</dt><dd><span class="mono">E5 BD 3E A0 EB 55 AD E8 66 C6 AC 58 BD 54 30 2A</span></dd><dt>计数器</dt><dd><code>354339</code></dd><dt>承载</dt><dd><code>24</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
+<ol>
+<li>打开第一个示例的文件，并选中它的全部字节。</li>
+<li>选择 <b>ZUC</b>，将 <a class="ref" href="#row-zuctype">类型</a> 设为 128-EEA3，输入密钥：在 <a class="ref" href="#row-zuckey">密钥</a> 中填入这 16 个字节 <code>E5 BD 3E A0 EB 55 AD E8 66 C6 AC 58 BD 54 30 2A</code>。</li>
+<li>在 <a class="ref" href="#row-zuccount">计数器</a> 中输入 354339（0x56823），在 <a class="ref" href="#row-zucbearer">承载</a> 中输入 24，在 <a class="ref" href="#row-zucdirection">方向</a> 中选择 1，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">53 DD C9 A9 92 B3 52 38 8A DC B8 EF 0D 95 BD CF 11 81 51 34 A5 E4 96 FD 85 CD A0 DE 63 E5 9C DD 7C 5D 70 A8 47 55 A3 BE 4B 68 E2</span></p>
+<p>使用 3GPP 第二组测试数据的密钥、COUNT、BEARER 和 DIRECTION，加密的是我们的句子。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2019/05/EEA3_EIA3_specification_v1_8.pdf">128-EEA3 与 128-EIA3 的规范（3GPP，英文）</a></li>
+<li><a href="https://doi.org/10.13868/j.cnki.jcr.000228">ZUC-256 流密码算法，论文</a></li>
+<li><a href="https://zh.wikipedia.org/wiki/%E7%A5%96%E5%86%B2%E4%B9%8B%E7%AE%97%E6%B3%95">维基百科上的 ZUC</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>

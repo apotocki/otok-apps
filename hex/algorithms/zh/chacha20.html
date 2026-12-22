@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="chacha20">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHACHA20/XCHACHA20 · Otok Hex 算法</title>
+<meta name="description" content="Bernstein 的快速流加密算法，用于 TLS、SSH 和 WireGuard。配合 Poly1305 还能发现改动。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › 加密</div>
+  <h1>CHACHA20/XCHACHA20</h1>
+  <p class="summary">Bernstein 的快速流加密算法，用于 TLS、SSH 和 WireGuard。配合 Poly1305 还能发现改动。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>ChaCha20 由 Daniel J. Bernstein 设计（2008 年），源自他的 <a class="ref" href="salsa20.html">SALSA20/XSALSA20</a>。它是流加密算法：由密钥和 Nonce 生成字节流，再与数据做 XOR，因此结果与输入等长。它在任何处理器上都很快，没有 AES 指令也一样。目前没有已知的可行破解方法。</p>
+<p>它见于 TLS 1.3、SSH 和 WireGuard，在那里总是配合 <a class="ref" href="poly1305.html">POLY1305</a> 的标签，任何改动都会被发现：新数据也请用带 Poly1305 的类型。单独的 ChaCha20 和 XChaCha20 只隐藏数据。</p>
+<p>无论哪种类型，同一密钥重复使用一个 Nonce 都会泄露数据。解密时需要密钥、类型、Nonce，以及计数器或关联数据。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/chacha20/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-operation_type">
+<h3>模式<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>方向：正向（编码、加密、压缩）或反向（解码、解密、解压）。</p>
+<p>运行的方向。第一项（默认）是正向：“编码”、“加密”、“压缩”。第二项是反向：“解码”、“解密”、“解压”。当文件以文本、图片或字节以外的其他形式显示时，没有这一行：整个文件只能正向处理。</p>
+
+</div>
+<div class="row" id="row-chachatype">
+<h3>类型<a class="anchor" href="#row-chachatype">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>带 Poly1305 时，标签会显示任何改动；带 X 的类型使用 24 字节的 Nonce。</p>
+<p>ChaCha20 和 XChaCha20 只加密；带 Poly1305 的类型还会在末尾加上 16 字节的标签，密钥错误或数据被改动时，解密会报错。默认选中 ChaCha20。</p>
+<p>带 X 的类型使用 24 字节的 Nonce，而不是 12 字节。只有用加密时的类型才能读取数据。</p>
+
+</div>
+<div class="row" id="row-chachakey">
+<h3>密钥<a class="anchor" href="#row-chachakey">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>密钥，32 字节：过长则截断，过短则用零补足。</p>
+<p>密钥，32 字节：过长则截断，过短则在末尾用零补足。密钥以十六进制字节输入，或用该行的按钮以文本输入。密码并不是密钥：请用 <a class="ref" href="pbkdf2.html">PBKDF2</a>、<a class="ref" href="scrypt.html">SCRYPT</a> 或 <a class="ref" href="argon2.html">ARGON2</a> 由密码生成密钥。</p>
+
+</div>
+<div class="row" id="row-nonce">
+<h3>Nonce<a class="anchor" href="#row-nonce">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>只使用一次的数：无需保密，但加密时同一密钥下绝不能重复。</p>
+<p>Nonce，即只使用一次的数：让算法对每条消息从不同状态开始的字节。它无需保密，但加密时在同一密钥下绝不能重复；其长度由算法决定。Nonce 以十六进制字节输入，或用该行的按钮以文本输入。</p>
+<p>12 字节，带 X 的类型为 24 字节；较短的用零补足。类型为 ChaCha20 且恰为 8 字节时，是 2008 年的原始算法，计数器更长，一些较旧的程序使用它。</p>
+</div>
+<div class="row" id="row-counter">
+<h3>计数器<a class="anchor" href="#row-counter">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>密钥流第一个 64 字节块的编号，通常为 0。</p>
+<p>密钥流第一个块的编号，每块 64 字节；留空为 0。程序大多从 0 开始，RFC 8439 的示例从 1 开始。编号正确时，也能解密文件中间的一段：从第 6400 字节开始的一段，输入 100。</p>
+<p>ChaCha20 和 XChaCha20 时显示；带 Poly1305 的类型自行设定。</p>
+</div>
+<div class="row" id="row-aad">
+<h3>关联数据<a class="anchor" href="#row-aad">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>受防篡改保护但不加密的数据。解密时需要相同的字节。</p>
+<p>用于带标签的模式：受防篡改保护但不加密的数据，例如头部或记录编号。它不在结果中，因此解密时需要再次输入相同的字节。最多 1024 字节，可以为空。</p>
+<p>带 Poly1305 的类型时显示。</p>
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>结果（新标签页）<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>结果是一个单独的文档，在新标签页中打开；输入保持不变。它的名称是输入的名称加上扩展名；若只选中了文件的一部分，扩展名前会标出位置：<code>notes.txt[7:9]</code> 表示从偏移 7 开始的 9 个字节。</p>
+<p>“加密”加上 <code>.chacha20</code>（随类型而定），“解密”再把它去掉，或加上 <code>.decrypted</code>。结果中只有加密数据，长度与输入相同。带 Poly1305 的类型会再加上 16 字节的标签。密钥和 Nonce 都不在其中，因此 Nonce 也要保存好。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-encrypt">
+<h3>加密一句话<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/chacha20/#encrypt" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB</span></dd></dl>
+<ol>
+<li>打开内容为 <code>The quick brown fox jumps over the lazy dog</code> 的文件，并选中全部字节。</li>
+<li>在“算法”部分选择 <b>CHACHA20/XCHACHA20</b>（“加密”组）；<a class="ref" href="#row-operation_type">模式</a> 为“加密”，<a class="ref" href="#row-chachatype">类型</a> 为 ChaCha20。</li>
+<li>在 <a class="ref" href="#row-chachakey">密钥</a> 中输入这 32 个字节 <code>00 01 02 … 1E 1F</code>，在 <a class="ref" href="#row-nonce">Nonce</a> 中输入这 12 个字节 <code>F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB</code>。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">44 7D 0D 7C 12 C2 5B 3B CD 47 1F F0 89 29 79 B1 F8 E4 7E FA 0F 44 0D B4 4C 51 02 D8 4C B6 17 8C 03 E4 91 D4 C5 84 C1 41 CE F2 04</span></p>
+<p>OpenSSL 用 <code>openssl enc -chacha20 -K 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f -iv 00000000f0f1f2f3f4f5f6f7f8f9fafb -in file</code> 得到相同的结果。这样的密钥只适合试用。OpenSSL 的 IV 中，前 4 个字节是计数器，其余 12 个是 Nonce。</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>再还原<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/chacha20/#decrypt" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">44 7D 0D 7C 12 C2 5B 3B CD 47 1F F0 89 29 79 B1 F8 E4 7E FA 0F 44 0D B4 4C 51 02 D8 4C B6 17 8C 03 E4 91 D4 C5 84 C1 41 CE F2 04</span></dd><dt>选区</dt><dd>全部: <span class="mono">44 7D 0D 7C 12 C2 5B 3B CD 47 1F F0 89 29 79 B1 F8 E4 7E FA 0F 44 0D B4 4C 51 02 D8 4C B6 17 8C 03 E4 91 D4 C5 84 C1 41 CE F2 04</span></dd><dt>模式</dt><dd><code>解密</code></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB</span></dd></dl>
+<ol>
+<li>打开第一个示例的结果，并选中全部字节。</li>
+<li>选择 <b>CHACHA20/XCHACHA20</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解密”，输入第一个示例的密钥和 Nonce，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>“加密”在这里做的是同一件事。换用其他密钥时不会报错，只会得到无意义的字节。</p>
+</div>
+<div class="example" id="example-known">
+<h3>RFC 8439 的示例<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/chacha20/#known" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>Ladies and Gentlemen of the class of &#x27;99: If I could offer you only one tip for the future, sunscreen would be it.</code> · <span class="mono">4C 61 64 69 65 73 20 61 6E 64 20 47 65 6E 74 6C 65 6D 65 6E 20 6F 66 20 74 68 65 20 63 6C 61 73 73 20 6F 66 20 27 39 39 3A 20 49 66 20 49 20 63 6F 75 6C 64 20 6F 66 66 65 72 20 79 6F 75 20 6F 6E 6C 79 20 6F 6E 65 20 74 69 70 20 66 6F 72 20 74 68 65 20 66 75 74 75 72 65 2C 20 73 75 6E 73 63 72 65 65 6E 20 77 6F 75 6C 64 20 62 65 20 69 74 2E</span></dd><dt>选区</dt><dd>全部: <span class="mono">4C 61 64 69 65 73 20 61 6E 64 20 47 65 6E 74 6C 65 6D 65 6E 20 6F 66 20 74 68 65 20 63 6C 61 73 73 20 6F 66 20 27 39 39 3A 20 49 66 20 49 20 63 6F 75 6C 64 20 6F 66 66 65 72 20 79 6F 75 20 6F 6E 6C 79 20 6F 6E 65 20 74 69 70 20 66 6F 72 20 74 68 65 20 66 75 74 75 72 65 2C 20 73 75 6E 73 63 72 65 65 6E 20 77 6F 75 6C 64 20 62 65 20 69 74 2E</span></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">00 00 00 00 00 00 00 4A 00 00 00 00</span></dd><dt>计数器</dt><dd><code>1</code></dd></dl>
+<ol>
+<li>打开内容为 <code>Ladies and Gentlemen of the class of &#x27;99: If I could offer you only one tip for the future, sunscreen would be it.</code> 的文件，并选中全部字节。</li>
+<li>选择 <b>CHACHA20/XCHACHA20</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“加密”，将 <a class="ref" href="#row-counter">计数器</a> 设为 1，输入第一个示例的密钥，并在 <a class="ref" href="#row-nonce">Nonce</a> 中输入这 12 个字节 <code>00 00 00 00 00 00 00 4A 00 00 00 00</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">6E 2E 35 9A 25 68 F9 80 41 BA 07 28 DD 0D 69 81 E9 7E 7A EC 1D 43 60 C2 0A 27 AF CC FD 9F AE 0B F9 1B 65 C5 52 47 33 AB 8F 59 3D AB CD 62 B3 57 16 39 D6 24 E6 51 52 AB 8F 53 0C 35 9F 08 61 D8 07 CA 0D BF 50 0D 6A 61 56 A3 8E 08 8A 22 B6 5E 52 BC 51 4D 16 CC F8 06 81 8C E9 1A B7 79 37 36 5A F9 0B BF 74 A3 5B E6 B4 0B 8E ED F2 78 5E 42 87 4D</span></p>
+<p>第 2.4.2 节的示例，可快速检验任何 ChaCha20 程序。</p>
+</div>
+<div class="example" id="example-aead">
+<h3>带关联数据的 ChaCha20-Poly1305<a class="anchor" href="#example-aead">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/chacha20/#aead" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>类型</dt><dd><code>ChaCha20-Poly1305</code></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB</span></dd><dt>关联数据</dt><dd><code>Invoice 42</code> · <span class="mono">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
+<ol>
+<li>打开第一个示例的文件，并选中它的全部字节。</li>
+<li>选择 <b>CHACHA20/XCHACHA20</b>，将 <a class="ref" href="#row-chachatype">类型</a> 设为 ChaCha20-Poly1305，输入第一个示例的密钥和 Nonce。</li>
+<li>在 <a class="ref" href="#row-aad">关联数据</a> 中输入文本 <code>Invoice 42</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">94 24 5B E6 F6 DD B7 B4 34 DE F9 8F E8 5A 56 F1 53 E4 DC B2 68 F6 8E 3A 4E A5 1F 72 F8 EE 3C C5 BF 77 91 F2 E1 E6 2A A7 3F 84 1C 8B E9 98 9F DC A8 77 00 99 47 9B CA F7 BD C1 1E</span></p>
+<p>前 43 个字节是这句话，最后 16 个是标签。若密钥、Nonce 或关联数据不同，或文件中有一位被改动，解密都会报错。</p>
+</div>
+<div class="example" id="example-xaead">
+<h3>XChaCha20-Poly1305<a class="anchor" href="#example-xaead">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/chacha20/#xaead" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>类型</dt><dd><code>XChaCha20-Poly1305</code></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF 00 01 02 03 04 05 06 07</span></dd><dt>关联数据</dt><dd><code>Invoice 42</code> · <span class="mono">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
+<ol>
+<li>打开第一个示例的文件，并选中它的全部字节。</li>
+<li>选择 <b>CHACHA20/XCHACHA20</b>，将 <a class="ref" href="#row-chachatype">类型</a> 设为 XChaCha20-Poly1305，输入第一个示例的密钥，并在 <a class="ref" href="#row-nonce">Nonce</a> 中输入这 24 个字节 <code>F0 F1 F2 … 06 07</code>。</li>
+<li>在 <a class="ref" href="#row-aad">关联数据</a> 中输入文本 <code>Invoice 42</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">43 95 B3 42 56 E1 88 1E 6C CA A0 73 7A 0A D2 05 0D A9 8D AE 5D 7D B2 69 A9 8A EB F6 51 3E FE 73 1E AF 26 7A A8 35 01 D9 71 45 66 2E B2 DE DC 45 E4 F1 88 44 32 17 65 3A 34 87 84</span></p>
+<p>在 libsodium 中称为 <code>crypto_aead_xchacha20poly1305_ietf</code>。24 字节的 Nonce 可以为每个文件随机选取，12 字节对数量极多的文件来说太短。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8439.html">RFC 8439：用于 IETF 协议的 ChaCha20 与 Poly1305</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03">XChaCha20，提交给 IETF 的草案</a></li>
+<li><a href="https://cr.yp.to/chacha.html">ChaCha 系列：Bernstein 的页面</a></li>
+<li><a href="https://zh.wikipedia.org/wiki/ChaCha20-Poly1305">维基百科上的 ChaCha20-Poly1305</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ru" data-page="chacha20">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHACHA20/XCHACHA20 · алгоритмы Otok Hex</title>
+<meta name="description" content="Быстрый потоковый шифр Бернштейна из TLS, SSH и WireGuard. С Poly1305 видны и изменения.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru" selected>Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a> › Шифрование</div>
+  <h1>CHACHA20/XCHACHA20</h1>
+  <p class="summary">Быстрый потоковый шифр Бернштейна из TLS, SSH и WireGuard. С Poly1305 видны и изменения.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex — hex-редактор для iPhone, iPad и Android: он показывает и правит каждый байт файла и запускает на выделении контрольные суммы, хеши, шифры и компрессоры. Эти страницы описывают его алгоритмы, с примерами, которые можно повторить в приложении.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Описание</h2>
+<p>ChaCha20 создал Дэниел Бернштейн (2008) на основе своего <a class="ref" href="salsa20.html">SALSA20/XSALSA20</a>. Это потоковый шифр: из ключа и nonce он делает поток байтов и складывает с ним данные по XOR, поэтому результат той же длины, что и исходные данные. Он быстр на любом процессоре, и без команд для AES. Практического способа взломать его не известно.</p>
+<p>Встречается он в TLS 1.3, SSH и WireGuard, там всегда с имитовставкой <a class="ref" href="poly1305.html">POLY1305</a>, по которой видно любое изменение: для новых данных тоже берите типы с Poly1305. Сами по себе ChaCha20 и XChaCha20 только скрывают данные.</p>
+<p>Nonce, использованный дважды с одним ключом, выдаёт данные при любом типе. Для расшифровки нужны ключ, тип, nonce и счётчик или связанные данные.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/chacha20/">На C++: библиотека dataforge, примеры, которые являются её тестами</a></p>
+</section>
+<section id="rows">
+<h2>Строки формы</h2>
+<div class="row" id="row-operation_type">
+<h3>Режим<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Направление: прямое (кодировать, зашифровать, сжать) или обратное (декодировать, расшифровать, распаковать).</p>
+<p>Направление запуска. Первый вариант, выбранный сначала, — прямой: «Кодировать», «Зашифровать», «Сжать». Второй — обратный: «Декодировать», «Расшифровать», «Распаковать». Когда файл показан как текст, картинка или в другом представлении, а не байтами, этой строки нет: весь файл обрабатывается только в прямом направлении.</p>
+
+</div>
+<div class="row" id="row-chachatype">
+<h3>Тип<a class="anchor" href="#row-chachatype">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>С Poly1305 имитовставка выдаёт любое изменение; типы с X берут nonce в 24 байта.</p>
+<p>ChaCha20 и XChaCha20 только шифруют; типы с Poly1305 добавляют в конец ещё и имитовставку в 16 байт, и расшифровка заканчивается ошибкой, если ключ неверный или что-то изменено. Сначала выбран ChaCha20.</p>
+<p>Типы с буквой X берут nonce в 24 байта вместо 12. Прочитать данные можно только с тем типом, с которым их зашифровали.</p>
+
+</div>
+<div class="row" id="row-chachakey">
+<h3>Ключ<a class="anchor" href="#row-chachakey">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Секретный ключ, 32 байт: более длинный обрезается, более короткий дополняется нулями.</p>
+<p>Секретный ключ, 32 байт: более длинный обрезается, более короткий дополняется нулями в конце. Ключ вводится байтами в hex или текстом — кнопкой в строке. Пароль — это не ключ: получите из него ключ с помощью <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> или <a class="ref" href="argon2.html">ARGON2</a>.</p>
+
+</div>
+<div class="row" id="row-nonce">
+<h3>Nonce<a class="anchor" href="#row-nonce">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Одноразовое число: не секретно, но при шифровании не повторяется с одним ключом.</p>
+<p>Nonce, одноразовое число: байты, с которыми алгоритм начинает каждое сообщение в другом состоянии. Оно не обязано быть секретным, но при шифровании никогда не должно повторяться с одним ключом; его размер задаёт алгоритм. Nonce вводится байтами в hex или текстом — кнопкой в строке.</p>
+<p>12 байт, 24 для типов с буквой X; более короткий дополняется нулями. Ровно 8 байт с типом ChaCha20 — это исходный шифр 2008 года с более длинным счётчиком, как в некоторых старых программах.</p>
+</div>
+<div class="row" id="row-counter">
+<h3>Счётчик<a class="anchor" href="#row-counter">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Номер первого 64-байтного блока потока, обычно 0.</p>
+<p>Номер первого блока потока, блок — это 64 байта; пусто — 0. Программы обычно начинают с 0, примеры RFC 8439 — с 1. С верным номером можно расшифровать и кусок из середины файла: для куска с байта 6400 введите 100.</p>
+<p>Показан для ChaCha20 и XChaCha20; типы с Poly1305 задают его сами.</p>
+</div>
+<div class="row" id="row-aad">
+<h3>Связанные данные<a class="anchor" href="#row-aad">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Данные, защищённые от изменений, но не зашифрованные. Для расшифровки нужны те же байты.</p>
+<p>Для режимов с имитовставкой: данные, защищённые от изменений, но не зашифрованные, например заголовок или номер записи. В результат они не входят, поэтому для расшифровки те же байты нужны снова. До 1024 байт; строка может быть пустой.</p>
+<p>Показана для типов с Poly1305.</p>
+</div>
+<div class="row" id="row-run">
+<h3>Выполнить<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Выполняет алгоритм для выделенных байтов. Без выделения входные данные пусты; в виде, отличном от «Байты», — весь файл.</p>
+<p>Кнопка называет свой вход: <i>Выполнить для 9 Bytes</i> для части файла, <i>Выполнить для всего файла, 9 Bytes</i>,
+        когда выделен весь файл или он показан как изображение, текст или в другом виде, кроме «Байты»,
+        <i>Выполнить для пустых данных</i> без выделения.
+        Контрольная сумма пустых данных — начальное значение алгоритма: быстрая проверка реализации.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Результат (новая вкладка)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Результат — отдельный документ, он открывается в новой вкладке; входные данные не меняются. Он называется как входной файл, с добавленным расширением; для выделенной части файла перед расширением стоит её место: <code>notes.txt[7:9]</code> — это 9 байт со смещения 7.</p>
+<p>«Зашифровать» добавляет <code>.chacha20</code> (по типу), «Расшифровать» снимает его или добавляет <code>.decrypted</code>. В результате только зашифрованные данные, той же длины, что и исходные. Типы с Poly1305 добавляют 16 байт имитовставки. Ни ключа, ни nonce в нём нет, поэтому сохраните и nonce.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Примеры</h2>
+<div class="example" id="example-encrypt">
+<h3>Зашифрованное предложение<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/chacha20/#encrypt" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Ключ</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB</span></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>The quick brown fox jumps over the lazy dog</code> и выделите все его байты.</li>
+<li>В разделе «Алгоритм» выберите <b>CHACHA20/XCHACHA20</b> (группа «Шифрование»); <a class="ref" href="#row-operation_type">Режим</a> — «Зашифровать», <a class="ref" href="#row-chachatype">Тип</a> — ChaCha20.</li>
+<li>Введите 32 байта <code>00 01 02 … 1E 1F</code> в <a class="ref" href="#row-chachakey">Ключ</a> и 12 байт <code>F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB</code> в <a class="ref" href="#row-nonce">Nonce</a>.</li>
+<li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: результат откроется в новой вкладке.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">44 7D 0D 7C 12 C2 5B 3B CD 47 1F F0 89 29 79 B1 F8 E4 7E FA 0F 44 0D B4 4C 51 02 D8 4C B6 17 8C 03 E4 91 D4 C5 84 C1 41 CE F2 04</span></p>
+<p>OpenSSL даёт то же самое командой <code>openssl enc -chacha20 -K 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f -iv 00000000f0f1f2f3f4f5f6f7f8f9fafb -in file</code>. Такой ключ годится только для пробы. Первые 4 байта IV в OpenSSL — счётчик, остальные 12 — nonce.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>И обратно<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/chacha20/#decrypt" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">44 7D 0D 7C 12 C2 5B 3B CD 47 1F F0 89 29 79 B1 F8 E4 7E FA 0F 44 0D B4 4C 51 02 D8 4C B6 17 8C 03 E4 91 D4 C5 84 C1 41 CE F2 04</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">44 7D 0D 7C 12 C2 5B 3B CD 47 1F F0 89 29 79 B1 F8 E4 7E FA 0F 44 0D B4 4C 51 02 D8 4C B6 17 8C 03 E4 91 D4 C5 84 C1 41 CE F2 04</span></dd><dt>Режим</dt><dd><code>Расшифровать</code></dd><dt>Ключ</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB</span></dd></dl>
+<ol>
+<li>Откройте результат первого примера и выделите все его байты.</li>
+<li>Выберите <b>CHACHA20/XCHACHA20</b>, в строке <a class="ref" href="#row-operation_type">Режим</a> — «Расшифровать», введите ключ и nonce первого примера и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>«Зашифровать» делает здесь то же самое. С другим ключом ошибки не будет, только бессмысленные байты.</p>
+</div>
+<div class="example" id="example-known">
+<h3>Пример из RFC 8439<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/chacha20/#known" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>Ladies and Gentlemen of the class of &#x27;99: If I could offer you only one tip for the future, sunscreen would be it.</code> · <span class="mono">4C 61 64 69 65 73 20 61 6E 64 20 47 65 6E 74 6C 65 6D 65 6E 20 6F 66 20 74 68 65 20 63 6C 61 73 73 20 6F 66 20 27 39 39 3A 20 49 66 20 49 20 63 6F 75 6C 64 20 6F 66 66 65 72 20 79 6F 75 20 6F 6E 6C 79 20 6F 6E 65 20 74 69 70 20 66 6F 72 20 74 68 65 20 66 75 74 75 72 65 2C 20 73 75 6E 73 63 72 65 65 6E 20 77 6F 75 6C 64 20 62 65 20 69 74 2E</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">4C 61 64 69 65 73 20 61 6E 64 20 47 65 6E 74 6C 65 6D 65 6E 20 6F 66 20 74 68 65 20 63 6C 61 73 73 20 6F 66 20 27 39 39 3A 20 49 66 20 49 20 63 6F 75 6C 64 20 6F 66 66 65 72 20 79 6F 75 20 6F 6E 6C 79 20 6F 6E 65 20 74 69 70 20 66 6F 72 20 74 68 65 20 66 75 74 75 72 65 2C 20 73 75 6E 73 63 72 65 65 6E 20 77 6F 75 6C 64 20 62 65 20 69 74 2E</span></dd><dt>Ключ</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">00 00 00 00 00 00 00 4A 00 00 00 00</span></dd><dt>Счётчик</dt><dd><code>1</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>Ladies and Gentlemen of the class of &#x27;99: If I could offer you only one tip for the future, sunscreen would be it.</code> и выделите все его байты.</li>
+<li>Выберите <b>CHACHA20/XCHACHA20</b>, в строке <a class="ref" href="#row-operation_type">Режим</a> — «Зашифровать», в строке <a class="ref" href="#row-counter">Счётчик</a> — 1, введите ключ первого примера и 12 байт <code>00 00 00 00 00 00 00 4A 00 00 00 00</code> в <a class="ref" href="#row-nonce">Nonce</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">6E 2E 35 9A 25 68 F9 80 41 BA 07 28 DD 0D 69 81 E9 7E 7A EC 1D 43 60 C2 0A 27 AF CC FD 9F AE 0B F9 1B 65 C5 52 47 33 AB 8F 59 3D AB CD 62 B3 57 16 39 D6 24 E6 51 52 AB 8F 53 0C 35 9F 08 61 D8 07 CA 0D BF 50 0D 6A 61 56 A3 8E 08 8A 22 B6 5E 52 BC 51 4D 16 CC F8 06 81 8C E9 1A B7 79 37 36 5A F9 0B BF 74 A3 5B E6 B4 0B 8E ED F2 78 5E 42 87 4D</span></p>
+<p>Пример из раздела 2.4.2 — быстрая проверка любой программы с ChaCha20.</p>
+</div>
+<div class="example" id="example-aead">
+<h3>ChaCha20-Poly1305 со связанными данными<a class="anchor" href="#example-aead">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/chacha20/#aead" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Тип</dt><dd><code>ChaCha20-Poly1305</code></dd><dt>Ключ</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB</span></dd><dt>Связанные данные</dt><dd><code>Invoice 42</code> · <span class="mono">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
+<ol>
+<li>Откройте файл первого примера и выделите все его байты.</li>
+<li>Выберите <b>CHACHA20/XCHACHA20</b>, в строке <a class="ref" href="#row-chachatype">Тип</a> — ChaCha20-Poly1305, введите ключ и nonce первого примера.</li>
+<li>Введите текст <code>Invoice 42</code> в <a class="ref" href="#row-aad">Связанные данные</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">94 24 5B E6 F6 DD B7 B4 34 DE F9 8F E8 5A 56 F1 53 E4 DC B2 68 F6 8E 3A 4E A5 1F 72 F8 EE 3C C5 BF 77 91 F2 E1 E6 2A A7 3F 84 1C 8B E9 98 9F DC A8 77 00 99 47 9B CA F7 BD C1 1E</span></p>
+<p>Первые 43 байта — предложение, последние 16 — имитовставка. Расшифровка с другим ключом, nonce или связанными данными либо с одним изменённым битом файла заканчивается ошибкой.</p>
+</div>
+<div class="example" id="example-xaead">
+<h3>XChaCha20-Poly1305<a class="anchor" href="#example-xaead">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/chacha20/#xaead" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Тип</dt><dd><code>XChaCha20-Poly1305</code></dd><dt>Ключ</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF 00 01 02 03 04 05 06 07</span></dd><dt>Связанные данные</dt><dd><code>Invoice 42</code> · <span class="mono">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
+<ol>
+<li>Откройте файл первого примера и выделите все его байты.</li>
+<li>Выберите <b>CHACHA20/XCHACHA20</b>, в строке <a class="ref" href="#row-chachatype">Тип</a> — XChaCha20-Poly1305, введите ключ первого примера и 24 байта <code>F0 F1 F2 … 06 07</code> в <a class="ref" href="#row-nonce">Nonce</a>.</li>
+<li>Введите текст <code>Invoice 42</code> в <a class="ref" href="#row-aad">Связанные данные</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">43 95 B3 42 56 E1 88 1E 6C CA A0 73 7A 0A D2 05 0D A9 8D AE 5D 7D B2 69 A9 8A EB F6 51 3E FE 73 1E AF 26 7A A8 35 01 D9 71 45 66 2E B2 DE DC 45 E4 F1 88 44 32 17 65 3A 34 87 84</span></p>
+<p>В libsodium это <code>crypto_aead_xchacha20poly1305_ietf</code>. Nonce в 24 байта можно выбирать для каждого файла случайно, 12 байт для очень большого числа файлов мало.</p>
+</div>
+</section>
+<section id="references">
+<h2>Ссылки</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8439.html">RFC 8439: ChaCha20 и Poly1305 для протоколов IETF</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-xchacha-03">XChaCha20, черновик для IETF</a></li>
+<li><a href="https://cr.yp.to/chacha.html">Семейство ChaCha: страница Бернштейна</a></li>
+<li><a href="https://ru.wikipedia.org/wiki/ChaCha20-Poly1305">ChaCha20-Poly1305 в Википедии</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Все алгоритмы</a> · <a href="../../">Поддержка Otok Hex</a></footer>
+</body>
+</html>

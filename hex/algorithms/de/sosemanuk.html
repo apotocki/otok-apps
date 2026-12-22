@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="de" data-page="sosemanuk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOSEMANUK · Algorithmen von Otok Hex</title>
+<meta name="description" content="Eine französische Stromchiffre aus Teilen von Serpent und SNOW 2.0. Wenige Programme haben sie.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Sprache <select id="lang"><option value="en">English</option><option value="de" selected>Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thema <select id="theme"><option value="auto">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmen</a> › Verschlüsselung</div>
+  <h1>SOSEMANUK</h1>
+  <p class="summary">Eine französische Stromchiffre aus Teilen von Serpent und SNOW 2.0. Wenige Programme haben sie.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex ist ein Hex-Editor für iPhone, iPad und Android: Er zeigt und bearbeitet jedes Byte einer Datei und wendet Prüfsummen, Hashes, Chiffren und Kompressoren auf eine Auswahl an. Diese Seiten beschreiben seine Algorithmen, mit Beispielen zum Ausprobieren in der App.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Beschreibung</h2>
+<p>SOSEMANUK stammt von zwölf französischen Kryptografen (2005) und wurde im europäischen Wettbewerb eSTREAM ausgewählt. Sie verbindet Teile der Blockchiffre <a class="ref" href="serpent.html">SERPENT</a> und der Stromchiffre SNOW 2.0; der Name heißt in der Sprache der Cree „Schneeschlange“. Es ist eine Stromchiffre: Aus dem Schlüssel und dem IV macht sie einen Strom von Bytes und verknüpft die Daten per XOR damit, das Ergebnis ist also so lang wie die Eingabe. Ein praktikabler Weg, sie zu brechen, ist nicht bekannt.</p>
+<p>Wenige Programme haben sie.</p>
+<p>Für neue Daten nehmen Sie <a class="ref" href="aes.html">AES 128/192/256</a> oder <a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a> mit Poly1305: Ein geändertes Byte fällt hier nicht auf. Zwei mit demselben Schlüssel und demselben IV verschlüsselte Dateien verraten einander.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/sosemanuk/">In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind</a></p>
+</section>
+<section id="rows">
+<h2>Die Zeilen</h2>
+<div class="row" id="row-operation_type">
+<h3>Modus<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Die Richtung: vorwärts (Kodieren, Verschlüsseln, Komprimieren) oder zurück (Dekodieren, Entschlüsseln, Entpacken).</p>
+<p>Die Richtung der Ausführung. Die erste Auswahl, voreingestellt, geht vorwärts: „Kodieren“, „Verschlüsseln“, „Komprimieren“. Die zweite macht es rückgängig: „Dekodieren“, „Entschlüsseln“, „Entpacken“. Wird die Datei als Text, Bild oder in einer anderen Darstellung als den Bytes gezeigt, fehlt die Zeile: Die ganze Datei geht nur vorwärts.</p>
+
+</div>
+<div class="row" id="row-sosemanukkey">
+<h3>Schlüssel<a class="anchor" href="#row-sosemanukkey">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Der geheime Schlüssel, 1 bis 32 Bytes, meist 16 oder 32. Er wird genommen, wie er eingegeben ist.</p>
+<p>Der geheime Schlüssel, 1 bis 32 Bytes, meist 16 oder 32; ohne einen endet der Lauf mit einem Fehler. Er wird genommen, wie er eingegeben ist: Seine Länge zählt, Nullen am Ende ergeben also ein anderes Ergebnis. Der Schlüssel wird als Hex-Bytes eingegeben oder mit der Schaltfläche in der Zeile als Text. Ein Passwort ist kein Schlüssel: Leiten Sie mit <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> oder <a class="ref" href="argon2.html">ARGON2</a> einen daraus ab.</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Der Initialisierungsvektor: nicht geheim, aber unter einem Schlüssel nie wiederholt.</p>
+<p>Der Initialisierungsvektor: Bytes, die den Algorithmus für jede Nachricht in einem anderen Zustand beginnen lassen. Er muss nicht geheim sein, darf sich aber unter einem Schlüssel nicht wiederholen; seine Größe und seine Rolle bestimmt der Algorithmus. Der IV wird als Hex-Bytes eingegeben oder mit der Schaltfläche in der Zeile als Text.</p>
+<p>16 Bytes. Ein kürzerer wird mit Nullen aufgefüllt.</p>
+</div>
+<div class="row" id="row-run">
+<h3>Ausführen<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Führt den Algorithmus auf den ausgewählten Bytes aus. Ohne Auswahl ist die Eingabe leer; in einer anderen Ansicht als „Bytes“ ist es die ganze Datei.</p>
+<p>Die Schaltfläche nennt ihre Eingabe: <i>Auf 9 Bytes ausführen</i> für einen Teil der Datei, <i>Auf ganze Datei ausführen, 9 Bytes</i>,
+        wenn alles ausgewählt ist oder die Datei als Bild, als Text oder in einer anderen Ansicht als „Bytes“ gezeigt wird,
+        <i>Auf leere Eingabe ausführen</i> ohne Auswahl.
+        Die Prüfsumme der leeren Eingabe ist der Startwert des Algorithmus: ein schneller Test einer Implementierung.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Ergebnis (neuer Tab)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Das Ergebnis ist ein eigenes Dokument und öffnet sich in einem neuen Tab; die Eingabe bleibt unverändert. Es heißt wie die Eingabe mit einer angehängten Endung; bei einem ausgewählten Teil der Datei steht davor die Stelle: <code>notes.txt[7:9]</code> sind die 9 Bytes ab Offset 7.</p>
+<p>Verschlüsseln hängt <code>.sosemanuk</code> an, Entschlüsseln nimmt es wieder weg oder hängt <code>.decrypted</code> an. Das Ergebnis enthält nur die verschlüsselten Daten, so lang wie die Eingabe. Weder der Schlüssel noch der IV stehen darin, bewahren Sie also auch den IV auf.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Beispiele</h2>
+<div class="example" id="example-encrypt">
+<h3>Ein Satz verschlüsselt<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sosemanuk/#encrypt" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>The quick brown fox jumps over the lazy dog</code> und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie im Abschnitt „Algorithmus“ <b>SOSEMANUK</b> (Gruppe „Verschlüsselung“); <a class="ref" href="#row-operation_type">Modus</a> ist „Verschlüsseln“.</li>
+<li>Geben Sie die 32 Bytes <code>00 01 02 … 1E 1F</code> in <a class="ref" href="#row-sosemanukkey">Schlüssel</a> und die 16 Bytes <code>F0 F1 F2 … FE FF</code> in <a class="ref" href="#row-iv">IV</a> ein.</li>
+<li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Das Ergebnis öffnet sich in einem neuen Tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">D5 04 9A EA C8 FA 5B 4D AA 7B 71 CD 2F 54 4E 6C B3 48 F4 36 82 36 85 86 46 71 61 90 D3 35 C4 CB 4B 6D 25 BA 14 46 23 20 95 7F 0F</span></p>
+<p>OpenSSL hat diese Chiffre nicht; die C++-Bibliothek Crypto++ hat sie. Ein Schlüssel wie dieser ist nur zum Ausprobieren.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>Und zurück<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sosemanuk/#decrypt" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><span class="mono">D5 04 9A EA C8 FA 5B 4D AA 7B 71 CD 2F 54 4E 6C B3 48 F4 36 82 36 85 86 46 71 61 90 D3 35 C4 CB 4B 6D 25 BA 14 46 23 20 95 7F 0F</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">D5 04 9A EA C8 FA 5B 4D AA 7B 71 CD 2F 54 4E 6C B3 48 F4 36 82 36 85 86 46 71 61 90 D3 35 C4 CB 4B 6D 25 BA 14 46 23 20 95 7F 0F</span></dd><dt>Modus</dt><dd><code>Entschlüsseln</code></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>Öffnen Sie das Ergebnis des ersten Beispiels und wählen Sie alle seine Bytes aus.</li>
+<li>Wählen Sie <b>SOSEMANUK</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Entschlüsseln“, geben Sie den Schlüssel und den IV des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Verschlüsseln tut hier dasselbe. Mit einem anderen Schlüssel gibt es keinen Fehler, nur sinnlose Bytes.</p>
+</div>
+<div class="example" id="example-known">
+<h3>Ein veröffentlichtes Beispiel<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sosemanuk/#known" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Schlüssel</dt><dd><span class="mono">A7 C0 83 FE B7</span></dd><dt>IV</dt><dd><span class="mono">00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit den Bytes <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> und wählen Sie alle aus.</li>
+<li>Wählen Sie <b>SOSEMANUK</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Verschlüsseln“ und geben Sie die 5 Bytes <code>A7 C0 83 FE B7</code> in <a class="ref" href="#row-sosemanukkey">Schlüssel</a> ein.</li>
+<li>Geben Sie die 16 Bytes <code>00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</code> in <a class="ref" href="#row-iv">IV</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">FE 81 D2 16 2C 9A 10 0D 04 89 5C 45 4A 77 51 5B</span></p>
+<p>Das erste Beispiel der Autoren: eine schnelle Prüfung für jedes SOSEMANUK-Programm.</p>
+</div>
+</section>
+<section id="references">
+<h2>Quellen</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/0810.1858">SOSEMANUK: die Arbeit der Autoren</a></li>
+<li><a href="https://de.wikipedia.org/wiki/SOSEMANUK">SOSEMANUK in der Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Alle Algorithmen</a> · <a href="../../">Support für Otok Hex</a></footer>
+</body>
+</html>

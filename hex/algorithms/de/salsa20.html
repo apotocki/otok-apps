@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="de" data-page="salsa20">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SALSA20/XSALSA20 · Algorithmen von Otok Hex</title>
+<meta name="description" content="Der Vorgänger von ChaCha20, in KeePass-Dateien; XSalsa20 ist die Chiffre von NaCl und libsodium.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Sprache <select id="lang"><option value="en">English</option><option value="de" selected>Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thema <select id="theme"><option value="auto">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmen</a> › Verschlüsselung</div>
+  <h1>SALSA20/XSALSA20</h1>
+  <p class="summary">Der Vorgänger von ChaCha20, in KeePass-Dateien; XSalsa20 ist die Chiffre von NaCl und libsodium.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex ist ein Hex-Editor für iPhone, iPad und Android: Er zeigt und bearbeitet jedes Byte einer Datei und wendet Prüfsummen, Hashes, Chiffren und Kompressoren auf eine Auswahl an. Diese Seiten beschreiben seine Algorithmen, mit Beispielen zum Ausprobieren in der App.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Beschreibung</h2>
+<p>Salsa20 stammt von Daniel J. Bernstein (2005) und wurde im europäischen Wettbewerb eSTREAM ausgewählt. Es ist eine Stromchiffre: Aus dem Schlüssel und der Nonce macht sie einen Strom von Bytes und verknüpft die Daten per XOR damit, das Ergebnis ist also so lang wie die Eingabe. Ein praktikabler Weg, sie zu brechen, ist nicht bekannt.</p>
+<p>Man trifft sie in KeePass-Datenbanken und als XSalsa20 in Programmen, die auf NaCl und libsodium bauen. Deren „secretbox“ stellt den Daten ein Tag voran und beginnt 32 Bytes tief im Strom, ihre Nachrichten sind hier also nicht lesbar. <a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a> ist der Nachfolger.</p>
+<p>Für neue Daten nehmen Sie <a class="ref" href="aes.html">AES 128/192/256</a> oder <a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a> mit Poly1305: Ein geändertes Byte fällt hier nicht auf. Zwei mit demselben Schlüssel und derselben Nonce verschlüsselte Dateien verraten einander.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/salsa20/">In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind</a></p>
+</section>
+<section id="rows">
+<h2>Die Zeilen</h2>
+<div class="row" id="row-operation_type">
+<h3>Modus<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Die Richtung: vorwärts (Kodieren, Verschlüsseln, Komprimieren) oder zurück (Dekodieren, Entschlüsseln, Entpacken).</p>
+<p>Die Richtung der Ausführung. Die erste Auswahl, voreingestellt, geht vorwärts: „Kodieren“, „Verschlüsseln“, „Komprimieren“. Die zweite macht es rückgängig: „Dekodieren“, „Entschlüsseln“, „Entpacken“. Wird die Datei als Text, Bild oder in einer anderen Darstellung als den Bytes gezeigt, fehlt die Zeile: Die ganze Datei geht nur vorwärts.</p>
+
+</div>
+<div class="row" id="row-salsatype">
+<h3>Typ<a class="anchor" href="#row-salsatype">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Salsa20, die schnelleren Fassungen mit 12 und 8 Runden oder XSalsa20 mit einer Nonce von 24 Bytes.</p>
+<p>Salsa20, das vorgewählt ist, durchläuft jeden Block 20-mal; Salsa20/12 und Salsa20/8 sind schnellere Fassungen mit 12 und 8 Runden. XSalsa20 nimmt eine Nonce von 24 Bytes und immer einen Schlüssel von 32. Die Daten sind nur mit dem Typ lesbar, mit dem sie verschlüsselt wurden.</p>
+
+</div>
+<div class="row" id="row-salsakeysz">
+<h3>Schlüssellänge<a class="anchor" href="#row-salsakeysz">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Die Schlüssellänge: 256 Bit (32 Bytes) oder 128 (16).</p>
+<p>Die Schlüssellänge in Bit: 256, also 32 Bytes, ist vorgewählt, 128 sind 16. Dieselben Schlüsselbytes ergeben mit der anderen Länge ein anderes Ergebnis. Bei XSalsa20 fehlt die Zeile.</p>
+
+</div>
+<div class="row" id="row-salsakey">
+<h3>Schlüssel<a class="anchor" href="#row-salsakey">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Der geheime Schlüssel. Ein längerer wird auf die Schlüssellänge gekürzt, ein kürzerer mit Nullen aufgefüllt.</p>
+<p>Der geheime Schlüssel, so viele Bytes, wie <a class="ref" href="#row-salsakeysz">Schlüssellänge</a> sagt: Ein längerer wird gekürzt, ein kürzerer am Ende mit Nullen aufgefüllt. Der Schlüssel wird als Hex-Bytes eingegeben oder mit der Schaltfläche in der Zeile als Text. Ein Passwort ist kein Schlüssel: Leiten Sie mit <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> oder <a class="ref" href="argon2.html">ARGON2</a> einen daraus ab.</p>
+
+</div>
+<div class="row" id="row-nonce">
+<h3>Nonce<a class="anchor" href="#row-nonce">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Eine einmal verwendete Zahl: nicht geheim, aber eine Verschlüsselung wiederholt sie unter einem Schlüssel nie.</p>
+<p>Die Nonce, eine einmal verwendete Zahl: Bytes, die den Algorithmus für jede Nachricht in einem anderen Zustand beginnen lassen. Sie muss nicht geheim sein, aber eine Verschlüsselung darf sie unter einem Schlüssel nie wiederholen; ihre Größe bestimmt der Algorithmus. Die Nonce wird als Hex-Bytes eingegeben oder mit der Schaltfläche in der Zeile als Text.</p>
+<p>8 Bytes, 24 bei XSalsa20; eine kürzere wird mit Nullen aufgefüllt.</p>
+</div>
+<div class="row" id="row-counter">
+<h3>Zähler<a class="anchor" href="#row-counter">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Die Nummer des ersten 64-Byte-Blocks des Stroms, meist 0.</p>
+<p>Die Nummer des ersten Blocks des Stroms, ein Block sind 64 Bytes; leer ist 0. Programme beginnen meist mit 0, die Beispiele der RFC 8439 mit 1. Mit der richtigen Nummer lässt sich auch ein Stück aus der Mitte einer Datei entschlüsseln: Für das Stück ab Byte 6400 geben Sie 100 ein.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ausführen<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Führt den Algorithmus auf den ausgewählten Bytes aus. Ohne Auswahl ist die Eingabe leer; in einer anderen Ansicht als „Bytes“ ist es die ganze Datei.</p>
+<p>Die Schaltfläche nennt ihre Eingabe: <i>Auf 9 Bytes ausführen</i> für einen Teil der Datei, <i>Auf ganze Datei ausführen, 9 Bytes</i>,
+        wenn alles ausgewählt ist oder die Datei als Bild, als Text oder in einer anderen Ansicht als „Bytes“ gezeigt wird,
+        <i>Auf leere Eingabe ausführen</i> ohne Auswahl.
+        Die Prüfsumme der leeren Eingabe ist der Startwert des Algorithmus: ein schneller Test einer Implementierung.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Ergebnis (neuer Tab)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Das Ergebnis ist ein eigenes Dokument und öffnet sich in einem neuen Tab; die Eingabe bleibt unverändert. Es heißt wie die Eingabe mit einer angehängten Endung; bei einem ausgewählten Teil der Datei steht davor die Stelle: <code>notes.txt[7:9]</code> sind die 9 Bytes ab Offset 7.</p>
+<p>Verschlüsseln hängt <code>.salsa20</code> (je nach Typ) an, Entschlüsseln nimmt es wieder weg oder hängt <code>.decrypted</code> an. Das Ergebnis enthält nur die verschlüsselten Daten, so lang wie die Eingabe. Weder der Schlüssel noch die Nonce stehen darin, bewahren Sie also auch die Nonce auf.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Beispiele</h2>
+<div class="example" id="example-encrypt">
+<h3>Ein Satz verschlüsselt<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/salsa20/#encrypt" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>The quick brown fox jumps over the lazy dog</code> und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie im Abschnitt „Algorithmus“ <b>SALSA20/XSALSA20</b> (Gruppe „Verschlüsselung“); <a class="ref" href="#row-operation_type">Modus</a> ist „Verschlüsseln“, <a class="ref" href="#row-salsatype">Typ</a> ist Salsa20.</li>
+<li>Geben Sie die 32 Bytes <code>00 01 02 … 1E 1F</code> in <a class="ref" href="#row-salsakey">Schlüssel</a> und die 8 Bytes <code>F0 F1 F2 F3 F4 F5 F6 F7</code> in <a class="ref" href="#row-nonce">Nonce</a> ein.</li>
+<li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Das Ergebnis öffnet sich in einem neuen Tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">FB 8E 8B E4 CD 7C 28 8E 03 04 D2 B2 77 C5 7A E4 53 63 97 FD B9 CB 0D 46 FC C6 84 C3 1C 8B 49 1A 29 2C 5A B2 0C 73 9D 68 86 1F 76</span></p>
+<p>OpenSSL hat diese Chiffre nicht; die C++-Bibliothek Crypto++ hat sie. Ein Schlüssel wie dieser ist nur zum Ausprobieren.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>Und zurück<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/salsa20/#decrypt" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><span class="mono">FB 8E 8B E4 CD 7C 28 8E 03 04 D2 B2 77 C5 7A E4 53 63 97 FD B9 CB 0D 46 FC C6 84 C3 1C 8B 49 1A 29 2C 5A B2 0C 73 9D 68 86 1F 76</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">FB 8E 8B E4 CD 7C 28 8E 03 04 D2 B2 77 C5 7A E4 53 63 97 FD B9 CB 0D 46 FC C6 84 C3 1C 8B 49 1A 29 2C 5A B2 0C 73 9D 68 86 1F 76</span></dd><dt>Modus</dt><dd><code>Entschlüsseln</code></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<ol>
+<li>Öffnen Sie das Ergebnis des ersten Beispiels und wählen Sie alle seine Bytes aus.</li>
+<li>Wählen Sie <b>SALSA20/XSALSA20</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Entschlüsseln“, geben Sie den Schlüssel und die Nonce des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Verschlüsseln tut hier dasselbe. Mit einem anderen Schlüssel gibt es keinen Fehler, nur sinnlose Bytes.</p>
+</div>
+<div class="example" id="example-known">
+<h3>Ein veröffentlichtes Beispiel<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/salsa20/#known" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Schlüssel</dt><dd><span class="mono">80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit den Bytes <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> und wählen Sie alle aus.</li>
+<li>Wählen Sie <b>SALSA20/XSALSA20</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Verschlüsseln“ und geben Sie die 32 Bytes <code>80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> in <a class="ref" href="#row-salsakey">Schlüssel</a> ein.</li>
+<li>Lassen Sie <a class="ref" href="#row-nonce">Nonce</a> leer und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">E3 BE 8F DD 8B EC A2 E3 EA 8E F9 47 5B 29 A6 E7</span></p>
+<p>Der erste Test von eSTREAM: eine schnelle Prüfung für jedes Salsa20-Programm. Die leere Nonce sind 8 Nullen.</p>
+</div>
+<div class="example" id="example-xsalsa">
+<h3>Dasselbe mit XSalsa20<a class="anchor" href="#example-xsalsa">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/salsa20/#xsalsa" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Typ</dt><dd><code>XSalsa20</code></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF 00 01 02 03 04 05 06 07</span></dd></dl>
+<ol>
+<li>Öffnen Sie die Datei des ersten Beispiels und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie <b>SALSA20/XSALSA20</b>, stellen Sie <a class="ref" href="#row-salsatype">Typ</a> auf XSalsa20, geben Sie den Schlüssel des ersten Beispiels und die 24 Bytes <code>F0 F1 F2 … 06 07</code> in <a class="ref" href="#row-nonce">Nonce</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">AD BE CE 5F A8 2C 6C 0E 73 00 C5 0C 7B AA D0 AE D9 ED D9 CE 1F 2D DC 93 6C 3C 7C 1E 8A 99 0E 9E 6F 58 1A 1E A4 54 DC 93 14 1C A1</span></p>
+<p>In libsodium heißt es <code>crypto_stream_xsalsa20_xor</code>.</p>
+</div>
+</section>
+<section id="references">
+<h2>Quellen</h2>
+<ul>
+<li><a href="https://cr.yp.to/snuffle.html">Salsa20: die Seite von Bernstein</a></li>
+<li><a href="https://cr.yp.to/snuffle/xsalsa-20110204.pdf">XSalsa20: die Arbeit von Bernstein</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Salsa20">Salsa20 in der Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Alle Algorithmen</a> · <a href="../../">Support für Otok Hex</a></footer>
+</body>
+</html>

@@ -37,7 +37,7 @@
             to see what a program does with its bytes. The result is as long as the input.</p>
 <div class="table"><table><tr><th>Operation</th><th>What it gives</th><th>Undone by</th></tr><tr><td>AND</td><td>1 where the bit of the byte and the bit of the key are both 1: a 0 in the key clears the bit</td><td>nothing</td></tr><tr><td>OR</td><td>1 where at least one of the two bits is 1: a 1 in the key sets the bit</td><td>nothing</td></tr><tr><td>ADD</td><td>the byte plus the byte of the key; from 256 on it starts at 0 again</td><td>SUB, the same key</td></tr><tr><td>SUB</td><td>the byte minus the byte of the key; below 0 it goes on from 255</td><td>ADD, the same key</td></tr><tr><td>NOT</td><td>every bit inverted: <code>00</code> becomes <code>FF</code></td><td>NOT</td></tr><tr><td>SHL, SHR</td><td>the bits moved left or right, zeros come in</td><td>nothing: the bits that leave are lost</td></tr><tr><td>ROL, ROR</td><td>the bits moved left or right, those that leave come in at the other end</td><td>the other one, the same bits and scope</td></tr></table></div>
 <p>There is no Encrypt and Decrypt here: to undo an operation, run the one in the last column. None of them protects the
-            data. XOR is an algorithm of its own, in the group Encryption.</p>
+            data. <a class="ref" href="xor.html">XOR</a> is an algorithm of its own, in the group Encryption.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/bitwise/">In C++: the dataforge library, examples that are its tests</a></p>
 </section>
 <section id="rows">

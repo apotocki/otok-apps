@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ja" data-page="zuc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZUC · Otok Hex のアルゴリズム</title>
+<meta name="description" content="中国のストリーム暗号（GM/T 0001-2012）で、LTE や 5G の無線通信の暗号化にも使われます。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>言語 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja" selected>日本語</option><option value="zh">中文</option></select></label><label>テーマ <select id="theme"><option value="auto">システム</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">アルゴリズム</a> › 暗号化</div>
+  <h1>ZUC</h1>
+  <p class="summary">中国のストリーム暗号（GM/T 0001-2012）で、LTE や 5G の無線通信の暗号化にも使われます。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex は iPhone、iPad、Android 用の16進エディタです。ファイルのすべてのバイトを表示・編集し、選択範囲にチェックサム、ハッシュ、暗号、圧縮を実行できます。このページでは、そのアルゴリズムをアプリで試せる例とともに説明します。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>概要</h2>
+<p>ZUC は 5 世紀の数学者、祖沖之にちなんで名付けられた、中国のストリーム暗号です（GM/T 0001-2012）。鍵と IV からバイトの列を作り、データとの XOR を取るので、結果の長さは入力と同じです。現実的に破る方法は知られていません。</p>
+<p>128-EEA3（5G では NEA3）として LTE と 5G の無線通信を暗号化します。そこで使われる 3 つの暗号の 1 つです。ZUC-256（2018 年）は鍵の長い版です。3GPP のメッセージは任意のビット数を取れますが、ここではバイト単位です。変更を検出するタグは <a class="ref" href="zucmac.html">ZUC MAC</a> です。</p>
+<p>新しいデータには <a class="ref" href="aes.html">AES 128/192/256</a> か、Poly1305 付きの <a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a> を使ってください。ここでは、バイトが変えられても検出されません。同じ鍵と IV で暗号化した 2 つのファイルは、互いの内容を漏らします。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/zuc/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
+</section>
+<section id="rows">
+<h2>フォームの行</h2>
+<div class="row" id="row-operation_type">
+<h3>モード<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>処理の向き。順方向（エンコード、暗号化、圧縮）か逆方向（デコード、復号、展開）です。</p>
+<p>処理の向きです。最初に選ばれている 1 つ目は順方向（エンコード、暗号化、圧縮）、2 つ目は元に戻す逆方向（デコード、復号、展開）です。ファイルがテキストや画像など、バイト以外の形で表示されているときは、この行はありません。ファイル全体は順方向にだけ処理できます。</p>
+
+</div>
+<div class="row" id="row-zuctype">
+<h3>種類<a class="anchor" href="#row-zuctype">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>ZUC-128、鍵の長い ZUC-256、または LTE と 5G の 128-EEA3 です。</p>
+<p>最初に選ばれている ZUC-128 は 16 バイトの鍵と IV、ZUC-256 は 32 バイトの鍵と 25 バイトの IV を取ります。128-EEA3 は LTE と 5G の暗号化で、無線パケットの番号から作った IV を使う ZUC-128 です。IV の代わりにその番号を入力します。データは、暗号化したときと同じ種類でしか読めません。</p>
+
+</div>
+<div class="row" id="row-zuckey">
+<h3>鍵<a class="anchor" href="#row-zuckey">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>秘密鍵、16 バイト（ZUC-256 は 32）。短い鍵はゼロで埋められます。</p>
+<p>秘密鍵。ZUC-128 と 3GPP のアルゴリズムは 16 バイト、ZUC-256 は 32 バイトです。短い鍵はゼロバイトで埋められます。鍵は 16 進バイトで入力するか、行のボタンでテキストとして入力します。</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>初期化ベクトル。秘密ではありませんが、同じ鍵で繰り返してはいけません。</p>
+<p>初期化ベクトル。メッセージごとにアルゴリズムを別の状態から始めさせるバイトです。秘密である必要はありませんが、同じ鍵で繰り返してはいけません。サイズと役割はアルゴリズムが決めます。IV は 16 進バイトで入力するか、行のボタンでテキストとして入力します。</p>
+<p>ZUC：ZUC-128 では 16 バイト、ZUC-256 では 25 バイト（17 バイトと 6 ビットの値 8 個、1 バイトに 1 個）か、GmSSL の詰め方の 23 バイトです。短い IV はゼロバイトで埋められます。128-EEA3 では隠れます。その IV は COUNT、BEARER、DIRECTION から作られるためです。</p>
+</div>
+<div class="row" id="row-zuccount">
+<h3>カウンター<a class="anchor" href="#row-zuccount">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>3GPP の COUNT。パケットの 32 ビットのカウンタで、10 進数で入力します。</p>
+<p>3GPP の COUNT。パケットの 32 ビットのカウンタで、10 進数（0〜4294967295）で入力します。BEARER、DIRECTION と合わせて IV を作るので、パケットごとに IV が変わります。3GPP のアルゴリズムでのみ表示されます。</p>
+
+</div>
+<div class="row" id="row-zucbearer">
+<h3>ベアラ<a class="anchor" href="#row-zucbearer">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>3GPP の BEARER。無線ベアラの識別子で、0〜31。</p>
+<p>3GPP の BEARER。無線ベアラの識別子で、0〜31 です。</p>
+
+</div>
+<div class="row" id="row-zucdirection">
+<h3>方向<a class="anchor" href="#row-zucdirection">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>3GPP の DIRECTION。0 は上り、1 は下り。</p>
+<p>3GPP の DIRECTION。0 は上り（電話が送信）、1 は下り（ネットワークが送信）です。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>実行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>選択したバイトに対してアルゴリズムを実行します。選択範囲がない場合、入力は空です。「バイト」以外の表示方法では、ファイル全体が入力になります。</p>
+<p>ボタンには入力が表示されます。ファイルの一部なら <i>9 Bytes に実行</i>、すべてを選択したとき、またはファイルを画像・テキストなど
+        「バイト」以外の表示方法で表示しているときは <i>ファイル全体に実行、9 Bytes</i>、選択範囲がなければ <i>空の入力で実行</i> です。
+        空の入力のチェックサムはアルゴリズムの初期値で、実装を手早く確かめるのに使えます。</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>結果（新しいタブ）<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>結果は独立したドキュメントで、新しいタブで開きます。入力は変わりません。名前は入力の名前に拡張子を付けたものです。ファイルの一部を選択した場合は、拡張子の前にその位置が入ります。<code>notes.txt[7:9]</code> はオフセット 7 からの 9 バイトです。</p>
+<p>「暗号化」は <code>.zuc-128</code>（種類による）を付け、「復号」はそれを取り除くか、<code>.decrypted</code> を付けます。結果に入るのは暗号化データだけで、長さは入力と同じです。鍵も IV も含まれないので、IV も保管しておいてください。</p>
+</div>
+</section>
+<section id="examples">
+<h2>例</h2>
+<div class="example" id="example-encrypt">
+<h3>文を暗号化する<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zuc/#encrypt" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>テキスト <code>The quick brown fox jumps over the lazy dog</code> のファイルを開き、すべてのバイトを選択します。</li>
+<li>「アルゴリズム」セクションで <b>ZUC</b>（「暗号化」グループ）を選びます。<a class="ref" href="#row-operation_type">モード</a> は「暗号化」、<a class="ref" href="#row-zuctype">種類</a> は ZUC-128 です。</li>
+<li><a class="ref" href="#row-zuckey">鍵</a> に 16 バイト <code>00 01 02 … 0E 0F</code> を、<a class="ref" href="#row-iv">IV</a> に 16 バイト <code>F0 F1 F2 … FE FF</code> を入力します。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。結果が新しいタブで開きます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">9B 3C E4 0A FE 16 75 FE C9 7E 9F 99 AF B0 B9 BB 10 1E B3 04 33 E0 84 14 CF 83 56 B5 A5 3B FC E3 87 9D 6A D6 4D E3 A4 F2 CF 3A EA</span></p>
+<p>OpenSSL はこの暗号に対応していません。このような鍵は試すときだけにしてください。</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>元に戻す<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zuc/#decrypt" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">9B 3C E4 0A FE 16 75 FE C9 7E 9F 99 AF B0 B9 BB 10 1E B3 04 33 E0 84 14 CF 83 56 B5 A5 3B FC E3 87 9D 6A D6 4D E3 A4 F2 CF 3A EA</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">9B 3C E4 0A FE 16 75 FE C9 7E 9F 99 AF B0 B9 BB 10 1E B3 04 33 E0 84 14 CF 83 56 B5 A5 3B FC E3 87 9D 6A D6 4D E3 A4 F2 CF 3A EA</span></dd><dt>モード</dt><dd><code>復号</code></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>最初の例の結果を開き、すべてのバイトを選択します。</li>
+<li><b>ZUC</b> を選び、<a class="ref" href="#row-operation_type">モード</a> を「復号」にし、最初の例の鍵と IV を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>ここでは「暗号化」も同じ処理です。別の鍵でもエラーにはならず、意味のないバイトになるだけです。</p>
+</div>
+<div class="example" id="example-known">
+<h3>公開されている例<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zuc/#known" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">00 00 00 00 00 00 00 00</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">00 00 00 00 00 00 00 00</span></dd><dt>鍵</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<ol>
+<li>バイト <code>00 00 00 00 00 00 00 00</code> のファイルを開き、すべてを選択します。</li>
+<li><b>ZUC</b> を選び、<a class="ref" href="#row-operation_type">モード</a> を「暗号化」にし、<a class="ref" href="#row-zuckey">鍵</a> に 16 バイト <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> を入力します。</li>
+<li><a class="ref" href="#row-iv">IV</a> は空のままにして <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">27 BE DE 74 01 80 82 DA</span></p>
+<p>仕様書の最初の例で、ストリームの先頭です。ZUC のプログラムを手早く確かめられます。空の IV は 16 個のゼロです。</p>
+</div>
+<div class="example" id="example-eea3">
+<h3>128-EEA3<a class="anchor" href="#example-eea3">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zuc/#eea3" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>種類</dt><dd><code>128-EEA3</code></dd><dt>鍵</dt><dd><span class="mono">E5 BD 3E A0 EB 55 AD E8 66 C6 AC 58 BD 54 30 2A</span></dd><dt>カウンター</dt><dd><code>354339</code></dd><dt>ベアラ</dt><dd><code>24</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
+<ol>
+<li>最初の例のファイルを開き、すべてのバイトを選択します。</li>
+<li><b>ZUC</b> を選び、<a class="ref" href="#row-zuctype">種類</a> を 128-EEA3 にし、<a class="ref" href="#row-zuckey">鍵</a> に 16 バイト <code>E5 BD 3E A0 EB 55 AD E8 66 C6 AC 58 BD 54 30 2A</code> を入力します。</li>
+<li><a class="ref" href="#row-zuccount">カウンター</a> に 354339（0x56823）、<a class="ref" href="#row-zucbearer">ベアラ</a> に 24 を入力し、<a class="ref" href="#row-zucdirection">方向</a> で 1 を選んで <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">53 DD C9 A9 92 B3 52 38 8A DC B8 EF 0D 95 BD CF 11 81 51 34 A5 E4 96 FD 85 CD A0 DE 63 E5 9C DD 7C 5D 70 A8 47 55 A3 BE 4B 68 E2</span></p>
+<p>3GPP の 2 番目のテストセットの鍵、COUNT、BEARER、DIRECTION を、この文に使ったものです。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考資料</h2>
+<ul>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2019/05/EEA3_EIA3_specification_v1_8.pdf">128-EEA3 と 128-EIA3 の仕様（3GPP、英語）</a></li>
+<li><a href="https://doi.org/10.13868/j.cnki.jcr.000228">ストリーム暗号 ZUC-256、論文（中国語）</a></li>
+<li><a href="https://en.wikipedia.org/wiki/ZUC_stream_cipher">ウィキペディアの ZUC</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">すべてのアルゴリズム</a> · <a href="../../">Otok Hex サポート</a></footer>
+</body>
+</html>

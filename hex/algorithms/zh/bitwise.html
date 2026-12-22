@@ -34,7 +34,7 @@
 <h2>简介</h2>
 <p>对每个字节的位进行的简单运算：把某些位置 1 或清 0、取反、加上一个数、向左或向右移动。它们用来读取被某种格式、传输线路或简单伪装这样改动过的数据，也可用来了解程序对字节做了什么。结果与输入等长。</p>
 <div class="table"><table><tr><th>运算</th><th>结果</th><th>如何还原</th></tr><tr><td>AND</td><td>字节的位和密钥的位都是 1 时为 1：密钥中的 0 把该位清 0</td><td>无法还原</td></tr><tr><td>OR</td><td>两个位中至少有一个是 1 时为 1：密钥中的 1 把该位置 1</td><td>无法还原</td></tr><tr><td>ADD</td><td>字节加上密钥的字节；到 256 时重新从 0 开始</td><td>SUB，相同的密钥</td></tr><tr><td>SUB</td><td>字节减去密钥的字节；小于 0 时从 255 继续</td><td>ADD，相同的密钥</td></tr><tr><td>NOT</td><td>每一位都取反：<code>00</code> 变成 <code>FF</code></td><td>NOT</td></tr><tr><td>SHL, SHR</td><td>位向左或向右移动，空出的位置补 0</td><td>无法还原：移出的位已丢失</td></tr><tr><td>ROL, ROR</td><td>位向左或向右移动，移出的位从另一端进入</td><td>两者中的另一个，位数和范围相同</td></tr></table></div>
-<p>这里没有“加密”和“解密”：要还原一种运算，请运行最后一列中的运算。它们都不能保护数据。XOR 是单独的算法，在“加密”组中。</p>
+<p>这里没有“加密”和“解密”：要还原一种运算，请运行最后一列中的运算。它们都不能保护数据。<a class="ref" href="xor.html">XOR</a> 是单独的算法，在“加密”组中。</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/bitwise/">C++ 版：dataforge 库，示例即其测试</a></p>
 </section>
 <section id="rows">
