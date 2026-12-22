@@ -117,7 +117,7 @@
 <h3>Dolgu<a class="anchor" href="#row-padding">#</a></h3>
 <p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Son bloğu neyin doldurduğu. Yaygın olan PKCS’tir; sıfırlar çözüldükten sonra veride kalır.</p>
 <p>Son bloğu neyin doldurduğu. Önce seçili olan PKCS’i neredeyse bütün programlar kullanır. PKCS, ISO 7816-4, ANSI X9.23 ve ISO 10126 her zaman, en çok bir tam blok olmak üzere bir şey ekler; çözme bunu denetler ve çıkarır: buradaki bir hata çoğunlukla yanlış anahtar, IV veya kip demektir.</p>
-<p>“Sıfırlar” yalnızca son blok dolu değilse sıfır baytlar ekler ve çözme onları bırakır. Zaten tam bloklardan oluşan veriler için seçin. ISO 10126 rastgele baytlar ekler, bu yüzden her çalıştırma başka bir sonuç verir.</p>
+<p>“Sıfırlar” yalnızca son blok dolu değilse sıfır baytlar ekler ve çözme onları bırakır. Zaten tam bloklardan oluşan veriler için seçin. Başka bir programın CTR, CFB veya OFB ile şifrelediği veride çoğunlukla dolgu yoktur: “Sıfırlar” ile çözün. ISO 10126 rastgele baytlar ekler, bu yüzden her çalıştırma başka bir sonuç verir.</p>
 
 </div>
 <div class="row" id="row-run">

@@ -117,7 +117,7 @@
 <h3>Preenchimento<a class="anchor" href="#row-padding">#</a></h3>
 <p class="inapp"><span class="tag">No app (ⓘ)</span>O que completa o último bloco. O comum é PKCS; os zeros ficam nos dados depois de decifrar.</p>
 <p>O que completa o último bloco. PKCS, escolhido de início, é o de quase todos os programas. PKCS, ISO 7816-4, ANSI X9.23 e ISO 10126 sempre acrescentam algo, até um bloco inteiro, e Decifrar o verifica e retira: um erro aqui indica quase sempre chave, IV ou modo errados.</p>
-<p>“Zeros” acrescenta bytes zero só quando o último bloco não está cheio, e Decifrar os deixa. Use-o para dados que já formam blocos inteiros. ISO 10126 acrescenta bytes aleatórios, por isso cada execução dá outro resultado.</p>
+<p>“Zeros” acrescenta bytes zero só quando o último bloco não está cheio, e Decifrar os deixa. Use-o para dados que já formam blocos inteiros. Dados que outro programa cifrou em CTR, CFB ou OFB quase nunca têm preenchimento: decifre-os com “Zeros”. ISO 10126 acrescenta bytes aleatórios, por isso cada execução dá outro resultado.</p>
 
 </div>
 <div class="row" id="row-run">

@@ -117,7 +117,7 @@
 <h3>Remplissage<a class="anchor" href="#row-padding">#</a></h3>
 <p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Ce qui complète le dernier bloc. PKCS est l’usage ; les zéros restent dans les données déchiffrées.</p>
 <p>Ce qui complète le dernier bloc. PKCS, choisi d’abord, est celui de presque tous les programmes. PKCS, ISO 7816-4, ANSI X9.23 et ISO 10126 ajoutent toujours quelque chose, jusqu’à un bloc entier, que le déchiffrement vérifie et retire : une erreur ici signale le plus souvent une clé, un IV ou un mode faux.</p>
-<p>« Zéros » n’ajoute des octets nuls que si le dernier bloc n’est pas plein, et le déchiffrement les laisse. Prenez-le pour des données qui forment déjà des blocs entiers. ISO 10126 ajoute des octets aléatoires : chaque exécution donne un autre résultat.</p>
+<p>« Zéros » n’ajoute des octets nuls que si le dernier bloc n’est pas plein, et le déchiffrement les laisse. Prenez-le pour des données qui forment déjà des blocs entiers. Les données chiffrées par un autre programme en CTR, CFB ou OFB n’ont le plus souvent pas de remplissage : déchiffrez-les avec « Zéros ». ISO 10126 ajoute des octets aléatoires : chaque exécution donne un autre résultat.</p>
 
 </div>
 <div class="row" id="row-run">

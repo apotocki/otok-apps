@@ -117,7 +117,7 @@
 <h3>Auffüllung<a class="anchor" href="#row-padding">#</a></h3>
 <p class="inapp"><span class="tag">In der App (ⓘ)</span>Womit der letzte Block aufgefüllt wird. Üblich ist PKCS; Nullen bleiben nach dem Entschlüsseln in den Daten.</p>
 <p>Womit der letzte Block aufgefüllt wird. PKCS, voreingestellt, verwenden fast alle Programme. PKCS, ISO 7816-4, ANSI X9.23 und ISO 10126 fügen immer etwas an, bis zu einem ganzen Block, und das Entschlüsseln prüft und entfernt es: Ein Fehler hier bedeutet meist einen falschen Schlüssel, IV oder Modus.</p>
-<p>„Nullen“ fügt Nullbytes nur an, wenn der letzte Block nicht voll ist, und beim Entschlüsseln bleiben sie stehen. Nehmen Sie es für Daten, die schon aus ganzen Blöcken bestehen. ISO 10126 fügt zufällige Bytes an, jeder Lauf ergibt also ein anderes Ergebnis.</p>
+<p>„Nullen“ fügt Nullbytes nur an, wenn der letzte Block nicht voll ist, und beim Entschlüsseln bleiben sie stehen. Nehmen Sie es für Daten, die schon aus ganzen Blöcken bestehen. Daten, die ein anderes Programm in CTR, CFB oder OFB verschlüsselt hat, haben meist keine Auffüllung: Entschlüsseln Sie sie mit „Nullen“. ISO 10126 fügt zufällige Bytes an, jeder Lauf ergibt also ein anderes Ergebnis.</p>
 
 </div>
 <div class="row" id="row-run">

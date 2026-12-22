@@ -117,7 +117,7 @@
 <h3>Relleno<a class="anchor" href="#row-padding">#</a></h3>
 <p class="inapp"><span class="tag">En la app (ⓘ)</span>Lo que completa el último bloque. Lo habitual es PKCS; los ceros quedan en los datos al descifrar.</p>
 <p>Lo que completa el último bloque. PKCS, elegido de entrada, es el de casi todos los programas. PKCS, ISO 7816-4, ANSI X9.23 e ISO 10126 siempre añaden algo, hasta un bloque entero, y Descifrar lo comprueba y lo quita: un error aquí indica casi siempre una clave, un IV o un modo incorrectos.</p>
-<p>«Ceros» añade bytes cero solo cuando el último bloque no está lleno, y Descifrar los deja. Tómelo para datos que ya forman bloques enteros. ISO 10126 añade bytes aleatorios, así que cada ejecución da otro resultado.</p>
+<p>«Ceros» añade bytes cero solo cuando el último bloque no está lleno, y Descifrar los deja. Tómelo para datos que ya forman bloques enteros. Los datos que otro programa cifró en CTR, CFB u OFB casi nunca tienen relleno: descífrelos con «Ceros». ISO 10126 añade bytes aleatorios, así que cada ejecución da otro resultado.</p>
 
 </div>
 <div class="row" id="row-run">

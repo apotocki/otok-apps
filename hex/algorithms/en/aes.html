@@ -146,7 +146,8 @@
         ISO 10126 always add something, up to a whole block, and Decrypt checks it and takes it off: an error here mostly means a
         wrong key, IV or mode.</p>
 <p>Zeros adds zero bytes only when the last block isn&#x27;t full, and Decrypt leaves them there. Take it for data that are whole
-        blocks already. ISO 10126 adds random bytes, so each run gives another result.</p>
+        blocks already. Data that another program encrypted in CTR, CFB or OFB mostly have no padding: decrypt them with Zeros. ISO
+        10126 adds random bytes, so each run gives another result.</p>
 
 </div>
 <div class="row" id="row-run">
