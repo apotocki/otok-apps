@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="tr" data-page="idea">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDEA · Otok Hex algoritmaları</title>
+<meta name="description" content="İlk PGP sürümlerinin şifresi (1991), 128 bitlik anahtarlı. Yeni veri için AES kullanın.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a> › Şifreleme</div>
+  <h1>IDEA</h1>
+  <p class="summary">İlk PGP sürümlerinin şifresi (1991), 128 bitlik anahtarlı. Yeni veri için AES kullanın.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex, iPhone, iPad ve Android için bir hex düzenleyicidir: bir dosyanın her baytını gösterir ve düzenler, bir seçim üzerinde sağlama toplamları, özetler, şifreler ve sıkıştırıcılar çalıştırır. Bu sayfalar, uygulamada denenebilecek örneklerle algoritmalarını anlatır.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Açıklama</h2>
+<p>IDEA’yı, International Data Encryption Algorithm’ı, Xuejia Lai ve James Massey Zürih’te yapmıştır (1991). 128 bitlik bir anahtarı vardır ve onu bulmanın uygulanabilir bir yolu bilinmiyor. Patentleri 2012’de sona erdi.</p>
+<p>Bütün iletileri onunla şifreleyen ilk PGP sürümlerinden bilinir ve onların dosyalarında görülür. 8 baytlık blokları çok veri için fazla küçüktür: tek bir anahtarla şifrelenen birkaç gigabayttan sonra verinin parçaları görünmeye başlar (Sweet32 saldırısı).</p>
+<p>Yeni veri için <a class="ref" href="aes.html">AES 128/192/256</a> kullanın. Çözmek için şifrelemedeki anahtar, <a class="ref" href="#row-cmode">Şifreleme Modu</a>, IV ve dolgu gerekir.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/idea/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
+</section>
+<section id="rows">
+<h2>Satırlar</h2>
+<div class="row" id="row-operation_type">
+<h3>Mod<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Yön: ileri (kodlama, şifreleme, sıkıştırma) ya da geri (kod çözme, şifre çözme, açma).</p>
+<p>Çalıştırmanın yönü. Önce seçili olan ilk seçenek ileri gider: kodlama, şifreleme, sıkıştırma. İkincisi geri alır: kod çözme, şifre çözme, açma. Dosya metin, resim ya da baytlardan başka bir görünümde gösterildiğinde bu satır yoktur: dosyanın tamamı yalnızca ileri yönde işlenir.</p>
+
+</div>
+<div class="row" id="row-ideakey">
+<h3>Anahtar<a class="anchor" href="#row-ideakey">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Gizli anahtar, 16 bayt: daha uzunu kesilir, daha kısası sıfırlarla doldurulur.</p>
+<p>Gizli anahtar, 16 bayt: daha uzunu kesilir, daha kısası sonuna sıfırlar eklenerek doldurulur. Anahtar onaltılık bayt olarak ya da satırdaki düğmeyle metin olarak yazılır. Parola anahtar değildir: <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> veya <a class="ref" href="argon2.html">ARGON2</a> ile ondan bir anahtar üretin.</p>
+
+</div>
+<div class="row" id="row-cmode">
+<h3>Şifreleme Modu<a class="anchor" href="#row-cmode">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Blokların nasıl birleştirildiği. Yeni veriler için GCM; çözmek için şifrelemede kullanılan kip.</p>
+<p>Şifrenin bir bloktan ötekine nasıl geçtiği; listede bu algoritmanın yapabildiği kipler vardır. Çözmek için verinin şifrelendiği kip gerekir. Önce, eski dosyalarda en sık rastlanan CBC seçilidir; yeni veriler için GCM seçin.</p>
+<p>ECB, CBC, PCBC, CFB, OFB ve CTR veriyi yalnızca gizler: bir değişiklik fark edilmez. ECB her bloğu ayrı şifreler, bu yüzden eşit bloklar eşit kalır; yalnızca tek tek bloklar için uygundur. CFB-8, CFB-1 ve CBC-CS1, CBC-CS2, CBC-CS3 (ciphertext stealing) dolgu gerektirmez: sonuç girdi kadar uzundur.</p>
+<p>GCM, CCM, OCB, EAX, SIV ve GCM-SIV ayrıca bir etiket ekler; anahtar yanlışsa ya da bir şey değişmişse çözme hatayla biter. XTS bir diskin sektörleri içindir, KW ve KWP başka bir anahtarı şifrelemek içindir.</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>İlklendirme vektörü: gizli değildir, ama aynı anahtarla asla yinelenmez.</p>
+<p>İlklendirme vektörü: algoritmanın her iletiye başka bir durumda başlamasını sağlayan baytlar. Gizli olması gerekmez, ama aynı anahtarla yinelenmemelidir; boyutunu ve rolünü algoritma belirler. IV onaltılık bayt olarak ya da satırdaki düğmeyle metin olarak yazılır.</p>
+<p>IV’si olmayan ECB dışında her modda 8 bayt; daha kısa bir IV sıfırlarla doldurulur. CBC için rastgele baytlar kullanın. CTR ve OFB’de bir anahtarla iki kez kullanılan IV veriyi açığa çıkarır.</p>
+</div>
+<div class="row" id="row-padding">
+<h3>Dolgu<a class="anchor" href="#row-padding">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Son bloğu neyin doldurduğu. Yaygın olan PKCS’tir; sıfırlar çözüldükten sonra veride kalır.</p>
+<p>Son bloğu neyin doldurduğu. Önce seçili olan PKCS’i neredeyse bütün programlar kullanır. PKCS, ISO 7816-4, ANSI X9.23 ve ISO 10126 her zaman, en çok bir tam blok olmak üzere bir şey ekler; çözme bunu denetler ve çıkarır: buradaki bir hata çoğunlukla yanlış anahtar, IV veya kip demektir.</p>
+<p>“Sıfırlar” yalnızca son blok dolu değilse sıfır baytlar ekler ve çözme onları bırakır. Zaten tam bloklardan oluşan veriler için seçin. Başka bir programın CTR, CFB veya OFB ile şifrelediği veride çoğunlukla dolgu yoktur: “Sıfırlar” ile çözün. ISO 10126 rastgele baytlar ekler, bu yüzden her çalıştırma başka bir sonuç verir.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Çalıştır<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Algoritmayı seçili baytlar üzerinde çalıştırır. Seçim yoksa girdi boştur; “Baytlar” dışındaki bir gösterimde girdi tüm dosyadır.</p>
+<p>Düğme girdisini adlandırır: dosyanın bir kısmı için <i>9 Bytes üzerinde çalıştır</i>, tamamı seçiliyken ya da dosya
+        görüntü, metin veya “Baytlar” dışında bir gösterimle gösterildiğinde <i>Tüm dosyada çalıştır, 9 Bytes</i>,
+        seçim yokken <i>Boş girdiyle çalıştır</i>.
+        Boş girdinin sağlama toplamı algoritmanın başlangıç değeridir: bir gerçekleştirimin hızlı bir sınaması.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Sonuç (yeni sekme)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Sonuç ayrı bir belgedir ve yeni bir sekmede açılır; girdi değişmez. Adı, girdinin adına bir uzantı eklenerek oluşur; dosyanın seçili bir bölümünde uzantıdan önce yeri yazılır: <code>notes.txt[7:9]</code>, 7 konumundan başlayan 9 bayttır.</p>
+<p>Şifrele <code>.idea</code> ekler, Şifreyi Çöz onu yeniden çıkarır ya da <code>.decrypted</code> ekler. Sonuçta yalnızca şifreli veri vardır: anahtar da IV de içinde değildir, bu yüzden IV’yi de saklayın.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Örnekler</h2>
+<div class="example" id="example-encrypt">
+<h3>Şifrelenmiş bir cümle<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/idea/#encrypt" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<ol>
+<li><code>The quick brown fox jumps over the lazy dog</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
+<li>Algoritma bölümünde <b>IDEA</b> algoritmasını seçin (“Şifreleme” grubu); <a class="ref" href="#row-operation_type">Mod</a> “Şifrele”, <a class="ref" href="#row-cmode">Şifreleme Modu</a> CBC, <a class="ref" href="#row-padding">Dolgu</a> PKCS durumundadır.</li>
+<li><a class="ref" href="#row-ideakey">Anahtar</a> satırına 16 bayt <code>00 01 02 … 0E 0F</code>, <a class="ref" href="#row-iv">IV</a> satırına 8 bayt <code>F0 F1 F2 … F6 F7</code> yazın.</li>
+<li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: sonuç yeni bir sekmede açılır.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">EC 42 60 25 C5 D3 F1 92 51 6A A6 70 00 47 0F 37 6B 26 73 6E 09 D8 79 6C FA CC 51 AD F7 7B 6E F5 9B 03 4D 64 2D 08 4B FA B6 8F BB 2C 7D 66 E0 EF</span></p>
+<p>43 bayt ve 5 bayt dolgu 6 blok eder. GnuPG’nin libgcrypt kitaplığı aynı baytları verir; OpenSSL’de IDEA yalnızca onunla derlendiğinde bulunur. Böyle bir anahtar yalnızca denemek içindir.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>Ve geri<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/idea/#decrypt" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">EC 42 60 25 C5 D3 F1 92 51 6A A6 70 00 47 0F 37 6B 26 73 6E 09 D8 79 6C FA CC 51 AD F7 7B 6E F5 9B 03 4D 64 2D 08 4B FA B6 8F BB 2C 7D 66 E0 EF</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">EC 42 60 25 C5 D3 F1 92 51 6A A6 70 00 47 0F 37 6B 26 73 6E 09 D8 79 6C FA CC 51 AD F7 7B 6E F5 9B 03 4D 64 2D 08 4B FA B6 8F BB 2C 7D 66 E0 EF</span></dd><dt>Mod</dt><dd><code>Şifreyi Çöz</code></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<ol>
+<li>İlk örneğin sonucunu açın ve bütün baytlarını seçin.</li>
+<li><b>IDEA</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Şifreyi Çöz” yapın, ilk örneğin anahtarını ve IV’sini yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Başka bir anahtarla çalıştırma neredeyse her zaman dolgu hatasıyla biter. Başka bir IV ile yalnızca ilk 8 bayt yanlış olur.</p>
+</div>
+<div class="example" id="example-block">
+<h3>Tek blok, yayımlanmış bir örnek<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/idea/#block" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">00 00 00 01 00 02 00 03</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">00 00 00 01 00 02 00 03</span></dd><dt>Anahtar</dt><dd><span class="mono">00 01 00 02 00 03 00 04 00 05 00 06 00 07 00 08</span></dd><dt>Şifreleme Modu</dt><dd><code>ECB</code></dd><dt>Dolgu</dt><dd><code>Sıfırlar</code></dd></dl>
+<ol>
+<li><code>00 00 00 01 00 02 00 03</code> baytlarını içeren bir dosya açın ve hepsini seçin.</li>
+<li><b>IDEA</b> algoritmasını seçin, <a class="ref" href="#row-cmode">Şifreleme Modu</a> satırını ECB, <a class="ref" href="#row-padding">Dolgu</a> satırını “Sıfırlar” yapın, <a class="ref" href="#row-ideakey">Anahtar</a> satırına 16 bayt <code>00 01 00 02 00 03 00 04 00 05 00 06 00 07 00 08</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">11 FB ED 2B 01 98 6D E5</span></p>
+<p>IDEA’nın yazarlarının örneği: her IDEA programı için hızlı bir sınama. PKCS ile ardından ikinci bir blok, yani dolgu gelirdi.</p>
+</div>
+</section>
+<section id="references">
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc3058.html">RFC 3058: CMS’te IDEA</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc5469.html">RFC 5469: TLS’te DES ve IDEA</a></li>
+<li><a href="https://tr.wikipedia.org/wiki/Uluslararas%C4%B1_Veri_%C5%9Eifreleme_Algoritmas%C4%B1">Vikipedi’de IDEA</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tüm algoritmalar</a> · <a href="../../">Otok Hex desteği</a></footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="de" data-page="des">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DES · Algorithmen von Otok Hex</title>
+<meta name="description" content="Der US-Standard von 1977. Sein 56-Bit-Schlüssel ist heute schnell gefunden: nur zum Lesen alter Daten.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Sprache <select id="lang"><option value="en">English</option><option value="de" selected>Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thema <select id="theme"><option value="auto">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmen</a> › Verschlüsselung</div>
+  <h1>DES</h1>
+  <p class="summary">Der US-Standard von 1977. Sein 56-Bit-Schlüssel ist heute schnell gefunden: nur zum Lesen alter Daten.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex ist ein Hex-Editor für iPhone, iPad und Android: Er zeigt und bearbeitet jedes Byte einer Datei und wendet Prüfsummen, Hashes, Chiffren und Kompressoren auf eine Auswahl an. Diese Seiten beschreiben seine Algorithmen, mit Beispielen zum Ausprobieren in der App.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Beschreibung</h2>
+<p>DES, der Data Encryption Standard, wurde von IBM entwickelt und war ab 1977 die Standardchiffre der USA (FIPS 46). Sein Schlüssel hat nur 56 Bit: 1998 fand eine eigens gebaute Maschine einen in 56 Stunden, heute ist das eine kleine Aufgabe.</p>
+<p>DES schützt also nichts mehr: Nehmen Sie es nur, um alte Daten zu lesen. Man trifft es in alten Dateien, Chipkarten und Netzwerkprotokollen. <a class="ref" href="tripledes.html">3DES</a> und <a class="ref" href="desx.html">DESX</a> entstanden daraus, um längere Schlüssel zu haben.</p>
+<p>Für neue Daten nehmen Sie <a class="ref" href="aes.html">AES 128/192/256</a>. Zum Entschlüsseln brauchen Sie den Schlüssel, <a class="ref" href="#row-cmode">Betriebsmodus</a>, den IV und die Auffüllung der Verschlüsselung.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/des/">In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind</a></p>
+</section>
+<section id="rows">
+<h2>Die Zeilen</h2>
+<div class="row" id="row-operation_type">
+<h3>Modus<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Die Richtung: vorwärts (Kodieren, Verschlüsseln, Komprimieren) oder zurück (Dekodieren, Entschlüsseln, Entpacken).</p>
+<p>Die Richtung der Ausführung. Die erste Auswahl, voreingestellt, geht vorwärts: „Kodieren“, „Verschlüsseln“, „Komprimieren“. Die zweite macht es rückgängig: „Dekodieren“, „Entschlüsseln“, „Entpacken“. Wird die Datei als Text, Bild oder in einer anderen Darstellung als den Bytes gezeigt, fehlt die Zeile: Die ganze Datei geht nur vorwärts.</p>
+
+</div>
+<div class="row" id="row-deskey">
+<h3>Schlüssel<a class="anchor" href="#row-deskey">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Der geheime Schlüssel: 8 Bytes für DES, 24 oder 16 für 3DES. Einer von anderer Länge wird gekürzt oder mit Nullen aufgefüllt.</p>
+<p>Der geheime Schlüssel: Ein längerer wird gekürzt, ein kürzerer am Ende mit Nullen aufgefüllt. Das niedrigste Bit jedes Bytes war für eine Prüfung gedacht und wird nicht benutzt: <code>10</code> und <code>11</code> sind dort also dasselbe. Der Schlüssel wird als Hex-Bytes eingegeben oder mit der Schaltfläche in der Zeile als Text. Ein Passwort ist kein Schlüssel: Leiten Sie mit <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> oder <a class="ref" href="argon2.html">ARGON2</a> einen daraus ab.</p>
+<p>DES nimmt 8 Bytes, von deren 64 Bits 56 zählen.</p>
+</div>
+<div class="row" id="row-cmode">
+<h3>Betriebsmodus<a class="anchor" href="#row-cmode">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Wie die Blöcke verknüpft werden. Für neue Daten GCM; zum Entschlüsseln der Modus der Verschlüsselung.</p>
+<p>Wie die Chiffre von einem Block zum nächsten geht; die Liste enthält die Modi, die dieser Algorithmus kann. Zum Entschlüsseln ist der Modus nötig, mit dem die Daten verschlüsselt wurden. Voreingestellt ist CBC, das in älteren Dateien am häufigsten vorkommt; für neue Daten nehmen Sie GCM.</p>
+<p>ECB, CBC, PCBC, CFB, OFB und CTR verbergen die Daten nur: Eine Änderung fällt nicht auf. ECB verschlüsselt jeden Block für sich, gleiche Blöcke bleiben also gleich; es taugt nur für einzelne Blöcke. CFB-8, CFB-1 und CBC-CS1, CBC-CS2, CBC-CS3 (Ciphertext Stealing) brauchen keine Auffüllung: Das Ergebnis ist so lang wie die Eingabe.</p>
+<p>GCM, CCM, OCB, EAX, SIV und GCM-SIV fügen außerdem ein Tag an, und das Entschlüsseln endet mit einem Fehler, wenn der Schlüssel falsch ist oder etwas geändert wurde. XTS ist für die Sektoren eines Datenträgers, KW und KWP sind zum Verschlüsseln eines anderen Schlüssels.</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Der Initialisierungsvektor: nicht geheim, aber unter einem Schlüssel nie wiederholt.</p>
+<p>Der Initialisierungsvektor: Bytes, die den Algorithmus für jede Nachricht in einem anderen Zustand beginnen lassen. Er muss nicht geheim sein, darf sich aber unter einem Schlüssel nicht wiederholen; seine Größe und seine Rolle bestimmt der Algorithmus. Der IV wird als Hex-Bytes eingegeben oder mit der Schaltfläche in der Zeile als Text.</p>
+<p>8 Bytes in jedem Modus außer ECB, der keinen hat; ein kürzerer IV wird mit Nullen aufgefüllt. Für CBC nehmen Sie zufällige Bytes. In CTR und OFB verrät ein zweimal mit einem Schlüssel verwendeter IV die Daten.</p>
+</div>
+<div class="row" id="row-padding">
+<h3>Auffüllung<a class="anchor" href="#row-padding">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Womit der letzte Block aufgefüllt wird. Üblich ist PKCS; Nullen bleiben nach dem Entschlüsseln in den Daten.</p>
+<p>Womit der letzte Block aufgefüllt wird. PKCS, voreingestellt, verwenden fast alle Programme. PKCS, ISO 7816-4, ANSI X9.23 und ISO 10126 fügen immer etwas an, bis zu einem ganzen Block, und das Entschlüsseln prüft und entfernt es: Ein Fehler hier bedeutet meist einen falschen Schlüssel, IV oder Modus.</p>
+<p>„Nullen“ fügt Nullbytes nur an, wenn der letzte Block nicht voll ist, und beim Entschlüsseln bleiben sie stehen. Nehmen Sie es für Daten, die schon aus ganzen Blöcken bestehen. Daten, die ein anderes Programm in CTR, CFB oder OFB verschlüsselt hat, haben meist keine Auffüllung: Entschlüsseln Sie sie mit „Nullen“. ISO 10126 fügt zufällige Bytes an, jeder Lauf ergibt also ein anderes Ergebnis.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ausführen<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Führt den Algorithmus auf den ausgewählten Bytes aus. Ohne Auswahl ist die Eingabe leer; in einer anderen Ansicht als „Bytes“ ist es die ganze Datei.</p>
+<p>Die Schaltfläche nennt ihre Eingabe: <i>Auf 9 Bytes ausführen</i> für einen Teil der Datei, <i>Auf ganze Datei ausführen, 9 Bytes</i>,
+        wenn alles ausgewählt ist oder die Datei als Bild, als Text oder in einer anderen Ansicht als „Bytes“ gezeigt wird,
+        <i>Auf leere Eingabe ausführen</i> ohne Auswahl.
+        Die Prüfsumme der leeren Eingabe ist der Startwert des Algorithmus: ein schneller Test einer Implementierung.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Ergebnis (neuer Tab)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Das Ergebnis ist ein eigenes Dokument und öffnet sich in einem neuen Tab; die Eingabe bleibt unverändert. Es heißt wie die Eingabe mit einer angehängten Endung; bei einem ausgewählten Teil der Datei steht davor die Stelle: <code>notes.txt[7:9]</code> sind die 9 Bytes ab Offset 7.</p>
+<p>Verschlüsseln hängt <code>.des</code> an, Entschlüsseln nimmt es wieder weg oder hängt <code>.decrypted</code> an. Das Ergebnis enthält nur die verschlüsselten Daten: Schlüssel und IV stehen nicht darin, bewahren Sie also auch den IV auf.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Beispiele</h2>
+<div class="example" id="example-encrypt">
+<h3>Ein Satz verschlüsselt<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/des/#encrypt" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>The quick brown fox jumps over the lazy dog</code> und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie im Abschnitt „Algorithmus“ <b>DES</b> (Gruppe „Verschlüsselung“); <a class="ref" href="#row-operation_type">Modus</a> ist „Verschlüsseln“, <a class="ref" href="#row-cmode">Betriebsmodus</a> ist CBC, <a class="ref" href="#row-padding">Auffüllung</a> ist PKCS.</li>
+<li>Geben Sie die 8 Bytes <code>00 01 02 … 06 07</code> in <a class="ref" href="#row-deskey">Schlüssel</a> und die 8 Bytes <code>F0 F1 F2 … F6 F7</code> in <a class="ref" href="#row-iv">IV</a> ein.</li>
+<li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Das Ergebnis öffnet sich in einem neuen Tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">36 D1 BA 32 E5 3E 96 CD 5F EB F5 75 AA 7F 2A 43 FA B1 2C 62 E3 BA BA 72 92 2B 87 2D 99 D3 A3 49 4D AB D1 0C 07 05 02 9A C2 D3 31 20 D0 06 26 92</span></p>
+<p>43 Bytes und 5 zum Auffüllen ergeben 6 Blöcke. OpenSSL liefert dasselbe mit <code>openssl enc -des-cbc -K 0001020304050607 -iv f0f1f2f3f4f5f6f7 -provider legacy -provider default -in file</code>. Ein Schlüssel wie dieser ist nur zum Ausprobieren.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>Und zurück<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/des/#decrypt" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><span class="mono">36 D1 BA 32 E5 3E 96 CD 5F EB F5 75 AA 7F 2A 43 FA B1 2C 62 E3 BA BA 72 92 2B 87 2D 99 D3 A3 49 4D AB D1 0C 07 05 02 9A C2 D3 31 20 D0 06 26 92</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">36 D1 BA 32 E5 3E 96 CD 5F EB F5 75 AA 7F 2A 43 FA B1 2C 62 E3 BA BA 72 92 2B 87 2D 99 D3 A3 49 4D AB D1 0C 07 05 02 9A C2 D3 31 20 D0 06 26 92</span></dd><dt>Modus</dt><dd><code>Entschlüsseln</code></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<ol>
+<li>Öffnen Sie das Ergebnis des ersten Beispiels und wählen Sie alle seine Bytes aus.</li>
+<li>Wählen Sie <b>DES</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Entschlüsseln“, geben Sie den Schlüssel und den IV des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Mit einem anderen Schlüssel endet der Lauf fast immer mit einem Fehler der Auffüllung. Mit einem anderen IV sind nur die ersten 8 Bytes falsch.</p>
+</div>
+<div class="example" id="example-block">
+<h3>Ein Block, das Beispiel des Standards<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/des/#block" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>Now is t</code> · <span class="mono">4E 6F 77 20 69 73 20 74</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">4E 6F 77 20 69 73 20 74</span></dd><dt>Schlüssel</dt><dd><span class="mono">01 23 45 67 89 AB CD EF</span></dd><dt>Betriebsmodus</dt><dd><code>ECB</code></dd><dt>Auffüllung</dt><dd><code>Nullen</code></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>Now is t</code> und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie <b>DES</b>, stellen Sie <a class="ref" href="#row-cmode">Betriebsmodus</a> auf ECB und <a class="ref" href="#row-padding">Auffüllung</a> auf „Nullen“, geben Sie die 8 Bytes <code>01 23 45 67 89 AB CD EF</code> in <a class="ref" href="#row-deskey">Schlüssel</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">3F A4 0E 8A 98 4D 48 15</span></p>
+<p>Der erste Block des Beispiels in FIPS 81: eine schnelle Prüfung für jedes DES-Programm. Mit PKCS käme ein zweiter Block dazu, die Auffüllung.</p>
+</div>
+</section>
+<section id="references">
+<h2>Quellen</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/fips/46-3/final">FIPS 46-3: Data Encryption Standard</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/81/final">FIPS 81: die Betriebsmodi von DES</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Data_Encryption_Standard">DES in der Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Alle Algorithmen</a> · <a href="../../">Support für Otok Hex</a></footer>
+</body>
+</html>
