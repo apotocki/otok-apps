@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="pbkdf2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBKDF2 · Otok Hex 算法</title>
+<meta name="description" content="由口令得到密钥（RFC 8018）：把 HMAC 重复成千上万次，使猜测变慢。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › <a href="hashes.html">哈希</a></div>
+  <h1>PBKDF2</h1>
+  <p class="summary">由口令得到密钥（RFC 8018）：把 HMAC 重复成千上万次，使猜测变慢。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>PBKDF2（RSA Laboratories，2000 年；RFC 8018，NIST SP 800-132）由口令生成密钥。它以口令为密钥，从盐值开始把 <a class="ref" href="hmac.html">HMAC</a> 重复成千上万次，使每猜一次口令的代价都与完整运行一次相同。选中的字节是口令，结果是密钥。</p>
+<p>它是最早的口令派生算法，随处可见：WPA2 无线网络密钥、LUKS1 磁盘、BIP-39 钱包、Django 的口令哈希。它几乎不需要内存，所以显卡可以很快地尝试口令：新的设计更适合用 ARGON2 或 SCRYPT，标准要求时才用 PBKDF2。对于本身已足够强的秘密，<a class="ref" href="hkdf.html">HKDF</a> 就够了。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/pbkdf2/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-kdfhash">
+<h3>哈希类型<a class="anchor" href="#row-kdfhash">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>派生所基于的哈希；换一种哈希就得到不同的密钥。</p>
+<p>派生所基于的哈希：列表中除 MD6 和 SHAKE 以外的任何哈希，按系列分组。默认 SHA-256。换一种哈希就得到不同的密钥，因此请选对方使用的哈希。</p>
+
+</div>
+<div class="row" id="row-kdfsalt">
+<h3>盐值<a class="anchor" href="#row-kdfsalt">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>使同一输入得到不同密钥的字节：无需保密，最好是随机的。</p>
+<p>盐值：混入派生过程的字节，使同一输入在不同盐值下得到不同的密钥。它无需保密，与结果一起保存或发送；最好使用随机字节。盐值以十六进制字节输入，或用该行的按钮以文本输入。</p>
+<p>PBKDF2：最多 1024 字节；请用 16 个随机字节，每个口令都换新的。相同口令配相同盐值得到相同的密钥，那样一张猜测表就能用于所有口令。</p>
+</div>
+<div class="row" id="row-kdfiter">
+<h3>迭代次数<a class="anchor" href="#row-kdfiter">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>哈希重复的次数：每猜一次口令的代价。</p>
+<p>哈希重复的次数：每猜一次口令的代价，也是您自己运行一次的代价。默认 600000，即 OWASP 对 SHA-256 的建议（SHA-512 为 220000）；此处最多 1000 万次。要重现某次派生，必须使用当时的次数。</p>
+
+</div>
+<div class="row" id="row-kdfsize">
+<h3>密钥长度（字节）<a class="anchor" href="#row-kdfsize">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>要派生的字节数；32 字节即一个 AES-256 密钥。</p>
+<p>要派生的字节数。默认 32，即 AES-256 密钥的长度。</p>
+<p>PBKDF2：1 到 1024 字节。较短的密钥是较长密钥的开头。每多一个哈希长度，就要把全部迭代再做一遍：用 SHA-256 时，64 字节的耗时是 32 字节的两倍。</p>
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>结果（新标签页）<a class="anchor" href="#row-document">#</a></h3>
+<p>结果是一个单独的文档：它在新标签页中打开，名称为输入的名称加上算法的扩展名——<code>notes.txt.sha256</code>，从偏移 7 开始的 9 个字节则为 <code>notes.txt[7:9].sha256</code>。它的字节就是结果值；其他程序把它们打印成一行十六进制数字，通常为小写。</p>
+<p>派生出的字节。在 Python 中，<code>hashlib.pbkdf2_hmac(&quot;sha256&quot;, b&quot;passwd&quot;, b&quot;salt&quot;, 1, 64).hex()</code> 得到第一个示例的结果。扩展名标出哈希：<code>.pbkdf2.sha256</code>、<code>.pbkdf2.sha1</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-rfc7914">
+<h3>由口令得到密钥<a class="anchor" href="#example-rfc7914">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#rfc7914" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>passwd</code> · <span class="mono">70 61 73 73 77 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 61 73 73 77 64</span></dd><dt>盐值</dt><dd><code>salt</code> · <span class="mono">73 61 6C 74</span></dd><dt>迭代次数</dt><dd><code>1</code></dd><dt>密钥长度（字节）</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>打开一个文本为 <code>passwd</code> 的文件，并选中其全部字节。</li>
+<li>在“算法”部分选择 <b>PBKDF2</b>（“哈希”组）；<a class="ref" href="#row-kdfhash">哈希类型</a> 为 SHA-256。</li>
+<li>用按钮把 <a class="ref" href="#row-kdfsalt">盐值</a> 切换为文本并输入 <code>salt</code>；在 <a class="ref" href="#row-kdfiter">迭代次数</a> 中输入 1，在 <a class="ref" href="#row-kdfsize">密钥长度（字节）</a> 中输入 64。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：密钥会在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">55 AC 04 6E 56 E3 08 9F EC 16 91 C2 25 44 B6 05 F9 41 85 21 6D DE 04 65 E6 8B 9D 57 C2 0D AC BC 49 CA 9C CC F1 79 B6 45 99 16 64 B3 9D 77 EF 31 7C 71 B8 45 B1 E3 0B D5 09 11 20 41 D3 A1 97 83</span></p>
+<p>RFC 7914 的第一个 PBKDF2 向量。一次迭代只用于测试：起不到任何保护作用。</p>
+</div>
+<div class="example" id="example-part">
+<h3>口令是文件的一部分<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>password=passwd;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 64 3B</span></dd><dt>选区</dt><dd>偏移 9，大小 6: <span class="mono">70 61 73 73 77 64</span></dd><dt>盐值</dt><dd><code>salt</code> · <span class="mono">73 61 6C 74</span></dd><dt>迭代次数</dt><dd><code>1</code></dd><dt>密钥长度（字节）</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>打开一个文本为 <code>password=passwd;</code> 的文件。</li>
+<li>选中 <code>passwd</code> 这 6 个字节：从偏移量 9 开始。</li>
+<li>选择 <b>PBKDF2</b>，按第一个示例填写各行，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">55 AC 04 6E 56 E3 08 9F EC 16 91 C2 25 44 B6 05 F9 41 85 21 6D DE 04 65 E6 8B 9D 57 C2 0D AC BC 49 CA 9C CC F1 79 B6 45 99 16 64 B3 9D 77 EF 31 7C 71 B8 45 B1 E3 0B D5 09 11 20 41 D3 A1 97 83</span></p>
+<p>只计算选中的字节：结果与第一个示例相同。文件末尾的换行符若被选中，也会成为口令的一部分。</p>
+</div>
+<div class="example" id="example-iterations">
+<h3>80000 次迭代<a class="anchor" href="#example-iterations">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#iterations" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>Password</code> · <span class="mono">50 61 73 73 77 6F 72 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">50 61 73 73 77 6F 72 64</span></dd><dt>盐值</dt><dd><code>NaCl</code> · <span class="mono">4E 61 43 6C</span></dd><dt>迭代次数</dt><dd><code>80000</code></dd><dt>密钥长度（字节）</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>打开一个文本为 <code>Password</code> 的文件，并选中其全部字节。</li>
+<li>选择 <b>PBKDF2</b>，在 <a class="ref" href="#row-kdfsalt">盐值</a> 中以文本输入 <code>NaCl</code>，在 <a class="ref" href="#row-kdfiter">迭代次数</a> 中输入 80000，在 <a class="ref" href="#row-kdfsize">密钥长度（字节）</a> 中输入 64，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">4D DC D8 F6 0B 98 BE 21 83 0C EE 5E F2 27 01 F9 64 1A 44 18 D0 4C 04 14 AE FF 08 87 6B 34 AB 56 A1 D4 25 A1 22 58 33 54 9A DB 84 1B 51 C9 B3 17 6A 27 2B DE BB A1 D0 78 47 8F 62 B3 97 F3 3C 8D</span></p>
+<p>RFC 7914 的第二个 PBKDF2 向量。</p>
+</div>
+<div class="example" id="example-wpa2">
+<h3>WPA2 网络的密钥<a class="anchor" href="#example-wpa2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#wpa2" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>哈希类型</dt><dd><code>SHA1</code></dd><dt>盐值</dt><dd><code>IEEE</code> · <span class="mono">49 45 45 45</span></dd><dt>迭代次数</dt><dd><code>4096</code></dd></dl>
+<ol>
+<li>打开一个内容为 Wi-Fi 密码 <code>password</code> 的文件，并选中其全部字节。</li>
+<li>选择 <b>PBKDF2</b>，并在 <a class="ref" href="#row-kdfhash">哈希类型</a> 中选 SHA1。</li>
+<li>在 <a class="ref" href="#row-kdfsalt">盐值</a> 中以文本输入网络名称 <code>IEEE</code>，在 <a class="ref" href="#row-kdfiter">迭代次数</a> 中输入 4096；<a class="ref" href="#row-kdfsize">密钥长度（字节）</a> 保持 32。点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">F4 2C 6F C5 2D F0 EB EF 9E BB 4B 90 B3 8A 5F 90 2E 83 FE 1B 13 5A 70 E2 3A ED 76 2E 97 10 A1 2E</span></p>
+<p>IEEE 802.11i 的测试向量。网络名称就是盐值，所以同一密码在另一个网络中得到不同的密钥。</p>
+</div>
+<div class="example" id="example-bip39">
+<h3>BIP-39 钱包的种子<a class="anchor" href="#example-bip39">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#bip39" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about</code> · <span class="mono">61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 6F 75 74</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 6F 75 74</span></dd><dt>哈希类型</dt><dd><code>SHA-512</code></dd><dt>盐值</dt><dd><code>mnemonicTREZOR</code> · <span class="mono">6D 6E 65 6D 6F 6E 69 63 54 52 45 5A 4F 52</span></dd><dt>迭代次数</dt><dd><code>2048</code></dd><dt>密钥长度（字节）</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>打开一个包含 12 个单词 <code>abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about</code> 的文件（单词之间一个空格），并选中其全部字节。</li>
+<li>选择 <b>PBKDF2</b>，并在 <a class="ref" href="#row-kdfhash">哈希类型</a> 中选 SHA-512。</li>
+<li>在 <a class="ref" href="#row-kdfsalt">盐值</a> 中以文本输入 <code>mnemonicTREZOR</code>，在 <a class="ref" href="#row-kdfiter">迭代次数</a> 中输入 2048，在 <a class="ref" href="#row-kdfsize">密钥长度（字节）</a> 中输入 64，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">C5 52 57 C3 60 C0 7C 72 02 9A EB C1 B5 3C 05 ED 03 62 AD A3 8E AD 3E 3E 9E FA 37 08 E5 34 95 53 1F 09 A6 98 75 99 D1 82 64 C1 E1 C9 2F 2C F1 41 63 0C 7A 3C 4A B7 C8 1B 2F 00 16 98 E7 46 3B 04</span></p>
+<p>BIP-39 的第一个测试向量：盐值是单词 <code>mnemonic</code> 加上密码短语，此处为 <code>TREZOR</code>。切勿把真实钱包的单词输入文件或网页。</p>
+</div>
+<div class="example" id="example-empty">
+<h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>盐值</dt><dd><code>salt</code> · <span class="mono">73 61 6C 74</span></dd><dt>迭代次数</dt><dd><code>1</code></dd><dt>密钥长度（字节）</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>取消选择。</li>
+<li>选择 <b>PBKDF2</b>，按第一个示例填写各行，然后点按 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">F1 35 C2 79 93 BA F9 87 73 C5 CD B4 0A 57 06 CE 6A 34 5C DE 61 B0 00 A6 78 58 65 0C D6 A3 24 D7 50 BD 42 08 53 1A 69 F9 DE 12 72 8C F5 B1 EC 54 B4 79 FD C6 C8 21 1C 2E 24 E1 9D 52 19 17 1E 09</span></p>
+<p>空口令的密钥。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8018.html">RFC 8018，基于口令的密码学：PKCS #5 2.1（英文）</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP 口令存储速查表（英文）</a></li>
+<li><a href="https://zh.wikipedia.org/wiki/PBKDF2">维基百科上的 PBKDF2</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>

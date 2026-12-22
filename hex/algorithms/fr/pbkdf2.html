@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="pbkdf2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBKDF2 · Algorithmes de Otok Hex</title>
+<meta name="description" content="Une clé à partir d’un mot de passe (RFC 8018) : HMAC répété des milliers de fois, pour que les essais soient lents.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a> › <a href="hashes.html">Hachages</a></div>
+  <h1>PBKDF2</h1>
+  <p class="summary">Une clé à partir d’un mot de passe (RFC 8018) : HMAC répété des milliers de fois, pour que les essais soient lents.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Description</h2>
+<p>PBKDF2 (RSA Laboratories, 2000 ; RFC 8018, NIST SP 800-132) fait une clé à partir d’un mot de passe. Il répète <a class="ref" href="hmac.html">HMAC</a>, avec le mot de passe pour clé, des milliers de fois en partant du sel, si bien que chaque essai coûte autant que l’exécution entière. Les octets sélectionnés sont le mot de passe, le résultat est la clé.</p>
+<p>C’est la plus ancienne des dérivations de mot de passe, et on la trouve partout : clés Wi-Fi WPA2, disques LUKS1, portefeuilles BIP-39, hachages de mots de passe de Django. Elle ne demande presque pas de mémoire, si bien que les cartes graphiques essaient vite les mots de passe : pour du nouveau, ARGON2 ou SCRYPT vaut mieux, PBKDF2 là où une norme l’exige. Pour un secret déjà fort, <a class="ref" href="hkdf.html">HKDF</a> suffit.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/pbkdf2/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
+</section>
+<section id="rows">
+<h2>Les lignes</h2>
+<div class="row" id="row-kdfhash">
+<h3>Type de hachage<a class="anchor" href="#row-kdfhash">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le hachage sur lequel la dérivation est bâtie ; un autre hachage donne une autre clé.</p>
+<p>Le hachage sur lequel la dérivation est bâtie : tout hachage de la liste sauf MD6 et SHAKE, groupés par famille. SHA-256 est choisi d’abord. Un autre hachage donne une autre clé, prenez donc celui qu’utilise l’autre partie.</p>
+
+</div>
+<div class="row" id="row-kdfsalt">
+<h3>Sel<a class="anchor" href="#row-kdfsalt">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Des octets grâce auxquels une même entrée donne une autre clé : pas secrets, de préférence aléatoires.</p>
+<p>Le sel : des octets mêlés à la dérivation, si bien qu’une même entrée donne une autre clé avec un autre sel. Il n’est pas secret et se conserve ou s’envoie à côté du résultat ; le mieux est de prendre des octets aléatoires. Le sel se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne.</p>
+<p>PBKDF2 : jusqu’à 1024 octets ; prenez-en 16 aléatoires, nouveaux pour chaque mot de passe. Le même mot de passe avec le même sel donne la même clé, et une seule table d’essais servirait alors pour tous.</p>
+</div>
+<div class="row" id="row-kdfiter">
+<h3>Itérations<a class="anchor" href="#row-kdfiter">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le nombre de répétitions du hachage : le prix de chaque essai de mot de passe.</p>
+<p>Le nombre de répétitions du hachage : le prix de chaque essai de mot de passe, et aussi de votre propre exécution. 600000 est choisi d’abord, le conseil de l’OWASP pour SHA-256 (220000 pour SHA-512) ; jusqu’à 10 millions ici. Pour refaire une dérivation, prenez exactement le nombre avec lequel elle a été faite.</p>
+
+</div>
+<div class="row" id="row-kdfsize">
+<h3>Longueur de la clé (octets)<a class="anchor" href="#row-kdfsize">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le nombre d’octets à dériver ; 32 font une clé AES-256.</p>
+<p>Le nombre d’octets à dériver. 32 est choisi d’abord, la taille d’une clé AES-256.</p>
+<p>PBKDF2 : de 1 à 1024 octets. Une clé plus courte est le début d’une plus longue. Chaque longueur de hachage supplémentaire refait toutes les itérations : avec SHA-256, 64 octets prennent deux fois plus de temps que 32.</p>
+</div>
+<div class="row" id="row-run">
+<h3>Exécuter<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Exécute l’algorithme sur les octets sélectionnés. Sans sélection, l’entrée est vide ; dans une vue autre que « Octets », c’est tout le fichier.</p>
+<p>Le bouton nomme son entrée : <i>Exécuter sur 9 Bytes</i> pour une partie du fichier, <i>Exécuter sur tout le fichier, 9 Bytes</i>
+        quand tout est sélectionné ou que le fichier est affiché comme image, comme texte ou dans une autre vue que « Octets »,
+        <i>Exécuter sur une entrée vide</i> sans sélection.
+        La somme de contrôle de l’entrée vide est la valeur initiale de l’algorithme : un test rapide d’une implémentation.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Résultat (nouvel onglet)<a class="anchor" href="#row-document">#</a></h3>
+<p>Le résultat est un document à part : il s’ouvre dans un nouvel onglet, nommé d’après l’entrée avec l’extension de l’algorithme – <code>notes.txt.sha256</code>, ou <code>notes.txt[7:9].sha256</code> pour les 9 octets à partir du décalage 7. Ses octets sont la valeur ; d’autres programmes les affichent sur une ligne de chiffres hexadécimaux, généralement en minuscules.</p>
+<p>Les octets dérivés. En Python, <code>hashlib.pbkdf2_hmac(&quot;sha256&quot;, b&quot;passwd&quot;, b&quot;salt&quot;, 1, 64).hex()</code> donne ceux du premier exemple. L’extension nomme le hachage : <code>.pbkdf2.sha256</code>, <code>.pbkdf2.sha1</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemples</h2>
+<div class="example" id="example-rfc7914">
+<h3>Une clé à partir d’un mot de passe<a class="anchor" href="#example-rfc7914">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#rfc7914" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>passwd</code> · <span class="mono">70 61 73 73 77 64</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">70 61 73 73 77 64</span></dd><dt>Sel</dt><dd><code>salt</code> · <span class="mono">73 61 6C 74</span></dd><dt>Itérations</dt><dd><code>1</code></dd><dt>Longueur de la clé (octets)</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier avec le texte <code>passwd</code> et sélectionnez tous ses octets.</li>
+<li>Dans la section Algorithme, choisissez <b>PBKDF2</b> (groupe Hachages) ; <a class="ref" href="#row-kdfhash">Type de hachage</a> vaut SHA-256.</li>
+<li>Passez <a class="ref" href="#row-kdfsalt">Sel</a> en texte avec son bouton et saisissez <code>salt</code> ; saisissez 1 dans <a class="ref" href="#row-kdfiter">Itérations</a> et 64 dans <a class="ref" href="#row-kdfsize">Longueur de la clé (octets)</a>.</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a> : la clé s’ouvre dans un nouvel onglet.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">55 AC 04 6E 56 E3 08 9F EC 16 91 C2 25 44 B6 05 F9 41 85 21 6D DE 04 65 E6 8B 9D 57 C2 0D AC BC 49 CA 9C CC F1 79 B6 45 99 16 64 B3 9D 77 EF 31 7C 71 B8 45 B1 E3 0B D5 09 11 20 41 D3 A1 97 83</span></p>
+<p>Le premier vecteur PBKDF2 de la RFC 7914. Une seule itération ne sert qu’à tester : elle ne protège rien.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Le mot de passe comme partie d’un fichier<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#part" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>password=passwd;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 64 3B</span></dd><dt>Sélection</dt><dd>décalage 9, taille 6: <span class="mono">70 61 73 73 77 64</span></dd><dt>Sel</dt><dd><code>salt</code> · <span class="mono">73 61 6C 74</span></dd><dt>Itérations</dt><dd><code>1</code></dd><dt>Longueur de la clé (octets)</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier avec le texte <code>password=passwd;</code>.</li>
+<li>Sélectionnez les 6 octets <code>passwd</code> : à partir du décalage 9.</li>
+<li>Choisissez <b>PBKDF2</b>, remplissez les lignes comme dans le premier exemple et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">55 AC 04 6E 56 E3 08 9F EC 16 91 C2 25 44 B6 05 F9 41 85 21 6D DE 04 65 E6 8B 9D 57 C2 0D AC BC 49 CA 9C CC F1 79 B6 45 99 16 64 B3 9D 77 EF 31 7C 71 B8 45 B1 E3 0B D5 09 11 20 41 D3 A1 97 83</span></p>
+<p>Seuls les octets sélectionnés comptent : le résultat est celui du premier exemple. Un saut de ligne à la fin du fichier ferait lui aussi partie du mot de passe s’il était sélectionné.</p>
+</div>
+<div class="example" id="example-iterations">
+<h3>80000 itérations<a class="anchor" href="#example-iterations">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#iterations" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>Password</code> · <span class="mono">50 61 73 73 77 6F 72 64</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">50 61 73 73 77 6F 72 64</span></dd><dt>Sel</dt><dd><code>NaCl</code> · <span class="mono">4E 61 43 6C</span></dd><dt>Itérations</dt><dd><code>80000</code></dd><dt>Longueur de la clé (octets)</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier avec le texte <code>Password</code> et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>PBKDF2</b>, saisissez <code>NaCl</code> en texte dans <a class="ref" href="#row-kdfsalt">Sel</a>, 80000 dans <a class="ref" href="#row-kdfiter">Itérations</a> et 64 dans <a class="ref" href="#row-kdfsize">Longueur de la clé (octets)</a>, puis touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">4D DC D8 F6 0B 98 BE 21 83 0C EE 5E F2 27 01 F9 64 1A 44 18 D0 4C 04 14 AE FF 08 87 6B 34 AB 56 A1 D4 25 A1 22 58 33 54 9A DB 84 1B 51 C9 B3 17 6A 27 2B DE BB A1 D0 78 47 8F 62 B3 97 F3 3C 8D</span></p>
+<p>Le deuxième vecteur PBKDF2 de la RFC 7914.</p>
+</div>
+<div class="example" id="example-wpa2">
+<h3>La clé d’un réseau WPA2<a class="anchor" href="#example-wpa2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#wpa2" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Type de hachage</dt><dd><code>SHA1</code></dd><dt>Sel</dt><dd><code>IEEE</code> · <span class="mono">49 45 45 45</span></dd><dt>Itérations</dt><dd><code>4096</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier avec le mot de passe Wi-Fi, <code>password</code>, et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>PBKDF2</b> et prenez SHA1 dans <a class="ref" href="#row-kdfhash">Type de hachage</a>.</li>
+<li>Saisissez le nom du réseau, <code>IEEE</code>, en texte dans <a class="ref" href="#row-kdfsalt">Sel</a> et 4096 dans <a class="ref" href="#row-kdfiter">Itérations</a> ; <a class="ref" href="#row-kdfsize">Longueur de la clé (octets)</a> reste à 32. Touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">F4 2C 6F C5 2D F0 EB EF 9E BB 4B 90 B3 8A 5F 90 2E 83 FE 1B 13 5A 70 E2 3A ED 76 2E 97 10 A1 2E</span></p>
+<p>Un vecteur de test d’IEEE 802.11i. Le nom est le sel, si bien que le même mot de passe donne une autre clé dans un autre réseau.</p>
+</div>
+<div class="example" id="example-bip39">
+<h3>La graine d’un portefeuille BIP-39<a class="anchor" href="#example-bip39">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#bip39" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about</code> · <span class="mono">61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 6F 75 74</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 6F 75 74</span></dd><dt>Type de hachage</dt><dd><code>SHA-512</code></dd><dt>Sel</dt><dd><code>mnemonicTREZOR</code> · <span class="mono">6D 6E 65 6D 6F 6E 69 63 54 52 45 5A 4F 52</span></dd><dt>Itérations</dt><dd><code>2048</code></dd><dt>Longueur de la clé (octets)</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier avec les 12 mots <code>abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about</code>, séparés par une espace, et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>PBKDF2</b> et prenez SHA-512 dans <a class="ref" href="#row-kdfhash">Type de hachage</a>.</li>
+<li>Saisissez <code>mnemonicTREZOR</code> en texte dans <a class="ref" href="#row-kdfsalt">Sel</a>, 2048 dans <a class="ref" href="#row-kdfiter">Itérations</a> et 64 dans <a class="ref" href="#row-kdfsize">Longueur de la clé (octets)</a>, puis touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">C5 52 57 C3 60 C0 7C 72 02 9A EB C1 B5 3C 05 ED 03 62 AD A3 8E AD 3E 3E 9E FA 37 08 E5 34 95 53 1F 09 A6 98 75 99 D1 82 64 C1 E1 C9 2F 2C F1 41 63 0C 7A 3C 4A B7 C8 1B 2F 00 16 98 E7 46 3B 04</span></p>
+<p>Le premier vecteur de test de BIP-39 : le sel est le mot <code>mnemonic</code> suivi de la phrase secrète, ici <code>TREZOR</code>. N’écrivez jamais les mots d’un vrai portefeuille dans des fichiers ou des pages web.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>L’entrée vide<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#empty" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Sélection</dt><dd>aucune (entrée vide)</dd><dt>Sel</dt><dd><code>salt</code> · <span class="mono">73 61 6C 74</span></dd><dt>Itérations</dt><dd><code>1</code></dd><dt>Longueur de la clé (octets)</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>Désélectionnez tout.</li>
+<li>Choisissez <b>PBKDF2</b>, remplissez les lignes comme dans le premier exemple et touchez <a class="ref" href="#row-run">Exécuter</a> : le bouton indique <i>Exécuter sur une entrée vide</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">F1 35 C2 79 93 BA F9 87 73 C5 CD B4 0A 57 06 CE 6A 34 5C DE 61 B0 00 A6 78 58 65 0C D6 A3 24 D7 50 BD 42 08 53 1A 69 F9 DE 12 72 8C F5 B1 EC 54 B4 79 FD C6 C8 21 1C 2E 24 E1 9D 52 19 17 1E 09</span></p>
+<p>La clé d’un mot de passe vide.</p>
+</div>
+</section>
+<section id="references">
+<h2>Références</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8018.html">RFC 8018, cryptographie à base de mots de passe : PKCS #5 2.1 (en anglais)</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">L’aide-mémoire de l’OWASP sur le stockage des mots de passe (en anglais)</a></li>
+<li><a href="https://fr.wikipedia.org/wiki/PBKDF2">PBKDF2 sur Wikipédia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>
