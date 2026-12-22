@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="tr" data-page="evpbytestokey">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVP_BYTESTOKEY · Otok Hex algoritmaları</title>
+<meta name="description" content="openssl enc&#x27;in -pbkdf2 olmadan paroladan ürettiği anahtar ve IV: Salted__ ile başlayan dosyalar için.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a> › <a href="hashes.html">Hash Fonksiyonları</a></div>
+  <h1>EVP_BYTESTOKEY</h1>
+  <p class="summary">openssl enc&#x27;in -pbkdf2 olmadan paroladan ürettiği anahtar ve IV: Salted__ ile başlayan dosyalar için.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex, iPhone, iPad ve Android için bir hex düzenleyicidir: bir dosyanın her baytını gösterir ve düzenler, bir seçim üzerinde sağlama toplamları, özetler, şifreler ve sıkıştırıcılar çalıştırır. Bu sayfalar, uygulamada denenebilecek örneklerle algoritmalarını anlatır.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Açıklama</h2>
+<p>EVP_BytesToKey, <code>openssl enc</code> komutu <code>-pbkdf2</code> olmadan çalıştığında paroladan anahtar ve IV üreten OpenSSL işlevidir. Seçili baytlar paroladır. Sonuç, <code>openssl enc -P</code> çıktısındaki gibi tuzu, anahtarı ve IV&#x27;yi içeren bir metindir: böyle bir dosyanın şifresini çözmek için bunları bir şifrenin satırlarına yazın.</p>
+<p><code>openssl enc</code> dosyası <code>Salted__</code> (Base64 olarak <code>U2FsdGVkX1</code>) ve tuzun 8 baytıyla başlar; şifreli veri ardından gelir. Bir parola ifadesi verildiğinde CryptoJS de aynısını yazar. Hash dosyada belirtilmez: OpenSSL 1.1.0&#x27;dan (2016) beri SHA-256, daha önce ve CryptoJS&#x27;de MD5&#x27;tir. <code>DEK-Info</code> satırı olan eski PEM anahtarları da MD5 kullanır; tuzları IV&#x27;lerinin ilk 8 baytıdır.</p>
+<p>Hash yalnızca bir kez çalışır, bu yüzden saniyede milyarlarca parola denenebilir. Bunu eski dosyaları açmak için kullanın; yenileri için <a class="ref" href="pbkdf2.html">PBKDF2</a> (<code>-pbkdf2</code>) ya da <a class="ref" href="argon2.html">ARGON2</a> seçin.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
+</section>
+<section id="rows">
+<h2>Satırlar</h2>
+<div class="row" id="row-kdfhash">
+<h3>Hash Türü<a class="anchor" href="#row-kdfhash">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Türetmenin üzerine kurulduğu özet; başka bir özet başka bir anahtar verir.</p>
+<p>Türetmenin üzerine kurulduğu özet: listedeki MD6 ve SHAKE dışındaki her özet, ailelere göre gruplu. Önce SHA-256 seçilidir. Başka bir özet başka bir anahtar verir, bu yüzden karşı tarafın kullandığını seçin.</p>
+<p>EVP_BYTESTOKEY: <code>-md</code> ile verilen hash. Bir dosya SHA-256 ile çözülmüyorsa MD5 deneyin.</p>
+</div>
+<div class="row" id="row-kdfsalt">
+<h3>Tuz<a class="anchor" href="#row-kdfsalt">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Aynı girdiden başka bir anahtar elde ettiren baytlar: gizli değildir, rastgele olması en iyisidir.</p>
+<p>Tuz: türetmeye karıştırılan baytlar; böylece aynı girdi başka bir tuzla başka bir anahtar verir. Gizli değildir, sonucun yanında saklanır ya da gönderilir; en iyisi rastgele baytlardır. Tuz onaltılık bayt olarak ya da satırdaki düğmeyle metin olarak yazılır.</p>
+<p>EVP_BYTESTOKEY: 8 bayt ya da hiç (<code>-nosalt</code>).</p>
+</div>
+<div class="row" id="row-kdfiter">
+<h3>Yineleme<a class="anchor" href="#row-kdfiter">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Özetin kaç kez yineleneceği: her parola tahmininin bedeli.</p>
+<p>Özetin kaç kez yineleneceği: her parola tahmininin, aynı zamanda sizin çalıştırmanızın da bedeli. Burada en çok 10 milyon. Bir türetmeyi yinelemek için tam olarak yapıldığı sayıyı kullanın.</p>
+<p>EVP_BYTESTOKEY: önce seçili olan 1, <code>openssl enc</code> komutunun her zaman kullandığıdır: <code>-iter</code> seçeneği PBKDF2&#x27;ye geçirir.</p>
+</div>
+<div class="row" id="row-kdfsize">
+<h3>Anahtar Uzunluğu (bayt)<a class="anchor" href="#row-kdfsize">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Kaç bayt türetileceği; 32 bayt bir AES-256 anahtarıdır.</p>
+<p>Kaç bayt türetileceği. Önce 32 seçilidir; bir AES-256 anahtarının boyutu.</p>
+<p>EVP_BYTESTOKEY: şifrenin kullandığı uzunluk: AES-256 için 32, AES-192 ve 3DES için 24, AES-128 için 16. IV, türetilen baytlarda anahtarın ardından gelir; bu yüzden uzunluk yanlışsa IV de yanlış olur.</p>
+</div>
+<div class="row" id="row-evpivsize">
+<h3>IV Uzunluğu (bayt)<a class="anchor" href="#row-evpivsize">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Anahtardan sonra türetilen IV baytları: AES için 16, 3DES için 8, istenmiyorsa 0.</p>
+<p>Anahtardan sonra kaç bayt IV türetileceği: önce seçili olan 16 AES için, 8 DES, 3DES ve Blowfish için, 0 IV istenmediğinde. Anahtar ile IV birlikte 1 ile 1024 bayt arasıdır.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Çalıştır<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Algoritmayı seçili baytlar üzerinde çalıştırır. Seçim yoksa girdi boştur; “Baytlar” dışındaki bir gösterimde girdi tüm dosyadır.</p>
+<p>Düğme girdisini adlandırır: dosyanın bir kısmı için <i>9 Bytes üzerinde çalıştır</i>, tamamı seçiliyken ya da dosya
+        görüntü, metin veya “Baytlar” dışında bir gösterimle gösterildiğinde <i>Tüm dosyada çalıştır, 9 Bytes</i>,
+        seçim yokken <i>Boş girdiyle çalıştır</i>.
+        Boş girdinin sağlama toplamı algoritmanın başlangıç değeridir: bir gerçekleştirimin hızlı bir sınaması.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Sonuç (yeni sekme)<a class="anchor" href="#row-document">#</a></h3>
+<p>Sonuç ayrı bir belgedir: girdinin adına algoritmanın uzantısı eklenerek adlandırılan yeni bir sekmede açılır – <code>notes.txt.sha256</code>, ofset 7&#x27;den başlayan 9 bayt için <code>notes.txt[7:9].sha256</code>. Değer, onun baytlarıdır; başka programlar bunları genellikle küçük harfli tek satır onaltılık rakamlar olarak yazdırır.</p>
+<p>EVP_BYTESTOKEY: tuz, anahtar ve IV için birer satırlık, onaltılık bir metin. Tuz ya da IV yoksa satırı da olmaz. Uzantı <code>.evp-key.txt</code> olur.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Örnekler</h2>
+<div class="example" id="example-openssl">
+<h3>openssl enc&#x27;in anahtarı ve IV&#x27;si<a class="anchor" href="#example-openssl">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#openssl" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tuz</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<ol>
+<li><code>password</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
+<li>Algoritma bölümünde <b>EVP_BYTESTOKEY</b> algoritmasını seçin (“Hash Fonksiyonları” grubu); <a class="ref" href="#row-kdfhash">Hash Türü</a> SHA-256, <a class="ref" href="#row-kdfiter">Yineleme</a> 1, <a class="ref" href="#row-kdfsize">Anahtar Uzunluğu (bayt)</a> 32, <a class="ref" href="#row-evpivsize">IV Uzunluğu (bayt)</a> 16&#x27;dır.</li>
+<li><a class="ref" href="#row-kdfsalt">Tuz</a> satırına <code>01 02 03 04 05 06 07 08</code> yazın.</li>
+<li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: metin yeni bir sekmede açılır.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: </p>
+<pre class="mono result-text">salt=0102030405060708
+key=2435177F1410536BAAD2ACC155C0F94783D58384573CB0F72157443606285D3F
+iv =F96EFC044E0F1613BF324245C95E7411
+</pre>
+<p><code>openssl enc -aes-256-cbc -md sha256 -S 0102030405060708 -k password -P</code> komutunun yazdırdığının aynısı.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Bir dosyanın parçası olarak parola<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#part" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>password=password;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Seçim</dt><dd>ofset 9, boyut 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tuz</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<ol>
+<li><code>password=password;</code> metnini içeren bir dosya açın.</li>
+<li>İkinci <code>password</code> sözcüğünü, 8 baytı seçin: ofset 9&#x27;dan başlayarak.</li>
+<li><b>EVP_BYTESTOKEY</b> algoritmasını seçin, <a class="ref" href="#row-kdfsalt">Tuz</a> satırına <code>01 02 03 04 05 06 07 08</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: </p>
+<pre class="mono result-text">salt=0102030405060708
+key=2435177F1410536BAAD2ACC155C0F94783D58384573CB0F72157443606285D3F
+iv =F96EFC044E0F1613BF324245C95E7411
+</pre>
+<p>Yalnızca seçili baytlar sayılır: sonuç ilk örneğinkiyle aynıdır.</p>
+</div>
+<div class="example" id="example-file">
+<h3>Şifreli bir dosyanın anahtarı<a class="anchor" href="#example-file">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#file" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>pass phrase</code> · <span class="mono">70 61 73 73 20 70 68 72 61 73 65</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">70 61 73 73 20 70 68 72 61 73 65</span></dd><dt>Tuz</dt><dd><span class="mono">3C 99 2C B0 52 80 9C DC</span></dd></dl>
+<ol>
+<li>Şifreli dosyanın başına bakın: <code>53 61 6C 74 65 64 5F 5F</code>, <code>Salted__</code> demektir; sonraki 8 bayt tuzdur, burada <code>3C 99 2C B0 52 80 9C DC</code>. Bunları kopyalayın.</li>
+<li><code>pass phrase</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
+<li><b>EVP_BYTESTOKEY</b> algoritmasını seçin, tuzu <a class="ref" href="#row-kdfsalt">Tuz</a> satırına yapıştırın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: </p>
+<pre class="mono result-text">salt=3C992CB052809CDC
+key=BA88C9D34ECF08D15B21FC898E53E26BAEAB57397CF41814FA08892E1436DE17
+iv =83926728888B003E5AA10103BDEFDED6
+</pre>
+<p>Şimdi şifreli dosyayı ofset 16&#x27;dan sonuna kadar seçin ve CBC modunda AES-256 ile, bu anahtar ve bu IV ile çözün.</p>
+</div>
+<div class="example" id="example-md5">
+<h3>OpenSSL 1.1.0&#x27;dan önce yapılmış bir dosya<a class="anchor" href="#example-md5">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#md5" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Hash Türü</dt><dd><code>MD5</code></dd><dt>Tuz</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<ol>
+<li><code>password</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
+<li><b>EVP_BYTESTOKEY</b> algoritmasını, <a class="ref" href="#row-kdfhash">Hash Türü</a> satırında da MD5 değerini seçin.</li>
+<li><a class="ref" href="#row-kdfsalt">Tuz</a> satırına <code>01 02 03 04 05 06 07 08</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: </p>
+<pre class="mono result-text">salt=0102030405060708
+key=E7B0971E52CA5CC8D0539FB3412F6316F7BA2E6EE293D9F3457B99436B51CE02
+iv =8D450E2ED75A84A923D4EAC9FE49226B
+</pre>
+<p>Böyle bir dosya bugün <code>openssl enc -d -aes-256-cbc -md md5</code> ile açılır. CryptoJS de anahtarlarını aynı yolla türetir.</p>
+</div>
+<div class="example" id="example-des3">
+<h3>3DES için bir anahtar<a class="anchor" href="#example-des3">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#des3" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>test</code> · <span class="mono">74 65 73 74</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">74 65 73 74</span></dd><dt>Hash Türü</dt><dd><code>MD5</code></dd><dt>Tuz</dt><dd><span class="mono">A1 B2 C3 D4 E5 F6 07 18</span></dd><dt>Anahtar Uzunluğu (bayt)</dt><dd><code>24</code></dd><dt>IV Uzunluğu (bayt)</dt><dd><code>8</code></dd></dl>
+<ol>
+<li><code>test</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
+<li><b>EVP_BYTESTOKEY</b> algoritmasını, <a class="ref" href="#row-kdfhash">Hash Türü</a> satırında MD5 değerini seçin ve <a class="ref" href="#row-kdfsalt">Tuz</a> satırına <code>A1 B2 C3 D4 E5 F6 07 18</code> yazın.</li>
+<li><a class="ref" href="#row-kdfsize">Anahtar Uzunluğu (bayt)</a> satırına 24, <a class="ref" href="#row-evpivsize">IV Uzunluğu (bayt)</a> satırına 8 yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: </p>
+<pre class="mono result-text">salt=A1B2C3D4E5F60718
+key=721D3B137EA12943732AC5B8B3A1E3EB996A724CB0AC45DA
+iv =F34DE0637BE813CE
+</pre>
+<p><code>openssl enc -des3 -md md5 -S A1B2C3D4E5F60718 -k test -P</code> komutunun yazdırdığının aynısı.</p>
+</div>
+<div class="example" id="example-nosalt">
+<h3>Tuzsuz<a class="anchor" href="#example-nosalt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#nosalt" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Hash Türü</dt><dd><code>MD5</code></dd><dt>Anahtar Uzunluğu (bayt)</dt><dd><code>16</code></dd></dl>
+<ol>
+<li><code>password</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
+<li><b>EVP_BYTESTOKEY</b> algoritmasını, <a class="ref" href="#row-kdfhash">Hash Türü</a> satırında MD5 değerini seçin ve <a class="ref" href="#row-kdfsalt">Tuz</a> satırını boş bırakın.</li>
+<li><a class="ref" href="#row-kdfsize">Anahtar Uzunluğu (bayt)</a> satırına 16 yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: </p>
+<pre class="mono result-text">key=5F4DCC3B5AA765D61D8327DEB882CF99
+iv =2B95990A9151374ABD8FF8C5A7A0FE08
+</pre>
+<p><code>-nosalt</code> seçeneği ve AES-128. Anahtar parolanın MD5&#x27;inden ibarettir: tuz bu yüzden önemlidir.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>Boş girdi<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#empty" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd><dt>Tuz</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<ol>
+<li>Seçimi kaldırın.</li>
+<li><b>EVP_BYTESTOKEY</b> algoritmasını seçin, <a class="ref" href="#row-kdfsalt">Tuz</a> satırına <code>01 02 03 04 05 06 07 08</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: düğmede <i>Boş girdiyle çalıştır</i> yazar.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: </p>
+<pre class="mono result-text">salt=0102030405060708
+key=66840DDA154E8A113C31DD0AD32F7F3A366A80E8136979D8F5A101D3D29D6F72
+iv =1392772D65AAA92EA1D222E7F8B47618
+</pre>
+<p>Boş bir parolanın anahtarı ve IV&#x27;si.</p>
+</div>
+</section>
+<section id="references">
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://docs.openssl.org/master/man3/EVP_BytesToKey/">OpenSSL kılavuzunda EVP_BytesToKey (İngilizce)</a></li>
+<li><a href="https://docs.openssl.org/master/man1/openssl-enc/">openssl enc komutu (İngilizce)</a></li>
+<li><a href="https://tr.wikipedia.org/wiki/Anahtar_t%C3%BCretme_fonksiyonu">Vikipedi&#x27;de anahtar türetme fonksiyonları</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tüm algoritmalar</a> · <a href="../../">Otok Hex desteği</a></footer>
+</body>
+</html>

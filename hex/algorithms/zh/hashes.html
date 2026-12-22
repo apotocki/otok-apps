@@ -84,6 +84,7 @@
 <li><a class="ref" href="scrypt.html">SCRYPT</a><br>由口令得到密钥，既耗时间又耗内存（RFC 7914），使显卡猜测变慢。</li>
 <li><a class="ref" href="argon2.html">ARGON2</a><br>由口令得到密钥，如今的首选（RFC 9106）：时间与内存可分别设定。Argon2id、Argon2i、Argon2d。</li>
 <li><a class="ref" href="bcrypt.html">BCRYPT</a><br>网站存储口令的形式：内含盐值的 $2b$... 字符串。可生成字符串、核对口令、显示各部分。</li>
+<li><a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a><br>openssl enc 在不带 -pbkdf2 时由口令得到的密钥和 IV：用于以 Salted__ 开头的文件。</li>
 </ul>
 </section>
 </main>

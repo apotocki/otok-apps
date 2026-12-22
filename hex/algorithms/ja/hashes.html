@@ -84,6 +84,7 @@
 <li><a class="ref" href="scrypt.html">SCRYPT</a><br>パスワードから鍵を作ります（RFC 7914）。時間だけでなくメモリも使うため、グラフィックカードでの推測が遅くなります。</li>
 <li><a class="ref" href="argon2.html">ARGON2</a><br>パスワードから鍵を作る、現在の第一候補です（RFC 9106）。時間とメモリを別々に設定できます。Argon2id、Argon2i、Argon2d。</li>
 <li><a class="ref" href="bcrypt.html">BCRYPT</a><br>サイトがパスワードを保存する形式です。ソルトを含む $2b$... という文字列を作り、パスワードを確かめ、中身を表示します。</li>
+<li><a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a><br>openssl enc が -pbkdf2 なしでパスワードから作る鍵と IV。Salted__ で始まるファイルに使います。</li>
 </ul>
 </section>
 </main>

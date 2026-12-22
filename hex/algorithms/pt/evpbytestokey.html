@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="pt" data-page="evpbytestokey">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVP_BYTESTOKEY · Algoritmos do Otok Hex</title>
+<meta name="description" content="A chave e o IV que o openssl enc tira de uma senha sem -pbkdf2: para arquivos que começam com Salted__.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt" selected>Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>EVP_BYTESTOKEY</h1>
+  <p class="summary">A chave e o IV que o openssl enc tira de uma senha sem -pbkdf2: para arquivos que começam com Salted__.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex é um editor hexadecimal para iPhone, iPad e Android: mostra e edita cada byte de um arquivo e executa somas de verificação, hashes, cifras e compressores em uma seleção. Estas páginas descrevem seus algoritmos, com exemplos para experimentar no app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descrição</h2>
+<p>EVP_BytesToKey é a função do OpenSSL que faz uma chave e um IV a partir de uma senha quando o <code>openssl enc</code> é executado sem <code>-pbkdf2</code>. Os bytes selecionados são a senha. O resultado é um texto com o sal, a chave e o IV, como o <code>openssl enc -P</code> os mostra: digite-os nas linhas de uma cifra para decifrar um arquivo desses.</p>
+<p>Um arquivo do <code>openssl enc</code> começa com <code>Salted__</code>, em Base64 <code>U2FsdGVkX1</code>, e os 8 bytes do sal; os dados cifrados vêm depois. O CryptoJS escreve o mesmo quando recebe uma frase secreta. O hash não consta no arquivo: SHA-256 desde o OpenSSL 1.1.0 (2016), MD5 antes disso e no CryptoJS. Chaves PEM antigas com a linha <code>DEK-Info</code> também usam MD5, com os primeiros 8 bytes do seu IV como sal.</p>
+<p>O hash é executado uma só vez, por isso dá para testar bilhões de senhas por segundo. Use-o para abrir arquivos antigos; para novos, use <a class="ref" href="pbkdf2.html">PBKDF2</a> (<code>-pbkdf2</code>) ou <a class="ref" href="argon2.html">ARGON2</a>.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/">Em C++: a biblioteca dataforge, exemplos que são os seus testes</a></p>
+</section>
+<section id="rows">
+<h2>As linhas</h2>
+<div class="row" id="row-kdfhash">
+<h3>Tipo de hash<a class="anchor" href="#row-kdfhash">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O hash sobre o qual a derivação é construída; outro hash dá outra chave.</p>
+<p>O hash sobre o qual a derivação é construída: qualquer hash da lista menos o MD6 e o SHAKE, agrupados por família. O SHA-256 vem escolhido. Outro hash dá outra chave, por isso use o que a outra parte usa.</p>
+<p>EVP_BYTESTOKEY: o que <code>-md</code> indica. Se um arquivo não decifrar com SHA-256, tente MD5.</p>
+</div>
+<div class="row" id="row-kdfsalt">
+<h3>Sal<a class="anchor" href="#row-kdfsalt">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Bytes que fazem a mesma entrada dar outra chave: não são secretos, de preferência aleatórios.</p>
+<p>O sal: bytes misturados na derivação, de modo que uma mesma entrada dá outra chave com outro sal. Não é secreto e é guardado ou enviado junto do resultado; o melhor são bytes aleatórios. O sal é digitado como bytes hexadecimais, ou como texto com o botão da linha.</p>
+<p>EVP_BYTESTOKEY: 8 bytes, ou nenhum (<code>-nosalt</code>).</p>
+</div>
+<div class="row" id="row-kdfiter">
+<h3>Iterações<a class="anchor" href="#row-kdfiter">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Quantas vezes o hash é repetido: o preço de cada tentativa de adivinhar a senha.</p>
+<p>Quantas vezes o hash é repetido: o preço de cada tentativa de adivinhar a senha, e também da sua própria execução. Até 10 milhões aqui. Para repetir uma derivação, use exatamente o número com que ela foi feita.</p>
+<p>EVP_BYTESTOKEY: 1, escolhido de início, é o que o <code>openssl enc</code> sempre usa: a opção <code>-iter</code> muda para PBKDF2.</p>
+</div>
+<div class="row" id="row-kdfsize">
+<h3>Comprimento da chave (bytes)<a class="anchor" href="#row-kdfsize">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Quantos bytes derivar; 32 formam uma chave AES-256.</p>
+<p>Quantos bytes derivar. 32 vem escolhido, o tamanho de uma chave AES-256.</p>
+<p>EVP_BYTESTOKEY: o comprimento que a cifra usa: 32 para AES-256, 24 para AES-192 e 3DES, 16 para AES-128. O IV vem depois da chave nos bytes derivados, portanto com o comprimento errado o IV também fica errado.</p>
+</div>
+<div class="row" id="row-evpivsize">
+<h3>Comprimento do IV (bytes)<a class="anchor" href="#row-evpivsize">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Os bytes do IV que seguem a chave: 16 para AES, 8 para 3DES, 0 para nenhum.</p>
+<p>Quantos bytes do IV são derivados depois da chave: 16, escolhido de início, para AES, 8 para DES, 3DES e Blowfish, 0 para nenhum. A chave e o IV juntos têm de 1 a 1024 bytes.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Executar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Executa o algoritmo nos bytes selecionados. Sem seleção, a entrada fica vazia; em uma visualização diferente de “Bytes”, é o arquivo inteiro.</p>
+<p>O botão nomeia sua entrada: <i>Executar em 9 Bytes</i> para uma parte do arquivo, <i>Executar no arquivo inteiro, 9 Bytes</i>
+        quando tudo está selecionado ou o arquivo é exibido como imagem, como texto ou em uma visualização diferente de “Bytes”,
+        <i>Executar com entrada vazia</i> sem seleção.
+        A soma de verificação da entrada vazia é o valor inicial do algoritmo: um teste rápido de uma implementação.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Resultado (nova aba)<a class="anchor" href="#row-document">#</a></h3>
+<p>O resultado é um documento próprio: abre numa nova aba, com o nome da entrada e a extensão do algoritmo – <code>notes.txt.sha256</code>, ou <code>notes.txt[7:9].sha256</code> para os 9 bytes a partir do deslocamento 7. Os seus bytes são o valor; outros programas mostram-nos numa linha de dígitos hexadecimais, geralmente em minúsculas.</p>
+<p>EVP_BYTESTOKEY: um texto com uma linha para o sal, uma para a chave e uma para o IV, em hexadecimal. Sem sal ou sem IV, a linha dele não aparece. A extensão é <code>.evp-key.txt</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemplos</h2>
+<div class="example" id="example-openssl">
+<h3>A chave e o IV do openssl enc<a class="anchor" href="#example-openssl">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#openssl" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sal</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>password</code> e selecione todos os seus bytes.</li>
+<li>Na seção Algoritmo escolha <b>EVP_BYTESTOKEY</b> (grupo Hashes); <a class="ref" href="#row-kdfhash">Tipo de hash</a> é SHA-256, <a class="ref" href="#row-kdfiter">Iterações</a> 1, <a class="ref" href="#row-kdfsize">Comprimento da chave (bytes)</a> 32 e <a class="ref" href="#row-evpivsize">Comprimento do IV (bytes)</a> 16.</li>
+<li>Digite <code>01 02 03 04 05 06 07 08</code> em <a class="ref" href="#row-kdfsalt">Sal</a>.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>: o texto abre em uma nova aba.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: </p>
+<pre class="mono result-text">salt=0102030405060708
+key=2435177F1410536BAAD2ACC155C0F94783D58384573CB0F72157443606285D3F
+iv =F96EFC044E0F1613BF324245C95E7411
+</pre>
+<p>É o mesmo que <code>openssl enc -aes-256-cbc -md sha256 -S 0102030405060708 -k password -P</code> mostra.</p>
+</div>
+<div class="example" id="example-part">
+<h3>A senha como parte de um arquivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#part" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>password=password;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Seleção</dt><dd>deslocamento 9, tamanho 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sal</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>password=password;</code>.</li>
+<li>Selecione o segundo <code>password</code>, 8 bytes: a partir do deslocamento 9.</li>
+<li>Escolha <b>EVP_BYTESTOKEY</b>, digite <code>01 02 03 04 05 06 07 08</code> em <a class="ref" href="#row-kdfsalt">Sal</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: </p>
+<pre class="mono result-text">salt=0102030405060708
+key=2435177F1410536BAAD2ACC155C0F94783D58384573CB0F72157443606285D3F
+iv =F96EFC044E0F1613BF324245C95E7411
+</pre>
+<p>Só os bytes selecionados contam: o resultado é o do primeiro exemplo.</p>
+</div>
+<div class="example" id="example-file">
+<h3>A chave de um arquivo cifrado<a class="anchor" href="#example-file">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#file" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>pass phrase</code> · <span class="mono">70 61 73 73 20 70 68 72 61 73 65</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">70 61 73 73 20 70 68 72 61 73 65</span></dd><dt>Sal</dt><dd><span class="mono">3C 99 2C B0 52 80 9C DC</span></dd></dl>
+<ol>
+<li>Veja o início do arquivo cifrado: <code>53 61 6C 74 65 64 5F 5F</code> é <code>Salted__</code>, os 8 bytes seguintes são o sal, aqui <code>3C 99 2C B0 52 80 9C DC</code>. Copie-os.</li>
+<li>Abra um arquivo com o texto <code>pass phrase</code> e selecione todos os seus bytes.</li>
+<li>Escolha <b>EVP_BYTESTOKEY</b>, cole o sal em <a class="ref" href="#row-kdfsalt">Sal</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: </p>
+<pre class="mono result-text">salt=3C992CB052809CDC
+key=BA88C9D34ECF08D15B21FC898E53E26BAEAB57397CF41814FA08892E1436DE17
+iv =83926728888B003E5AA10103BDEFDED6
+</pre>
+<p>Agora selecione o arquivo cifrado do deslocamento 16 até o fim e decifre-o com AES-256 no modo CBC, com esta chave e este IV.</p>
+</div>
+<div class="example" id="example-md5">
+<h3>Um arquivo anterior ao OpenSSL 1.1.0<a class="anchor" href="#example-md5">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#md5" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tipo de hash</dt><dd><code>MD5</code></dd><dt>Sal</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>password</code> e selecione todos os seus bytes.</li>
+<li>Escolha <b>EVP_BYTESTOKEY</b> e MD5 em <a class="ref" href="#row-kdfhash">Tipo de hash</a>.</li>
+<li>Digite <code>01 02 03 04 05 06 07 08</code> em <a class="ref" href="#row-kdfsalt">Sal</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: </p>
+<pre class="mono result-text">salt=0102030405060708
+key=E7B0971E52CA5CC8D0539FB3412F6316F7BA2E6EE293D9F3457B99436B51CE02
+iv =8D450E2ED75A84A923D4EAC9FE49226B
+</pre>
+<p>Hoje um arquivo desses é aberto com <code>openssl enc -d -aes-256-cbc -md md5</code>. O CryptoJS deriva as suas chaves do mesmo modo.</p>
+</div>
+<div class="example" id="example-des3">
+<h3>Uma chave para 3DES<a class="anchor" href="#example-des3">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#des3" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>test</code> · <span class="mono">74 65 73 74</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">74 65 73 74</span></dd><dt>Tipo de hash</dt><dd><code>MD5</code></dd><dt>Sal</dt><dd><span class="mono">A1 B2 C3 D4 E5 F6 07 18</span></dd><dt>Comprimento da chave (bytes)</dt><dd><code>24</code></dd><dt>Comprimento do IV (bytes)</dt><dd><code>8</code></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>test</code> e selecione todos os seus bytes.</li>
+<li>Escolha <b>EVP_BYTESTOKEY</b>, MD5 em <a class="ref" href="#row-kdfhash">Tipo de hash</a>, e digite <code>A1 B2 C3 D4 E5 F6 07 18</code> em <a class="ref" href="#row-kdfsalt">Sal</a>.</li>
+<li>Digite 24 em <a class="ref" href="#row-kdfsize">Comprimento da chave (bytes)</a> e 8 em <a class="ref" href="#row-evpivsize">Comprimento do IV (bytes)</a>, e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: </p>
+<pre class="mono result-text">salt=A1B2C3D4E5F60718
+key=721D3B137EA12943732AC5B8B3A1E3EB996A724CB0AC45DA
+iv =F34DE0637BE813CE
+</pre>
+<p>É o mesmo que <code>openssl enc -des3 -md md5 -S A1B2C3D4E5F60718 -k test -P</code> mostra.</p>
+</div>
+<div class="example" id="example-nosalt">
+<h3>Sem sal<a class="anchor" href="#example-nosalt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#nosalt" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tipo de hash</dt><dd><code>MD5</code></dd><dt>Comprimento da chave (bytes)</dt><dd><code>16</code></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>password</code> e selecione todos os seus bytes.</li>
+<li>Escolha <b>EVP_BYTESTOKEY</b>, MD5 em <a class="ref" href="#row-kdfhash">Tipo de hash</a>, e deixe <a class="ref" href="#row-kdfsalt">Sal</a> vazio.</li>
+<li>Digite 16 em <a class="ref" href="#row-kdfsize">Comprimento da chave (bytes)</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: </p>
+<pre class="mono result-text">key=5F4DCC3B5AA765D61D8327DEB882CF99
+iv =2B95990A9151374ABD8FF8C5A7A0FE08
+</pre>
+<p>A opção <code>-nosalt</code> e AES-128. A chave é simplesmente o MD5 da senha: por isso o sal importa.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>A entrada vazia<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#empty" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>nenhuma (entrada vazia)</dd><dt>Sal</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<ol>
+<li>Desfaça a seleção.</li>
+<li>Escolha <b>EVP_BYTESTOKEY</b>, digite <code>01 02 03 04 05 06 07 08</code> em <a class="ref" href="#row-kdfsalt">Sal</a> e toque em <a class="ref" href="#row-run">Executar</a>: o botão diz <i>Executar com entrada vazia</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: </p>
+<pre class="mono result-text">salt=0102030405060708
+key=66840DDA154E8A113C31DD0AD32F7F3A366A80E8136979D8F5A101D3D29D6F72
+iv =1392772D65AAA92EA1D222E7F8B47618
+</pre>
+<p>A chave e o IV de uma senha vazia.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referências</h2>
+<ul>
+<li><a href="https://docs.openssl.org/master/man3/EVP_BytesToKey/">EVP_BytesToKey no manual do OpenSSL (em inglês)</a></li>
+<li><a href="https://docs.openssl.org/master/man1/openssl-enc/">O comando openssl enc (em inglês)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Key_derivation_function">Funções de derivação de chave na Wikipédia (em inglês)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos os algoritmos</a> · <a href="../../">Suporte do Otok Hex</a></footer>
+</body>
+</html>

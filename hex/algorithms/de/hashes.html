@@ -84,6 +84,7 @@
 <li><a class="ref" href="scrypt.html">SCRYPT</a><br>Ein Schlüssel aus einem Passwort, der Speicher ebenso wie Zeit kostet (RFC 7914); Grafikkarten raten so nur langsam.</li>
 <li><a class="ref" href="argon2.html">ARGON2</a><br>Ein Schlüssel aus einem Passwort, heute die erste Wahl (RFC 9106): Zeit und Speicher sind getrennt einstellbar. Argon2id, Argon2i, Argon2d.</li>
 <li><a class="ref" href="bcrypt.html">BCRYPT</a><br>Passwörter, wie Websites sie speichern: eine Zeichenkette $2b$... mit dem Salt darin. Erzeugt sie, prüft ein Passwort, zeigt die Teile.</li>
+<li><a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a><br>Schlüssel und IV, wie openssl enc sie ohne -pbkdf2 aus einem Passwort macht: für Dateien, die mit Salted__ beginnen.</li>
 </ul>
 </section>
 </main>

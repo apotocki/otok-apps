@@ -84,6 +84,7 @@
 <li><a class="ref" href="scrypt.html">SCRYPT</a><br>Une clé à partir d’un mot de passe qui coûte de la mémoire autant que du temps (RFC 7914) : les cartes graphiques essaient lentement.</li>
 <li><a class="ref" href="argon2.html">ARGON2</a><br>Une clé à partir d’un mot de passe, le premier choix aujourd’hui (RFC 9106) : temps et mémoire se règlent séparément. Argon2id, Argon2i, Argon2d.</li>
 <li><a class="ref" href="bcrypt.html">BCRYPT</a><br>Les mots de passe tels que les sites les stockent : une chaîne $2b$... qui contient le sel. La crée, vérifie un mot de passe, montre ses parties.</li>
+<li><a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a><br>La clé et l’IV qu’openssl enc tire d’un mot de passe sans -pbkdf2 : pour les fichiers qui commencent par Salted__.</li>
 </ul>
 </section>
 </main>

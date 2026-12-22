@@ -84,6 +84,7 @@
 <li><a class="ref" href="scrypt.html">SCRYPT</a><br>Ключ из пароля, требующий не только времени, но и памяти (RFC 7914): видеокарты подбирают медленно.</li>
 <li><a class="ref" href="argon2.html">ARGON2</a><br>Ключ из пароля, сегодня первый выбор (RFC 9106): время и память задаются отдельно. Argon2id, Argon2i, Argon2d.</li>
 <li><a class="ref" href="bcrypt.html">BCRYPT</a><br>Пароли в том виде, в каком их хранят сайты: строка $2b$... с солью внутри. Создаёт её, проверяет пароль, показывает части.</li>
+<li><a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a><br>Ключ и IV, которые openssl enc получает из пароля без -pbkdf2: для файлов, начинающихся с Salted__.</li>
 </ul>
 </section>
 </main>

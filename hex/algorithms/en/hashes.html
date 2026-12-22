@@ -102,6 +102,7 @@
 <li><a class="ref" href="scrypt.html">SCRYPT</a><br>A key from a password that takes memory as well as time (RFC 7914), so graphics cards guess slowly.</li>
 <li><a class="ref" href="argon2.html">ARGON2</a><br>A key from a password, the first choice today (RFC 9106): time and memory are set apart. Argon2id, Argon2i, Argon2d.</li>
 <li><a class="ref" href="bcrypt.html">BCRYPT</a><br>Passwords as sites store them: a string $2b$... with the salt inside. Makes one, checks a password, shows the parts.</li>
+<li><a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a><br>The key and IV that openssl enc makes from a password without -pbkdf2: for files that begin with Salted__.</li>
 </ul>
 </section>
 </main>
