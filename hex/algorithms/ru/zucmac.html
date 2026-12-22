@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ru" data-page="zucmac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZUC MAC · алгоритмы Otok Hex</title>
+<meta name="description" content="MAC шифра ZUC, поточного шифра Китая: 128-EIA3 в LTE и 5G (метка 4 байта), метки ZUC-256 по 4, 8, 16 байт.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru" selected>Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a> › <a href="hashes.html">Хеши</a></div>
+  <h1>ZUC MAC</h1>
+  <p class="summary">MAC шифра ZUC, поточного шифра Китая: 128-EIA3 в LTE и 5G (метка 4 байта), метки ZUC-256 по 4, 8, 16 байт.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex — hex-редактор для iPhone, iPad и Android: он показывает и правит каждый байт файла и запускает на выделении контрольные суммы, хеши, шифры и компрессоры. Эти страницы описывают его алгоритмы, с примерами, которые можно повторить в приложении.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Описание</h2>
+<p>ZUC (祖冲之, в честь математика V века Цзу Чунчжи; GM/T 0001-2012) — поточный шифр Китая, а его MAC — алгоритм целостности LTE и 5G: 128-EIA3 защищает радиопакет 4-байтной меткой из ключа и COUNT, BEARER и DIRECTION пакета. Метка — XOR 32-битных окон гаммы ZUC, по одному на каждый единичный бит сообщения, и ещё двух.</p>
+<p>ZUC-256 (2018) берёт 256-битный ключ и даёт метки по 4, 8 или 16 байт — для более длинных ключей 5G. 4-байтная метка коротка: хватает для радиопакетов, которые проверяются сразу, но не для хранимых данных. Сообщения 3GPP могут иметь любое число бит; здесь это целые байты, поэтому тестовые векторы других длин ввести нельзя. Сравнивайте метки за постоянное время, а не побайтно с ранним выходом.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/zucmac/">На C++: библиотека dataforge, примеры, которые являются её тестами</a></p>
+</section>
+<section id="rows">
+<h2>Строки формы</h2>
+<div class="row" id="row-zucmactype">
+<h3>Тип<a class="anchor" href="#row-zucmactype">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>128-EIA3 из LTE и 5G, ZUC-128 с IV как есть или ZUC-256.</p>
+<p>128-EIA3, выбран сначала: алгоритм целостности LTE и 5G (3GPP; NIA3 в 5G), 4-байтный MAC из ключа и COUNT, BEARER и DIRECTION пакета. ZUC-128: тот же MAC с 16-байтным IV как есть. ZUC-256: MAC шифра ZUC-256, 32-байтный ключ, 25-байтный IV и метка 4, 8 или 16 байт.</p>
+
+</div>
+<div class="row" id="row-zuckey">
+<h3>Ключ<a class="anchor" href="#row-zuckey">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Секретный ключ, 16 байт (32 для ZUC-256); более короткий дополняется нулями.</p>
+<p>Секретный ключ: 16 байт для ZUC-128 и алгоритмов 3GPP, 32 для ZUC-256. Более короткий ключ дополняется нулевыми байтами. Ключ вводится байтами в hex или текстом — кнопкой в строке.</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Вектор инициализации: не секретен, но не повторяется при одном ключе.</p>
+<p>Вектор инициализации: байты, с которыми алгоритм начинает каждое сообщение в другом состоянии. Он не обязан быть секретным, но не должен повторяться при одном ключе; его размер и роль задаёт алгоритм. IV вводится байтами в hex или текстом — кнопкой в строке.</p>
+<p>ZUC MAC: 16 байт для ZUC-128; 25 для ZUC-256 — 17 байт и восемь 6-битных значений, по одному в байте, — или 23, упаковка GmSSL. Более короткий IV дополняется нулевыми байтами. Для 128-EIA3 скрыт: его IV строится из COUNT, BEARER и DIRECTION.</p>
+</div>
+<div class="row" id="row-zuccount">
+<h3>Счётчик<a class="anchor" href="#row-zuccount">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>COUNT из 3GPP, 32-битный счётчик пакета, десятичным числом.</p>
+<p>COUNT из 3GPP: 32-битный счётчик пакета, вводится десятичным числом (от 0 до 4294967295). Вместе с BEARER и DIRECTION он образует IV, так что у каждого пакета свой; показывается только для алгоритмов 3GPP.</p>
+
+</div>
+<div class="row" id="row-zucbearer">
+<h3>Bearer<a class="anchor" href="#row-zucbearer">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>BEARER из 3GPP, идентификатор радиоканала, от 0 до 31.</p>
+<p>BEARER из 3GPP: идентификатор радиоканала (bearer), от 0 до 31.</p>
+
+</div>
+<div class="row" id="row-zucdirection">
+<h3>Направление<a class="anchor" href="#row-zucdirection">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>DIRECTION из 3GPP: 0 — восходящий канал, 1 — нисходящий.</p>
+<p>DIRECTION из 3GPP: 0 — восходящий канал (передаёт телефон), 1 — нисходящий (передаёт сеть).</p>
+
+</div>
+<div class="row" id="row-zuctagsz">
+<h3>Размер имитовставки (байт)<a class="anchor" href="#row-zuctagsz">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Метка ZUC-256: 4, 8 или 16 байт, у каждого размера свои константы.</p>
+<p>Метка ZUC-256: 4, 8 или 16 байт, сначала выбрано 4. У каждого размера свои константы, поэтому короткая метка — не начало длинной. Метка остальных типов — 4 байта: строка показывается только для ZUC-256.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Выполнить<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Выполняет алгоритм для выделенных байтов. Без выделения входные данные пусты; в виде, отличном от «Байты», — весь файл.</p>
+<p>Кнопка называет свой вход: <i>Выполнить для 9 Bytes</i> для части файла, <i>Выполнить для всего файла, 9 Bytes</i>,
+        когда выделен весь файл или он показан как изображение, текст или в другом виде, кроме «Байты»,
+        <i>Выполнить для пустых данных</i> без выделения.
+        Контрольная сумма пустых данных — начальное значение алгоритма: быстрая проверка реализации.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Результат (новая вкладка)<a class="anchor" href="#row-document">#</a></h3>
+<p>Результат — отдельный документ: он открывается в новой вкладке, названной по входным данным с расширением алгоритма, — <code>notes.txt.sha256</code> или <code>notes.txt[7:9].sha256</code> для 9 байтов со смещения 7. Его байты и есть значение; другие программы печатают их одной строкой шестнадцатеричных цифр, обычно строчными.</p>
+<p>Метка имеет 4 байта, у ZUC-256 — размер из <a class="ref" href="#row-zuctagsz">Размер имитовставки (байт)</a>. Расширение называет тип: <code>.128-eia3</code>, <code>.zuc-128-mac</code>, <code>.zuc-256-mac</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Примеры</h2>
+<div class="example" id="example-eia3">
+<h3>128-EIA3<a class="anchor" href="#example-eia3">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#eia3" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Ключ</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>Счётчик</dt><dd><code>2839566810</code></dd><dt>Bearer</dt><dd><code>10</code></dd><dt>Направление</dt><dd><code>1</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>The quick brown fox jumps over the lazy dog</code> и выделите все его байты.</li>
+<li>В разделе «Алгоритм» выберите <b>ZUC MAC</b> (группа «Хеши»); <a class="ref" href="#row-zucmactype">Тип</a> — 128-EIA3.</li>
+<li>Введите 16 байт <code>C9 E6 CE C4 … AB 0A</code> в <a class="ref" href="#row-zuckey">Ключ</a>, 2839566810 (0xA94059DA) в <a class="ref" href="#row-zuccount">Счётчик</a>, 10 в <a class="ref" href="#row-zucbearer">Bearer</a> и выберите 1 в <a class="ref" href="#row-zucdirection">Направление</a>.</li>
+<li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: метка откроется в новой вкладке.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">7D B0 48 C7</span></p>
+<p>Ключ, COUNT, BEARER и DIRECTION второго тестового набора 3GPP над предложением из целых байтов.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Метка части файла<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#part" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>Message: The quick brown fox jumps over the lazy dog.</code> · <span class="mono">4D 65 73 73 61 67 65 3A 20 54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67 2E</span></dd><dt>Выделение</dt><dd>смещение 9, размер 43: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Ключ</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>Счётчик</dt><dd><code>2839566810</code></dd><dt>Bearer</dt><dd><code>10</code></dd><dt>Направление</dt><dd><code>1</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>Message: The quick brown fox jumps over the lazy dog.</code>.</li>
+<li>Выделите 43 байта предложения: со смещения 9.</li>
+<li>Выберите <b>ZUC MAC</b>, введите ключ, COUNT, BEARER и DIRECTION первого примера и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">7D B0 48 C7</span></p>
+<p>Учитываются только выделенные байты: результат тот же, что в первом примере.</p>
+</div>
+<div class="example" id="example-rawiv">
+<h3>ZUC-128 с IV из EIA3<a class="anchor" href="#example-rawiv">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#rawiv" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Тип</dt><dd><code>ZUC-128</code></dd><dt>Ключ</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>IV</dt><dd><span class="mono">A9 40 59 DA 50 00 00 00 29 40 59 DA 50 00 80 00</span></dd></dl>
+<ol>
+<li>Откройте файл первого примера и выделите все его байты.</li>
+<li>Выберите <b>ZUC MAC</b>, выберите ZUC-128 в <a class="ref" href="#row-zucmactype">Тип</a> и введите ключ первого примера.</li>
+<li>Введите 16 байт <code>A9 40 59 DA 50 00 00 00 29 40 59 DA 50 00 80 00</code> в <a class="ref" href="#row-iv">IV</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">7D B0 48 C7</span></p>
+<p>Метка первого примера: EIA3 — это MAC ZUC-128 с таким IV: COUNT, BEARER (сдвинутый на 3 бита) и нули, дважды, а старший бит байтов 8 и 14 инвертирован DIRECTION.</p>
+</div>
+<div class="example" id="example-zuc256">
+<h3>ZUC-256<a class="anchor" href="#example-zuc256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#zuc256" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Тип</dt><dd><code>ZUC-256</code></dd><dt>Ключ</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<ol>
+<li>Откройте файл из 50 нулевых байт и выделите их все.</li>
+<li>Выберите <b>ZUC MAC</b>, выберите ZUC-256 в <a class="ref" href="#row-zucmactype">Тип</a>, введите 32 нулевых байта в <a class="ref" href="#row-zuckey">Ключ</a> и 25 нулевых байт в <a class="ref" href="#row-iv">IV</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">9B 97 2A 74</span></p>
+<p>Первый пример MAC из статьи о ZUC-256: 400 нулевых бит, нулевые ключ и IV, метка 4 байта.</p>
+</div>
+<div class="example" id="example-zuc256tag16">
+<h3>16-байтная метка ZUC-256<a class="anchor" href="#example-zuc256tag16">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#zuc256tag16" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Тип</dt><dd><code>ZUC-256</code></dd><dt>Ключ</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Размер имитовставки (байт)</dt><dd><code>16</code></dd></dl>
+<ol>
+<li>Сделайте как в предыдущем примере и перед нажатием <a class="ref" href="#row-run">Выполнить</a> выберите 16 в <a class="ref" href="#row-zuctagsz">Размер имитовставки (байт)</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">D8 5E 54 BB CB 96 00 96 70 84 C9 52 A1 65 4B 26</span></p>
+<p>128-битная метка из той же статьи: она не начинается с 4-байтной, у каждого размера свои константы.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>Пустые данные<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#empty" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>нет (пустые данные)</dd><dt>Ключ</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>Счётчик</dt><dd><code>2839566810</code></dd><dt>Bearer</dt><dd><code>10</code></dd><dt>Направление</dt><dd><code>1</code></dd></dl>
+<ol>
+<li>Снимите выделение.</li>
+<li>Выберите <b>ZUC MAC</b>, введите ключ, COUNT, BEARER и DIRECTION первого примера и нажмите <a class="ref" href="#row-run">Выполнить</a>: на кнопке написано <i>Выполнить для пустых данных</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">73 7B 3D 84</span></p>
+<p>Ни одного бита, только два окна: метка пустых данных всё равно зависит от ключа и номеров пакета.</p>
+</div>
+</section>
+<section id="references">
+<h2>Ссылки</h2>
+<ul>
+<li><a href="https://www.gsma.com/solutions-and-impact/technologies/security/wp-content/uploads/2019/05/EEA3_EIA3_specification_v1_8.pdf">Спецификация 128-EEA3 и 128-EIA3 (3GPP, на английском)</a></li>
+<li><a href="https://doi.org/10.13868/j.cnki.jcr.000228">Поточный шифр ZUC-256, статья (на китайском)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/ZUC_stream_cipher">ZUC в Википедии (на английском)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Все алгоритмы</a> · <a href="../../">Поддержка Otok Hex</a></footer>
+</body>
+</html>
