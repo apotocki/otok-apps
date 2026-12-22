@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="kmac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KMAC · Otok Hex 算法</title>
+<meta name="description" content="SHA-3 的 MAC（NIST SP 800-185）：带密钥、定制字符串和任意长度标签的 Keccak。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › <a href="hashes.html">哈希</a></div>
+  <h1>KMAC</h1>
+  <p class="summary">SHA-3 的 MAC（NIST SP 800-185）：带密钥、定制字符串和任意长度标签的 Keccak。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>KMAC（NIST SP 800-185，2016 年）是 SHA-3 的 MAC：只有持有密钥者才能算出的数据标签。<a class="ref" href="sha3.html">SHA-3</a> 的海绵结构 Keccak 不需要 HMAC：先吸收补齐到整块的密钥，再吸收数据和标签长度，然后从 cSHAKE 中挤出标签——cSHAKE 即带名称和定制字符串的 <a class="ref" href="shake.html">SHAKE</a>。密钥可为任意长度，标签可为任意长度。</p>
+<p>KMAC 是基于 SHA-3 的标准所用的带密钥哈希：NIST 的密钥派生（SP 800-108、SP 800-56C）允许用它代替 <a class="ref" href="hmac.html">HMAC</a>。请以恒定时间比较标签，不要逐字节比较并提前退出。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/kmac/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-kmactype">
+<h3>类型<a class="anchor" href="#row-kmactype">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>KMAC128 或 KMAC256；XOF 类型输出一个流，较短的标签是较长标签的开头。</p>
+<p>KMAC128 或 KMAC256，基于 cSHAKE128 或 cSHAKE256：128 位或 256 位安全强度。KMAC 把标签长度绑定进标签，所以 16 字节的标签不是 32 字节标签的开头；KMACXOF128 和 KMACXOF256 不这样做，它们较短的标签是较长标签的开头。默认选 KMAC128。</p>
+
+</div>
+<div class="row" id="row-kmackey">
+<h3>密钥<a class="anchor" href="#row-kmackey">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>密钥，长度任意，按输入原样使用。</p>
+<p>密钥，长度任意，这里最长 256 字节，按输入原样使用；KMAC128 至少取 16 字节，KMAC256 至少取 32 字节。密钥以十六进制字节输入，或用该行的按钮以文本输入。</p>
+
+</div>
+<div class="row" id="row-kmaccustom">
+<h3>定制串<a class="anchor" href="#row-kmaccustom">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>定制字符串 S：用途的名称，使同一密钥给出互不相关的标签。</p>
+<p>定制字符串 S，最长 1024 字节，没有就留空：应用或标签用途的名称，使同一密钥在两处给出互不相关的标签。它以十六进制字节输入，或用该行的按钮以文本输入，编码取随附那一行的设置。</p>
+
+</div>
+<div class="row" id="row-kmacsize">
+<h3>标签长度（字节）<a class="anchor" href="#row-kmacsize">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>标签的字节数；KMAC 会把它混入标签。</p>
+<p>标签的字节数，1 到 1024；默认 32。NIST 的示例中 KMAC128 取 32，KMAC256 取 64；KMAC256 至少取 32。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>结果（新标签页）<a class="anchor" href="#row-document">#</a></h3>
+<p>结果是一个单独的文档：它在新标签页中打开，名称为输入的名称加上算法的扩展名——<code>notes.txt.sha256</code>，从偏移 7 开始的 9 个字节则为 <code>notes.txt[7:9].sha256</code>。它的字节就是结果值；其他程序把它们打印成一行十六进制数字，通常为小写。</p>
+<p>标签长度取 <a class="ref" href="#row-kmacsize">标签长度（字节）</a>。扩展名标出类型：<code>.kmac128</code>, <code>.kmacxof256</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-nist">
+<h3>NIST 的第一个示例<a class="anchor" href="#example-nist">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#nist" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">00 01 02 03</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 01 02 03</span></dd><dt>密钥</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd></dl>
+<ol>
+<li>打开一个含有这 4 个字节 <code>00 01 02 03</code> 的文件，并全部选中。</li>
+<li>在“算法”部分选择 <b>KMAC</b>（“哈希”组）；<a class="ref" href="#row-kmactype">类型</a> 为 KMAC128。</li>
+<li>在 <a class="ref" href="#row-kmackey">密钥</a> 中输入这 32 个字节 <code>40 41 42 43 … 5E 5F</code>。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：标签在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">E5 78 0B 0D 3E A6 F7 D3 A4 29 C5 70 6A A4 3A 00 FA DB D7 D4 96 28 83 9E 31 87 24 3F 45 6E E1 4E</span></p>
+<p>NIST 的 KMAC 示例 1：KMAC128，无定制字符串，32 字节的标签。</p>
+</div>
+<div class="example" id="example-custom">
+<h3>定制字符串<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#custom" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">00 01 02 03</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 01 02 03</span></dd><dt>密钥</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd><dt>定制串</dt><dd><code>My Tagged Application</code> · <span class="mono">4D 79 20 54 61 67 67 65 64 20 41 70 70 6C 69 63 61 74 69 6F 6E</span></dd></dl>
+<ol>
+<li>打开第一个示例的文件，并选中它的全部字节。</li>
+<li>选择 <b>KMAC</b>，并在 <a class="ref" href="#row-kmackey">密钥</a> 中输入第一个示例的密钥。</li>
+<li>用 <a class="ref" href="#row-kmaccustom">定制串</a> 的按钮切换为文本，输入 <code>My Tagged Application</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">3B 1F BA 96 3C D8 B0 B5 9E 8C 1A 6D 71 88 8B 71 43 65 1A F8 BA 0A 70 70 C0 97 9E 28 11 32 4A A5</span></p>
+<p>NIST 的示例 2：同样的密钥和数据，不同的标签——定制字符串把同一密钥的不同用途分开。</p>
+</div>
+<div class="example" id="example-part">
+<h3>文件一部分的标签<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">FF FF 00 01 02 03 FF FF</span></dd><dt>选区</dt><dd>偏移 2，大小 4: <span class="mono">00 01 02 03</span></dd><dt>密钥</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd></dl>
+<ol>
+<li>打开一个含有这 8 个字节 <code>FF FF 00 01 02 03 FF FF</code> 的文件。</li>
+<li>选中这 4 个字节 <code>00 01 02 03</code>：从偏移 2 开始。</li>
+<li>选择 <b>KMAC</b>，在 <a class="ref" href="#row-kmackey">密钥</a> 中输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">E5 78 0B 0D 3E A6 F7 D3 A4 29 C5 70 6A A4 3A 00 FA DB D7 D4 96 28 83 9E 31 87 24 3F 45 6E E1 4E</span></p>
+<p>只计入选中的字节：结果与第一个示例相同。</p>
+</div>
+<div class="example" id="example-kmac256">
+<h3>KMAC256<a class="anchor" href="#example-kmac256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#kmac256" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">00 01 02 03</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 01 02 03</span></dd><dt>类型</dt><dd><code>KMAC256</code></dd><dt>密钥</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd><dt>定制串</dt><dd><code>My Tagged Application</code> · <span class="mono">4D 79 20 54 61 67 67 65 64 20 41 70 70 6C 69 63 61 74 69 6F 6E</span></dd><dt>标签长度（字节）</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>打开第一个示例的文件，并选中它的全部字节。</li>
+<li>选择 <b>KMAC</b>，在 <a class="ref" href="#row-kmactype">类型</a> 中选 KMAC256，并在 <a class="ref" href="#row-kmackey">密钥</a> 中输入第一个示例的密钥。</li>
+<li>在 <a class="ref" href="#row-kmaccustom">定制串</a> 中以文本输入 <code>My Tagged Application</code>，在 <a class="ref" href="#row-kmacsize">标签长度（字节）</a> 中输入 64，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">20 C5 70 C3 13 46 F7 03 C9 AC 36 C6 1C 03 CB 64 C3 97 0D 0C FC 78 7E 9B 79 59 9D 27 3A 68 D2 F7 F6 9D 4C C3 DE 9D 10 4A 35 16 89 F2 7C F6 F5 95 1F 01 03 F3 3F 4F 24 87 10 24 D9 C2 77 73 A8 DD</span></p>
+<p>NIST 的示例 4：KMAC256，64 字节的标签。</p>
+</div>
+<div class="example" id="example-shorter">
+<h3>较短的标签<a class="anchor" href="#example-shorter">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#shorter" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">00 01 02 03</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 01 02 03</span></dd><dt>密钥</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd><dt>标签长度（字节）</dt><dd><code>16</code></dd></dl>
+<ol>
+<li>打开第一个示例的文件，并选中它的全部字节。</li>
+<li>选择 <b>KMAC</b>，输入第一个示例的密钥，在 <a class="ref" href="#row-kmacsize">标签长度（字节）</a> 中输入 16，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">A2 35 43 CF 6A DE 5D B7 04 D2 C3 0F 15 4B C6 3D</span></p>
+<p>不是第一个示例标签的前 16 个字节：KMAC 把长度混入标签，所以被攻击者截短的标签对不上。</p>
+</div>
+<div class="example" id="example-xof">
+<h3>KMACXOF128<a class="anchor" href="#example-xof">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#xof" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">00 01 02 03</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 01 02 03</span></dd><dt>类型</dt><dd><code>KMACXOF128</code></dd><dt>密钥</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd></dl>
+<ol>
+<li>打开第一个示例的文件，并选中它的全部字节。</li>
+<li>选择 <b>KMAC</b>，在 <a class="ref" href="#row-kmactype">类型</a> 中选 KMACXOF128，输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">CD 83 74 0B BD 92 CC C8 CF 03 2B 14 81 A0 F4 46 0E 7C A9 DD 12 B0 8A 0C 40 31 17 8B AC D6 EC 35</span></p>
+<p>NIST 的 KMACXOF 示例 1。这里 16 字节的标签就是本标签的前 16 个字节：XOF 变体像 SHAKE 一样输出任意长度的流。</p>
+</div>
+<div class="example" id="example-empty">
+<h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">00 01 02 03</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>密钥</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd></dl>
+<ol>
+<li>取消选择。</li>
+<li>选择 <b>KMAC</b>，在 <a class="ref" href="#row-kmackey">密钥</a> 中输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">58 E8 A9 94 28 D5 76 17 AA 5C AE AE 1D E3 DB 10 8A F4 11 28 6E 64 A0 0A 6E 1F 30 8C 3F E9 55 7C</span></p>
+<p>空数据的标签仍取决于密钥。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/185/final">NIST SP 800-185：cSHAKE、KMAC、TupleHash 与 ParallelHash（英文）</a></li>
+<li><a href="https://csrc.nist.gov/csrc/media/projects/cryptographic-standards-and-guidelines/documents/examples/kmac_samples.pdf">NIST 的 KMAC 示例（英文）</a></li>
+<li><a href="https://keccak.team/">Keccak：作者的网站（英文）</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>

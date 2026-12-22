@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="es" data-page="kmac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KMAC · Algoritmos de Otok Hex</title>
+<meta name="description" content="El MAC de SHA-3 (NIST SP 800-185): Keccak con una clave, una cadena de personalización y una etiqueta de cualquier tamaño.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>KMAC</h1>
+  <p class="summary">El MAC de SHA-3 (NIST SP 800-185): Keccak con una clave, una cadena de personalización y una etiqueta de cualquier tamaño.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex es un editor hexadecimal para iPhone, iPad y Android: muestra y edita cada byte de un archivo y aplica sumas de verificación, hashes, cifrados y compresores a una selección. Estas páginas describen sus algoritmos, con ejemplos para probar en la app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descripción</h2>
+<p>KMAC (NIST SP 800-185, 2016) es el MAC de SHA-3: una etiqueta de los datos que solo quien tiene la clave secreta puede calcular. Keccak, la esponja de <a class="ref" href="sha3.html">SHA-3</a>, no necesita HMAC: primero entra la clave, completada hasta un bloque entero, luego los datos y el tamaño de la etiqueta, y la etiqueta se exprime de cSHAKE: <a class="ref" href="shake.html">SHAKE</a> con un nombre y una cadena de personalización. La clave puede tener cualquier longitud y la etiqueta cualquier tamaño.</p>
+<p>KMAC es el hash con clave de las normas construidas sobre SHA-3: las derivaciones de claves del NIST (SP 800-108, SP 800-56C) lo admiten en lugar de <a class="ref" href="hmac.html">HMAC</a>. Compare las etiquetas en tiempo constante, no byte a byte con salida anticipada.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/kmac/">En C++: la biblioteca dataforge, ejemplos que son sus pruebas</a></p>
+</section>
+<section id="rows">
+<h2>Las filas</h2>
+<div class="row" id="row-kmactype">
+<h3>Tipo<a class="anchor" href="#row-kmactype">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>KMAC128 o KMAC256; los tipos XOF dan un flujo, una etiqueta más corta es el comienzo de una más larga.</p>
+<p>KMAC128 o KMAC256, sobre cSHAKE128 o cSHAKE256: 128 o 256 bits de seguridad. KMAC une el tamaño de la etiqueta a la etiqueta, así que una etiqueta de 16 bytes no es el comienzo de una de 32; KMACXOF128 y KMACXOF256 no lo hacen, y una etiqueta más corta de ellos es el comienzo de una más larga. KMAC128 viene elegido.</p>
+
+</div>
+<div class="row" id="row-kmackey">
+<h3>Clave<a class="anchor" href="#row-kmackey">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>La clave secreta, de cualquier longitud, tal como se escribe.</p>
+<p>La clave secreta, de cualquier longitud, hasta 256 bytes aquí, tomada tal como se escribe; use al menos 16 bytes para KMAC128 y 32 para KMAC256. La clave se escribe como bytes hexadecimales, o como texto con el botón de la fila.</p>
+
+</div>
+<div class="row" id="row-kmaccustom">
+<h3>Personalización<a class="anchor" href="#row-kmaccustom">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>La cadena de personalización S: un nombre del uso, para que una clave dé etiquetas sin relación.</p>
+<p>La cadena de personalización S, hasta 1024 bytes, vacía si no hay: un nombre de la aplicación o del uso de la etiqueta, para que una clave dé etiquetas sin relación en dos lugares. Se escribe como bytes hexadecimales, o como texto con el botón de la fila, en la codificación de la fila que la acompaña.</p>
+
+</div>
+<div class="row" id="row-kmacsize">
+<h3>Tamaño de la etiqueta (bytes)<a class="anchor" href="#row-kmacsize">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>El tamaño de la etiqueta en bytes; KMAC lo mezcla en la etiqueta.</p>
+<p>El tamaño de la etiqueta en bytes, de 1 a 1024; 32 viene elegido. Los ejemplos del NIST toman 32 para KMAC128 y 64 para KMAC256; use al menos 32 para KMAC256.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ejecutar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Ejecuta el algoritmo sobre los bytes seleccionados. Sin selección, la entrada está vacía; en una vista distinta de «Bytes», es todo el archivo.</p>
+<p>El botón nombra su entrada: <i>Ejecutar en 9 Bytes</i> para una parte del archivo, <i>Ejecutar en todo el archivo, 9 Bytes</i>
+        cuando está todo seleccionado o el archivo se muestra como imagen, como texto o en una vista distinta de «Bytes»,
+        <i>Ejecutar con entrada vacía</i> sin selección.
+        La suma de comprobación de la entrada vacía es el valor inicial del algoritmo: una prueba rápida de una implementación.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Resultado (pestaña nueva)<a class="anchor" href="#row-document">#</a></h3>
+<p>El resultado es un documento propio: se abre en una pestaña nueva, con el nombre de la entrada y la extensión del algoritmo: <code>notes.txt.sha256</code>, o <code>notes.txt[7:9].sha256</code> para los 9 bytes desde el desplazamiento 7. Sus bytes son el valor; otros programas los muestran en una línea de dígitos hexadecimales, normalmente en minúsculas.</p>
+<p>La etiqueta tiene el tamaño de <a class="ref" href="#row-kmacsize">Tamaño de la etiqueta (bytes)</a>. La extensión nombra el tipo: <code>.kmac128</code>, <code>.kmacxof256</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Ejemplos</h2>
+<div class="example" id="example-nist">
+<h3>El primer ejemplo del NIST<a class="anchor" href="#example-nist">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#nist" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">00 01 02 03</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 01 02 03</span></dd><dt>Clave</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd></dl>
+<ol>
+<li>Abra un archivo con los 4 bytes <code>00 01 02 03</code> y selecciónelos todos.</li>
+<li>En la sección Algoritmo elija <b>KMAC</b> (grupo Hashes); <a class="ref" href="#row-kmactype">Tipo</a> es KMAC128.</li>
+<li>Escriba los 32 bytes <code>40 41 42 43 … 5E 5F</code> en <a class="ref" href="#row-kmackey">Clave</a>.</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>: la etiqueta se abre en una pestaña nueva.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">E5 78 0B 0D 3E A6 F7 D3 A4 29 C5 70 6A A4 3A 00 FA DB D7 D4 96 28 83 9E 31 87 24 3F 45 6E E1 4E</span></p>
+<p>El ejemplo 1 de los ejemplos de KMAC del NIST: KMAC128, sin cadena de personalización, una etiqueta de 32 bytes.</p>
+</div>
+<div class="example" id="example-custom">
+<h3>Una cadena de personalización<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#custom" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">00 01 02 03</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 01 02 03</span></dd><dt>Clave</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd><dt>Personalización</dt><dd><code>My Tagged Application</code> · <span class="mono">4D 79 20 54 61 67 67 65 64 20 41 70 70 6C 69 63 61 74 69 6F 6E</span></dd></dl>
+<ol>
+<li>Abra el archivo del primer ejemplo y seleccione todos sus bytes.</li>
+<li>Elija <b>KMAC</b> y escriba la clave del primer ejemplo en <a class="ref" href="#row-kmackey">Clave</a>.</li>
+<li>Cambie <a class="ref" href="#row-kmaccustom">Personalización</a> a texto con su botón, escriba <code>My Tagged Application</code> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">3B 1F BA 96 3C D8 B0 B5 9E 8C 1A 6D 71 88 8B 71 43 65 1A F8 BA 0A 70 70 C0 97 9E 28 11 32 4A A5</span></p>
+<p>El ejemplo 2 del NIST: la misma clave y los mismos datos, otra etiqueta: la cadena de personalización separa los usos de una clave.</p>
+</div>
+<div class="example" id="example-part">
+<h3>La etiqueta de una parte de un archivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#part" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">FF FF 00 01 02 03 FF FF</span></dd><dt>Selección</dt><dd>desplazamiento 2, tamaño 4: <span class="mono">00 01 02 03</span></dd><dt>Clave</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd></dl>
+<ol>
+<li>Abra un archivo con los 8 bytes <code>FF FF 00 01 02 03 FF FF</code>.</li>
+<li>Seleccione los 4 bytes <code>00 01 02 03</code>: desde el desplazamiento 2.</li>
+<li>Elija <b>KMAC</b>, escriba la clave del primer ejemplo en <a class="ref" href="#row-kmackey">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">E5 78 0B 0D 3E A6 F7 D3 A4 29 C5 70 6A A4 3A 00 FA DB D7 D4 96 28 83 9E 31 87 24 3F 45 6E E1 4E</span></p>
+<p>Solo cuentan los bytes seleccionados: el resultado es el del primer ejemplo.</p>
+</div>
+<div class="example" id="example-kmac256">
+<h3>KMAC256<a class="anchor" href="#example-kmac256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#kmac256" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">00 01 02 03</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 01 02 03</span></dd><dt>Tipo</dt><dd><code>KMAC256</code></dd><dt>Clave</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd><dt>Personalización</dt><dd><code>My Tagged Application</code> · <span class="mono">4D 79 20 54 61 67 67 65 64 20 41 70 70 6C 69 63 61 74 69 6F 6E</span></dd><dt>Tamaño de la etiqueta (bytes)</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>Abra el archivo del primer ejemplo y seleccione todos sus bytes.</li>
+<li>Elija <b>KMAC</b>, escoja KMAC256 en <a class="ref" href="#row-kmactype">Tipo</a> y escriba la clave del primer ejemplo en <a class="ref" href="#row-kmackey">Clave</a>.</li>
+<li>Escriba <code>My Tagged Application</code> como texto en <a class="ref" href="#row-kmaccustom">Personalización</a> y 64 en <a class="ref" href="#row-kmacsize">Tamaño de la etiqueta (bytes)</a>, y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">20 C5 70 C3 13 46 F7 03 C9 AC 36 C6 1C 03 CB 64 C3 97 0D 0C FC 78 7E 9B 79 59 9D 27 3A 68 D2 F7 F6 9D 4C C3 DE 9D 10 4A 35 16 89 F2 7C F6 F5 95 1F 01 03 F3 3F 4F 24 87 10 24 D9 C2 77 73 A8 DD</span></p>
+<p>El ejemplo 4 del NIST: KMAC256 con una etiqueta de 64 bytes.</p>
+</div>
+<div class="example" id="example-shorter">
+<h3>Una etiqueta más corta<a class="anchor" href="#example-shorter">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#shorter" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">00 01 02 03</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 01 02 03</span></dd><dt>Clave</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd><dt>Tamaño de la etiqueta (bytes)</dt><dd><code>16</code></dd></dl>
+<ol>
+<li>Abra el archivo del primer ejemplo y seleccione todos sus bytes.</li>
+<li>Elija <b>KMAC</b>, escriba la clave del primer ejemplo y 16 en <a class="ref" href="#row-kmacsize">Tamaño de la etiqueta (bytes)</a>, y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">A2 35 43 CF 6A DE 5D B7 04 D2 C3 0F 15 4B C6 3D</span></p>
+<p>No son los primeros 16 bytes de la etiqueta del primer ejemplo: KMAC mezcla el tamaño en la etiqueta, así que una etiqueta recortada por un atacante no coincide.</p>
+</div>
+<div class="example" id="example-xof">
+<h3>KMACXOF128<a class="anchor" href="#example-xof">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#xof" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">00 01 02 03</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 01 02 03</span></dd><dt>Tipo</dt><dd><code>KMACXOF128</code></dd><dt>Clave</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd></dl>
+<ol>
+<li>Abra el archivo del primer ejemplo y seleccione todos sus bytes.</li>
+<li>Elija <b>KMAC</b>, escoja KMACXOF128 en <a class="ref" href="#row-kmactype">Tipo</a>, escriba la clave del primer ejemplo y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">CD 83 74 0B BD 92 CC C8 CF 03 2B 14 81 A0 F4 46 0E 7C A9 DD 12 B0 8A 0C 40 31 17 8B AC D6 EC 35</span></p>
+<p>El ejemplo 1 de los ejemplos de KMACXOF del NIST. Aquí una etiqueta de 16 bytes son los primeros 16 bytes de esta: la variante XOF da un flujo de cualquier longitud, como SHAKE.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>La entrada vacía<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kmac/#empty" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">00 01 02 03</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd><dt>Clave</dt><dd><span class="mono">40 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 5B 5C 5D 5E 5F</span></dd></dl>
+<ol>
+<li>Quite la selección.</li>
+<li>Elija <b>KMAC</b>, escriba la clave del primer ejemplo en <a class="ref" href="#row-kmackey">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>: el botón dice <i>Ejecutar con entrada vacía</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">58 E8 A9 94 28 D5 76 17 AA 5C AE AE 1D E3 DB 10 8A F4 11 28 6E 64 A0 0A 6E 1F 30 8C 3F E9 55 7C</span></p>
+<p>La etiqueta de nada sigue dependiendo de la clave.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referencias</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/185/final">NIST SP 800-185: cSHAKE, KMAC, TupleHash y ParallelHash (en inglés)</a></li>
+<li><a href="https://csrc.nist.gov/csrc/media/projects/cryptographic-standards-and-guidelines/documents/examples/kmac_samples.pdf">Los ejemplos de KMAC del NIST (en inglés)</a></li>
+<li><a href="https://keccak.team/">Keccak: el sitio de los autores (en inglés)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos los algoritmos</a> · <a href="../../">Soporte de Otok Hex</a></footer>
+</body>
+</html>
