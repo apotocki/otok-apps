@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="pt" data-page="signature">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIGNATURE · Algoritmos do Otok Hex</title>
+<meta name="description" content="Assina dados com uma chave privada e confere assinaturas com a pública: RSA, ECDSA, Ed25519, ML-DSA e outras.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt" selected>Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › Criptografia assimétrica</div>
+  <h1>SIGNATURE</h1>
+  <p class="summary">Assina dados com uma chave privada e confere assinaturas com a pública: RSA, ECDSA, Ed25519, ML-DSA e outras.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex é um editor hexadecimal para iPhone, iPad e Android: mostra e edita cada byte de um arquivo e executa somas de verificação, hashes, cifras e compressores em uma seleção. Estas páginas descrevem seus algoritmos, com exemplos para experimentar no app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descrição</h2>
+<p>Uma assinatura mostra de quem vêm os dados e que ninguém os mudou desde então. Só quem tem a chave privada pode criá-la; qualquer um com a pública pode conferi-la. Assim se protegem programas, atualizações e documentos. Os dados continuam legíveis: uma assinatura não cifra.</p>
+<p>“Assinar” cria ao lado dos dados um arquivo separado, a assinatura. “Verificar” precisa dos mesmos dados, desse arquivo e da chave. Se combinam, o app diz que a assinatura é válida; senão, a execução termina com um erro.</p>
+<p>O tipo da chave decide o algoritmo, e só aparecem as linhas desse tipo: RSA, ECDSA (P-256 e outras curvas), DSA, Ed25519, Ed448, ML-DSA, SLH-DSA, os tipos compostos, GOST R 34.10, SM2 e SM9. <a class="ref" href="keys.html">KEYS (PEM/DER)</a> cria uma nova chave. As assinaturas dentro de documentos PDF, certificados e arquivos PGP não são lidas, só as avulsas.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/signature/">Em C++: a biblioteca dataforge, exemplos que são os seus testes</a></p>
+</section>
+<section id="rows">
+<h2>As linhas</h2>
+<div class="row" id="row-sigmode">
+<h3>Modo<a class="anchor" href="#row-sigmode">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Assinar com a chave privada ou conferir com a pública.</p>
+<p><b>Assinar</b> cria uma assinatura com a chave privada, <b>Verificar</b> confere uma com a chave pública.</p>
+
+</div>
+<div class="row" id="row-sigkey">
+<h3>Chave<a class="anchor" href="#row-sigkey">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O arquivo da chave, PEM ou DER: a privada para assinar, a pública para conferir.</p>
+<p>O arquivo da chave, PEM ou DER. Para assinar é preciso a chave privada. Para conferir basta a pública, e a privada também serve. O app mantém a chave só na memória: depois de reiniciá-lo, escolha o arquivo de novo.</p>
+
+</div>
+<div class="row" id="row-keypass">
+<h3>Senha<a class="anchor" href="#row-keypass">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>A senha de uma chave privada cifrada. Para uma senha com letras, mude a linha para texto.</p>
+<p>A senha de uma chave privada cifrada: na primeira linha dela está <code>ENCRYPTED PRIVATE KEY</code>. As outras chaves não precisam de senha. Uma senha costuma ser texto: mude a linha para texto com o botão dela; caso contrário, ela espera bytes hexadecimais.</p>
+
+</div>
+<div class="row" id="row-sigfile">
+<h3>Assinatura<a class="anchor" href="#row-sigfile">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O arquivo com a assinatura a conferir, em bytes puros.</p>
+<p>O arquivo com a assinatura a conferir: seus bytes puros, muitas vezes com a extensão <code>.sig</code>. Se a assinatura veio como texto Base64, decodifique-a antes com <a class="ref" href="base64.html">Base64</a>.</p>
+
+</div>
+<div class="row" id="row-sighash">
+<h3>Tipo de hash<a class="anchor" href="#row-sighash">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O hash dos dados que se assina; para conferir, o mesmo usado ao assinar.</p>
+<p>O hash dos dados, que é o que se assina. “padrão” usa o habitual para a chave: SHA-256 para RSA, o que combina com a curva para ECDSA. Para conferir uma assinatura, escolha o hash com que foi feita. SHA-1 é só para assinaturas antigas.</p>
+
+</div>
+<div class="row" id="row-sigrsa">
+<h3>Preenchimento<a class="anchor" href="#row-sigrsa">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Para RSA: PKCS#1 v1.5 é o usual, PSS o mais novo; o mesmo nos dois lados.</p>
+<p>Como o hash é completado até o tamanho da chave RSA. PKCS#1 v1.5, escolhido de início, é o usual. O PSS é mais novo e põe bytes aleatórios na assinatura, por isso ela é diferente a cada vez. Para conferi-la é preciso escolher o mesmo.</p>
+
+</div>
+<div class="row" id="row-sigformat">
+<h3>Formato<a class="anchor" href="#row-sigformat">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Como são gravados os dois números da assinatura: DER como o OpenSSL, r ‖ s como nos JSON Web Tokens.</p>
+<p>Uma assinatura ECDSA, DSA ou SM2 são dois números, r e s. DER, escolhido de início, os grava como o OpenSSL; o comprimento varia em alguns bytes. r ‖ s os põe lado a lado e tem sempre o mesmo comprimento, como nos JSON Web Tokens.</p>
+
+</div>
+<div class="row" id="row-siggost">
+<h3>Formato<a class="anchor" href="#row-siggost">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>A ordem dos dois números de uma assinatura GOST: s ‖ r é a dos certificados.</p>
+<p>A ordem dos dois números numa assinatura GOST R 34.10. s ‖ r, escolhida de início, é a dos certificados (RFC 9215); alguns programas gravam r ‖ s. Na ordem errada, uma assinatura boa não passa na verificação.</p>
+
+</div>
+<div class="row" id="row-sigsm9fmt">
+<h3>Formato<a class="anchor" href="#row-sigsm9fmt">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Como são gravadas as duas partes de uma assinatura SM9: DER é a forma do GmSSL.</p>
+<p>Uma assinatura SM9 tem duas partes, h e S. DER, escolhido de início, é o que o GmSSL grava; h ‖ S põe as partes lado a lado, sem nada em volta.</p>
+
+</div>
+<div class="row" id="row-sigprehash">
+<h3>Hash prévio<a class="anchor" href="#row-sigprehash">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Assinar um hash dos dados em vez dos dados; o mesmo ajuste nos dois lados.</p>
+<p>Com “Sim” primeiro se calcula o hash dos dados e esse hash é assinado: Ed25519ph, Ed448ph, HashML-DSA, HashSLH-DSA. É outra assinatura, que só passa na verificação com o mesmo ajuste. O habitual é “Não”, mas então Ed25519, Ed448 e SLH-DSA assinam no máximo 256 MiB.</p>
+
+</div>
+<div class="row" id="row-sigcontext">
+<h3>Contexto<a class="anchor" href="#row-sigcontext">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Bytes que prendem a assinatura a uma finalidade; costuma ficar vazio, igual nos dois lados.</p>
+<p>Alguns bytes ou um texto curto, no máximo 255 bytes, que prendem a assinatura a uma finalidade. O contexto não vai na assinatura, portanto quem confere digita o mesmo. Costuma ficar vazio. Com Ed25519, um contexto dá a variante Ed25519ctx.</p>
+
+</div>
+<div class="row" id="row-sigid">
+<h3>ID do usuário<a class="anchor" href="#row-sigid">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O ID de quem assina. SM2: vazio é o usual; SM9: preciso para conferir.</p>
+<p>O ID de quem assina. No SM2 ele entra na assinatura: vazio equivale ao usual <code>1234567812345678</code>, que o OpenSSL recebe com <code>-sigopt distid:1234567812345678</code>. No SM9 ele faz o papel de chave pública e é preciso para conferir uma assinatura.</p>
+
+</div>
+<div class="row" id="row-sigdet">
+<h3>Determinística<a class="anchor" href="#row-sigdet">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Para ML-DSA e SLH-DSA: sempre a mesma assinatura, para testes. Bytes aleatórios são mais seguros.</p>
+<p>Para ML-DSA e SLH-DSA: com “Sim” os mesmos dados e a mesma chave dão sempre a mesma assinatura, útil em testes. “Não”, escolhido de início, mistura bytes aleatórios e é o mais seguro. Na verificação não há diferença.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Executar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Executa o algoritmo nos bytes selecionados. Sem seleção, a entrada fica vazia; em uma visualização diferente de “Bytes”, é o arquivo inteiro.</p>
+<p>O botão nomeia sua entrada: <i>Executar em 9 Bytes</i> para uma parte do arquivo, <i>Executar no arquivo inteiro, 9 Bytes</i>
+        quando tudo está selecionado ou o arquivo é exibido como imagem, como texto ou em uma visualização diferente de “Bytes”,
+        <i>Executar com entrada vazia</i> sem seleção.
+        A soma de verificação da entrada vazia é o valor inicial do algoritmo: um teste rápido de uma implementação.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Resultado (nova aba)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>O resultado é um documento próprio e abre em uma nova aba; a entrada não muda. Ele tem o nome da entrada com uma extensão acrescentada; se foi selecionada uma parte do arquivo, antes dela vem o lugar: <code>notes.txt[7:9]</code> são os 9 bytes a partir do deslocamento 7.</p>
+<p>“Assinar” acrescenta <code>.sig</code>: só a assinatura, sem os dados. “Verificar” não abre documento, só uma mensagem.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemplos</h2>
+<div class="example" id="example-sign">
+<h3>Uma frase assinada com Ed25519<a class="anchor" href="#example-sign">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#sign" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chave</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
+-----END PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>The quick brown fox jumps over the lazy dog</code> e selecione todos os seus bytes.</li>
+<li>Na seção Algoritmo escolha <b>SIGNATURE</b> (grupo Criptografia assimétrica); <a class="ref" href="#row-sigmode">Modo</a> é “Assinar”.</li>
+<li>Salve a chave mostrada acima em um arquivo e escolha-o em <a class="ref" href="#row-sigkey">Chave</a>.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>: o resultado abre-se numa nova aba.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></p>
+<p>A chave é o exemplo da RFC 8410, só para experimentar. O Ed25519 dá sempre os mesmos 64 bytes, e o OpenSSL também: <code>openssl pkeyutl -sign -rawin -inkey key.pem -in fox.txt</code>.</p>
+</div>
+<div class="example" id="example-verify">
+<h3>A assinatura conferida<a class="anchor" href="#example-verify">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#verify" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Modo</dt><dd><code>Verificar</code></dd><dt>Chave</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE=
+-----END PUBLIC KEY-----
+</pre></dd><dt>Assinatura</dt><dd><span class="mono">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></dd></dl>
+<ol>
+<li>Abra o arquivo do primeiro exemplo e selecione todos os seus bytes.</li>
+<li>Escolha <b>SIGNATURE</b> e coloque <a class="ref" href="#row-sigmode">Modo</a> em “Verificar”.</li>
+<li>Salve a chave mostrada acima em um arquivo e escolha-o em <a class="ref" href="#row-sigkey">Chave</a>.</li>
+<li>Salve o resultado do primeiro exemplo em um arquivo, escolha-o em <a class="ref" href="#row-sigfile">Assinatura</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><b>Resultado</b>: A assinatura é válida.</p>
+<p>A chave aqui é a pública. Mude uma letra da frase e a execução termina com um erro: a assinatura já não corresponde.</p>
+</div>
+<div class="example" id="example-ecdsa">
+<h3>ECDSA com P-256, um exemplo publicado<a class="anchor" href="#example-ecdsa">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#ecdsa" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>sample</code> · <span class="mono">73 61 6D 70 6C 65</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">73 61 6D 70 6C 65</span></dd><dt>Chave</dt><dd><pre class="mono result-text">-----BEGIN EC PRIVATE KEY-----
+MHcCAQEEIMmvqdhFunUWa1whV2ex1pNOUMPbNuibEnuKYisSD2choAoGCCqGSM49
+AwEHoUQDQgAEYP7UuiVanTHJYet0xjVtaMBJuJI7Yfps5mliLmDyn7Z5A/4QCLi8
+maQa6elWKLxk8vGyDC1+n1F3o8KU1EYimQ==
+-----END EC PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>sample</code> e selecione todos os seus bytes.</li>
+<li>Escolha <b>SIGNATURE</b> e coloque <a class="ref" href="#row-sigmode">Modo</a> em “Assinar”.</li>
+<li>Salve a chave mostrada acima em um arquivo e escolha-o em <a class="ref" href="#row-sigkey">Chave</a>.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>: o resultado abre-se numa nova aba.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">30 46 02 21 00 EF D4 8B 2A AC B6 A8 FD 11 40 DD 9C D4 5E 81 D6 9D 2C 87 7B 56 AA F9 91 C3 4D 0E A8 4E AF 37 16 02 21 00 F7 CB 1C 94 2D 65 7C 41 D4 36 C7 A1 B6 E2 9F 65 F3 E9 00 DB B9 AF F4 06 4D C4 AB 2F 84 3A CD A8</span></p>
+<p>O exemplo da RFC 6979 com SHA-256, em DER. r ‖ s em <a class="ref" href="#row-sigformat">Formato</a> dá só os 64 bytes dos dois números. O OpenSSL confere o arquivo: <code>openssl dgst -sha256 -verify pub.pem -signature sample.sig sample.txt</code>.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referências</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/fips/186-5/final">FIPS 186-5: RSA, ECDSA e EdDSA</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204: ML-DSA</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8032.html">RFC 8032: Ed25519 e Ed448</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6979.html">RFC 6979: ECDSA e DSA sem números aleatórios</a></li>
+<li><a href="https://pt.wikipedia.org/wiki/Assinatura_digital">Assinatura digital na Wikipédia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos os algoritmos</a> · <a href="../../">Suporte do Otok Hex</a></footer>
+</body>
+</html>

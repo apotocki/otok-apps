@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ja" data-page="signature">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIGNATURE · Otok Hex のアルゴリズム</title>
+<meta name="description" content="秘密鍵でデータに署名し、公開鍵で署名を確かめます。RSA、ECDSA、Ed25519、ML-DSA など。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>言語 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja" selected>日本語</option><option value="zh">中文</option></select></label><label>テーマ <select id="theme"><option value="auto">システム</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">アルゴリズム</a> › 公開鍵暗号</div>
+  <h1>SIGNATURE</h1>
+  <p class="summary">秘密鍵でデータに署名し、公開鍵で署名を確かめます。RSA、ECDSA、Ed25519、ML-DSA など。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex は iPhone、iPad、Android 用の16進エディタです。ファイルのすべてのバイトを表示・編集し、選択範囲にチェックサム、ハッシュ、暗号、圧縮を実行できます。このページでは、そのアルゴリズムをアプリで試せる例とともに説明します。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>概要</h2>
+<p>署名は、データが誰のものか、その後誰にも変えられていないことを示します。作れるのは秘密鍵の持ち主だけで、公開鍵があれば誰でも確かめられます。プログラム、更新、文書はこうして守られています。データは読めるままで、署名は暗号化ではありません。</p>
+<p>「署名」は、データとは別のファイルとして署名を作ります。「検証」には、同じデータ、そのファイル、鍵が必要です。3 つが合えば署名は有効と表示され、合わなければエラーで終わります。</p>
+<p>アルゴリズムは鍵の種類で決まり、その種類に必要な行だけが表示されます。対応するのは RSA、ECDSA（P-256 などの曲線）、DSA、Ed25519、Ed448、ML-DSA、SLH-DSA、複合の種類、GOST R 34.10、SM2、SM9 です。新しい鍵は <a class="ref" href="keys.html">KEYS (PEM/DER)</a> で作れます。PDF 文書、証明書、PGP ファイルの中にある署名は読めず、単独の署名だけを扱います。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/signature/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
+</section>
+<section id="rows">
+<h2>フォームの行</h2>
+<div class="row" id="row-sigmode">
+<h3>モード<a class="anchor" href="#row-sigmode">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>秘密鍵で署名するか、公開鍵で確かめます。</p>
+<p><b>署名</b> は秘密鍵で署名を作り、<b>検証</b> は公開鍵で署名を確かめます。</p>
+
+</div>
+<div class="row" id="row-sigkey">
+<h3>鍵<a class="anchor" href="#row-sigkey">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>鍵のファイル（PEM または DER）。署名には秘密鍵、確認には公開鍵。</p>
+<p>鍵のファイルで、PEM または DER です。署名には秘密鍵が必要です。確認には公開鍵で足り、秘密鍵でもかまいません。アプリは鍵をメモリにだけ置くので、再起動したらファイルを選び直してください。</p>
+
+</div>
+<div class="row" id="row-keypass">
+<h3>パスワード<a class="anchor" href="#row-keypass">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>暗号化された秘密鍵のパスワード。文字で入力するには行をテキストに切り替えます。</p>
+<p>暗号化された秘密鍵のパスワードです。そのような鍵は 1 行目に <code>ENCRYPTED PRIVATE KEY</code> とあります。ほかの鍵には要りません。パスワードはふつうテキストなので、行のボタンでテキストに切り替えます。切り替えないと 16 進バイトとして入力します。</p>
+
+</div>
+<div class="row" id="row-sigfile">
+<h3>署名データ<a class="anchor" href="#row-sigfile">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>確かめる署名のファイル。中身は署名のバイトだけ。</p>
+<p>確かめる署名のファイルです。中身は署名のバイトだけで、拡張子は <code>.sig</code> のことが多いです。署名が Base64 のテキストなら、先に <a class="ref" href="base64.html">Base64</a> でデコードします。</p>
+
+</div>
+<div class="row" id="row-sighash">
+<h3>ハッシュの種類<a class="anchor" href="#row-sighash">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>署名されるデータのハッシュ。確かめるときは署名時と同じものを選びます。</p>
+<p>署名されるデータのハッシュです。「既定」は鍵に応じた一般的なもので、RSA なら SHA-256、ECDSA なら曲線に合うものです。確かめるときは、署名を作ったときのハッシュを選びます。SHA-1 は古い署名専用です。</p>
+
+</div>
+<div class="row" id="row-sigrsa">
+<h3>パディング<a class="anchor" href="#row-sigrsa">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>RSA 用。PKCS#1 v1.5 が一般的で、PSS は新しい方式。両者で同じにします。</p>
+<p>ハッシュを RSA 鍵の大きさまで埋める方法です。最初の PKCS#1 v1.5 が一般的です。PSS はより新しく、署名にランダムなバイトを入れるので、毎回違う署名になります。確かめるときは同じものを選びます。</p>
+
+</div>
+<div class="row" id="row-sigformat">
+<h3>形式<a class="anchor" href="#row-sigformat">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>署名の 2 つの数の書き方。DER は OpenSSL、r ‖ s は JSON Web Token と同じ形。</p>
+<p>ECDSA、DSA、SM2 の署名は r と s の 2 つの数です。最初の DER は OpenSSL と同じ書き方で、長さは数バイト変わります。r ‖ s は 2 つをそのまま並べ、長さは常に同じです。JSON Web Token がこの形です。</p>
+
+</div>
+<div class="row" id="row-siggost">
+<h3>形式<a class="anchor" href="#row-siggost">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>GOST 署名の 2 つの数の順序。s ‖ r は証明書での順序。</p>
+<p>GOST R 34.10 の署名に含まれる 2 つの数の順序です。最初の s ‖ r は証明書での順序（RFC 9215）で、r ‖ s と書くプログラムもあります。順序が違うと、正しい署名でも検証に失敗します。</p>
+
+</div>
+<div class="row" id="row-sigsm9fmt">
+<h3>形式<a class="anchor" href="#row-sigsm9fmt">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>SM9 署名の 2 つの部分の書き方。DER は GmSSL の形。</p>
+<p>SM9 の署名は h と S の 2 つの部分から成ります。最初の DER は GmSSL の書き方です。h ‖ S は 2 つをそのまま並べ、ほかには何も付けません。</p>
+
+</div>
+<div class="row" id="row-sigprehash">
+<h3>事前ハッシュ<a class="anchor" href="#row-sigprehash">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>データそのものではなくハッシュに署名します。両者で同じ設定にします。</p>
+<p>「はい」にすると、先にデータのハッシュを計算し、そのハッシュに署名します。Ed25519ph、Ed448ph、HashML-DSA、HashSLH-DSA がこれにあたります。別の署名になり、同じ設定でなければ検証に通りません。ふつうは「いいえ」ですが、その場合 Ed25519、Ed448、SLH-DSA で署名できるのは 256 MiB までです。</p>
+
+</div>
+<div class="row" id="row-sigcontext">
+<h3>コンテキスト<a class="anchor" href="#row-sigcontext">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>署名を用途に結び付けるバイト。ふつうは空で、両者で同じにします。</p>
+<p>署名を 1 つの用途に結び付ける、255 バイト以内のバイト列または短いテキストです。署名の中には入らないので、確かめる側も同じものを入力します。ふつうは空です。Ed25519 では、コンテキストを入れると Ed25519ctx という変種になります。</p>
+
+</div>
+<div class="row" id="row-sigid">
+<h3>ユーザー ID<a class="anchor" href="#row-sigid">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>署名者の ID。SM2 では空なら通常の値、SM9 では確認に必要です。</p>
+<p>署名者の ID です。SM2 では署名の計算に入り、空なら通常の <code>1234567812345678</code> になります。OpenSSL では <code>-sigopt distid:1234567812345678</code> で指定します。SM9 では公開鍵の代わりになり、署名を確かめるときに必要です。</p>
+
+</div>
+<div class="row" id="row-sigdet">
+<h3>決定的<a class="anchor" href="#row-sigdet">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>ML-DSA と SLH-DSA 用。毎回同じ署名になり、テスト向きです。ランダムなほうが安全です。</p>
+<p>ML-DSA と SLH-DSA 用です。「はい」にすると、同じデータと鍵からは常に同じ署名ができ、テストに便利です。最初の「いいえ」はランダムなバイトを混ぜるので、より安全です。確かめる側には違いはありません。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>実行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>選択したバイトに対してアルゴリズムを実行します。選択範囲がない場合、入力は空です。「バイト」以外の表示方法では、ファイル全体が入力になります。</p>
+<p>ボタンには入力が表示されます。ファイルの一部なら <i>9 Bytes に実行</i>、すべてを選択したとき、またはファイルを画像・テキストなど
+        「バイト」以外の表示方法で表示しているときは <i>ファイル全体に実行、9 Bytes</i>、選択範囲がなければ <i>空の入力で実行</i> です。
+        空の入力のチェックサムはアルゴリズムの初期値で、実装を手早く確かめるのに使えます。</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>結果（新しいタブ）<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>結果は独立したドキュメントで、新しいタブで開きます。入力は変わりません。名前は入力の名前に拡張子を付けたものです。ファイルの一部を選択した場合は、拡張子の前にその位置が入ります。<code>notes.txt[7:9]</code> はオフセット 7 からの 9 バイトです。</p>
+<p>「署名」は <code>.sig</code> を付けます。中身は署名だけで、データは入りません。「検証」では文書は開かず、メッセージだけが出ます。</p>
+</div>
+</section>
+<section id="examples">
+<h2>例</h2>
+<div class="example" id="example-sign">
+<h3>Ed25519 で文に署名<a class="anchor" href="#example-sign">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#sign" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
+-----END PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>テキスト <code>The quick brown fox jumps over the lazy dog</code> のファイルを開き、すべてのバイトを選択します。</li>
+<li>「アルゴリズム」セクションで <b>SIGNATURE</b>（「公開鍵暗号」グループ）を選びます。<a class="ref" href="#row-sigmode">モード</a> は「署名」です。</li>
+<li>上に示した鍵をファイルに保存し、<a class="ref" href="#row-sigkey">鍵</a> で選びます。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。結果が新しいタブで開きます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></p>
+<p>鍵は RFC 8410 の例で、試すとき専用です。Ed25519 は毎回同じ 64 バイトになり、OpenSSL でも同じです：<code>openssl pkeyutl -sign -rawin -inkey key.pem -in fox.txt</code>。</p>
+</div>
+<div class="example" id="example-verify">
+<h3>署名を確かめる<a class="anchor" href="#example-verify">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#verify" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>モード</dt><dd><code>検証</code></dd><dt>鍵</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE=
+-----END PUBLIC KEY-----
+</pre></dd><dt>署名データ</dt><dd><span class="mono">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></dd></dl>
+<ol>
+<li>最初の例のファイルを開き、すべてのバイトを選択します。</li>
+<li><b>SIGNATURE</b> を選び、<a class="ref" href="#row-sigmode">モード</a> を「検証」にします。</li>
+<li>上に示した鍵をファイルに保存し、<a class="ref" href="#row-sigkey">鍵</a> で選びます。</li>
+<li>最初の例の結果をファイルに保存し、<a class="ref" href="#row-sigfile">署名データ</a> で選んで <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><b>結果</b>: 署名は有効です。</p>
+<p>ここでの鍵は公開鍵です。文の 1 文字を変えると、署名が合わなくなり、エラーで終わります。</p>
+</div>
+<div class="example" id="example-ecdsa">
+<h3>P-256 の ECDSA、公開されている例<a class="anchor" href="#example-ecdsa">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#ecdsa" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>sample</code> · <span class="mono">73 61 6D 70 6C 65</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">73 61 6D 70 6C 65</span></dd><dt>鍵</dt><dd><pre class="mono result-text">-----BEGIN EC PRIVATE KEY-----
+MHcCAQEEIMmvqdhFunUWa1whV2ex1pNOUMPbNuibEnuKYisSD2choAoGCCqGSM49
+AwEHoUQDQgAEYP7UuiVanTHJYet0xjVtaMBJuJI7Yfps5mliLmDyn7Z5A/4QCLi8
+maQa6elWKLxk8vGyDC1+n1F3o8KU1EYimQ==
+-----END EC PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>テキスト <code>sample</code> のファイルを開き、すべてのバイトを選択します。</li>
+<li><b>SIGNATURE</b> を選び、<a class="ref" href="#row-sigmode">モード</a> を「署名」にします。</li>
+<li>上に示した鍵をファイルに保存し、<a class="ref" href="#row-sigkey">鍵</a> で選びます。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。結果が新しいタブで開きます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">30 46 02 21 00 EF D4 8B 2A AC B6 A8 FD 11 40 DD 9C D4 5E 81 D6 9D 2C 87 7B 56 AA F9 91 C3 4D 0E A8 4E AF 37 16 02 21 00 F7 CB 1C 94 2D 65 7C 41 D4 36 C7 A1 B6 E2 9F 65 F3 E9 00 DB B9 AF F4 06 4D C4 AB 2F 84 3A CD A8</span></p>
+<p>RFC 6979 にある SHA-256 の例で、DER 形式です。<a class="ref" href="#row-sigformat">形式</a> を r ‖ s にすると、2 つの数の 64 バイトだけになります。OpenSSL ではこう確かめます：<code>openssl dgst -sha256 -verify pub.pem -signature sample.sig sample.txt</code>。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考資料</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/fips/186-5/final">FIPS 186-5：RSA、ECDSA、EdDSA</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204：ML-DSA</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8032.html">RFC 8032：Ed25519 と Ed448</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6979.html">RFC 6979：乱数を使わない ECDSA と DSA</a></li>
+<li><a href="https://ja.wikipedia.org/wiki/%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E7%BD%B2%E5%90%8D">ウィキペディアのデジタル署名</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">すべてのアルゴリズム</a> · <a href="../../">Otok Hex サポート</a></footer>
+</body>
+</html>

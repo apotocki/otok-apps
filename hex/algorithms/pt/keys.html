@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="pt" data-page="keys">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEYS (PEM/DER) · Algoritmos do Otok Hex</title>
+<meta name="description" content="Mostra o que há em arquivos de chaves (PEM, DER); cria, converte, cifra e decifra chaves. Ver é grátis.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt" selected>Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › Criptografia assimétrica</div>
+  <h1>KEYS (PEM/DER)</h1>
+  <p class="summary">Mostra o que há em arquivos de chaves (PEM, DER); cria, converte, cifra e decifra chaves. Ver é grátis.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex é um editor hexadecimal para iPhone, iPad e Android: mostra e edita cada byte de um arquivo e executa somas de verificação, hashes, cifras e compressores em uma seleção. Estas páginas descrevem seus algoritmos, com exemplos para experimentar no app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descrição</h2>
+<p>Uma ferramenta para os arquivos de chaves que o OpenSSL e muitos outros programas usam. Um arquivo desses é texto entre as linhas <code>-----BEGIN …-----</code> e <code>-----END …-----</code> (PEM) ou a mesma chave em bytes puros (DER).</p>
+<p>As chaves vêm em pares. A <b>chave privada</b> assina e decifra: guarde-a em segredo, de preferência cifrada com uma senha. A <b>chave pública</b> é calculada a partir dela e pode ser dada a qualquer um. Um arquivo com <code>PRIVATE KEY</code> na primeira linha contém a secreta.</p>
+<p>Não são lidos certificados, os arquivos próprios do OpenSSH (<code>BEGIN OPENSSH PRIVATE KEY</code>) nem chaves cifradas antigas com uma linha <code>DEK-Info</code>. O OpenSSL regrava estas últimas: <code>openssl pkcs8 -topk8 -in old.pem -out new.pem</code>. De um arquivo PEM com várias partes usa-se a primeira.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/keys/">Em C++: a biblioteca dataforge, exemplos que são os seus testes</a></p>
+</section>
+<section id="rows">
+<h2>As linhas</h2>
+<div class="row" id="row-keymode">
+<h3>Modo<a class="anchor" href="#row-keymode">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O que fazer com a chave: ver, converter, cifrar ou decifrar, tirar a chave pública ou criar uma nova.</p>
+<p>O que fazer com a chave: <b>Inspecionar</b> lista o que o arquivo contém; <b>Chave pública</b> dá a chave pública de uma privada; <b>Converter</b> grava a chave em outro contêiner; <b>Cifrar</b> protege uma chave privada com uma senha, <b>Decifrar</b> retira essa proteção; <b>Gerar</b> cria uma nova chave privada e não precisa de entrada; <b>Chave de usuário SM9</b> cria a chave de um usuário a partir de uma chave mestra SM9.</p>
+
+</div>
+<div class="row" id="row-keytype">
+<h3>Tipo de chave<a class="anchor" href="#row-keytype">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O tipo da nova chave: P-256 ou Ed25519 para assinaturas, X25519 para troca de chaves, RSA para programas antigos.</p>
+<p>O tipo da nova chave, agrupado por família. P-256 e Ed25519 servem para assinaturas, X25519 para troca de chaves e RSA para programas que não conhecem nada mais novo. ML-KEM, ML-DSA e SLH-DSA foram feitos para resistir a computadores quânticos; os tipos compostos unem uma chave dessas a uma clássica. Os tipos com “(test)” são só para experimentar. P-256 é o escolhido de início.</p>
+
+</div>
+<div class="row" id="row-rsabits">
+<h3>Tamanho da chave<a class="anchor" href="#row-rsabits">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O tamanho da chave RSA: quanto maior, mais forte e mais lenta.</p>
+<p>O tamanho da nova chave RSA em bits. 2048, escolhido de início, basta na maioria dos casos; 3072 e 4096 são mais fortes, porém mais lentos, e criar a chave demora mais.</p>
+
+</div>
+<div class="row" id="row-dsabits">
+<h3>Tamanho da chave<a class="anchor" href="#row-dsabits">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O tamanho da chave DSA; o DSA é só para programas antigos.</p>
+<p>O tamanho da nova chave DSA em bits. O DSA não é mais usado para assinaturas novas, portanto a chave é para programas antigos; 1024 é só para testes. Os números em que a chave se baseia são procurados de novo a cada vez, o que pode demorar um pouco.</p>
+
+</div>
+<div class="row" id="row-dhbits">
+<h3>Tamanho da chave<a class="anchor" href="#row-dhbits">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O tamanho da chave Diffie-Hellman; o mesmo nos dois lados.</p>
+<p>O tamanho da nova chave Diffie-Hellman em bits. A chave usa um grupo pronto da RFC 7919, de <code>ffdhe2048</code> a <code>ffdhe8192</code>. Os dois lados de uma troca precisam de chaves do mesmo grupo.</p>
+
+</div>
+<div class="row" id="row-keyparams">
+<h3>Parâmetros<a class="anchor" href="#row-keyparams">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Para DSA e Diffie-Hellman: um arquivo cujos parâmetros a nova chave usa.</p>
+<p>Para DSA e Diffie-Hellman: um arquivo com os números que várias chaves desse tipo compartilham, os parâmetros de domínio, ou outra chave que os contenha. A nova chave é feita para esses números, e o tamanho não é pedido. Sem arquivo, o DSA recebe números novos e o Diffie-Hellman um grupo pronto.</p>
+
+</div>
+<div class="row" id="row-keypass">
+<h3>Senha<a class="anchor" href="#row-keypass">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>A senha de uma chave privada cifrada. Para uma senha com letras, mude a linha para texto.</p>
+<p>A senha de uma chave privada cifrada: na primeira linha dela está <code>ENCRYPTED PRIVATE KEY</code>. As outras chaves não precisam de senha. Uma senha costuma ser texto: mude a linha para texto com o botão dela; caso contrário, ela espera bytes hexadecimais.</p>
+<p>Para “Cifrar” é a nova senha. Sem senha, “Inspecionar” mostra só como a chave está cifrada.</p>
+</div>
+<div class="row" id="row-sm9id">
+<h3>ID do usuário<a class="anchor" href="#row-sm9id">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O ID do usuário, como um endereço de e-mail; no SM9 ele substitui a chave pública.</p>
+<p>O ID de um usuário, por exemplo um endereço de e-mail. No SM9 ele faz o papel de chave pública, portanto deve ser igual em toda parte, byte a byte. Para digitar texto, mude antes a linha para texto com o botão dela.</p>
+
+</div>
+<div class="row" id="row-sm9use">
+<h3>Uso do SM9<a class="anchor" href="#row-sm9use">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Para que serve a chave do usuário: decifrar ou trocar chaves.</p>
+<p>Para uma chave mestra de cifragem: se a chave do usuário serve para decifrar ou para combinar uma chave comum com alguém. Uma não serve para a outra coisa. Com uma chave mestra de assinatura, esta linha não muda nada.</p>
+
+</div>
+<div class="row" id="row-keyshowpriv">
+<h3>Mostrar chave privada<a class="anchor" href="#row-keyshowpriv">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Se o relatório mostra também a parte secreta de uma chave privada.</p>
+<p>Com “Sim” o relatório mostra também os números secretos de uma chave privada. Quem os vê tem a chave; por isso deixe “Não” se não precisar deles.</p>
+
+</div>
+<div class="row" id="row-keyform">
+<h3>Contêiner<a class="anchor" href="#row-keyform">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>PKCS#8 é comum a todas as chaves; o tradicional é para programas antigos com chaves RSA, EC e DSA.</p>
+<p><b>PKCS#8</b> é o contêiner comum para chaves de todos os tipos: <code>BEGIN PRIVATE KEY</code>, e <code>BEGIN PUBLIC KEY</code> para uma pública. <b>Tradicional</b> é o antigo, diferente para cada tipo, para programas que o exigem: <code>BEGIN RSA PRIVATE KEY</code>, <code>BEGIN EC PRIVATE KEY</code>, <code>BEGIN DSA PRIVATE KEY</code>, <code>BEGIN RSA PUBLIC KEY</code>. Os outros tipos não o têm. A chave em si continua a mesma.</p>
+
+</div>
+<div class="row" id="row-keykdf">
+<h3>Derivação de chave<a class="anchor" href="#row-keykdf">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Como a senha vira chave: PBKDF2 para todos os programas; scrypt dificulta adivinhá-la.</p>
+<p>Como a senha se torna a chave da cifra. O PBKDF2, escolhido de início, é entendido por quase todos os programas. O scrypt exige também muita memória, o que encarece adivinhar a senha. O arquivo indica o método, por isso ele não é pedido ao decifrar.</p>
+
+</div>
+<div class="row" id="row-keyprf">
+<h3>Tipo de hash<a class="anchor" href="#row-keyprf">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O hash dentro do PBKDF2; o usual é HMAC-SHA256.</p>
+<p>O hash dentro do PBKDF2. HMAC-SHA256, escolhido de início, é o usual. As entradas com SM3 e STREEBOG acompanham as cifras chinesas e russas; escolha “HMAC-SM3 (GmSSL)” para uma chave que o GmSSL vai ler.</p>
+
+</div>
+<div class="row" id="row-keyiter">
+<h3>Iterações<a class="anchor" href="#row-keyiter">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Quantas vezes o hash é repetido: o preço de cada tentativa de adivinhar a senha.</p>
+<p>Quantas vezes o PBKDF2 repete o hash: o preço de cada tentativa de adivinhar a senha, e também da sua própria execução. 600000, escolhido de início, é o conselho da OWASP para SHA-256. O número é gravado no arquivo.</p>
+
+</div>
+<div class="row" id="row-scryptlogn">
+<h3>Custo (log₂ N)<a class="anchor" href="#row-scryptlogn">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O custo N como potência de dois; um a mais dobra o tempo e a memória.</p>
+<p>O custo N do scrypt como potência de dois: 14 significa N = 2^14 = 16384. Um a mais dobra o tempo e a memória. Com tamanho de bloco 8 são 16 MiB com 14, 128 MiB com 17 (o conselho da OWASP para senhas armazenadas) e 1 GiB com 20, o máximo que uma execução pode ocupar aqui.</p>
+<p>Para uma chave, 17 é o escolhido de início.</p>
+</div>
+<div class="row" id="row-scryptr">
+<h3>Tamanho do bloco<a class="anchor" href="#row-scryptr">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O r do scrypt, em unidades de 128 bytes; o habitual é 8.</p>
+<p>O r do scrypt: o tamanho do bloco misturado, em unidades de 128 bytes. 8, escolhido de início, é o que todos usam. A memória é de 128 · r · N bytes.</p>
+
+</div>
+<div class="row" id="row-scryptp">
+<h3>Paralelismo<a class="anchor" href="#row-scryptp">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O p do scrypt: quantas pistas são calculadas, uma após a outra; ele multiplica o tempo.</p>
+<p>O p do scrypt: quantas pistas independentes são calculadas, de 1 a 16. Aqui elas rodam uma após a outra, por isso p multiplica o tempo e não a memória. 1 vem escolhido.</p>
+
+</div>
+<div class="row" id="row-keycipher">
+<h3>Cifra<a class="anchor" href="#row-keycipher">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>A cifra que protege a chave; AES-256-CBC é lida por quase todos os programas.</p>
+<p>A cifra que protege a chave. AES-256-CBC, escolhida de início, é lida por quase todos os programas. SM4 é para programas chineses, KUZNYECHIK e MAGMA para russos; as que têm OMAC acrescentam também uma tag que revela qualquer mudança. 3DES e DES são só para programas velhos.</p>
+
+</div>
+<div class="row" id="row-keyformat">
+<h3>Formato<a class="anchor" href="#row-keyformat">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>PEM é texto, DER é a mesma chave em bytes. A maioria dos programas aceita PEM.</p>
+<p>Como o resultado é gravado: <b>PEM</b> é texto que se pode copiar e enviar, <b>DER</b> é a mesma chave em bytes puros, mais curta. A maioria dos programas aceita PEM, escolhido de início.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Executar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Executa o algoritmo nos bytes selecionados. Sem seleção, a entrada fica vazia; em uma visualização diferente de “Bytes”, é o arquivo inteiro.</p>
+<p>O botão nomeia sua entrada: <i>Executar em 9 Bytes</i> para uma parte do arquivo, <i>Executar no arquivo inteiro, 9 Bytes</i>
+        quando tudo está selecionado ou o arquivo é exibido como imagem, como texto ou em uma visualização diferente de “Bytes”,
+        <i>Executar com entrada vazia</i> sem seleção.
+        A soma de verificação da entrada vazia é o valor inicial do algoritmo: um teste rápido de uma implementação.</p>
+<p>Para “Gerar” o arquivo não é lido, e o botão diz só <i>Gerar</i>.</p>
+</div>
+<div class="row" id="row-newdoc">
+<h3>Resultado (nova aba)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>O resultado é um documento próprio e abre em uma nova aba; a entrada não muda. Ele tem o nome da entrada com uma extensão acrescentada; se foi selecionada uma parte do arquivo, antes dela vem o lugar: <code>notes.txt[7:9]</code> são os 9 bytes a partir do deslocamento 7.</p>
+<p>O relatório é um arquivo <code>.txt</code> em inglês. Uma chave termina em <code>.pem</code> ou <code>.der</code>, com uma palavra antes que diz o que foi feito, como <code>.pub</code> ou <code>.encrypted</code>. Uma chave gerada leva o nome do seu tipo: <code>p-256.pem</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemplos</h2>
+<div class="example" id="example-inspect">
+<h3>O que há em um arquivo de chave<a class="anchor" href="#example-inspect">#</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
+-----END PRIVATE KEY-----
+</pre></dd><dt>Seleção</dt><dd>tudo</dd></dl>
+<ol>
+<li>Abra um arquivo com a chave mostrada acima e selecione todos os seus bytes.</li>
+<li>Na seção Algoritmo escolha <b>KEYS (PEM/DER)</b> (grupo Criptografia assimétrica); <a class="ref" href="#row-keymode">Modo</a> é “Inspecionar”.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>: o resultado abre-se numa nova aba.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: </p>
+<pre class="mono result-text">Format: PEM &quot;PRIVATE KEY&quot;, PKCS#8 PrivateKeyInfo
+Size: 48 bytes
+Key: Ed25519 (Edwards), private
+Size: 255 bits
+Public key SHA-256 (SubjectPublicKeyInfo): a1e9156054e04fac899ae9f275132cdc07a5dbc4ea2c2ad3a1ffc6e0d253681f
+Public pk: 19bf44096984cdfe8541bac167dc3b96c85086aa30b6b6cb0c5c38ad703166e1
+Private components: hidden (Show Private Key: Yes)
+</pre>
+<p>A chave é o exemplo da RFC 8410 e todos a conhecem: use-a só para experimentar. O SHA-256 é uma marca curta da chave, a mesma para uma chave privada e a sua pública.</p>
+</div>
+<div class="example" id="example-public">
+<h3>A chave pública de uma privada<a class="anchor" href="#example-public">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keys/#public" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
+-----END PRIVATE KEY-----
+</pre></dd><dt>Seleção</dt><dd>tudo</dd><dt>Modo</dt><dd><code>Chave pública</code></dd></dl>
+<ol>
+<li>Abra o arquivo do primeiro exemplo e selecione todos os seus bytes.</li>
+<li>Escolha <b>KEYS (PEM/DER)</b> e coloque <a class="ref" href="#row-keymode">Modo</a> em “Chave pública”.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>: o resultado abre-se numa nova aba.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: </p>
+<pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE=
+-----END PUBLIC KEY-----
+</pre>
+<p>É a chave pública impressa na RFC 8410. <code>openssl pkey -in key.pem -pubout</code> dá o mesmo.</p>
+</div>
+<div class="example" id="example-convert">
+<h3>Uma chave EC antiga em PKCS#8<a class="anchor" href="#example-convert">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keys/#convert" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><pre class="mono result-text">-----BEGIN EC PRIVATE KEY-----
+MHcCAQEEIMmvqdhFunUWa1whV2ex1pNOUMPbNuibEnuKYisSD2choAoGCCqGSM49
+AwEHoUQDQgAEYP7UuiVanTHJYet0xjVtaMBJuJI7Yfps5mliLmDyn7Z5A/4QCLi8
+maQa6elWKLxk8vGyDC1+n1F3o8KU1EYimQ==
+-----END EC PRIVATE KEY-----
+</pre></dd><dt>Seleção</dt><dd>tudo</dd><dt>Modo</dt><dd><code>Converter</code></dd></dl>
+<ol>
+<li>Abra um arquivo com a chave mostrada acima e selecione todos os seus bytes.</li>
+<li>Escolha <b>KEYS (PEM/DER)</b> e coloque <a class="ref" href="#row-keymode">Modo</a> em “Converter”.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>: o resultado abre-se numa nova aba.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: </p>
+<pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgya+p2EW6dRZrXCFX
+Z7HWk05Qw9s26JsSe4piKxIPZyGhRANCAARg/tS6JVqdMclh63TGNW1owEm4kjth
++mzmaWIuYPKftnkD/hAIuLyZpBrp6VYovGTy8bIMLX6fUXejwpTURiKZ
+-----END PRIVATE KEY-----
+</pre>
+<p>A mesma chave no contêiner que os programas mais novos esperam. Com “Tradicional” em <a class="ref" href="#row-keyform">Contêiner</a> o resultado volta a ser o primeiro arquivo.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>Abrir uma chave cifrada<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keys/#decrypt" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><pre class="mono result-text">-----BEGIN ENCRYPTED PRIVATE KEY-----
+MIGjMF8GCSqGSIb3DQEFDTBSMDEGCSqGSIb3DQEFDDAkBBCdld6uzje4re96XUf6
+PKSGAgIIADAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQBKgQQQsT4pUAMIldUjBqL
+HEILLARAq3OhkVA/LZEYdI9I0zwnygIxLV3b6HwXwrQM5RPHbEQKyU+tdaEs8YQ4
+ceMNDs73Xm19Wcbhct4BJXULguLG3Q==
+-----END ENCRYPTED PRIVATE KEY-----
+</pre></dd><dt>Seleção</dt><dd>tudo</dd><dt>Modo</dt><dd><code>Decifrar</code></dd><dt>Senha</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd></dl>
+<ol>
+<li>Abra um arquivo com a chave mostrada acima e selecione todos os seus bytes.</li>
+<li>Escolha <b>KEYS (PEM/DER)</b> e coloque <a class="ref" href="#row-keymode">Modo</a> em “Decifrar”.</li>
+<li>Mude <a class="ref" href="#row-keypass">Senha</a> para texto com o botão da linha, digite <code>password</code> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: </p>
+<pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
+-----END PRIVATE KEY-----
+</pre>
+<p>É a chave do primeiro exemplo, cifrada pelo OpenSSL. Uma senha errada termina com um erro. Para as suas próprias chaves use uma senha melhor que esta.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referências</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7468.html">RFC 7468: chaves e certificados como texto (PEM)</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc5958.html">RFC 5958: o contêiner PKCS#8</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8410.html">RFC 8410: chaves Ed25519 e X25519</a></li>
+<li><a href="https://pt.wikipedia.org/wiki/Criptografia_de_chave_p%C3%BAblica">Criptografia de chave pública na Wikipédia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos os algoritmos</a> · <a href="../../">Suporte do Otok Hex</a></footer>
+</body>
+</html>

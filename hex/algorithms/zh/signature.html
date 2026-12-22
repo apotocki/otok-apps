@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="signature">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIGNATURE · Otok Hex 算法</title>
+<meta name="description" content="用私钥对数据签名，用公钥验证签名：RSA、ECDSA、Ed25519、ML-DSA 等。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › 公钥密码</div>
+  <h1>SIGNATURE</h1>
+  <p class="summary">用私钥对数据签名，用公钥验证签名：RSA、ECDSA、Ed25519、ML-DSA 等。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>签名表明数据来自谁，以及此后没有人改动过。只有私钥的持有者才能生成签名，而任何拥有公钥的人都能验证。程序、更新和文档就是这样得到保护的。数据仍然可读：签名并不加密。</p>
+<p>“签名”会在数据之外生成一个单独的文件，即签名。“验证”需要相同的数据、该文件和密钥。三者相符时，应用会提示签名有效，否则运行报错。</p>
+<p>算法由密钥的类型决定，界面只显示该类型所需的行：RSA、ECDSA（P-256 及其他曲线）、DSA、Ed25519、Ed448、ML-DSA、SLH-DSA、复合类型、GOST R 34.10、SM2 和 SM9。新密钥可用 <a class="ref" href="keys.html">KEYS (PEM/DER)</a> 生成。PDF 文档、证书和 PGP 文件内部的签名不能读取，只支持单独的签名。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/signature/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-sigmode">
+<h3>模式<a class="anchor" href="#row-sigmode">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用私钥签名，或用公钥验证。</p>
+<p><b>签名</b> 用私钥生成签名，<b>验证</b> 用公钥检查签名。</p>
+
+</div>
+<div class="row" id="row-sigkey">
+<h3>密钥<a class="anchor" href="#row-sigkey">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>密钥文件，PEM 或 DER：签名用私钥，验证用公钥。</p>
+<p>密钥文件，PEM 或 DER。签名需要私钥。验证只需公钥，用私钥也可以。应用只把密钥保存在内存中：重新启动后请再次选择文件。</p>
+
+</div>
+<div class="row" id="row-keypass">
+<h3>密码<a class="anchor" href="#row-keypass">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>加密私钥的密码。要输入文字密码，请将该行切换到文本。</p>
+<p>加密私钥的密码：这种密钥的第一行写着 <code>ENCRYPTED PRIVATE KEY</code>。其他密钥不需要密码。密码通常是文本：请用该行的按钮切换到文本，否则该行接受十六进制字节。</p>
+
+</div>
+<div class="row" id="row-sigfile">
+<h3>签名值<a class="anchor" href="#row-sigfile">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>待验证签名的文件，仅含字节。</p>
+<p>待验证签名的文件：仅含签名的字节，扩展名常为 <code>.sig</code>。如果签名是 Base64 文本，请先用 <a class="ref" href="base64.html">Base64</a> 解码。</p>
+
+</div>
+<div class="row" id="row-sighash">
+<h3>哈希类型<a class="anchor" href="#row-sighash">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>被签名的数据哈希；验证时须与签名时相同。</p>
+<p>被签名的是数据的哈希。“默认”采用该密钥常用的哈希：RSA 用 SHA-256，ECDSA 用与曲线相配的哈希。验证时请选择生成签名时所用的哈希。SHA-1 只用于旧签名。</p>
+
+</div>
+<div class="row" id="row-sigrsa">
+<h3>填充<a class="anchor" href="#row-sigrsa">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用于 RSA：PKCS#1 v1.5 最常用，PSS 较新；双方须一致。</p>
+<p>如何把哈希填充到 RSA 密钥的长度。默认的 PKCS#1 v1.5 最常用。PSS 较新，会在签名中加入随机字节，因此每次的签名都不同。验证时须选择相同的方式。</p>
+
+</div>
+<div class="row" id="row-sigformat">
+<h3>格式<a class="anchor" href="#row-sigformat">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>签名中两个数的写法：DER 同 OpenSSL，r ‖ s 同 JSON Web Token。</p>
+<p>ECDSA、DSA 或 SM2 的签名是两个数 r 和 s。默认的 DER 与 OpenSSL 的写法相同，长度会有几个字节的变化。r ‖ s 把两个数直接并排，长度固定，JSON Web Token 即采用这种写法。</p>
+
+</div>
+<div class="row" id="row-siggost">
+<h3>格式<a class="anchor" href="#row-siggost">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>GOST 签名中两个数的顺序：s ‖ r 是证书中的顺序。</p>
+<p>GOST R 34.10 签名中两个数的顺序。默认的 s ‖ r 是证书中的顺序（RFC 9215）；有些程序写作 r ‖ s。顺序不对时，正确的签名也无法通过验证。</p>
+
+</div>
+<div class="row" id="row-sigsm9fmt">
+<h3>格式<a class="anchor" href="#row-sigsm9fmt">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>SM9 签名两部分的写法：DER 是 GmSSL 的格式。</p>
+<p>SM9 签名由 h 和 S 两部分组成。默认的 DER 是 GmSSL 的写法；h ‖ S 把两部分直接并排，不加其他内容。</p>
+
+</div>
+<div class="row" id="row-sigprehash">
+<h3>预哈希<a class="anchor" href="#row-sigprehash">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对数据的哈希而非数据本身签名；双方设置须一致。</p>
+<p>选“是”时，先计算数据的哈希，再对哈希签名：Ed25519ph、Ed448ph、HashML-DSA、HashSLH-DSA。这是另一种签名，只有设置相同才能通过验证。通常选“否”，但此时 Ed25519、Ed448 和 SLH-DSA 最多只能签名 256 MiB。</p>
+
+</div>
+<div class="row" id="row-sigcontext">
+<h3>上下文<a class="anchor" href="#row-sigcontext">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>把签名限定于某一用途的字节；通常留空，双方须一致。</p>
+<p>几个字节或一段短文本，最多 255 字节，用来把签名限定于某一用途。上下文不包含在签名中，因此验证者须输入相同的内容。通常留空。对 Ed25519，填写上下文即为变体 Ed25519ctx。</p>
+
+</div>
+<div class="row" id="row-sigid">
+<h3>用户 ID<a class="anchor" href="#row-sigid">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>签名者的 ID。SM2：留空为常用值；SM9：验证时必需。</p>
+<p>签名者的 ID。对 SM2，它参与签名：留空即常用的 <code>1234567812345678</code>，在 OpenSSL 中用 <code>-sigopt distid:1234567812345678</code> 指定。对 SM9，它代替公钥，验证签名时必须填写。</p>
+
+</div>
+<div class="row" id="row-sigdet">
+<h3>确定性<a class="anchor" href="#row-sigdet">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用于 ML-DSA 和 SLH-DSA：每次签名相同，供测试用。混入随机字节更安全。</p>
+<p>用于 ML-DSA 和 SLH-DSA：选“是”时，相同的数据和密钥总是得到相同的签名，便于测试。默认的“否”会混入随机字节，更为安全。验证时没有区别。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>结果（新标签页）<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>结果是一个单独的文档，在新标签页中打开；输入保持不变。它的名称是输入的名称加上扩展名；若只选中了文件的一部分，扩展名前会标出位置：<code>notes.txt[7:9]</code> 表示从偏移 7 开始的 9 个字节。</p>
+<p>“签名”添加 <code>.sig</code>：只有签名，不含数据。“验证”不打开文档，只显示一条消息。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-sign">
+<h3>用 Ed25519 对一句话签名<a class="anchor" href="#example-sign">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#sign" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
+-----END PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>打开内容为 <code>The quick brown fox jumps over the lazy dog</code> 的文件，并选中全部字节。</li>
+<li>在“算法”部分选择 <b>SIGNATURE</b>（“公钥密码”组）；<a class="ref" href="#row-sigmode">模式</a> 为“签名”。</li>
+<li>把上面所示的密钥保存为文件，并在 <a class="ref" href="#row-sigkey">密钥</a> 中选择它。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></p>
+<p>密钥是 RFC 8410 中的示例，仅供试用。Ed25519 每次都得到相同的 64 个字节，OpenSSL 的结果也一样：<code>openssl pkeyutl -sign -rawin -inkey key.pem -in fox.txt</code>。</p>
+</div>
+<div class="example" id="example-verify">
+<h3>验证该签名<a class="anchor" href="#example-verify">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#verify" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>模式</dt><dd><code>验证</code></dd><dt>密钥</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE=
+-----END PUBLIC KEY-----
+</pre></dd><dt>签名值</dt><dd><span class="mono">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></dd></dl>
+<ol>
+<li>打开第一个示例的文件，并选中它的全部字节。</li>
+<li>选择 <b>SIGNATURE</b>，将 <a class="ref" href="#row-sigmode">模式</a> 设为“验证”。</li>
+<li>把上面所示的密钥保存为文件，并在 <a class="ref" href="#row-sigkey">密钥</a> 中选择它。</li>
+<li>把第一个示例的结果保存为文件，在 <a class="ref" href="#row-sigfile">签名值</a> 中选择它，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><b>结果</b>: 签名有效。</p>
+<p>这里用的是公钥。把句子改动一个字母，运行就会报错：签名不再相符。</p>
+</div>
+<div class="example" id="example-ecdsa">
+<h3>P-256 的 ECDSA，一个公开的示例<a class="anchor" href="#example-ecdsa">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#ecdsa" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>sample</code> · <span class="mono">73 61 6D 70 6C 65</span></dd><dt>选区</dt><dd>全部: <span class="mono">73 61 6D 70 6C 65</span></dd><dt>密钥</dt><dd><pre class="mono result-text">-----BEGIN EC PRIVATE KEY-----
+MHcCAQEEIMmvqdhFunUWa1whV2ex1pNOUMPbNuibEnuKYisSD2choAoGCCqGSM49
+AwEHoUQDQgAEYP7UuiVanTHJYet0xjVtaMBJuJI7Yfps5mliLmDyn7Z5A/4QCLi8
+maQa6elWKLxk8vGyDC1+n1F3o8KU1EYimQ==
+-----END EC PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>打开内容为 <code>sample</code> 的文件，并选中全部字节。</li>
+<li>选择 <b>SIGNATURE</b>，将 <a class="ref" href="#row-sigmode">模式</a> 设为“签名”。</li>
+<li>把上面所示的密钥保存为文件，并在 <a class="ref" href="#row-sigkey">密钥</a> 中选择它。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">30 46 02 21 00 EF D4 8B 2A AC B6 A8 FD 11 40 DD 9C D4 5E 81 D6 9D 2C 87 7B 56 AA F9 91 C3 4D 0E A8 4E AF 37 16 02 21 00 F7 CB 1C 94 2D 65 7C 41 D4 36 C7 A1 B6 E2 9F 65 F3 E9 00 DB B9 AF F4 06 4D C4 AB 2F 84 3A CD A8</span></p>
+<p>RFC 6979 中使用 SHA-256 的示例，DER 格式。在 <a class="ref" href="#row-sigformat">格式</a> 中选 r ‖ s，则只得到两个数的 64 个字节。用 OpenSSL 验证该文件：<code>openssl dgst -sha256 -verify pub.pem -signature sample.sig sample.txt</code>。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/fips/186-5/final">FIPS 186-5：RSA、ECDSA 和 EdDSA</a></li>
+<li><a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204：ML-DSA</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8032.html">RFC 8032：Ed25519 和 Ed448</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6979.html">RFC 6979：不使用随机数的 ECDSA 和 DSA</a></li>
+<li><a href="https://zh.wikipedia.org/wiki/%E6%95%B8%E4%BD%8D%E7%B0%BD%E7%AB%A0">维基百科上的数字签名</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>

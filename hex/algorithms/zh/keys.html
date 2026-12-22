@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="keys">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEYS (PEM/DER) · Otok Hex 算法</title>
+<meta name="description" content="查看密钥文件（PEM、DER）的内容，生成、转换、加密和解密密钥。查看免费。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › 公钥密码</div>
+  <h1>KEYS (PEM/DER)</h1>
+  <p class="summary">查看密钥文件（PEM、DER）的内容，生成、转换、加密和解密密钥。查看免费。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>用于处理 OpenSSL 等众多程序所用密钥文件的工具。这种文件要么是位于 <code>-----BEGIN …-----</code> 与 <code>-----END …-----</code> 两行之间的文本（PEM），要么是同一密钥的纯字节（DER）。</p>
+<p>密钥成对出现。<b>私钥</b>用于签名和解密：请保密，最好用密码加密保存。<b>公钥</b>由私钥算出，可以交给任何人。第一行含有 <code>PRIVATE KEY</code> 的文件存放的是需要保密的私钥。</p>
+<p>不能读取证书、OpenSSH 自有格式的文件（<code>BEGIN OPENSSH PRIVATE KEY</code>）以及带有 <code>DEK-Info</code> 行的旧式加密密钥。最后一种可用 OpenSSL 改写：<code>openssl pkcs8 -topk8 -in old.pem -out new.pem</code>。PEM 文件含有多个部分时，取第一个。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/keys/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-keymode">
+<h3>模式<a class="anchor" href="#row-keymode">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对密钥做什么：查看、转换、加密、解密、取出公钥，或生成新密钥。</p>
+<p>对密钥做什么：<b>查看</b> 列出文件中的内容；<b>公钥</b> 给出私钥对应的公钥；<b>转换</b> 把密钥写入另一种容器；<b>加密</b> 用密码保护私钥，<b>解密</b> 去掉这层保护；<b>生成</b> 生成新的私钥，不需要输入；<b>SM9 用户密钥</b> 用 SM9 主密钥生成某个用户的密钥。</p>
+
+</div>
+<div class="row" id="row-keytype">
+<h3>密钥类型<a class="anchor" href="#row-keytype">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>要生成的密钥类型：签名用 P-256 或 Ed25519，密钥交换用 X25519，旧程序用 RSA。</p>
+<p>要生成的密钥类型，按系列分组。P-256 和 Ed25519 适合签名，X25519 用于密钥交换，RSA 用于不支持更新算法的程序。ML-KEM、ML-DSA 和 SLH-DSA 为抵御量子计算机而设计；复合类型把这类密钥与传统密钥结合在一起。带“(test)”的类型仅供试用。默认选择 P-256。</p>
+
+</div>
+<div class="row" id="row-rsabits">
+<h3>密钥长度<a class="anchor" href="#row-rsabits">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>RSA 密钥的大小：越大越强，也越慢。</p>
+<p>新 RSA 密钥的位数。默认的 2048 对多数用途已经足够；3072 和 4096 更强但更慢，生成也更久。</p>
+
+</div>
+<div class="row" id="row-dsabits">
+<h3>密钥长度<a class="anchor" href="#row-dsabits">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>DSA 密钥的大小；DSA 只用于旧程序。</p>
+<p>新 DSA 密钥的位数。DSA 已不再用于新的签名，因此这种密钥是给旧程序用的；1024 仅供测试。密钥所依据的数每次都重新搜索，可能需要一些时间。</p>
+
+</div>
+<div class="row" id="row-dhbits">
+<h3>密钥长度<a class="anchor" href="#row-dhbits">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>Diffie-Hellman 密钥的大小；双方必须相同。</p>
+<p>新 Diffie-Hellman 密钥的位数。密钥使用 RFC 7919 中现成的群，<code>ffdhe2048</code> 到 <code>ffdhe8192</code>。交换的双方需要同一个群的密钥。</p>
+
+</div>
+<div class="row" id="row-keyparams">
+<h3>参数<a class="anchor" href="#row-keyparams">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用于 DSA 和 Diffie-Hellman：新密钥采用此文件中的参数。</p>
+<p>用于 DSA 和 Diffie-Hellman：含有多个此类密钥共用的数（域参数）的文件，或包含这些数的另一个密钥。新密钥按这些数生成，不再询问大小。不选文件时，DSA 使用新的数，Diffie-Hellman 使用现成的群。</p>
+
+</div>
+<div class="row" id="row-keypass">
+<h3>密码<a class="anchor" href="#row-keypass">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>加密私钥的密码。要输入文字密码，请将该行切换到文本。</p>
+<p>加密私钥的密码：这种密钥的第一行写着 <code>ENCRYPTED PRIVATE KEY</code>。其他密钥不需要密码。密码通常是文本：请用该行的按钮切换到文本，否则该行接受十六进制字节。</p>
+<p>对于“加密”，这是新密码。没有密码时，“查看”只显示密钥的加密方式。</p>
+</div>
+<div class="row" id="row-sm9id">
+<h3>用户 ID<a class="anchor" href="#row-sm9id">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用户的 ID，如电子邮件地址；在 SM9 中它代替公钥。</p>
+<p>用户的 ID，例如电子邮件地址。在 SM9 中它代替公钥，因此在各处都必须逐字节相同。要输入文本，请先用该行的按钮切换到文本。</p>
+
+</div>
+<div class="row" id="row-sm9use">
+<h3>SM9 用途<a class="anchor" href="#row-sm9use">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用户密钥的用途：解密或密钥交换。</p>
+<p>用于加密主密钥：用户的密钥是用来解密，还是用来与他人协商共同的密钥。两者不能互换。使用签名主密钥时，此行不起作用。</p>
+
+</div>
+<div class="row" id="row-keyshowpriv">
+<h3>显示私钥<a class="anchor" href="#row-keyshowpriv">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>报告中是否也显示私钥的秘密部分。</p>
+<p>选“是”时，报告还会显示私钥的秘密数值。看到它们的人就拥有了密钥，因此不需要时请保持“否”。</p>
+
+</div>
+<div class="row" id="row-keyform">
+<h3>容器<a class="anchor" href="#row-keyform">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>PKCS#8 适用于所有密钥；传统格式供使用 RSA、EC、DSA 密钥的旧程序。</p>
+<p><b>PKCS#8</b> 是各种类型密钥通用的容器：<code>BEGIN PRIVATE KEY</code>，公钥为 <code>BEGIN PUBLIC KEY</code>。<b>传统格式</b> 是较旧的容器，每种类型各不相同，供需要它的程序使用：<code>BEGIN RSA PRIVATE KEY</code>、<code>BEGIN EC PRIVATE KEY</code>、<code>BEGIN DSA PRIVATE KEY</code>、<code>BEGIN RSA PUBLIC KEY</code>。其他类型没有这种格式。密钥本身不变。</p>
+
+</div>
+<div class="row" id="row-keykdf">
+<h3>密钥派生<a class="anchor" href="#row-keykdf">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>如何由密码得到密钥：PBKDF2 通用，scrypt 使猜测更难。</p>
+<p>如何由密码得到加密所用的密钥。默认的 PBKDF2 几乎所有程序都支持。scrypt 还需要大量内存，使猜测密码的代价更高。文件中记有所用方法，因此解密时不会询问。</p>
+
+</div>
+<div class="row" id="row-keyprf">
+<h3>哈希类型<a class="anchor" href="#row-keyprf">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>PBKDF2 内部的哈希；通常为 HMAC-SHA256。</p>
+<p>PBKDF2 内部使用的哈希。默认的 HMAC-SHA256 最常用。带 SM3 和 STREEBOG 的选项与中国和俄罗斯的密码算法配套；要让 GmSSL 读取密钥，请选“HMAC-SM3 (GmSSL)”。</p>
+
+</div>
+<div class="row" id="row-keyiter">
+<h3>迭代次数<a class="anchor" href="#row-keyiter">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>哈希重复的次数：每次猜测密码的代价。</p>
+<p>PBKDF2 重复哈希的次数：这是每次猜测密码的代价，也是您自己运行的代价。默认的 600000 是 OWASP 对 SHA-256 的建议。该数值会写入文件。</p>
+
+</div>
+<div class="row" id="row-scryptlogn">
+<h3>成本（log₂ N）<a class="anchor" href="#row-scryptlogn">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>代价 N，以 2 的幂表示；每加 1，时间和内存都翻倍。</p>
+<p>scrypt 的代价 N，以 2 的幂表示：14 即 N = 2^14 = 16384。每加 1，时间和内存都翻倍。分组大小为 8 时，14 对应 16 MiB，17 对应 128 MiB（OWASP 对存储口令的建议），20 对应 1 GiB，这是此处一次运行可用的上限。</p>
+<p>对密钥默认为 17。</p>
+</div>
+<div class="row" id="row-scryptr">
+<h3>块大小<a class="anchor" href="#row-scryptr">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>scrypt 的 r，以 128 字节为单位；通常为 8。</p>
+<p>scrypt 的 r：混合分组的大小，以 128 字节为单位。默认 8，是大家通用的值。内存为 128 · r · N 字节。</p>
+
+</div>
+<div class="row" id="row-scryptp">
+<h3>并行度<a class="anchor" href="#row-scryptp">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>scrypt 的 p：依次计算多少个通道；它使时间成倍增加。</p>
+<p>scrypt 的 p：计算多少个独立的通道，1 到 16。此处它们依次运行，所以 p 使时间成倍增加，而内存不变。默认 1。</p>
+
+</div>
+<div class="row" id="row-keycipher">
+<h3>密码算法<a class="anchor" href="#row-keycipher">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>保护密钥的加密算法；AES-256-CBC 几乎所有程序都能读取。</p>
+<p>加密密钥所用的算法。默认的 AES-256-CBC 几乎所有程序都能读取。SM4 用于中国的程序，KUZNYECHIK 和 MAGMA 用于俄罗斯的程序；带 OMAC 的还会加上标签，任何改动都会被发现。3DES 和 DES 只用于旧程序。</p>
+
+</div>
+<div class="row" id="row-keyformat">
+<h3>格式<a class="anchor" href="#row-keyformat">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>PEM 是文本，DER 是同一密钥的字节。大多数程序使用 PEM。</p>
+<p>结果的写法：<b>PEM</b> 是可以复制和发送的文本，<b>DER</b> 是同一密钥的纯字节，更短。大多数程序使用 PEM，它也是默认值。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+<p>选“生成”时不读取文件，按钮上只显示 <i>生成</i>。</p>
+</div>
+<div class="row" id="row-newdoc">
+<h3>结果（新标签页）<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>结果是一个单独的文档，在新标签页中打开；输入保持不变。它的名称是输入的名称加上扩展名；若只选中了文件的一部分，扩展名前会标出位置：<code>notes.txt[7:9]</code> 表示从偏移 7 开始的 9 个字节。</p>
+<p>报告是英文的 <code>.txt</code> 文件。密钥的扩展名为 <code>.pem</code> 或 <code>.der</code>，前面的词表示所做的操作，如 <code>.pub</code> 或 <code>.encrypted</code>。新生成的密钥以其类型命名：<code>p-256.pem</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-inspect">
+<h3>密钥文件里有什么<a class="anchor" href="#example-inspect">#</a></h3>
+<dl class="io"><dt>文件</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
+-----END PRIVATE KEY-----
+</pre></dd><dt>选区</dt><dd>全部</dd></dl>
+<ol>
+<li>打开含有上面所示密钥的文件，并选中全部字节。</li>
+<li>在“算法”部分选择 <b>KEYS (PEM/DER)</b>（“公钥密码”组）；<a class="ref" href="#row-keymode">模式</a> 为“查看”。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: </p>
+<pre class="mono result-text">Format: PEM &quot;PRIVATE KEY&quot;, PKCS#8 PrivateKeyInfo
+Size: 48 bytes
+Key: Ed25519 (Edwards), private
+Size: 255 bits
+Public key SHA-256 (SubjectPublicKeyInfo): a1e9156054e04fac899ae9f275132cdc07a5dbc4ea2c2ad3a1ffc6e0d253681f
+Public pk: 19bf44096984cdfe8541bac167dc3b96c85086aa30b6b6cb0c5c38ad703166e1
+Private components: hidden (Show Private Key: Yes)
+</pre>
+<p>该密钥是 RFC 8410 中的示例，人人皆知，仅供试用。SHA-256 是密钥的简短标识，私钥与其公钥的标识相同。</p>
+</div>
+<div class="example" id="example-public">
+<h3>由私钥得到公钥<a class="anchor" href="#example-public">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keys/#public" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
+-----END PRIVATE KEY-----
+</pre></dd><dt>选区</dt><dd>全部</dd><dt>模式</dt><dd><code>公钥</code></dd></dl>
+<ol>
+<li>打开第一个示例的文件，并选中它的全部字节。</li>
+<li>选择 <b>KEYS (PEM/DER)</b>，将 <a class="ref" href="#row-keymode">模式</a> 设为“公钥”。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: </p>
+<pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE=
+-----END PUBLIC KEY-----
+</pre>
+<p>这就是 RFC 8410 中印出的公钥。<code>openssl pkey -in key.pem -pubout</code> 的结果相同。</p>
+</div>
+<div class="example" id="example-convert">
+<h3>将旧式 EC 密钥转为 PKCS#8<a class="anchor" href="#example-convert">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keys/#convert" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><pre class="mono result-text">-----BEGIN EC PRIVATE KEY-----
+MHcCAQEEIMmvqdhFunUWa1whV2ex1pNOUMPbNuibEnuKYisSD2choAoGCCqGSM49
+AwEHoUQDQgAEYP7UuiVanTHJYet0xjVtaMBJuJI7Yfps5mliLmDyn7Z5A/4QCLi8
+maQa6elWKLxk8vGyDC1+n1F3o8KU1EYimQ==
+-----END EC PRIVATE KEY-----
+</pre></dd><dt>选区</dt><dd>全部</dd><dt>模式</dt><dd><code>转换</code></dd></dl>
+<ol>
+<li>打开含有上面所示密钥的文件，并选中全部字节。</li>
+<li>选择 <b>KEYS (PEM/DER)</b>，将 <a class="ref" href="#row-keymode">模式</a> 设为“转换”。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: </p>
+<pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgya+p2EW6dRZrXCFX
+Z7HWk05Qw9s26JsSe4piKxIPZyGhRANCAARg/tS6JVqdMclh63TGNW1owEm4kjth
++mzmaWIuYPKftnkD/hAIuLyZpBrp6VYovGTy8bIMLX6fUXejwpTURiKZ
+-----END PRIVATE KEY-----
+</pre>
+<p>同一密钥，装入较新程序所需的容器。在 <a class="ref" href="#row-keyform">容器</a> 中选“传统格式”，可把结果变回原来的文件。</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>解开加密的密钥<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keys/#decrypt" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><pre class="mono result-text">-----BEGIN ENCRYPTED PRIVATE KEY-----
+MIGjMF8GCSqGSIb3DQEFDTBSMDEGCSqGSIb3DQEFDDAkBBCdld6uzje4re96XUf6
+PKSGAgIIADAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQBKgQQQsT4pUAMIldUjBqL
+HEILLARAq3OhkVA/LZEYdI9I0zwnygIxLV3b6HwXwrQM5RPHbEQKyU+tdaEs8YQ4
+ceMNDs73Xm19Wcbhct4BJXULguLG3Q==
+-----END ENCRYPTED PRIVATE KEY-----
+</pre></dd><dt>选区</dt><dd>全部</dd><dt>模式</dt><dd><code>解密</code></dd><dt>密码</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd></dl>
+<ol>
+<li>打开含有上面所示密钥的文件，并选中全部字节。</li>
+<li>选择 <b>KEYS (PEM/DER)</b>，将 <a class="ref" href="#row-keymode">模式</a> 设为“解密”。</li>
+<li>用该行的按钮将 <a class="ref" href="#row-keypass">密码</a> 切换到文本，输入 <code>password</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: </p>
+<pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
+-----END PRIVATE KEY-----
+</pre>
+<p>这是第一个示例的密钥，由 OpenSSL 加密。密码错误时会报错。您自己的密钥请使用比这更好的密码。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7468.html">RFC 7468：文本形式的密钥和证书（PEM）</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc5958.html">RFC 5958：PKCS#8 容器</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8410.html">RFC 8410：Ed25519 和 X25519 密钥</a></li>
+<li><a href="https://zh.wikipedia.org/wiki/%E5%85%AC%E5%BC%80%E5%AF%86%E9%92%A5%E5%8A%A0%E5%AF%86">维基百科上的公开密钥加密</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>
