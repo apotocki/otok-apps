@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="pt" data-page="encryption">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criptografia · Algoritmos do Otok Hex</title>
+<meta name="description" content="Dados que só lê quem tem a chave. Que cifra escolher e o que é preciso para decifrar.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt" selected>Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a></div>
+  <h1>Criptografia</h1>
+  <p class="summary">Dados que só lê quem tem a chave. Que cifra escolher e o que é preciso para decifrar.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex é um editor hexadecimal para iPhone, iPad e Android: mostra e edita cada byte de um arquivo e executa somas de verificação, hashes, cifras e compressores em uma seleção. Estas páginas descrevem seus algoritmos, com exemplos para experimentar no app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="what">
+<h2>O que faz a cifragem</h2>
+<p>Uma cifra transforma os dados, com uma chave, em bytes que parecem aleatórios. Quem tem a chave recupera os mesmos dados; para todos os outros eles estão perdidos. Toda a segurança está na chave: o algoritmo em si é conhecido por todos.</p>
+<p>Uma senha não é uma chave: faça uma a partir dela com <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> ou <a class="ref" href="argon2.html">ARGON2</a>. Comprima antes de cifrar, não depois: dados cifrados não encolhem.</p>
+</section>
+<section id="choose">
+<h2>Qual escolher</h2>
+<div class="table"><table><tr><th>Para quê</th><th>Algoritmo</th></tr><tr><td>dados novos: AES com o modo GCM</td><td><a class="ref" href="aes.html">AES 128/192/256</a></td></tr><tr><td>o mesmo, rápido em qualquer processador: ChaCha20-Poly1305</td><td><a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a></td></tr><tr><td>muitíssimos dados em pouco tempo</td><td><a class="ref" href="aegis.html">AEGIS</a></td></tr><tr><td>sensores, etiquetas e outros aparelhos pequenos</td><td><a class="ref" href="asconaead.html">ASCON-AEAD128</a>, <a class="ref" href="speck.html">SPECK</a>, <a class="ref" href="simon.html">SIMON</a>, <a class="ref" href="hight.html">HIGHT</a></td></tr><tr><td>tokens de texto de programas em Python</td><td><a class="ref" href="fernet.html">FERNET</a></td></tr><tr><td>as normas da China</td><td><a class="ref" href="sm4.html">SM4 (GB/T 32907-2016)</a>, <a class="ref" href="zuc.html">ZUC</a></td></tr><tr><td>da Coreia do Sul e do Japão</td><td><a class="ref" href="aria.html">ARIA 128/192/256</a>, <a class="ref" href="lea.html">LEA 128/192/256</a>, <a class="ref" href="seed.html">SEED</a>, <a class="ref" href="camellia.html">CAMELLIA 128/192/256</a></td></tr><tr><td>da Rússia, da Ucrânia e da Bielorrússia</td><td><a class="ref" href="kuznyechik.html">KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018)</a>, <a class="ref" href="magma.html">MAGMA (Магма, ГОСТ 34.12-2018)</a>, <a class="ref" href="kalyna.html">KALYNA (Калина, ДСТУ 7624:2014)</a>, <a class="ref" href="belt.html">BELT (СТБ 34.101.31-2020)</a></td></tr><tr><td>arquivos antigos, só para lê-los</td><td><a class="ref" href="des.html">DES</a>, <a class="ref" href="tripledes.html">3DES</a>, <a class="ref" href="desx.html">DESX</a>, <a class="ref" href="blowfish.html">BLOWFISH</a>, <a class="ref" href="cast5.html">CAST5</a>, <a class="ref" href="idea.html">IDEA</a>, <a class="ref" href="rc2.html">RC2</a>, <a class="ref" href="rc4.html">RC4</a></td></tr></table></div>
+<p>Se um formato ou programa indica o algoritmo, use esse. As demais cifras da lista são sólidas ou pouco estudadas, mas raras. <a class="ref" href="xor.html">XOR</a> não é proteção nenhuma.</p>
+</section>
+<section id="kinds">
+<h2>Bloco, fluxo, tag</h2>
+<p>Uma cifra de bloco, como o AES, cifra pedaços de tamanho fixo, quase sempre 16 bytes, 8 nas antigas. O modo diz como se passa de um bloco ao seguinte, e o preenchimento completa o último. No modo ECB blocos iguais continuam iguais, portanto ele só serve para blocos isolados.</p>
+<p>Uma cifra de fluxo, como o ChaCha20, combina os dados por XOR com um fluxo tirado da chave: sem blocos nem preenchimento, e o resultado é tão longo quanto a entrada. Os modos CTR, OFB e CFB fazem de uma cifra de bloco uma de fluxo.</p>
+<p>Nenhuma das duas nota que alguém mudou os bytes cifrados. Os modos com tag notam: GCM, CCM, OCB, EAX, SIV e MGM, e as cifras ChaCha20-Poly1305, AEGIS e ASCON-AEAD128. Decifrar termina então com um erro em vez de dar dados errados. Para dados novos use sempre um deles.</p>
+</section>
+<section id="decrypt">
+<h2>O que é preciso para decifrar</h2>
+<p>Todos os ajustes usados ao cifrar: o algoritmo e seu tipo, a chave, o modo, o IV ou o nonce, o preenchimento e, havendo tag, também os dados associados. Nada nos bytes cifrados os revela, por isso anote-os. O IV não precisa ser secreto, mas deve ser outro a cada mensagem.</p>
+<p>Muitos programas põem o IV antes dos dados cifrados: digite os primeiros bytes do arquivo como IV e selecione só o resto. Um arquivo que começa com <code>Salted__</code> é do OpenSSL, e sua chave vem de uma senha: veja <a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a> e <a class="ref" href="pbkdf2.html">PBKDF2</a>.</p>
+<p>Com um ajuste errado a execução termina com um erro da tag ou do preenchimento. Sem tag nem preenchimento não há erro, só bytes sem sentido.</p>
+</section>
+<section id="algorithms">
+<h2>Algoritmos</h2>
+<ul class="algs">
+<li><a class="ref" href="aes.html">AES 128/192/256</a><br>A cifra mais usada: HTTPS, Wi-Fi, discos, arquivos compactados. Chaves de 128, 192 ou 256 bits, todos os modos comuns.</li>
+<li><a class="ref" href="aria.html">ARIA 128/192/256</a><br>A cifra padrão da Coreia do Sul (RFC 5794), construída quase como o AES. Chaves de 128, 192 ou 256 bits.</li>
+<li><a class="ref" href="camellia.html">CAMELLIA 128/192/256</a><br>A cifra japonesa da NTT e da Mitsubishi Electric (RFC 3713), tão forte quanto o AES. Chaves de 128, 192 ou 256 bits.</li>
+<li><a class="ref" href="seed.html">SEED</a><br>Uma cifra coreana de 1998 (RFC 4269) com chave de 128 bits, usada por anos nos bancos on-line do país.</li>
+<li><a class="ref" href="sm4.html">SM4 (GB/T 32907-2016)</a><br>A cifra padrão da China, antes SMS4, com chave de 128 bits. Redes sem fio, TLS 1.3.</li>
+<li><a class="ref" href="twofish.html">TWOFISH</a><br>A cifra de Bruce Schneier, finalista do concurso AES. Chaves de até 256 bits; VeraCrypt, GnuPG.</li>
+<li><a class="ref" href="serpent.html">SERPENT</a><br>Segundo no concurso AES: mais lento que o AES, com maior margem de segurança. Chaves de até 256 bits; VeraCrypt.</li>
+<li><a class="ref" href="lea.html">LEA 128/192/256</a><br>Uma cifra coreana leve de 2013, rápida sem instruções AES (ISO/IEC 29192-2). Chaves de 128, 192 ou 256 bits.</li>
+<li><a class="ref" href="blowfish.html">BLOWFISH</a><br>A cifra de Bruce Schneier de 1993, no OpenVPN e em outros programas antigos. Para dados novos use AES.</li>
+<li><a class="ref" href="cast5.html">CAST5</a><br>CAST-128 (RFC 2144), a cifra dos arquivos antigos do PGP e do GnuPG. Para dados novos use AES.</li>
+<li><a class="ref" href="des.html">DES</a><br>O padrão dos EUA de 1977. Sua chave de 56 bits hoje é achada depressa: só para ler dados antigos.</li>
+<li><a class="ref" href="tripledes.html">3DES</a><br>Triple DES: o DES executado três vezes. Cartões de pagamento, arquivos PKCS #12. Para dados novos use AES.</li>
+<li><a class="ref" href="desx.html">DESX</a><br>DES com mais duas chaves combinadas por XOR, como no EFS do Windows 2000. Só para dados antigos.</li>
+<li><a class="ref" href="idea.html">IDEA</a><br>A cifra das primeiras versões do PGP (1991), com chave de 128 bits. Para dados novos use AES.</li>
+<li><a class="ref" href="rc2.html">RC2</a><br>A cifra de Ron Rivest de 1987, em e-mails S/MIME e arquivos PKCS #12 antigos. Para dados novos use AES.</li>
+<li><a class="ref" href="rc4.html">RC4</a><br>Uma cifra de fluxo quebrada: WEP, arquivos PDF e Office antigos, TLS antigo. Só para ler dados antigos.</li>
+<li><a class="ref" href="rc5.html">RC5</a><br>A cifra curta de Ron Rivest de 1994, com tamanho da palavra, rodadas e chave à escolha. Para dados novos use AES.</li>
+<li><a class="ref" href="rc6.html">RC6</a><br>O sucessor do RC5, finalista do concurso AES. Poucos programas o têm; para dados novos use AES.</li>
+<li><a class="ref" href="tea.html">TEA/XTEA</a><br>Cifras minúsculas de poucas linhas de código, em jogos e aparelhos pequenos. Para dados novos use AES.</li>
+<li><a class="ref" href="skipjack.html">SKIPJACK</a><br>A cifra da NSA para o chip Clipper (1993), com chave de 80 bits. Só para dados antigos.</li>
+<li><a class="ref" href="hight.html">HIGHT</a><br>Uma cifra coreana de 2006 para os menores aparelhos, com chave de 128 bits (ISO/IEC 18033-3).</li>
+<li><a class="ref" href="noekeon.html">NOEKEON</a><br>Uma cifra pequena de 2000, dos autores do AES e colegas, com chave de 128 bits. Poucos programas a têm.</li>
+<li><a class="ref" href="mars.html">MARS</a><br>A cifra da IBM, finalista do concurso AES, com chaves de até 448 bits. Poucos programas a têm.</li>
+<li><a class="ref" href="safer.html">SAFER</a><br>As cifras de James Massey dos anos 1990, K e SK, com chaves de 64 ou 128 bits. Para dados novos use AES.</li>
+<li><a class="ref" href="shacal2.html">SHACAL-2</a><br>O interior do hash SHA-256 usado como cifra: blocos de 256 bits, chaves de até 512.</li>
+<li><a class="ref" href="simon.html">SIMON</a><br>A cifra leve da NSA de 2013 para os menores chips, como etiquetas de rádio. O Speck é a irmã para programas.</li>
+<li><a class="ref" href="speck.html">SPECK</a><br>A cifra leve da NSA de 2013, muito rápida sem instruções AES. O Simon é a irmã para chips.</li>
+<li><a class="ref" href="threefish.html">THREEFISH</a><br>A cifra dentro do hash Skein, com blocos e chaves de 256, 512 ou 1024 bits e um tweak.</li>
+<li><a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a><br>A rápida cifra de fluxo de Bernstein, em TLS, SSH e WireGuard. Com Poly1305 revela também as mudanças.</li>
+<li><a class="ref" href="salsa20.html">SALSA20/XSALSA20</a><br>O antecessor do ChaCha20, em arquivos do KeePass; XSalsa20 é a cifra de NaCl e libsodium.</li>
+<li><a class="ref" href="hc.html">HC-128/256</a><br>As cifras de fluxo de Hongjun Wu, muito rápidas com dados longos. Poucos programas as têm.</li>
+<li><a class="ref" href="rabbit.html">RABBIT</a><br>Uma cifra de fluxo rápida da Dinamarca (RFC 4503), com chave de 128 bits. Poucos programas a têm.</li>
+<li><a class="ref" href="sosemanuk.html">SOSEMANUK</a><br>Uma cifra de fluxo francesa, feita com partes de Serpent e SNOW 2.0. Poucos programas a têm.</li>
+<li><a class="ref" href="zuc.html">ZUC</a><br>A cifra de fluxo da China (GM/T 0001-2012), que também cifra o tráfego de rádio do LTE e do 5G.</li>
+<li><a class="ref" href="xor.html">XOR</a><br>Combina os dados com uma chave repetida. Não é proteção, mas é comum em jogos e programas maliciosos.</li>
+<li><a class="ref" href="aegis.html">AEGIS</a><br>Uma cifra muito rápida feita com as rodadas do AES (RFC 10032). Sua tag revela qualquer mudança.</li>
+<li><a class="ref" href="asconaead.html">ASCON-AEAD128</a><br>A cifra do NIST para aparelhos pequenos (SP 800-232). Sua tag de 16 bytes revela qualquer mudança.</li>
+<li><a class="ref" href="belt.html">BELT (СТБ 34.101.31-2020)</a><br>A cifra de bloco da Bielorrússia, com modos próprios: com tag, para chaves, discos e algarismos.</li>
+<li><a class="ref" href="fernet.html">FERNET</a><br>Os tokens de texto cifrados dos programas em Python: AES, uma tag e a hora numa linha.</li>
+<li><a class="ref" href="kalyna.html">KALYNA (Калина, ДСТУ 7624:2014)</a><br>A cifra de bloco da Ucrânia (DSTU 7624:2014), com blocos e chaves de até 512 bits.</li>
+<li><a class="ref" href="kuznyechik.html">KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018)</a><br>A nova cifra de bloco da Rússia (GOST 34.12-2018), com chave de 256 bits e os modos MGM e ACPKM.</li>
+<li><a class="ref" href="magma.html">MAGMA (Магма, ГОСТ 34.12-2018)</a><br>A cifra soviética GOST 28147-89, hoje chamada Magma, com blocos de 8 bytes e chave de 256 bits. As duas formas.</li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos os algoritmos</a> · <a href="../../">Suporte do Otok Hex</a></footer>
+</body>
+</html>

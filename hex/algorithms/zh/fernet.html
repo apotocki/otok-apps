@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="fernet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FERNET · Otok Hex 算法</title>
+<meta name="description" content="Python 程序的加密文本令牌：AES、标签和时间写在一行中。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › <a href="encryption.html">加密</a></div>
+  <h1>FERNET</h1>
+  <p class="summary">Python 程序的加密文本令牌：AES、标签和时间写在一行中。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>Fernet 不是单独的加密算法，而是由已知部件组成的方案：使用 128 位密钥的 CBC 模式 <a class="ref" href="aes.html">AES 128/192/256</a>、作为标签的 HMAC-SHA-256，以及时间。它们写成一行文本，即令牌，以 <code>gAAAAA</code> 开头。它见于 Python 程序（cryptography 库支持它），例如用来保存密码和设置。</p>
+<p>解密时先检查标签；密钥错误或有一个字符不同，就会以错误“invalid token”结束。任何人都能从令牌中看出它的创建时间和数据的大致长度，但看不到数据本身。</p>
+<p>它适合较短的内容：令牌比数据长三分之一，至少有 100 个字符。解密只需要密钥。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/fernet/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-operation_type">
+<h3>模式<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>方向：正向（编码、加密、压缩）或反向（解码、解密、解压）。</p>
+<p>运行的方向。第一项（默认）是正向：“编码”、“加密”、“压缩”。第二项是反向：“解码”、“解密”、“解压”。当文件以文本、图片或字节以外的其他形式显示时，没有这一行：整个文件只能正向处理。</p>
+
+</div>
+<div class="row" id="row-fernetkey">
+<h3>密钥<a class="anchor" href="#row-fernetkey">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>密钥：44 个字符的文本，或 32 个字节。</p>
+<p>密钥，写成程序给出的 44 个字符的文本：URL 安全的 Base64，含 <code>-</code> 和 <code>_</code>。这一行起初按文本输入；也可以用十六进制输入那 32 个字节本身。其他内容会报错。</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>初始化向量：无需保密，但同一密钥下绝不能重复。</p>
+<p>初始化向量：让算法对每条消息从不同状态开始的字节。它无需保密，但在同一密钥下不得重复；其长度和作用由算法决定。IV 以十六进制字节输入，或用该行的按钮以文本输入。</p>
+<p>用于加密：留空时，应用会取 16 个随机字节。自定的 IV 只用于测试，必须恰为 16 字节。解密时从令牌中读取。</p>
+</div>
+<div class="row" id="row-fernettime">
+<h3>时间戳（Unix 秒）<a class="anchor" href="#row-fernettime">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>写入令牌的时间，自 1970 年起的秒数。留空为当前时间。</p>
+<p>用于加密：写入令牌的时间，即自 1970 年初（UTC）起的秒数。留空为当前时间。它不是秘密：任何人不用密钥就能从令牌中读出。</p>
+
+</div>
+<div class="row" id="row-fernetttl">
+<h3>TTL（秒）<a class="anchor" href="#row-fernetttl">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>令牌最多可以存在多少秒。留空表示不检查。</p>
+<p>用于解密：令牌最多可以存在多少秒；更旧的会以错误“token expired”结束。当前时间取自本设备。留空表示不检查，任何时间的令牌都能读取。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>结果（新标签页）<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>结果是一个单独的文档，在新标签页中打开；输入保持不变。它的名称是输入的名称加上扩展名；若只选中了文件的一部分，扩展名前会标出位置：<code>notes.txt[7:9]</code> 表示从偏移 7 开始的 9 个字节。</p>
+<p>“加密”加上 <code>.fernet</code>，“解密”再把它去掉，或加上 <code>.decrypted</code>。令牌是文本。其中包含时间和 IV，不包含密钥。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-encrypt">
+<h3>加密一句话<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/fernet/#encrypt" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><code>AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=</code> · <span class="mono">41 41 45 43 41 77 51 46 42 67 63 49 43 51 6F 4C 44 41 30 4F 44 78 41 52 45 68 4D 55 46 52 59 58 47 42 6B 61 47 78 77 64 48 68 38 3D</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd><dt>时间戳（Unix 秒）</dt><dd><code>1767225600</code></dd></dl>
+<ol>
+<li>打开内容为 <code>The quick brown fox jumps over the lazy dog</code> 的文件，并选中全部字节。</li>
+<li>在“算法”部分选择 <b>FERNET</b>（“加密”组）；<a class="ref" href="#row-operation_type">模式</a> 为“加密”。</li>
+<li>在 <a class="ref" href="#row-fernetkey">密钥</a> 中输入文本 <code>AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=</code>。</li>
+<li>在 <a class="ref" href="#row-iv">IV</a> 中输入这 16 个字节 <code>F0 F1 F2 … FE FF</code>，在 <a class="ref" href="#row-fernettime">时间戳（Unix 秒）</a> 中输入 <code>1767225600</code>。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">gAAAAABpVbkA8PHy8_T19vf4-fr7_P3-_0XNHCnp60y0bxIWIFjG09s7-zlrLqREj03TUza6SKSejmAAJUrX9tpHW3Wl6vuU-Ye5_qlCes_520dKjbtkl2u6BmOAvLEXjSK2OyFBYGfW</code></p>
+<p>该时间是 2026 年初。若将 IV 和时间留空，每次得到的令牌都不同，解密照样能读取。这样的密钥只适合试用。</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>再还原<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/fernet/#decrypt" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>gAAAAABpVbkA8PHy8_T19vf4-fr7_P3-_0XNHCnp60y0bxIWIFjG09s7-zlrLqREj03TUza6SKSejmAAJUrX9tpHW3Wl6vuU-Ye5_qlCes_520dKjbtkl2u6BmOAvLEXjSK2OyFBYGfW</code> · <span class="mono">67 41 41 41 41 41 42 70 56 62 6B 41 38 50 48 79 38 5F 54 31 39 76 66 34 2D 66 72 37 5F 50 33 2D 5F 30 58 4E 48 43 6E 70 36 30 79 30 62 78 49 57 49 46 6A 47 30 39 73 37 2D 7A 6C 72 4C 71 52 45 6A 30 33 54 55 7A 61 36 53 4B 53 65 6A 6D 41 41 4A 55 72 58 39 74 70 48 57 33 57 6C 36 76 75 55 2D 59 65 35 5F 71 6C 43 65 73 5F 35 32 30 64 4B 6A 62 74 6B 6C 32 75 36 42 6D 4F 41 76 4C 45 58 6A 53 4B 32 4F 79 46 42 59 47 66 57</span></dd><dt>选区</dt><dd>全部: <span class="mono">67 41 41 41 41 41 42 70 56 62 6B 41 38 50 48 79 38 5F 54 31 39 76 66 34 2D 66 72 37 5F 50 33 2D 5F 30 58 4E 48 43 6E 70 36 30 79 30 62 78 49 57 49 46 6A 47 30 39 73 37 2D 7A 6C 72 4C 71 52 45 6A 30 33 54 55 7A 61 36 53 4B 53 65 6A 6D 41 41 4A 55 72 58 39 74 70 48 57 33 57 6C 36 76 75 55 2D 59 65 35 5F 71 6C 43 65 73 5F 35 32 30 64 4B 6A 62 74 6B 6C 32 75 36 42 6D 4F 41 76 4C 45 58 6A 53 4B 32 4F 79 46 42 59 47 66 57</span></dd><dt>模式</dt><dd><code>解密</code></dd><dt>密钥</dt><dd><code>AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=</code> · <span class="mono">41 41 45 43 41 77 51 46 42 67 63 49 43 51 6F 4C 44 41 30 4F 44 78 41 52 45 68 4D 55 46 52 59 58 47 42 6B 61 47 78 77 64 48 68 38 3D</span></dd></dl>
+<ol>
+<li>打开第一个示例的结果，并选中全部字节。</li>
+<li>选择 <b>FERNET</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解密”，输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>令牌前后的空格和换行没有影响。在 <a class="ref" href="#row-fernetttl">TTL（秒）</a> 中输入 60 时，运行会以错误结束：令牌已超过一分钟。</p>
+</div>
+<div class="example" id="example-known">
+<h3>规范中的示例<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/fernet/#known" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>gAAAAAAdwJ6wAAECAwQFBgcICQoLDA0ODy021cpGVWKZ_eEwCGM4BLLF_5CV9dOPmrhuVUPgJobwOz7JcbmrR64jVmpU4IwqDA==</code> · <span class="mono">67 41 41 41 41 41 41 64 77 4A 36 77 41 41 45 43 41 77 51 46 42 67 63 49 43 51 6F 4C 44 41 30 4F 44 79 30 32 31 63 70 47 56 57 4B 5A 5F 65 45 77 43 47 4D 34 42 4C 4C 46 5F 35 43 56 39 64 4F 50 6D 72 68 75 56 55 50 67 4A 6F 62 77 4F 7A 37 4A 63 62 6D 72 52 36 34 6A 56 6D 70 55 34 49 77 71 44 41 3D 3D</span></dd><dt>选区</dt><dd>全部: <span class="mono">67 41 41 41 41 41 41 64 77 4A 36 77 41 41 45 43 41 77 51 46 42 67 63 49 43 51 6F 4C 44 41 30 4F 44 79 30 32 31 63 70 47 56 57 4B 5A 5F 65 45 77 43 47 4D 34 42 4C 4C 46 5F 35 43 56 39 64 4F 50 6D 72 68 75 56 55 50 67 4A 6F 62 77 4F 7A 37 4A 63 62 6D 72 52 36 34 6A 56 6D 70 55 34 49 77 71 44 41 3D 3D</span></dd><dt>模式</dt><dd><code>解密</code></dd><dt>密钥</dt><dd><code>cw_0x689RpI-jtRR7oE8h_eQsKImvJapLeSbXpwF4e4=</code> · <span class="mono">63 77 5F 30 78 36 38 39 52 70 49 2D 6A 74 52 52 37 6F 45 38 68 5F 65 51 73 4B 49 6D 76 4A 61 70 4C 65 53 62 58 70 77 46 34 65 34 3D</span></dd></dl>
+<ol>
+<li>打开内容为 <code>gAAAAAAdwJ6wAAECAwQFBgcICQoLDA0ODy021cpGVWKZ_eEwCGM4BLLF_5CV9dOPmrhuVUPgJobwOz7JcbmrR64jVmpU4IwqDA==</code> 的文件，并选中全部字节。</li>
+<li>选择 <b>FERNET</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解密”。</li>
+<li>在 <a class="ref" href="#row-fernetkey">密钥</a> 中输入文本 <code>cw_0x689RpI-jtRR7oE8h_eQsKImvJapLeSbXpwF4e4=</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">hello</code></p>
+<p>文件 <code>generate.json</code> 中的令牌，可快速检验任何 Fernet 程序。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://github.com/fernet/spec/blob/master/Spec.md">Fernet 的规范</a></li>
+<li><a href="https://cryptography.io/en/latest/fernet/">Python 库 cryptography 中的 Fernet</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>

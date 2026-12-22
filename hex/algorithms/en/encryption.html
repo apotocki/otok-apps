@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="encryption">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encryption · Otok Hex algorithms</title>
+<meta name="description" content="Data that only the holder of a key can read. Which cipher to take, and what decryption needs.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a></div>
+  <h1>Encryption</h1>
+  <p class="summary">Data that only the holder of a key can read. Which cipher to take, and what decryption needs.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="what">
+<h2>What encryption does</h2>
+<p>A cipher turns data into bytes that look random, with a key. Whoever has the key gets the same data back; for all others they are gone. All its safety is in the key: the algorithm itself is known to everybody.</p>
+<p>A password isn’t a key: make a key from it with <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> or <a class="ref" href="argon2.html">ARGON2</a>. Compress before you encrypt, not after: encrypted data don’t shrink.</p>
+</section>
+<section id="choose">
+<h2>Which one to take</h2>
+<div class="table"><table><tr><th>What for</th><th>Algorithm</th></tr><tr><td>new data: AES with the mode GCM</td><td><a class="ref" href="aes.html">AES 128/192/256</a></td></tr><tr><td>the same, fast on any processor: ChaCha20-Poly1305</td><td><a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a></td></tr><tr><td>very much data in a short time</td><td><a class="ref" href="aegis.html">AEGIS</a></td></tr><tr><td>sensors, tags and other small devices</td><td><a class="ref" href="asconaead.html">ASCON-AEAD128</a>, <a class="ref" href="speck.html">SPECK</a>, <a class="ref" href="simon.html">SIMON</a>, <a class="ref" href="hight.html">HIGHT</a></td></tr><tr><td>text tokens of Python programs</td><td><a class="ref" href="fernet.html">FERNET</a></td></tr><tr><td>the standards of China</td><td><a class="ref" href="sm4.html">SM4 (GB/T 32907-2016)</a>, <a class="ref" href="zuc.html">ZUC</a></td></tr><tr><td>of South Korea and Japan</td><td><a class="ref" href="aria.html">ARIA 128/192/256</a>, <a class="ref" href="lea.html">LEA 128/192/256</a>, <a class="ref" href="seed.html">SEED</a>, <a class="ref" href="camellia.html">CAMELLIA 128/192/256</a></td></tr><tr><td>of Russia, Ukraine and Belarus</td><td><a class="ref" href="kuznyechik.html">KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018)</a>, <a class="ref" href="magma.html">MAGMA (Магма, ГОСТ 34.12-2018)</a>, <a class="ref" href="kalyna.html">KALYNA (Калина, ДСТУ 7624:2014)</a>, <a class="ref" href="belt.html">BELT (СТБ 34.101.31-2020)</a></td></tr><tr><td>old files, only to read them</td><td><a class="ref" href="des.html">DES</a>, <a class="ref" href="tripledes.html">3DES</a>, <a class="ref" href="desx.html">DESX</a>, <a class="ref" href="blowfish.html">BLOWFISH</a>, <a class="ref" href="cast5.html">CAST5</a>, <a class="ref" href="idea.html">IDEA</a>, <a class="ref" href="rc2.html">RC2</a>, <a class="ref" href="rc4.html">RC4</a></td></tr></table></div>
+<p>If a format or a program names the algorithm, take that one. The other ciphers of the list are sound or hardly studied, but seldom met. <a class="ref" href="xor.html">XOR</a> is no protection at all.</p>
+</section>
+<section id="kinds">
+<h2>Block, stream, tag</h2>
+<p>A block cipher, such as AES, encrypts pieces of a fixed size, mostly 16 bytes, in older ones 8. The mode says how it goes from one block to the next, and the padding fills the last one. In the mode ECB equal blocks stay equal, so it is good for single blocks only.</p>
+<p>A stream cipher, such as ChaCha20, XORs the data with a stream made from the key: no blocks, no padding, and the result is as long as the input. The modes CTR, OFB and CFB make a stream cipher of a block cipher.</p>
+<p>Neither notices when somebody changes the encrypted bytes. The modes with a tag do: GCM, CCM, OCB, EAX, SIV and MGM, and the ciphers ChaCha20-Poly1305, AEGIS and ASCON-AEAD128. Decrypt then ends with an error instead of giving out wrong data. For new data always take one of these.</p>
+</section>
+<section id="decrypt">
+<h2>What decryption needs</h2>
+<p>Every setting of the encryption: the algorithm and its type, the key, the mode, the IV or the nonce, the padding, and for a tag also the associated data. Nothing in the encrypted bytes tells them, so write them down. The IV needn’t be secret, but it has to be another for every message.</p>
+<p>Many programs put the IV before the encrypted data: type the first bytes of the file as the IV and select only the rest. A file that begins with <code>Salted__</code> is from OpenSSL, and its key comes from a password: see <a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a> and <a class="ref" href="pbkdf2.html">PBKDF2</a>.</p>
+<p>With a wrong setting the run ends with an error of the tag or the padding. Without a tag and padding there is no error, only senseless bytes.</p>
+</section>
+<section id="algorithms">
+<h2>Algorithms</h2>
+<ul class="algs">
+<li><a class="ref" href="aes.html">AES 128/192/256</a><br>The cipher used most: HTTPS, Wi-Fi, disks, archives. Keys of 128, 192 or 256 bits, all the usual modes.</li>
+<li><a class="ref" href="aria.html">ARIA 128/192/256</a><br>South Korea’s standard cipher (RFC 5794), built much like AES. Keys of 128, 192 or 256 bits.</li>
+<li><a class="ref" href="camellia.html">CAMELLIA 128/192/256</a><br>Japan’s cipher by NTT and Mitsubishi Electric (RFC 3713), as strong as AES. Keys of 128, 192 or 256 bits.</li>
+<li><a class="ref" href="seed.html">SEED</a><br>A Korean cipher of 1998 (RFC 4269) with a 128-bit key, long used by the country’s online banking.</li>
+<li><a class="ref" href="sm4.html">SM4 (GB/T 32907-2016)</a><br>China’s standard cipher, formerly SMS4, with a 128-bit key. Wireless networks, TLS 1.3.</li>
+<li><a class="ref" href="twofish.html">TWOFISH</a><br>Bruce Schneier’s cipher, a finalist of the AES competition. Keys up to 256 bits; VeraCrypt, GnuPG.</li>
+<li><a class="ref" href="serpent.html">SERPENT</a><br>Second in the AES competition: slower than AES, with a larger reserve of strength. Keys up to 256 bits; VeraCrypt.</li>
+<li><a class="ref" href="lea.html">LEA 128/192/256</a><br>A light Korean cipher of 2013, fast without AES instructions (ISO/IEC 29192-2). Keys of 128, 192 or 256 bits.</li>
+<li><a class="ref" href="blowfish.html">BLOWFISH</a><br>Bruce Schneier’s cipher of 1993, in OpenVPN and other older programs. For new data take AES.</li>
+<li><a class="ref" href="cast5.html">CAST5</a><br>CAST-128 (RFC 2144), the cipher of older PGP and GnuPG files. For new data take AES.</li>
+<li><a class="ref" href="des.html">DES</a><br>The US standard of 1977. Its 56-bit key is found quickly today: only for reading old data.</li>
+<li><a class="ref" href="tripledes.html">3DES</a><br>Triple DES: DES run three times. Payment cards, PKCS #12 files. For new data take AES.</li>
+<li><a class="ref" href="desx.html">DESX</a><br>DES with two more keys XORed in, as in EFS of Windows 2000. Only for old data.</li>
+<li><a class="ref" href="idea.html">IDEA</a><br>The cipher of the first PGP versions (1991), with a 128-bit key. For new data take AES.</li>
+<li><a class="ref" href="rc2.html">RC2</a><br>Ron Rivest’s cipher of 1987, in old S/MIME mail and PKCS #12 files. For new data take AES.</li>
+<li><a class="ref" href="rc4.html">RC4</a><br>A broken stream cipher: WEP, old PDF and Office files, old TLS. Only for reading old data.</li>
+<li><a class="ref" href="rc5.html">RC5</a><br>Ron Rivest’s short cipher of 1994 with a choice of word size, rounds and key. For new data take AES.</li>
+<li><a class="ref" href="rc6.html">RC6</a><br>RC5’s successor, a finalist of the AES competition. Few programs have it; for new data take AES.</li>
+<li><a class="ref" href="tea.html">TEA/XTEA</a><br>Tiny ciphers of a few lines of code, met in games and small devices. For new data take AES.</li>
+<li><a class="ref" href="skipjack.html">SKIPJACK</a><br>The NSA’s cipher of the Clipper chip (1993), with an 80-bit key. Only for old data.</li>
+<li><a class="ref" href="hight.html">HIGHT</a><br>A Korean cipher of 2006 for the smallest devices, with a 128-bit key (ISO/IEC 18033-3).</li>
+<li><a class="ref" href="noekeon.html">NOEKEON</a><br>A small cipher of 2000 by the authors of AES and their colleagues, with a 128-bit key. Few programs have it.</li>
+<li><a class="ref" href="mars.html">MARS</a><br>IBM’s cipher, a finalist of the AES competition, with keys up to 448 bits. Few programs have it.</li>
+<li><a class="ref" href="safer.html">SAFER</a><br>James Massey’s ciphers of the 1990s, K and SK, with keys of 64 or 128 bits. For new data take AES.</li>
+<li><a class="ref" href="shacal2.html">SHACAL-2</a><br>The inside of the hash SHA-256 used as a cipher: blocks of 256 bits, keys up to 512.</li>
+<li><a class="ref" href="simon.html">SIMON</a><br>The NSA’s light cipher of 2013 for the smallest chips, such as radio tags. Speck is its sister for programs.</li>
+<li><a class="ref" href="speck.html">SPECK</a><br>The NSA’s light cipher of 2013, very fast without AES instructions. Simon is its sister for chips.</li>
+<li><a class="ref" href="threefish.html">THREEFISH</a><br>The cipher inside the hash Skein, with blocks and keys of 256, 512 or 1024 bits and a tweak.</li>
+<li><a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a><br>Bernstein’s fast stream cipher of TLS, SSH and WireGuard. With Poly1305 it also shows changes.</li>
+<li><a class="ref" href="salsa20.html">SALSA20/XSALSA20</a><br>ChaCha20’s predecessor, in KeePass files; XSalsa20 is the cipher of NaCl and libsodium.</li>
+<li><a class="ref" href="hc.html">HC-128/256</a><br>Hongjun Wu’s stream ciphers, very fast on long data. Few programs have them.</li>
+<li><a class="ref" href="rabbit.html">RABBIT</a><br>A fast stream cipher from Denmark (RFC 4503) with a 128-bit key. Few programs have it.</li>
+<li><a class="ref" href="sosemanuk.html">SOSEMANUK</a><br>A French stream cipher built of Serpent and SNOW 2.0. Few programs have it.</li>
+<li><a class="ref" href="zuc.html">ZUC</a><br>China’s stream cipher (GM/T 0001-2012), which also encrypts the radio traffic of LTE and 5G.</li>
+<li><a class="ref" href="xor.html">XOR</a><br>Combines the data with a repeated key. Not a protection, but common in games and malware.</li>
+<li><a class="ref" href="aegis.html">AEGIS</a><br>A very fast cipher made of the rounds of AES (RFC 10032). Its tag shows any change.</li>
+<li><a class="ref" href="asconaead.html">ASCON-AEAD128</a><br>NIST’s cipher for small devices (SP 800-232). Its 16-byte tag shows any change.</li>
+<li><a class="ref" href="belt.html">BELT (СТБ 34.101.31-2020)</a><br>The block cipher of Belarus, with modes of its own: with a tag, for keys, disks and digits.</li>
+<li><a class="ref" href="fernet.html">FERNET</a><br>The encrypted text tokens of Python programs: AES, a tag and the time in one line.</li>
+<li><a class="ref" href="kalyna.html">KALYNA (Калина, ДСТУ 7624:2014)</a><br>The block cipher of Ukraine (DSTU 7624:2014), with blocks and keys up to 512 bits.</li>
+<li><a class="ref" href="kuznyechik.html">KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018)</a><br>Russia’s new block cipher (GOST 34.12-2018), with a 256-bit key and the modes MGM and ACPKM.</li>
+<li><a class="ref" href="magma.html">MAGMA (Магма, ГОСТ 34.12-2018)</a><br>The Soviet cipher GOST 28147-89, now called Magma, with 8-byte blocks and a 256-bit key. Both forms.</li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>

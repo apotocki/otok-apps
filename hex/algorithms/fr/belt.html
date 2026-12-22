@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="belt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BELT (СТБ 34.101.31-2020) · Algorithmes de Otok Hex</title>
+<meta name="description" content="Le chiffrement par blocs du Bélarus, avec ses propres modes : à tag, pour clés, disques et chiffres.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a> › <a href="encryption.html">Chiffrement</a></div>
+  <h1>BELT (СТБ 34.101.31-2020)</h1>
+  <p class="summary">Le chiffrement par blocs du Bélarus, avec ses propres modes : à tag, pour clés, disques et chiffres.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Description</h2>
+<p>Belt est le chiffrement par blocs du Bélarus, la norme STB 34.101.31-2020, à blocs de 16 octets et clés de 128, 192 ou 256 bits. On le rencontre dans les programmes de ce pays pour les signatures et les documents électroniques, rarement ailleurs. On ne connaît pas de moyen praticable de le casser.</p>
+<p>La norme a ses propres modes : avec un tag, pour les clés, pour les secteurs d’un disque, et même pour des chiffres décimaux (voir <a class="ref" href="#row-cmode">Mode de chiffrement</a>). Son tag seul, sans chiffrement, c’est <a class="ref" href="beltmac.html">BELT-MAC (СТБ 34.101.31-2020)</a>.</p>
+<p>Pour de nouvelles données, prenez DWP ou CHE. Pour déchiffrer, il faut la clé, <a class="ref" href="#row-cmode">Mode de chiffrement</a>, l’IV et le remplissage du chiffrement.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/belt/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
+</section>
+<section id="rows">
+<h2>Les lignes</h2>
+<div class="row" id="row-operation_type">
+<h3>Mode<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le sens : à l’aller (Encoder, Chiffrer, Compresser) ou au retour (Décoder, Déchiffrer, Décompresser).</p>
+<p>Le sens de l’exécution. Le premier choix, sélectionné au départ, va à l’aller : « Encoder », « Chiffrer », « Compresser ». Le second fait le retour : « Décoder », « Déchiffrer », « Décompresser ». Quand le fichier est affiché comme texte, image ou autre présentation que les octets, la ligne n’est pas là : le fichier entier ne va qu’à l’aller.</p>
+
+</div>
+<div class="row" id="row-beltkeysz">
+<h3>Taille de clé<a class="anchor" href="#row-beltkeysz">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La taille de la clé : 128, 192 ou 256 bits ; une clé plus courte est étendue selon la norme.</p>
+<p>La taille de la clé : 128, 192 ou 256 bits, 256 choisi d’abord. Les octets de la ligne de clé sont coupés ou complétés par des octets nuls à cette taille ; STB 34.101.31 fait ensuite d’une clé plus courte une clé de 256 bits – une clé de 128 bits est prise deux fois, une de 192 bits reçoit deux mots de plus, des XOR des siens.</p>
+
+</div>
+<div class="row" id="row-beltkey">
+<h3>Clé<a class="anchor" href="#row-beltkey">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La clé secrète, 16, 24 ou 32 octets selon la taille de clé ; une plus courte est complétée par des zéros.</p>
+<p>La clé secrète, d’autant d’octets que l’indique <a class="ref" href="#row-beltkeysz">Taille de clé</a> : 16, 24 ou 32. Une clé plus courte est complétée par des octets nuls et une plus longue coupée. La clé se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne.</p>
+
+</div>
+<div class="row" id="row-cmode">
+<h3>Mode de chiffrement<a class="anchor" href="#row-cmode">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La façon d’enchaîner les blocs. Pour de nouvelles données, GCM ; pour déchiffrer, le mode du chiffrement.</p>
+<p>La façon dont le chiffrement passe d’un bloc au suivant ; la liste contient les modes que cet algorithme connaît. Pour déchiffrer, il faut le mode avec lequel les données ont été chiffrées. CBC est choisi d’abord, car c’est le plus courant dans les fichiers anciens ; pour de nouvelles données, prenez GCM.</p>
+<p>ECB, CBC, PCBC, CFB, OFB et CTR ne font que cacher les données : une modification passe inaperçue. ECB chiffre chaque bloc séparément, si bien que des blocs égaux restent égaux ; il ne convient qu’à des blocs isolés. CFB-8, CFB-1 et CBC-CS1, CBC-CS2, CBC-CS3 (ciphertext stealing) se passent de remplissage : le résultat est aussi long que l’entrée.</p>
+<p>GCM, CCM, OCB, EAX, SIV et GCM-SIV ajoutent aussi un tag, et le déchiffrement se termine par une erreur si la clé est fausse ou si quoi que ce soit a changé. XTS sert aux secteurs d’un disque, KW et KWP à chiffrer une autre clé.</p>
+<p>DWP et CHE sont les modes à tag propres à la norme : le déchiffrement se termine par une erreur si quelque chose a changé. WBL chiffre toutes les données, au moins 32 octets, comme un seul bloc : un octet modifié change donc tout.</p>
+<p>KWP chiffre une autre clé, au moins 16 octets, avec <a class="ref" href="#row-kwpheader">En-tête</a>. SDE et BDE servent aux secteurs d’un disque et prennent un multiple de 16 octets, SDE au moins 32. FMT change de 2 à 600 chiffres en autant d’autres chiffres (voir <a class="ref" href="#row-fmtmod">Base des chiffres</a>).</p>
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le vecteur d’initialisation : pas secret, mais jamais répété sous une même clé.</p>
+<p>Le vecteur d’initialisation : des octets qui font démarrer l’algorithme dans un autre état pour chaque message. Il n’a pas à être secret, mais ne doit pas se répéter sous une même clé ; sa taille et son rôle sont ceux de l’algorithme. L’IV se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne.</p>
+<p>16 octets, un IV plus court est complété par des zéros ; GCM en prend 12 en règle générale. ECB, WBL et KWP n’en ont pas. Pour CBC, prenez des octets aléatoires, pour SDE et BDE le numéro du secteur. Dans CTR, DWP, CHE et GCM, un IV utilisé deux fois avec une même clé trahit les données.</p>
+</div>
+<div class="row" id="row-aad">
+<h3>Données associées<a class="anchor" href="#row-aad">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Des données protégées contre les modifications mais non chiffrées. Le déchiffrement exige les mêmes octets.</p>
+<p>Pour les modes avec tag : des données protégées contre les modifications mais non chiffrées, comme un en-tête ou le numéro d’un enregistrement. Elles ne sont pas dans le résultat ; le déchiffrement exige donc à nouveau les mêmes octets. Jusqu’à 1024 octets ; la ligne peut rester vide.</p>
+
+</div>
+<div class="row" id="row-tagsz">
+<h3>Taille du tag (octets)<a class="anchor" href="#row-tagsz">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La taille du tag placé après les données chiffrées. Plus court, il est plus facile à falsifier.</p>
+<p>La taille du tag que le chiffrement place après les données chiffrées et que le déchiffrement vérifie. Le tag entier est choisi d’abord ; plus court, il est plus facile à falsifier. Pour déchiffrer, il faut la taille utilisée au chiffrement.</p>
+<p>Affiché pour GCM ; le tag de DWP et de CHE a toujours 8 octets.</p>
+</div>
+<div class="row" id="row-kwpheader">
+<h3>En-tête<a class="anchor" href="#row-kwpheader">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>16 octets vérifiés au déchiffrement avec la clé enveloppée ; vide vaut des zéros.</p>
+<p>Pour KWP : 16 octets chiffrés avec la clé et vérifiés au déchiffrement, par exemple un numéro ou un nom de la clé. Vide vaut 16 zéros. Pour déchiffrer, il faut le même en-tête ; avec un autre, on obtient une erreur.</p>
+
+</div>
+<div class="row" id="row-fmtmod">
+<h3>Base des chiffres<a class="anchor" href="#row-fmtmod">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le nombre de chiffres possibles : avec 10, chaque octet des données vaut de 0 à 9.</p>
+<p>Pour FMT : le nombre de chiffres possibles, de 2 à 256 ; 10 est choisi d’emblée. Chaque octet des données est un chiffre : avec 10, chaque octet doit donc valoir de 0 à 9 – la valeur 9, non le caractère <code>9</code>, qui est l’octet 57. Pour déchiffrer, il faut la même base.</p>
+
+</div>
+<div class="row" id="row-padding">
+<h3>Remplissage<a class="anchor" href="#row-padding">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Ce qui complète le dernier bloc. PKCS est l’usage ; les zéros restent dans les données déchiffrées.</p>
+<p>Ce qui complète le dernier bloc. PKCS, choisi d’abord, est celui de presque tous les programmes. PKCS, ISO 7816-4, ANSI X9.23 et ISO 10126 ajoutent toujours quelque chose, jusqu’à un bloc entier, que le déchiffrement vérifie et retire : une erreur ici signale le plus souvent une clé, un IV ou un mode faux.</p>
+<p>« Zéros » n’ajoute des octets nuls que si le dernier bloc n’est pas plein, et le déchiffrement les laisse. Prenez-le pour des données qui forment déjà des blocs entiers. Les données chiffrées par un autre programme en CTR, CFB ou OFB n’ont le plus souvent pas de remplissage : déchiffrez-les avec « Zéros ». ISO 10126 ajoute des octets aléatoires : chaque exécution donne un autre résultat.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Exécuter<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Exécute l’algorithme sur les octets sélectionnés. Sans sélection, l’entrée est vide ; dans une vue autre que « Octets », c’est tout le fichier.</p>
+<p>Le bouton nomme son entrée : <i>Exécuter sur 9 Bytes</i> pour une partie du fichier, <i>Exécuter sur tout le fichier, 9 Bytes</i>
+        quand tout est sélectionné ou que le fichier est affiché comme image, comme texte ou dans une autre vue que « Octets »,
+        <i>Exécuter sur une entrée vide</i> sans sélection.
+        La somme de contrôle de l’entrée vide est la valeur initiale de l’algorithme : un test rapide d’une implémentation.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Résultat (nouvel onglet)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Le résultat est un document à part et s’ouvre dans un nouvel onglet ; l’entrée ne change pas. Il porte le nom de l’entrée avec une extension ajoutée ; pour une partie sélectionnée du fichier, l’emplacement la précède : <code>notes.txt[7:9]</code>, ce sont les 9 octets à partir du décalage 7.</p>
+<p>Chiffrer ajoute <code>.belt</code>, Déchiffrer l’enlève, ou ajoute <code>.decrypted</code>. Le résultat ne contient que les données chiffrées et le tag : ni la clé ni l’IV n’y sont, conservez donc aussi l’IV.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemples</h2>
+<div class="example" id="example-encrypt">
+<h3>Une phrase chiffrée<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/belt/#encrypt" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>The quick brown fox jumps over the lazy dog</code> et sélectionnez tous ses octets.</li>
+<li>Dans la section Algorithme, choisissez <b>BELT (СТБ 34.101.31-2020)</b> (groupe Chiffrement) ; <a class="ref" href="#row-operation_type">Mode</a> vaut « Chiffrer », <a class="ref" href="#row-beltkeysz">Taille de clé</a> vaut 256, <a class="ref" href="#row-cmode">Mode de chiffrement</a> vaut CBC, <a class="ref" href="#row-padding">Remplissage</a> vaut PKCS.</li>
+<li>Saisissez les 32 octets <code>00 01 02 … 1E 1F</code> dans <a class="ref" href="#row-beltkey">Clé</a> et les 16 octets <code>F0 F1 F2 … FE FF</code> dans <a class="ref" href="#row-iv">IV</a>.</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a> : le résultat s’ouvre dans un nouvel onglet.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">6F B5 DD 20 48 8B E5 57 EF 4F D4 6E 5A 20 55 4E 89 CF D1 49 16 67 2D 68 C6 A3 CC 1C 1B E3 46 F2 EA 1B 42 CD 40 1B 86 47 AC 8F B2 74 EA AB 5D D3</span></p>
+<p>43 octets et 5 de remplissage font 3 blocs. OpenSSL n’a pas ce chiffrement ; la bibliothèque C bee2 l’a. Une clé comme celle-ci ne sert qu’aux essais.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>Et retour<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/belt/#decrypt" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">6F B5 DD 20 48 8B E5 57 EF 4F D4 6E 5A 20 55 4E 89 CF D1 49 16 67 2D 68 C6 A3 CC 1C 1B E3 46 F2 EA 1B 42 CD 40 1B 86 47 AC 8F B2 74 EA AB 5D D3</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">6F B5 DD 20 48 8B E5 57 EF 4F D4 6E 5A 20 55 4E 89 CF D1 49 16 67 2D 68 C6 A3 CC 1C 1B E3 46 F2 EA 1B 42 CD 40 1B 86 47 AC 8F B2 74 EA AB 5D D3</span></dd><dt>Mode</dt><dd><code>Déchiffrer</code></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>Ouvrez le résultat du premier exemple et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>BELT (СТБ 34.101.31-2020)</b>, mettez <a class="ref" href="#row-operation_type">Mode</a> sur « Déchiffrer », saisissez la clé et l’IV du premier exemple et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Avec une autre clé, l’exécution se termine presque toujours par une erreur de remplissage. Avec un autre IV, seuls les 16 premiers octets sont faux.</p>
+</div>
+<div class="example" id="example-block">
+<h3>Un bloc, un exemple publié<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/belt/#block" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4</span></dd><dt>Clé</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Mode de chiffrement</dt><dd><code>ECB</code></dd><dt>Remplissage</dt><dd><code>Zéros</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant les octets <code>B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4</code> et sélectionnez-les tous.</li>
+<li>Choisissez <b>BELT (СТБ 34.101.31-2020)</b> et mettez <a class="ref" href="#row-cmode">Mode de chiffrement</a> sur ECB et <a class="ref" href="#row-padding">Remplissage</a> sur « Zéros ».</li>
+<li>Saisissez les 32 octets <code>E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</code> dans <a class="ref" href="#row-beltkey">Clé</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">69 CC A1 C9 35 57 C9 E3 D6 6B C3 E0 FA 88 FA 6E</span></p>
+<p>Un exemple de la norme : un contrôle rapide de tout programme Belt. Avec PKCS, un second bloc suivrait, le remplissage.</p>
+</div>
+<div class="example" id="example-dwp">
+<h3>DWP avec des données associées<a class="anchor" href="#example-dwp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/belt/#dwp" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Mode de chiffrement</dt><dd><code>DWP</code></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd><dt>Données associées</dt><dd><code>Invoice 42</code> · <span class="mono">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
+<ol>
+<li>Ouvrez le fichier du premier exemple et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>BELT (СТБ 34.101.31-2020)</b>, mettez <a class="ref" href="#row-cmode">Mode de chiffrement</a> sur DWP et saisissez la clé et l’IV du premier exemple.</li>
+<li>Saisissez le texte <code>Invoice 42</code> dans <a class="ref" href="#row-aad">Données associées</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">EA A0 D0 3B 7B D7 1B DC A5 C6 DC 6D 3A 4B AE 5B D7 9B 7A 5E 0B E6 88 E3 91 7E DD A7 DD 1A 0F B1 A9 69 3B E3 94 85 E1 17 61 88 A0 B4 AC 4D 4F 0E 55 A7 E2</span></p>
+<p>Les 43 premiers octets sont la phrase, les 8 derniers le tag. Les données associées ne sont pas dans le résultat : pour déchiffrer, il faut saisir de nouveau le même texte.</p>
+</div>
+<div class="example" id="example-fmt">
+<h3>Dix chiffres en dix chiffres<a class="anchor" href="#example-fmt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/belt/#fmt" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">00 01 02 03 04 05 06 07 08 09</span></dd><dt>Clé</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Mode de chiffrement</dt><dd><code>FMT</code></dd><dt>IV</dt><dd><span class="mono">BE 32 97 13 43 FC 9A 48 A0 2A 88 5F 19 4B 09 A1</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant les octets <code>00 01 02 03 04 05 06 07 08 09</code> et sélectionnez-les tous.</li>
+<li>Choisissez <b>BELT (СТБ 34.101.31-2020)</b>, mettez <a class="ref" href="#row-cmode">Mode de chiffrement</a> sur FMT et saisissez les 32 octets <code>E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</code> dans <a class="ref" href="#row-beltkey">Clé</a>.</li>
+<li>Saisissez les 16 octets <code>BE 32 97 13 43 FC 9A 48 A0 2A 88 5F 19 4B 09 A1</code> dans <a class="ref" href="#row-iv">IV</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">06 09 03 04 07 07 00 03 05 02</span></p>
+<p>Les chiffres 0123456789 sont devenus 6934770352, un exemple de la norme : un contrôle rapide de tout programme Belt. Ainsi, un numéro de carte ou de téléphone, même chiffré, tient encore dans le champ prévu pour lui.</p>
+</div>
+</section>
+<section id="references">
+<h2>Références</h2>
+<ul>
+<li><a href="https://apmi.bsu.by/assets/files/std/belt-spec372.pdf">STB 34.101.31-2020 : la norme (en russe)</a></li>
+<li><a href="https://github.com/agievich/bee2">Bee2 : la bibliothèque des auteurs de la norme</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="encryption">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiffrement · Algorithmes de Otok Hex</title>
+<meta name="description" content="Des données lisibles seulement avec la clé. Quel chiffrement choisir, et ce qu’il faut pour déchiffrer.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a></div>
+  <h1>Chiffrement</h1>
+  <p class="summary">Des données lisibles seulement avec la clé. Quel chiffrement choisir, et ce qu’il faut pour déchiffrer.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="what">
+<h2>Ce que fait le chiffrement</h2>
+<p>Un chiffrement transforme les données, à l’aide d’une clé, en octets d’apparence aléatoire. Qui a la clé retrouve les mêmes données ; pour tous les autres, elles sont perdues. Toute la sûreté tient à la clé : l’algorithme lui-même est connu de tous.</p>
+<p>Un mot de passe n’est pas une clé : tirez-en une avec <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> ou <a class="ref" href="argon2.html">ARGON2</a>. Compressez avant de chiffrer, pas après : des données chiffrées ne rapetissent pas.</p>
+</section>
+<section id="choose">
+<h2>Lequel choisir</h2>
+<div class="table"><table><tr><th>Pour quoi</th><th>Algorithme</th></tr><tr><td>de nouvelles données : AES avec le mode GCM</td><td><a class="ref" href="aes.html">AES 128/192/256</a></td></tr><tr><td>la même chose, rapide sur tout processeur : ChaCha20-Poly1305</td><td><a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a></td></tr><tr><td>beaucoup de données en peu de temps</td><td><a class="ref" href="aegis.html">AEGIS</a></td></tr><tr><td>capteurs, étiquettes radio et autres petits appareils</td><td><a class="ref" href="asconaead.html">ASCON-AEAD128</a>, <a class="ref" href="speck.html">SPECK</a>, <a class="ref" href="simon.html">SIMON</a>, <a class="ref" href="hight.html">HIGHT</a></td></tr><tr><td>jetons de texte des programmes Python</td><td><a class="ref" href="fernet.html">FERNET</a></td></tr><tr><td>les normes de la Chine</td><td><a class="ref" href="sm4.html">SM4 (GB/T 32907-2016)</a>, <a class="ref" href="zuc.html">ZUC</a></td></tr><tr><td>de la Corée du Sud et du Japon</td><td><a class="ref" href="aria.html">ARIA 128/192/256</a>, <a class="ref" href="lea.html">LEA 128/192/256</a>, <a class="ref" href="seed.html">SEED</a>, <a class="ref" href="camellia.html">CAMELLIA 128/192/256</a></td></tr><tr><td>de la Russie, de l’Ukraine et du Bélarus</td><td><a class="ref" href="kuznyechik.html">KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018)</a>, <a class="ref" href="magma.html">MAGMA (Магма, ГОСТ 34.12-2018)</a>, <a class="ref" href="kalyna.html">KALYNA (Калина, ДСТУ 7624:2014)</a>, <a class="ref" href="belt.html">BELT (СТБ 34.101.31-2020)</a></td></tr><tr><td>d’anciens fichiers, seulement pour les lire</td><td><a class="ref" href="des.html">DES</a>, <a class="ref" href="tripledes.html">3DES</a>, <a class="ref" href="desx.html">DESX</a>, <a class="ref" href="blowfish.html">BLOWFISH</a>, <a class="ref" href="cast5.html">CAST5</a>, <a class="ref" href="idea.html">IDEA</a>, <a class="ref" href="rc2.html">RC2</a>, <a class="ref" href="rc4.html">RC4</a></td></tr></table></div>
+<p>Si un format ou un programme nomme l’algorithme, prenez celui-là. Les autres chiffrements de la liste sont solides ou peu étudiés, mais rares. <a class="ref" href="xor.html">XOR</a> n’est pas du tout une protection.</p>
+</section>
+<section id="kinds">
+<h2>Bloc, flot, tag</h2>
+<p>Un chiffrement par blocs, comme AES, chiffre des morceaux de taille fixe, le plus souvent 16 octets, 8 pour les anciens. Le mode dit comment on passe d’un bloc au suivant, et le remplissage complète le dernier. En mode ECB, des blocs égaux restent égaux : il ne convient qu’à des blocs isolés.</p>
+<p>Un chiffrement par flot, comme ChaCha20, combine les données par XOR à un flot tiré de la clé : ni blocs ni remplissage, et le résultat est aussi long que l’entrée. Les modes CTR, OFB et CFB font d’un chiffrement par blocs un chiffrement par flot.</p>
+<p>Ni l’un ni l’autre ne remarque qu’on a modifié les octets chiffrés. Les modes à tag, si : GCM, CCM, OCB, EAX, SIV et MGM, ainsi que les chiffrements ChaCha20-Poly1305, AEGIS et ASCON-AEAD128. Le déchiffrement se termine alors par une erreur au lieu de donner de fausses données. Pour de nouvelles données, prenez toujours l’un d’eux.</p>
+</section>
+<section id="decrypt">
+<h2>Ce qu’il faut pour déchiffrer</h2>
+<p>Tous les réglages du chiffrement : l’algorithme et son type, la clé, le mode, l’IV ou le nonce, le remplissage et, avec un tag, les données associées. Rien dans les octets chiffrés ne les indique, notez-les donc. L’IV n’a pas à être secret, mais il doit changer à chaque message.</p>
+<p>Beaucoup de programmes placent l’IV avant les données chiffrées : saisissez les premiers octets du fichier comme IV et ne sélectionnez que le reste. Un fichier qui commence par <code>Salted__</code> vient d’OpenSSL, et sa clé d’un mot de passe : voir <a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a> et <a class="ref" href="pbkdf2.html">PBKDF2</a>.</p>
+<p>Avec un mauvais réglage, l’exécution se termine par une erreur de tag ou de remplissage. Sans tag ni remplissage, il n’y a pas d’erreur, seulement des octets dénués de sens.</p>
+</section>
+<section id="algorithms">
+<h2>Algorithmes</h2>
+<ul class="algs">
+<li><a class="ref" href="aes.html">AES 128/192/256</a><br>Le chiffrement le plus utilisé : HTTPS, Wi-Fi, disques, archives. Clés de 128, 192 ou 256 bits, tous les modes courants.</li>
+<li><a class="ref" href="aria.html">ARIA 128/192/256</a><br>Le chiffrement standard de la Corée du Sud (RFC 5794), bâti à peu près comme AES. Clés de 128, 192 ou 256 bits.</li>
+<li><a class="ref" href="camellia.html">CAMELLIA 128/192/256</a><br>Le chiffrement japonais de NTT et Mitsubishi Electric (RFC 3713), aussi solide qu’AES. Clés de 128, 192 ou 256 bits.</li>
+<li><a class="ref" href="seed.html">SEED</a><br>Un chiffrement coréen de 1998 (RFC 4269) à clé de 128 bits, longtemps utilisé par la banque en ligne du pays.</li>
+<li><a class="ref" href="sm4.html">SM4 (GB/T 32907-2016)</a><br>Le chiffrement standard de la Chine, autrefois SMS4, à clé de 128 bits. Réseaux sans fil, TLS 1.3.</li>
+<li><a class="ref" href="twofish.html">TWOFISH</a><br>Le chiffrement de Bruce Schneier, finaliste du concours AES. Clés jusqu’à 256 bits ; VeraCrypt, GnuPG.</li>
+<li><a class="ref" href="serpent.html">SERPENT</a><br>Deuxième du concours AES : plus lent qu’AES, avec une plus grande marge de sécurité. Clés jusqu’à 256 bits ; VeraCrypt.</li>
+<li><a class="ref" href="lea.html">LEA 128/192/256</a><br>Un chiffrement coréen léger de 2013, rapide sans instructions AES (ISO/IEC 29192-2). Clés de 128, 192 ou 256 bits.</li>
+<li><a class="ref" href="blowfish.html">BLOWFISH</a><br>Le chiffrement de Bruce Schneier de 1993, dans OpenVPN et d’autres programmes anciens. Pour de nouvelles données, prenez AES.</li>
+<li><a class="ref" href="cast5.html">CAST5</a><br>CAST-128 (RFC 2144), le chiffrement des anciens fichiers PGP et GnuPG. Pour de nouvelles données, prenez AES.</li>
+<li><a class="ref" href="des.html">DES</a><br>La norme américaine de 1977. Sa clé de 56 bits se trouve vite aujourd’hui : seulement pour lire d’anciennes données.</li>
+<li><a class="ref" href="tripledes.html">3DES</a><br>Triple DES : DES exécuté trois fois. Cartes de paiement, fichiers PKCS #12. Pour de nouvelles données, prenez AES.</li>
+<li><a class="ref" href="desx.html">DESX</a><br>DES avec deux clés de plus combinées par XOR, comme dans EFS de Windows 2000. Seulement pour d’anciennes données.</li>
+<li><a class="ref" href="idea.html">IDEA</a><br>Le chiffrement des premières versions de PGP (1991), avec une clé de 128 bits. Pour de nouvelles données, prenez AES.</li>
+<li><a class="ref" href="rc2.html">RC2</a><br>Le chiffrement de Ron Rivest de 1987, dans d’anciens courriers S/MIME et fichiers PKCS #12. Pour de nouvelles données, prenez AES.</li>
+<li><a class="ref" href="rc4.html">RC4</a><br>Un chiffrement par flot cassé : WEP, anciens fichiers PDF et Office, ancien TLS. Seulement pour lire d’anciennes données.</li>
+<li><a class="ref" href="rc5.html">RC5</a><br>Le court chiffrement de Ron Rivest de 1994, à taille de mot, tours et clé au choix. Pour de nouvelles données, prenez AES.</li>
+<li><a class="ref" href="rc6.html">RC6</a><br>Le successeur de RC5, finaliste du concours AES. Peu de programmes l’ont ; pour de nouvelles données, prenez AES.</li>
+<li><a class="ref" href="tea.html">TEA/XTEA</a><br>De minuscules chiffrements de quelques lignes de code, dans des jeux et de petits appareils. Pour de nouvelles données, prenez AES.</li>
+<li><a class="ref" href="skipjack.html">SKIPJACK</a><br>Le chiffrement de la NSA pour la puce Clipper (1993), avec une clé de 80 bits. Seulement pour d’anciennes données.</li>
+<li><a class="ref" href="hight.html">HIGHT</a><br>Un chiffrement coréen de 2006 pour les plus petits appareils, à clé de 128 bits (ISO/IEC 18033-3).</li>
+<li><a class="ref" href="noekeon.html">NOEKEON</a><br>Un petit chiffrement de 2000 des auteurs d’AES et de leurs collègues, à clé de 128 bits. Peu de programmes l’ont.</li>
+<li><a class="ref" href="mars.html">MARS</a><br>Le chiffrement d’IBM, finaliste du concours AES, à clés jusqu’à 448 bits. Peu de programmes l’ont.</li>
+<li><a class="ref" href="safer.html">SAFER</a><br>Les chiffrements de James Massey des années 1990, K et SK, à clés de 64 ou 128 bits. Pour de nouvelles données, prenez AES.</li>
+<li><a class="ref" href="shacal2.html">SHACAL-2</a><br>L’intérieur du hachage SHA-256 employé comme chiffrement : blocs de 256 bits, clés jusqu’à 512.</li>
+<li><a class="ref" href="simon.html">SIMON</a><br>Le chiffrement léger de la NSA de 2013 pour les plus petites puces, comme les étiquettes radio. Speck en est le pendant logiciel.</li>
+<li><a class="ref" href="speck.html">SPECK</a><br>Le chiffrement léger de la NSA de 2013, très rapide sans instructions AES. Simon en est le pendant pour les puces.</li>
+<li><a class="ref" href="threefish.html">THREEFISH</a><br>Le chiffrement au cœur du hachage Skein, à blocs et clés de 256, 512 ou 1024 bits, avec un tweak.</li>
+<li><a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a><br>Le chiffrement par flot rapide de Bernstein, dans TLS, SSH et WireGuard. Avec Poly1305, il révèle aussi les modifications.</li>
+<li><a class="ref" href="salsa20.html">SALSA20/XSALSA20</a><br>Le prédécesseur de ChaCha20, dans les fichiers KeePass ; XSalsa20 est le chiffrement de NaCl et libsodium.</li>
+<li><a class="ref" href="hc.html">HC-128/256</a><br>Les chiffrements par flot de Hongjun Wu, très rapides sur de longues données. Peu de programmes les ont.</li>
+<li><a class="ref" href="rabbit.html">RABBIT</a><br>Un chiffrement par flot rapide, venu du Danemark (RFC 4503), avec une clé de 128 bits. Peu de programmes l’ont.</li>
+<li><a class="ref" href="sosemanuk.html">SOSEMANUK</a><br>Un chiffrement par flot français, bâti sur Serpent et SNOW 2.0. Peu de programmes l’ont.</li>
+<li><a class="ref" href="zuc.html">ZUC</a><br>Le chiffrement par flot de la Chine (GM/T 0001-2012), qui chiffre aussi le trafic radio de la LTE et de la 5G.</li>
+<li><a class="ref" href="xor.html">XOR</a><br>Combine les données avec une clé répétée. Pas une protection, mais courant dans les jeux et logiciels malveillants.</li>
+<li><a class="ref" href="aegis.html">AEGIS</a><br>Un chiffrement très rapide bâti sur les tours d’AES (RFC 10032). Son tag révèle toute modification.</li>
+<li><a class="ref" href="asconaead.html">ASCON-AEAD128</a><br>Le chiffrement du NIST pour les petits appareils (SP 800-232). Son tag de 16 octets révèle toute modification.</li>
+<li><a class="ref" href="belt.html">BELT (СТБ 34.101.31-2020)</a><br>Le chiffrement par blocs du Bélarus, avec ses propres modes : à tag, pour clés, disques et chiffres.</li>
+<li><a class="ref" href="fernet.html">FERNET</a><br>Les jetons de texte chiffrés des programmes Python : AES, un tag et l’heure en une ligne.</li>
+<li><a class="ref" href="kalyna.html">KALYNA (Калина, ДСТУ 7624:2014)</a><br>Le chiffrement par blocs de l’Ukraine (DSTU 7624:2014), à blocs et clés jusqu’à 512 bits.</li>
+<li><a class="ref" href="kuznyechik.html">KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018)</a><br>Le nouveau chiffrement par blocs russe (GOST 34.12-2018), à clé de 256 bits, avec les modes MGM et ACPKM.</li>
+<li><a class="ref" href="magma.html">MAGMA (Магма, ГОСТ 34.12-2018)</a><br>Le chiffrement soviétique GOST 28147-89, aujourd’hui Magma, à blocs de 8 octets et clé de 256 bits. Les deux formes.</li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>

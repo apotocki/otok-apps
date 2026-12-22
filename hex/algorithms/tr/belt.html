@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="tr" data-page="belt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BELT (СТБ 34.101.31-2020) · Otok Hex algoritmaları</title>
+<meta name="description" content="Belarus’un blok şifresi; kendi kipleri vardır: etiketli, anahtarlar, diskler ve rakamlar için.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a> › <a href="encryption.html">Şifreleme</a></div>
+  <h1>BELT (СТБ 34.101.31-2020)</h1>
+  <p class="summary">Belarus’un blok şifresi; kendi kipleri vardır: etiketli, anahtarlar, diskler ve rakamlar için.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex, iPhone, iPad ve Android için bir hex düzenleyicidir: bir dosyanın her baytını gösterir ve düzenler, bir seçim üzerinde sağlama toplamları, özetler, şifreler ve sıkıştırıcılar çalıştırır. Bu sayfalar, uygulamada denenebilecek örneklerle algoritmalarını anlatır.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Açıklama</h2>
+<p>Belt, Belarus’un blok şifresidir, STB 34.101.31-2020 standardı; blokları 16 bayt, anahtarları 128, 192 ya da 256 bittir. O ülkenin imza ve elektronik belge programlarında görülür, başka yerde seyrektir. Onu kırmanın uygulanabilir bir yolu bilinmiyor.</p>
+<p>Standardın kendi kipleri vardır: etiketli, anahtarlar için, disk sektörleri için, hatta rakamlar için (<a class="ref" href="#row-cmode">Şifreleme Modu</a> satırına bakın). Şifreleme olmadan yalnızca etiket <a class="ref" href="beltmac.html">BELT-MAC (СТБ 34.101.31-2020)</a> ile elde edilir.</p>
+<p>Yeni veri için DWP ya da CHE kullanın. Çözmek için şifrelemedeki anahtar, <a class="ref" href="#row-cmode">Şifreleme Modu</a>, IV ve dolgu gerekir.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/belt/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
+</section>
+<section id="rows">
+<h2>Satırlar</h2>
+<div class="row" id="row-operation_type">
+<h3>Mod<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Yön: ileri (kodlama, şifreleme, sıkıştırma) ya da geri (kod çözme, şifre çözme, açma).</p>
+<p>Çalıştırmanın yönü. Önce seçili olan ilk seçenek ileri gider: kodlama, şifreleme, sıkıştırma. İkincisi geri alır: kod çözme, şifre çözme, açma. Dosya metin, resim ya da baytlardan başka bir görünümde gösterildiğinde bu satır yoktur: dosyanın tamamı yalnızca ileri yönde işlenir.</p>
+
+</div>
+<div class="row" id="row-beltkeysz">
+<h3>Anahtar Boyutu<a class="anchor" href="#row-beltkeysz">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Anahtarın boyutu: 128, 192 ya da 256 bit; daha kısa bir anahtar standarda göre genişletilir.</p>
+<p>Anahtarın boyutu: 128, 192 ya da 256 bit, önce 256 seçilidir. Anahtar satırının baytları bu boyuta kesilir ya da sıfır baytlarla doldurulur; ardından STB 34.101.31 daha kısa bir anahtardan 256 bitlik bir anahtar yapar – 128 bitlik bir anahtar iki kez alınır, 192 bitlik birine kendi sözcüklerinin XOR&#x27;ları olan iki sözcük daha eklenir.</p>
+
+</div>
+<div class="row" id="row-beltkey">
+<h3>Anahtar<a class="anchor" href="#row-beltkey">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Gizli anahtar, anahtar boyutuna göre 16, 24 ya da 32 bayt; daha kısası sıfırlarla doldurulur.</p>
+<p>Gizli anahtar, <a class="ref" href="#row-beltkeysz">Anahtar Boyutu</a> satırının söylediği kadar bayt: 16, 24 ya da 32. Daha kısa bir anahtar sıfır baytlarla doldurulur, daha uzunu kesilir. Anahtar onaltılık bayt olarak ya da satırdaki düğmeyle metin olarak yazılır.</p>
+
+</div>
+<div class="row" id="row-cmode">
+<h3>Şifreleme Modu<a class="anchor" href="#row-cmode">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Blokların nasıl birleştirildiği. Yeni veriler için GCM; çözmek için şifrelemede kullanılan kip.</p>
+<p>Şifrenin bir bloktan ötekine nasıl geçtiği; listede bu algoritmanın yapabildiği kipler vardır. Çözmek için verinin şifrelendiği kip gerekir. Önce, eski dosyalarda en sık rastlanan CBC seçilidir; yeni veriler için GCM seçin.</p>
+<p>ECB, CBC, PCBC, CFB, OFB ve CTR veriyi yalnızca gizler: bir değişiklik fark edilmez. ECB her bloğu ayrı şifreler, bu yüzden eşit bloklar eşit kalır; yalnızca tek tek bloklar için uygundur. CFB-8, CFB-1 ve CBC-CS1, CBC-CS2, CBC-CS3 (ciphertext stealing) dolgu gerektirmez: sonuç girdi kadar uzundur.</p>
+<p>GCM, CCM, OCB, EAX, SIV ve GCM-SIV ayrıca bir etiket ekler; anahtar yanlışsa ya da bir şey değişmişse çözme hatayla biter. XTS bir diskin sektörleri içindir, KW ve KWP başka bir anahtarı şifrelemek içindir.</p>
+<p>DWP ve CHE standardın kendi etiketli kipleridir: bir şey değişmişse çözme hatayla biter. WBL, en az 32 bayt olan tüm veriyi tek bir blok olarak şifreler, yani değişen bir bayt her şeyi değiştirir.</p>
+<p>KWP başka bir anahtarı, en az 16 bayt, <a class="ref" href="#row-kwpheader">Başlık</a> ile birlikte şifreler. SDE ve BDE disk sektörleri içindir ve 16 baytın katını alır, SDE en az 32. FMT 2–600 rakamı bir o kadar başka rakama çevirir (<a class="ref" href="#row-fmtmod">Rakam Tabanı</a> satırına bakın).</p>
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>İlklendirme vektörü: gizli değildir, ama aynı anahtarla asla yinelenmez.</p>
+<p>İlklendirme vektörü: algoritmanın her iletiye başka bir durumda başlamasını sağlayan baytlar. Gizli olması gerekmez, ama aynı anahtarla yinelenmemelidir; boyutunu ve rolünü algoritma belirler. IV onaltılık bayt olarak ya da satırdaki düğmeyle metin olarak yazılır.</p>
+<p>16 bayt, daha kısa bir IV sıfırlarla doldurulur; GCM genellikle 12 alır. ECB, WBL ve KWP’de IV yoktur. CBC için rastgele baytlar, SDE ve BDE için sektörün numarasını kullanın. CTR, DWP, CHE ve GCM’de bir anahtarla iki kez kullanılan IV veriyi açığa çıkarır.</p>
+</div>
+<div class="row" id="row-aad">
+<h3>İlişkili Veri<a class="anchor" href="#row-aad">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Değişikliğe karşı korunan ama şifrelenmeyen veri. Çözmek için aynı baytlar gerekir.</p>
+<p>Etiketli kipler için: bir başlık ya da kayıt numarası gibi, değişikliğe karşı korunan ama şifrelenmeyen veri. Sonuçta yer almaz, bu yüzden çözmek için aynı baytlar yeniden gerekir. En çok 1024 bayt; boş kalabilir.</p>
+
+</div>
+<div class="row" id="row-tagsz">
+<h3>Etiket Boyutu (bayt)<a class="anchor" href="#row-tagsz">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Şifreli verinin ardındaki etiketin boyutu. Kısa olanı taklit etmek daha kolaydır.</p>
+<p>Şifrelemenin şifreli verinin ardına koyduğu, çözmenin denetlediği etiketin boyutu. Önce tam boyut seçilidir; kısa olanı taklit etmek daha kolaydır. Çözmek için verinin şifrelendiği boyut gerekir.</p>
+<p>GCM’de görünür; DWP ve CHE’nin etiketi her zaman 8 bayttır.</p>
+</div>
+<div class="row" id="row-kwpheader">
+<h3>Başlık<a class="anchor" href="#row-kwpheader">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Çözerken sarılmış anahtarla birlikte denetlenen 16 bayt; boş, sıfırlardır.</p>
+<p>KWP için: anahtarla birlikte şifrelenen ve çözerken denetlenen 16 bayt, örneğin anahtarın numarası ya da adı. Boş 16 sıfır demektir. Çözmek için aynı başlık gerekir, başkasıyla hatayla biter.</p>
+
+</div>
+<div class="row" id="row-fmtmod">
+<h3>Rakam Tabanı<a class="anchor" href="#row-fmtmod">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Kaç rakam olduğu: 10 ile verinin her baytı 0–9 arası bir değerdir.</p>
+<p>FMT için: kaç rakam olduğu, 2–256; başta 10 seçilidir. Verinin her baytı bir rakamdır, yani 10 ile her bayt 0–9 olmalıdır: 9 değeri, 57 baytı olan <code>9</code> karakteri değil. Çözmek için aynı taban gerekir.</p>
+
+</div>
+<div class="row" id="row-padding">
+<h3>Dolgu<a class="anchor" href="#row-padding">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Son bloğu neyin doldurduğu. Yaygın olan PKCS’tir; sıfırlar çözüldükten sonra veride kalır.</p>
+<p>Son bloğu neyin doldurduğu. Önce seçili olan PKCS’i neredeyse bütün programlar kullanır. PKCS, ISO 7816-4, ANSI X9.23 ve ISO 10126 her zaman, en çok bir tam blok olmak üzere bir şey ekler; çözme bunu denetler ve çıkarır: buradaki bir hata çoğunlukla yanlış anahtar, IV veya kip demektir.</p>
+<p>“Sıfırlar” yalnızca son blok dolu değilse sıfır baytlar ekler ve çözme onları bırakır. Zaten tam bloklardan oluşan veriler için seçin. Başka bir programın CTR, CFB veya OFB ile şifrelediği veride çoğunlukla dolgu yoktur: “Sıfırlar” ile çözün. ISO 10126 rastgele baytlar ekler, bu yüzden her çalıştırma başka bir sonuç verir.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Çalıştır<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Algoritmayı seçili baytlar üzerinde çalıştırır. Seçim yoksa girdi boştur; “Baytlar” dışındaki bir gösterimde girdi tüm dosyadır.</p>
+<p>Düğme girdisini adlandırır: dosyanın bir kısmı için <i>9 Bytes üzerinde çalıştır</i>, tamamı seçiliyken ya da dosya
+        görüntü, metin veya “Baytlar” dışında bir gösterimle gösterildiğinde <i>Tüm dosyada çalıştır, 9 Bytes</i>,
+        seçim yokken <i>Boş girdiyle çalıştır</i>.
+        Boş girdinin sağlama toplamı algoritmanın başlangıç değeridir: bir gerçekleştirimin hızlı bir sınaması.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Sonuç (yeni sekme)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Sonuç ayrı bir belgedir ve yeni bir sekmede açılır; girdi değişmez. Adı, girdinin adına bir uzantı eklenerek oluşur; dosyanın seçili bir bölümünde uzantıdan önce yeri yazılır: <code>notes.txt[7:9]</code>, 7 konumundan başlayan 9 bayttır.</p>
+<p>Şifrele <code>.belt</code> ekler, Şifreyi Çöz onu yeniden çıkarır ya da <code>.decrypted</code> ekler. Sonuçta yalnızca şifreli veri ve etiket vardır: anahtar da IV de içinde değildir, bu yüzden IV’yi de saklayın.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Örnekler</h2>
+<div class="example" id="example-encrypt">
+<h3>Şifrelenmiş bir cümle<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/belt/#encrypt" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li><code>The quick brown fox jumps over the lazy dog</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
+<li>Algoritma bölümünde <b>BELT (СТБ 34.101.31-2020)</b> algoritmasını seçin (“Şifreleme” grubu); <a class="ref" href="#row-operation_type">Mod</a> “Şifrele”, <a class="ref" href="#row-beltkeysz">Anahtar Boyutu</a> 256, <a class="ref" href="#row-cmode">Şifreleme Modu</a> CBC, <a class="ref" href="#row-padding">Dolgu</a> PKCS durumundadır.</li>
+<li><a class="ref" href="#row-beltkey">Anahtar</a> satırına 32 bayt <code>00 01 02 … 1E 1F</code>, <a class="ref" href="#row-iv">IV</a> satırına 16 bayt <code>F0 F1 F2 … FE FF</code> yazın.</li>
+<li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: sonuç yeni bir sekmede açılır.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">6F B5 DD 20 48 8B E5 57 EF 4F D4 6E 5A 20 55 4E 89 CF D1 49 16 67 2D 68 C6 A3 CC 1C 1B E3 46 F2 EA 1B 42 CD 40 1B 86 47 AC 8F B2 74 EA AB 5D D3</span></p>
+<p>43 bayt ve 5 bayt dolgu 3 blok eder. OpenSSL’de bu şifre yoktur; C kitaplığı bee2’de vardır. Böyle bir anahtar yalnızca denemek içindir.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>Ve geri<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/belt/#decrypt" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">6F B5 DD 20 48 8B E5 57 EF 4F D4 6E 5A 20 55 4E 89 CF D1 49 16 67 2D 68 C6 A3 CC 1C 1B E3 46 F2 EA 1B 42 CD 40 1B 86 47 AC 8F B2 74 EA AB 5D D3</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">6F B5 DD 20 48 8B E5 57 EF 4F D4 6E 5A 20 55 4E 89 CF D1 49 16 67 2D 68 C6 A3 CC 1C 1B E3 46 F2 EA 1B 42 CD 40 1B 86 47 AC 8F B2 74 EA AB 5D D3</span></dd><dt>Mod</dt><dd><code>Şifreyi Çöz</code></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>İlk örneğin sonucunu açın ve bütün baytlarını seçin.</li>
+<li><b>BELT (СТБ 34.101.31-2020)</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Şifreyi Çöz” yapın, ilk örneğin anahtarını ve IV’sini yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Başka bir anahtarla çalıştırma neredeyse her zaman dolgu hatasıyla biter. Başka bir IV ile yalnızca ilk 16 bayt yanlış olur.</p>
+</div>
+<div class="example" id="example-block">
+<h3>Tek blok, yayımlanmış bir örnek<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/belt/#block" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4</span></dd><dt>Anahtar</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Şifreleme Modu</dt><dd><code>ECB</code></dd><dt>Dolgu</dt><dd><code>Sıfırlar</code></dd></dl>
+<ol>
+<li><code>B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4</code> baytlarını içeren bir dosya açın ve hepsini seçin.</li>
+<li><b>BELT (СТБ 34.101.31-2020)</b> algoritmasını seçin, <a class="ref" href="#row-cmode">Şifreleme Modu</a> satırını ECB, <a class="ref" href="#row-padding">Dolgu</a> satırını “Sıfırlar” yapın.</li>
+<li><a class="ref" href="#row-beltkey">Anahtar</a> satırına 32 bayt <code>E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">69 CC A1 C9 35 57 C9 E3 D6 6B C3 E0 FA 88 FA 6E</span></p>
+<p>Standarttaki bir örnek: herhangi bir Belt programının hızlı denetimi. PKCS ile ardından ikinci bir blok, yani dolgu gelirdi.</p>
+</div>
+<div class="example" id="example-dwp">
+<h3>İlişkili veriyle DWP<a class="anchor" href="#example-dwp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/belt/#dwp" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Şifreleme Modu</dt><dd><code>DWP</code></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd><dt>İlişkili Veri</dt><dd><code>Invoice 42</code> · <span class="mono">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
+<ol>
+<li>İlk örneğin dosyasını açın ve bütün baytlarını seçin.</li>
+<li><b>BELT (СТБ 34.101.31-2020)</b> algoritmasını seçin, <a class="ref" href="#row-cmode">Şifreleme Modu</a> satırını DWP yapın ve ilk örneğin anahtarını ve IV’sini yazın.</li>
+<li><a class="ref" href="#row-aad">İlişkili Veri</a> satırına <code>Invoice 42</code> metnini yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">EA A0 D0 3B 7B D7 1B DC A5 C6 DC 6D 3A 4B AE 5B D7 9B 7A 5E 0B E6 88 E3 91 7E DD A7 DD 1A 0F B1 A9 69 3B E3 94 85 E1 17 61 88 A0 B4 AC 4D 4F 0E 55 A7 E2</span></p>
+<p>İlk 43 bayt cümledir, son 8 bayt etikettir. İlişkili veri sonuçta yoktur: çözmek için aynı metin yeniden girilmelidir.</p>
+</div>
+<div class="example" id="example-fmt">
+<h3>On rakamdan on rakama<a class="anchor" href="#example-fmt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/belt/#fmt" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">00 01 02 03 04 05 06 07 08 09</span></dd><dt>Anahtar</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Şifreleme Modu</dt><dd><code>FMT</code></dd><dt>IV</dt><dd><span class="mono">BE 32 97 13 43 FC 9A 48 A0 2A 88 5F 19 4B 09 A1</span></dd></dl>
+<ol>
+<li><code>00 01 02 03 04 05 06 07 08 09</code> baytlarını içeren bir dosya açın ve hepsini seçin.</li>
+<li><b>BELT (СТБ 34.101.31-2020)</b> algoritmasını seçin, <a class="ref" href="#row-cmode">Şifreleme Modu</a> satırını FMT yapın ve <a class="ref" href="#row-beltkey">Anahtar</a> satırına 32 bayt <code>E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</code> yazın.</li>
+<li><a class="ref" href="#row-iv">IV</a> satırına 16 bayt <code>BE 32 97 13 43 FC 9A 48 A0 2A 88 5F 19 4B 09 A1</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">06 09 03 04 07 07 00 03 05 02</span></p>
+<p>0123456789 rakamları 6934770352 oldu, standarttaki bir örnek: herhangi bir Belt programının hızlı denetimi. Böylece bir kart ya da telefon numarası şifrelenmiş halde de kendi alanına sığar.</p>
+</div>
+</section>
+<section id="references">
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://apmi.bsu.by/assets/files/std/belt-spec372.pdf">STB 34.101.31-2020: standart (Rusça)</a></li>
+<li><a href="https://github.com/agievich/bee2">Bee2: standardın yazarlarının kitaplığı</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tüm algoritmalar</a> · <a href="../../">Otok Hex desteği</a></footer>
+</body>
+</html>

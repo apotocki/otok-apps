@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ru" data-page="aegis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEGIS · алгоритмы Otok Hex</title>
+<meta name="description" content="Очень быстрый шифр из раундов AES (RFC 10032). Имитовставка выдаёт любое изменение.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru" selected>Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a> › <a href="encryption.html">Шифрование</a></div>
+  <h1>AEGIS</h1>
+  <p class="summary">Очень быстрый шифр из раундов AES (RFC 10032). Имитовставка выдаёт любое изменение.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex — hex-редактор для iPhone, iPad и Android: он показывает и правит каждый байт файла и запускает на выделении контрольные суммы, хеши, шифры и компрессоры. Эти страницы описывают его алгоритмы, с примерами, которые можно повторить в приложении.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Описание</h2>
+<p>AEGIS создали Хунцзюнь У и Барт Пренель (2013), сейчас это RFC 10032. Он построен из раундов <a class="ref" href="aes.html">AES 128/192/256</a>, поэтому на процессорах с командами для AES работает быстрее самого AES. Практического способа взломать его не известно.</p>
+<p>Он шифрует и добавляет в конец имитовставку, поэтому незаметно ничего не изменить: расшифровка заканчивается ошибкой, если ключ неверный или отличается хотя бы один бит. Поэтому он хорош для новых данных, но пока есть в немногих программах, например в libsodium. Одна имитовставка, без шифрования, — это <a class="ref" href="aegismac.html">AEGISMAC</a>.</p>
+<p>Nonce, использованный дважды с одним ключом, выдаёт данные. Для расшифровки нужны ключ, тип, nonce, размер имитовставки и связанные данные.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/aegis/">На C++: библиотека dataforge, примеры, которые являются её тестами</a></p>
+</section>
+<section id="rows">
+<h2>Строки формы</h2>
+<div class="row" id="row-operation_type">
+<h3>Режим<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Направление: прямое (кодировать, зашифровать, сжать) или обратное (декодировать, расшифровать, распаковать).</p>
+<p>Направление запуска. Первый вариант, выбранный сначала, — прямой: «Кодировать», «Зашифровать», «Сжать». Второй — обратный: «Декодировать», «Расшифровать», «Распаковать». Когда файл показан как текст, картинка или в другом представлении, а не байтами, этой строки нет: весь файл обрабатывается только в прямом направлении.</p>
+
+</div>
+<div class="row" id="row-aegistype">
+<h3>Тип<a class="anchor" href="#row-aegistype">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>AEGIS-128L или AEGIS-256 либо их параллельные формы X2 и X4; у каждой свои результаты.</p>
+<p>Вариант AEGIS. AEGIS-128L, выбранный сначала, и AEGIS-256 — два основных, с ключом и nonce по 16 и по 32 байта. AEGIS-128X2, -128X4, -256X2 и -256X4 ведут 2 или 4 состояния параллельно — для процессоров с широкими векторными регистрами. У каждого варианта свои результаты.</p>
+
+</div>
+<div class="row" id="row-aegiskey">
+<h3>Ключ<a class="anchor" href="#row-aegiskey">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Секретный ключ, 16 байт (32 для типов AEGIS-256); более короткий дополняется нулями.</p>
+<p>Секретный ключ: 16 байт для AEGIS-128L, -128X2 и -128X4, 32 для AEGIS-256, -256X2 и -256X4. Более короткий ключ дополняется нулевыми байтами. Ключ вводится байтами в hex или текстом — кнопкой в строке.</p>
+
+</div>
+<div class="row" id="row-nonce">
+<h3>Nonce<a class="anchor" href="#row-nonce">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Одноразовое число: не секретно, но при шифровании не повторяется с одним ключом.</p>
+<p>Nonce, одноразовое число: байты, с которыми алгоритм начинает каждое сообщение в другом состоянии. Оно не обязано быть секретным, но при шифровании никогда не должно повторяться с одним ключом; его размер задаёт алгоритм. Nonce вводится байтами в hex или текстом — кнопкой в строке.</p>
+<p>Той же длины, что и ключ: 16 байт, 32 для типов с 256; более короткий дополняется нулями. Этого достаточно, чтобы для каждого файла брать случайные байты.</p>
+</div>
+<div class="row" id="row-aad">
+<h3>Связанные данные<a class="anchor" href="#row-aad">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Данные, защищённые от изменений, но не зашифрованные. Для расшифровки нужны те же байты.</p>
+<p>Для режимов с имитовставкой: данные, защищённые от изменений, но не зашифрованные, например заголовок или номер записи. В результат они не входят, поэтому для расшифровки те же байты нужны снова. До 1024 байт; строка может быть пустой.</p>
+
+</div>
+<div class="row" id="row-aegistagsz">
+<h3>Размер имитовставки (байт)<a class="anchor" href="#row-aegistagsz">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Размер метки: 32 или 16 байт; короткая метка — не начало длинной.</p>
+<p>Размер метки в байтах: 32, выбрано сначала, или 16. Размер участвует в вычислении, поэтому 16-байтная метка — не начало 32-байтной.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Выполнить<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Выполняет алгоритм для выделенных байтов. Без выделения входные данные пусты; в виде, отличном от «Байты», — весь файл.</p>
+<p>Кнопка называет свой вход: <i>Выполнить для 9 Bytes</i> для части файла, <i>Выполнить для всего файла, 9 Bytes</i>,
+        когда выделен весь файл или он показан как изображение, текст или в другом виде, кроме «Байты»,
+        <i>Выполнить для пустых данных</i> без выделения.
+        Контрольная сумма пустых данных — начальное значение алгоритма: быстрая проверка реализации.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Результат (новая вкладка)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Результат — отдельный документ, он открывается в новой вкладке; входные данные не меняются. Он называется как входной файл, с добавленным расширением; для выделенной части файла перед расширением стоит её место: <code>notes.txt[7:9]</code> — это 9 байт со смещения 7.</p>
+<p>«Зашифровать» добавляет <code>.aegis-128l</code> (по типу), «Расшифровать» снимает его или добавляет <code>.decrypted</code>. В результате только зашифрованные данные и имитовставка: ни ключа, ни nonce в нём нет, поэтому сохраните и nonce.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Примеры</h2>
+<div class="example" id="example-encrypt">
+<h3>Зашифрованное предложение<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aegis/#encrypt" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Ключ</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>The quick brown fox jumps over the lazy dog</code> и выделите все его байты.</li>
+<li>В разделе «Алгоритм» выберите <b>AEGIS</b> (группа «Шифрование»); <a class="ref" href="#row-operation_type">Режим</a> — «Зашифровать», <a class="ref" href="#row-aegistype">Тип</a> — AEGIS-128L.</li>
+<li>Введите 16 байт <code>00 01 02 … 0E 0F</code> в <a class="ref" href="#row-aegiskey">Ключ</a> и 16 байт <code>F0 F1 F2 … FE FF</code> в <a class="ref" href="#row-nonce">Nonce</a>.</li>
+<li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: результат откроется в новой вкладке.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">8B 18 0D 14 62 5F F3 6B 8D A7 A3 9C D7 7B F5 B9 91 06 8D 32 A5 82 63 36 1C AE 60 39 08 D5 36 EA 5F C8 05 49 7C 73 63 B4 63 00 8C 7F 97 DF FA 3A 08 18 02 C6 F3 CD F5 02 BA D9 1C E7 F5 A6 05 E3 9D AA 04 20 18 5E 6F 59 C6 B6 D6</span></p>
+<p>Первые 43 байта — предложение, последние 32 — имитовставка. В libsodium это <code>crypto_aead_aegis128l_encrypt</code>. Такой ключ годится только для пробы.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>И обратно<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aegis/#decrypt" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">8B 18 0D 14 62 5F F3 6B 8D A7 A3 9C D7 7B F5 B9 91 06 8D 32 A5 82 63 36 1C AE 60 39 08 D5 36 EA 5F C8 05 49 7C 73 63 B4 63 00 8C 7F 97 DF FA 3A 08 18 02 C6 F3 CD F5 02 BA D9 1C E7 F5 A6 05 E3 9D AA 04 20 18 5E 6F 59 C6 B6 D6</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">8B 18 0D 14 62 5F F3 6B 8D A7 A3 9C D7 7B F5 B9 91 06 8D 32 A5 82 63 36 1C AE 60 39 08 D5 36 EA 5F C8 05 49 7C 73 63 B4 63 00 8C 7F 97 DF FA 3A 08 18 02 C6 F3 CD F5 02 BA D9 1C E7 F5 A6 05 E3 9D AA 04 20 18 5E 6F 59 C6 B6 D6</span></dd><dt>Режим</dt><dd><code>Расшифровать</code></dd><dt>Ключ</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>Откройте результат первого примера и выделите все его байты.</li>
+<li>Выберите <b>AEGIS</b>, в строке <a class="ref" href="#row-operation_type">Режим</a> — «Расшифровать», введите ключ и nonce первого примера и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Расшифровка с другим ключом, nonce или связанными данными либо с одним изменённым битом файла заканчивается ошибкой.</p>
+</div>
+<div class="example" id="example-known">
+<h3>Пример из RFC 10032<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aegis/#known" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Ключ</dt><dd><span class="mono">10 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Nonce</dt><dd><span class="mono">10 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<ol>
+<li>Откройте файл с байтами <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> и выделите их все.</li>
+<li>Выберите <b>AEGIS</b>, в строке <a class="ref" href="#row-operation_type">Режим</a> — «Зашифровать», введите 16 байт <code>10 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> в <a class="ref" href="#row-aegiskey">Ключ</a>.</li>
+<li>Введите 16 байт <code>10 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00</code> в <a class="ref" href="#row-nonce">Nonce</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">C1 C0 E5 8B D9 13 00 6F EB A0 0F 4B 3C C3 59 4E 25 83 5B FB B2 16 32 17 6C F0 38 40 68 7C B9 68 CA CE 46 17 AF 1B D0 F7 D0 64 C6 39 A5 C7 9E E4</span></p>
+<p>Первый пример для AEGIS-128L — быстрая проверка любой программы с AEGIS. Первые 16 байт — данные, остальные 32 — имитовставка.</p>
+</div>
+<div class="example" id="example-aead">
+<h3>AEGIS-256 со связанными данными<a class="anchor" href="#example-aead">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aegis/#aead" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Тип</dt><dd><code>AEGIS-256</code></dd><dt>Ключ</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Связанные данные</dt><dd><code>Invoice 42</code> · <span class="mono">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
+<ol>
+<li>Откройте файл первого примера и выделите все его байты.</li>
+<li>Выберите <b>AEGIS</b>, в строке <a class="ref" href="#row-aegistype">Тип</a> — AEGIS-256.</li>
+<li>Введите 32 байта <code>00 01 02 … 1E 1F</code> в <a class="ref" href="#row-aegiskey">Ключ</a> и 32 байта <code>F0 F1 F2 … 0E 0F</code> в <a class="ref" href="#row-nonce">Nonce</a>.</li>
+<li>Введите текст <code>Invoice 42</code> в <a class="ref" href="#row-aad">Связанные данные</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">18 53 A1 63 13 C2 8A EF 43 AE 26 BC EA 71 A7 A4 E4 84 82 94 0E C5 33 47 2E EF 02 7E 16 27 5C 59 63 14 D4 57 A6 BD D2 A6 4E 9B 4D 74 FE A2 39 8C E0 A0 54 B8 95 FD 62 D6 74 4B B0 CA 5D EE 4E 84 56 69 94 5F 20 74 CB BA 3B 21 EB</span></p>
+<p>Связанных данных в результате нет: для расшифровки тот же текст нужно ввести снова. В libsodium это <code>crypto_aead_aegis256_encrypt</code>.</p>
+</div>
+</section>
+<section id="references">
+<h2>Ссылки</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc10032.html">RFC 10032: алгоритмы AEGIS</a></li>
+<li><a href="https://doc.libsodium.org/secret-key_cryptography/aead/aegis-128l">AEGIS-128L в libsodium</a></li>
+<li><a href="https://eprint.iacr.org/2013/695">AEGIS: статья авторов</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Все алгоритмы</a> · <a href="../../">Поддержка Otok Hex</a></footer>
+</body>
+</html>

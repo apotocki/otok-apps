@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="magma">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGMA (Магма, ГОСТ 34.12-2018) · Algorithmes de Otok Hex</title>
+<meta name="description" content="Le chiffrement soviétique GOST 28147-89, aujourd’hui Magma, à blocs de 8 octets et clé de 256 bits. Les deux formes.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a> › <a href="encryption.html">Chiffrement</a></div>
+  <h1>MAGMA (Магма, ГОСТ 34.12-2018)</h1>
+  <p class="summary">Le chiffrement soviétique GOST 28147-89, aujourd’hui Magma, à blocs de 8 octets et clé de 256 bits. Les deux formes.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Description</h2>
+<p>Magma est le chiffrement par blocs soviétique GOST 28147-89, conçu dans les années 1970 et secret jusqu’aux années 1990. En 2015, il a reçu son nom et une table de substitution fixe (GOST R 34.12-2015, aujourd’hui GOST 34.12-2018, RFC 8891), à côté du plus récent <a class="ref" href="kuznyechik.html">KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018)</a>. Il a des blocs de 8 octets et une clé de 32. On ne connaît pas de moyen praticable de le casser.</p>
+<p>Les fichiers des anciens programmes russes sont le plus souvent en GOST 28147-89, mode CNT ou CFB : réglez <a class="ref" href="#row-magmastd">Norme</a> dessus. Ses blocs de 8 octets sont trop petits pour beaucoup de données : après quelques gigaoctets chiffrés avec une même clé, des parties des données transparaissent (l’attaque Sweet32).</p>
+<p>Pour de nouvelles données, prenez <a class="ref" href="aes.html">AES 128/192/256</a>. Pour déchiffrer, il faut la clé, <a class="ref" href="#row-cmode">Mode de chiffrement</a>, l’IV et le remplissage du chiffrement.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/magma/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
+</section>
+<section id="rows">
+<h2>Les lignes</h2>
+<div class="row" id="row-operation_type">
+<h3>Mode<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le sens : à l’aller (Encoder, Chiffrer, Compresser) ou au retour (Décoder, Déchiffrer, Décompresser).</p>
+<p>Le sens de l’exécution. Le premier choix, sélectionné au départ, va à l’aller : « Encoder », « Chiffrer », « Compresser ». Le second fait le retour : « Décoder », « Déchiffrer », « Décompresser ». Quand le fichier est affiché comme texte, image ou autre présentation que les octets, la ligne n’est pas là : le fichier entier ne va qu’à l’aller.</p>
+
+</div>
+<div class="row" id="row-magmastd">
+<h3>Norme<a class="anchor" href="#row-magmastd">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Magma tel qu’il est aujourd’hui, ou l’ancien GOST 28147-89 avec la S-box de son choix.</p>
+<p>GOST R 34.12-2015, choisi d’emblée, est Magma tel qu’il est aujourd’hui : une S-box fixe, les octets lus du plus fort au plus faible. GOST 28147-89 est l’ancienne norme : la S-box se choisit dans <a class="ref" href="#row-magmasbox">S-box</a>, les octets vont en sens inverse. Les deux donnent des résultats différents.</p>
+<p>Le mode CNT n’existe qu’avec GOST 28147-89 ; MGM, CTR-ACPKM et KEXP15 qu’avec GOST R 34.12-2015.</p>
+
+</div>
+<div class="row" id="row-magmasbox">
+<h3>S-box<a class="anchor" href="#row-magmasbox">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La S-box de GOST 28147-89, que la norme laisse ouverte ; CryptoPro A est l’habituelle.</p>
+<p>La S-box de GOST 28147-89 : huit substitutions de 4 bits, que la norme laisse à son utilisateur. CryptoPro A est choisie d’abord, le jeu de gost-engine et de la plupart des logiciels (RFC 4357) ; CryptoPro B, C et D sont les autres de CryptoPro, TC26 Z est la S-box que GOST R 34.12-2015 a fixée pour Magma, GOST 28147-89 Test est le jeu de test de la RFC 4357, et les jeux GOST R 34.11-94 sont ceux de ce hachage. Depuis un fichier en prend une à vous.</p>
+<p>Affiché pour GOST 28147-89.</p>
+</div>
+<div class="row" id="row-magmasboxfile">
+<h3>Fichier de S-box<a class="anchor" href="#row-magmasboxfile">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Une S-box à vous : 128 valeurs de 0 à 15, en octets ou en texte, la ligne de K1 d’abord.</p>
+<p>La S-box de « Depuis un fichier » : 128 valeurs de 0 à 15, huit lignes de 16 ; la première ligne substitue les 4 bits de poids faible du mot du tour (K1 – les sources de gost-engine listent K8 d’abord). Le fichier a 128 octets, ou c’est un texte de 128 nombres (<code>0x0F</code>, <code>15</code>) ou chiffres hexadécimaux ; un tableau C est lu à partir de sa première <code>{</code>.</p>
+
+</div>
+<div class="row" id="row-magmamesh">
+<h3>Changement de clé (key meshing)<a class="anchor" href="#row-magmamesh">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le changement de clé de CryptoPro : une nouvelle clé tous les 1024 octets, comme gost-engine.</p>
+<p>Le changement de clé de CryptoPro (RFC 4357) : tous les 1024 octets, la clé est remplacée par une constante fixe déchiffrée avec elle, pour qu’aucune clé ne traite beaucoup de données. Oui est choisi d’abord : gost-engine change la clé avec toute S-box. Cela ne change que le résultat de plus de 1024 octets.</p>
+<p>Affiché pour GOST 28147-89 avec les modes CNT et CFB.</p>
+</div>
+<div class="row" id="row-magmakey">
+<h3>Clé<a class="anchor" href="#row-magmakey">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La clé secrète, 32 octets : plus longue, elle est coupée ; plus courte, elle est complétée par des zéros.</p>
+<p>La clé secrète, 32 octets : plus longue, elle est coupée ; plus courte, elle est complétée à la fin par des zéros. La clé se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne. Un mot de passe n’est pas une clé : tirez-en une avec <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> ou <a class="ref" href="argon2.html">ARGON2</a>.</p>
+
+</div>
+<div class="row" id="row-cmode">
+<h3>Mode de chiffrement<a class="anchor" href="#row-cmode">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La façon d’enchaîner les blocs. Pour de nouvelles données, GCM ; pour déchiffrer, le mode du chiffrement.</p>
+<p>La façon dont le chiffrement passe d’un bloc au suivant ; la liste contient les modes que cet algorithme connaît. Pour déchiffrer, il faut le mode avec lequel les données ont été chiffrées. CBC est choisi d’abord, car c’est le plus courant dans les fichiers anciens ; pour de nouvelles données, prenez GCM.</p>
+<p>ECB, CBC, PCBC, CFB, OFB et CTR ne font que cacher les données : une modification passe inaperçue. ECB chiffre chaque bloc séparément, si bien que des blocs égaux restent égaux ; il ne convient qu’à des blocs isolés. CFB-8, CFB-1 et CBC-CS1, CBC-CS2, CBC-CS3 (ciphertext stealing) se passent de remplissage : le résultat est aussi long que l’entrée.</p>
+<p>GCM, CCM, OCB, EAX, SIV et GCM-SIV ajoutent aussi un tag, et le déchiffrement se termine par une erreur si la clé est fausse ou si quoi que ce soit a changé. XTS sert aux secteurs d’un disque, KW et KWP à chiffrer une autre clé.</p>
+<p>CNT est le mode compteur de GOST 28147-89, le plus courant avec lui ; son résultat est aussi long que l’entrée. MGM est le mode russe à tag (RFC 9058) : le déchiffrement se termine par une erreur si quelque chose a changé.</p>
+<p>CTR-ACPKM est un CTR qui change lui-même de clé après chaque tranche de la taille donnée par <a class="ref" href="#row-acpkmsection">Taille de section</a>. KEXP15 sert à une autre clé : Chiffrer exporte la clé sélectionnée, Déchiffrer l’importe et la vérifie avec <a class="ref" href="#row-kexpmackey">Clé MAC</a>.</p>
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le vecteur d’initialisation : pas secret, mais jamais répété sous une même clé.</p>
+<p>Le vecteur d’initialisation : des octets qui font démarrer l’algorithme dans un autre état pour chaque message. Il n’a pas à être secret, mais ne doit pas se répéter sous une même clé ; sa taille et son rôle sont ceux de l’algorithme. L’IV se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne.</p>
+<p>8 octets, 4 pour CTR-ACPKM et KEXP15 ; un IV plus court est complété par des zéros. ECB n’en a pas. Dans la norme, l’IV de CTR a aussi 4 octets : saisissez seulement ceux-là. Dans MGM, le premier octet vaut au plus <code>7F</code>. Pour CBC, prenez des octets aléatoires. Dans CTR, CNT, OFB et MGM, un IV utilisé deux fois avec une même clé trahit les données.</p>
+</div>
+<div class="row" id="row-aad">
+<h3>Données associées<a class="anchor" href="#row-aad">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Des données protégées contre les modifications mais non chiffrées. Le déchiffrement exige les mêmes octets.</p>
+<p>Pour les modes avec tag : des données protégées contre les modifications mais non chiffrées, comme un en-tête ou le numéro d’un enregistrement. Elles ne sont pas dans le résultat ; le déchiffrement exige donc à nouveau les mêmes octets. Jusqu’à 1024 octets ; la ligne peut rester vide.</p>
+
+</div>
+<div class="row" id="row-tagsz">
+<h3>Taille du tag (octets)<a class="anchor" href="#row-tagsz">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La taille du tag placé après les données chiffrées. Plus court, il est plus facile à falsifier.</p>
+<p>La taille du tag que le chiffrement place après les données chiffrées et que le déchiffrement vérifie. Le tag entier est choisi d’abord ; plus court, il est plus facile à falsifier. Pour déchiffrer, il faut la taille utilisée au chiffrement.</p>
+<p>La taille du tag de MGM : 8 octets, choisi d’emblée, et jusqu’à 4.</p>
+</div>
+<div class="row" id="row-acpkmsection">
+<h3>Taille de section<a class="anchor" href="#row-acpkmsection">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>CTR-ACPKM : au bout de combien d’octets la clé change. Vide vaut la taille habituelle.</p>
+<p>Pour CTR-ACPKM : au bout de combien d’octets la clé est remplacée par une nouvelle, tirée d’elle ; un multiple du bloc. Vide vaut la valeur de gost-engine : 4096 pour Kuznyechik, 1024 pour Magma. Pour déchiffrer, il faut la même taille.</p>
+
+</div>
+<div class="row" id="row-kexpmackey">
+<h3>Clé MAC<a class="anchor" href="#row-kexpmackey">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>KEXP15 : la seconde clé, 32 octets, pour la valeur de contrôle de la clé exportée.</p>
+<p>Pour KEXP15 : la seconde clé, 32 octets, qui produit la valeur de contrôle jointe à la clé exportée. Plus longue, elle est coupée ; plus courte, complétée par des zéros. Il la faut aussi pour déchiffrer ; avec une autre, on obtient une erreur.</p>
+
+</div>
+<div class="row" id="row-padding">
+<h3>Remplissage<a class="anchor" href="#row-padding">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Ce qui complète le dernier bloc. PKCS est l’usage ; les zéros restent dans les données déchiffrées.</p>
+<p>Ce qui complète le dernier bloc. PKCS, choisi d’abord, est celui de presque tous les programmes. PKCS, ISO 7816-4, ANSI X9.23 et ISO 10126 ajoutent toujours quelque chose, jusqu’à un bloc entier, que le déchiffrement vérifie et retire : une erreur ici signale le plus souvent une clé, un IV ou un mode faux.</p>
+<p>« Zéros » n’ajoute des octets nuls que si le dernier bloc n’est pas plein, et le déchiffrement les laisse. Prenez-le pour des données qui forment déjà des blocs entiers. Les données chiffrées par un autre programme en CTR, CFB ou OFB n’ont le plus souvent pas de remplissage : déchiffrez-les avec « Zéros ». ISO 10126 ajoute des octets aléatoires : chaque exécution donne un autre résultat.</p>
+<p>GOST 28147-89 en CNT et CFB n’en a pas : le résultat est aussi long que l’entrée.</p>
+</div>
+<div class="row" id="row-run">
+<h3>Exécuter<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Exécute l’algorithme sur les octets sélectionnés. Sans sélection, l’entrée est vide ; dans une vue autre que « Octets », c’est tout le fichier.</p>
+<p>Le bouton nomme son entrée : <i>Exécuter sur 9 Bytes</i> pour une partie du fichier, <i>Exécuter sur tout le fichier, 9 Bytes</i>
+        quand tout est sélectionné ou que le fichier est affiché comme image, comme texte ou dans une autre vue que « Octets »,
+        <i>Exécuter sur une entrée vide</i> sans sélection.
+        La somme de contrôle de l’entrée vide est la valeur initiale de l’algorithme : un test rapide d’une implémentation.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Résultat (nouvel onglet)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Le résultat est un document à part et s’ouvre dans un nouvel onglet ; l’entrée ne change pas. Il porte le nom de l’entrée avec une extension ajoutée ; pour une partie sélectionnée du fichier, l’emplacement la précède : <code>notes.txt[7:9]</code>, ce sont les 9 octets à partir du décalage 7.</p>
+<p>Chiffrer ajoute <code>.magma</code>, Déchiffrer l’enlève, ou ajoute <code>.decrypted</code>. Le résultat ne contient que les données chiffrées et le tag : ni la clé ni l’IV n’y sont, conservez donc aussi l’IV. Une clé exportée reçoit <code>.kexp15</code>, une clé importée <code>.key</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemples</h2>
+<div class="example" id="example-encrypt">
+<h3>Une phrase chiffrée<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/magma/#encrypt" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>The quick brown fox jumps over the lazy dog</code> et sélectionnez tous ses octets.</li>
+<li>Dans la section Algorithme, choisissez <b>MAGMA (Магма, ГОСТ 34.12-2018)</b> (groupe Chiffrement) ; <a class="ref" href="#row-operation_type">Mode</a> vaut « Chiffrer », <a class="ref" href="#row-magmastd">Norme</a> vaut GOST R 34.12-2015, <a class="ref" href="#row-cmode">Mode de chiffrement</a> vaut CBC, <a class="ref" href="#row-padding">Remplissage</a> vaut PKCS.</li>
+<li>Saisissez les 32 octets <code>00 01 02 … 1E 1F</code> dans <a class="ref" href="#row-magmakey">Clé</a> et les 8 octets <code>F0 F1 F2 F3 F4 F5 F6 F7</code> dans <a class="ref" href="#row-iv">IV</a>.</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a> : le résultat s’ouvre dans un nouvel onglet.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></p>
+<p>43 octets et 5 de remplissage font 6 blocs. OpenSSL n’a ce chiffrement qu’avec l’ajout gost-engine. Une clé comme celle-ci ne sert qu’aux essais.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>Et retour<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/magma/#decrypt" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></dd><dt>Mode</dt><dd><code>Déchiffrer</code></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<ol>
+<li>Ouvrez le résultat du premier exemple et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>MAGMA (Магма, ГОСТ 34.12-2018)</b>, mettez <a class="ref" href="#row-operation_type">Mode</a> sur « Déchiffrer », saisissez la clé et l’IV du premier exemple et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Avec une autre clé, l’exécution se termine presque toujours par une erreur de remplissage. Avec un autre IV, seuls les 8 premiers octets sont faux.</p>
+</div>
+<div class="example" id="example-block">
+<h3>Un bloc, un exemple publié<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/magma/#block" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">FE DC BA 98 76 54 32 10</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">FE DC BA 98 76 54 32 10</span></dd><dt>Clé</dt><dd><span class="mono">FF EE DD CC BB AA 99 88 77 66 55 44 33 22 11 00 F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd><dt>Mode de chiffrement</dt><dd><code>ECB</code></dd><dt>Remplissage</dt><dd><code>Zéros</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant les octets <code>FE DC BA 98 76 54 32 10</code> et sélectionnez-les tous.</li>
+<li>Choisissez <b>MAGMA (Магма, ГОСТ 34.12-2018)</b> et mettez <a class="ref" href="#row-cmode">Mode de chiffrement</a> sur ECB et <a class="ref" href="#row-padding">Remplissage</a> sur « Zéros ».</li>
+<li>Saisissez les 32 octets <code>FF EE DD CC BB AA 99 88 77 66 55 44 33 22 11 00 F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</code> dans <a class="ref" href="#row-magmakey">Clé</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">4E E9 01 E5 C2 D8 CA 3D</span></p>
+<p>L’exemple de la norme et de la RFC 8891 : un contrôle rapide de tout programme Magma. Avec PKCS, un second bloc suivrait, le remplissage.</p>
+</div>
+<div class="example" id="example-gost89">
+<h3>L’ancien GOST 28147-89<a class="anchor" href="#example-gost89">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/magma/#gost89" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Norme</dt><dd><code>GOST 28147-89</code></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Mode de chiffrement</dt><dd><code>CNT</code></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<ol>
+<li>Ouvrez le fichier du premier exemple et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>MAGMA (Магма, ГОСТ 34.12-2018)</b>, mettez <a class="ref" href="#row-magmastd">Norme</a> sur GOST 28147-89 et <a class="ref" href="#row-cmode">Mode de chiffrement</a> sur CNT, saisissez la clé et l’IV du premier exemple et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">0C 2E 37 60 06 41 AE 1B 85 C0 85 9E D2 2D 56 B1 8D 0C 05 02 00 E8 5B 0E 7C 4D 49 94 0E 7C A0 6C DA DC 0F D7 23 15 95 4B B5 E8 5C</span></p>
+<p>C’est le <code>gost89-cnt</code> de gost-engine, avec la S-box CryptoPro A, choisie d’emblée dans <a class="ref" href="#row-magmasbox">S-box</a>. Avec une autre S-box, il n’y a pas d’erreur, seulement des octets dénués de sens.</p>
+</div>
+</section>
+<section id="references">
+<h2>Références</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8891.html">RFC 8891 : le chiffrement Magma</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc5830.html">RFC 5830 : GOST 28147-89 et ses modes</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4357.html">RFC 4357 : les S-box et le key meshing de CryptoPro</a></li>
+<li><a href="https://github.com/gost-engine/engine">gost-engine : les algorithmes russes pour OpenSSL</a></li>
+<li><a href="https://fr.wikipedia.org/wiki/GOST_28147-89">GOST 28147-89 sur Wikipédia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>

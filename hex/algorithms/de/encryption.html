@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="de" data-page="encryption">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verschlüsselung · Algorithmen von Otok Hex</title>
+<meta name="description" content="Daten, die nur lesen kann, wer den Schlüssel hat. Welche Chiffre passt und was das Entschlüsseln braucht.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Sprache <select id="lang"><option value="en">English</option><option value="de" selected>Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thema <select id="theme"><option value="auto">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmen</a></div>
+  <h1>Verschlüsselung</h1>
+  <p class="summary">Daten, die nur lesen kann, wer den Schlüssel hat. Welche Chiffre passt und was das Entschlüsseln braucht.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex ist ein Hex-Editor für iPhone, iPad und Android: Er zeigt und bearbeitet jedes Byte einer Datei und wendet Prüfsummen, Hashes, Chiffren und Kompressoren auf eine Auswahl an. Diese Seiten beschreiben seine Algorithmen, mit Beispielen zum Ausprobieren in der App.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="what">
+<h2>Was Verschlüsselung leistet</h2>
+<p>Eine Chiffre macht aus Daten mithilfe eines Schlüssels Bytes, die zufällig aussehen. Wer den Schlüssel hat, bekommt dieselben Daten zurück; für alle anderen sind sie verloren. Die ganze Sicherheit steckt im Schlüssel: Der Algorithmus selbst ist jedem bekannt.</p>
+<p>Ein Passwort ist kein Schlüssel: Bilden Sie daraus einen mit <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> oder <a class="ref" href="argon2.html">ARGON2</a>. Komprimieren Sie vor dem Verschlüsseln, nicht danach: Verschlüsselte Daten werden nicht kleiner.</p>
+</section>
+<section id="choose">
+<h2>Welche nehmen</h2>
+<div class="table"><table><tr><th>Wofür</th><th>Algorithmus</th></tr><tr><td>neue Daten: AES mit dem Modus GCM</td><td><a class="ref" href="aes.html">AES 128/192/256</a></td></tr><tr><td>dasselbe, schnell auf jedem Prozessor: ChaCha20-Poly1305</td><td><a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a></td></tr><tr><td>sehr viele Daten in kurzer Zeit</td><td><a class="ref" href="aegis.html">AEGIS</a></td></tr><tr><td>Sensoren, Funketiketten und andere kleine Geräte</td><td><a class="ref" href="asconaead.html">ASCON-AEAD128</a>, <a class="ref" href="speck.html">SPECK</a>, <a class="ref" href="simon.html">SIMON</a>, <a class="ref" href="hight.html">HIGHT</a></td></tr><tr><td>Text-Token von Python-Programmen</td><td><a class="ref" href="fernet.html">FERNET</a></td></tr><tr><td>die Standards Chinas</td><td><a class="ref" href="sm4.html">SM4 (GB/T 32907-2016)</a>, <a class="ref" href="zuc.html">ZUC</a></td></tr><tr><td>Südkoreas und Japans</td><td><a class="ref" href="aria.html">ARIA 128/192/256</a>, <a class="ref" href="lea.html">LEA 128/192/256</a>, <a class="ref" href="seed.html">SEED</a>, <a class="ref" href="camellia.html">CAMELLIA 128/192/256</a></td></tr><tr><td>Russlands, der Ukraine und von Belarus</td><td><a class="ref" href="kuznyechik.html">KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018)</a>, <a class="ref" href="magma.html">MAGMA (Магма, ГОСТ 34.12-2018)</a>, <a class="ref" href="kalyna.html">KALYNA (Калина, ДСТУ 7624:2014)</a>, <a class="ref" href="belt.html">BELT (СТБ 34.101.31-2020)</a></td></tr><tr><td>alte Dateien, nur zum Lesen</td><td><a class="ref" href="des.html">DES</a>, <a class="ref" href="tripledes.html">3DES</a>, <a class="ref" href="desx.html">DESX</a>, <a class="ref" href="blowfish.html">BLOWFISH</a>, <a class="ref" href="cast5.html">CAST5</a>, <a class="ref" href="idea.html">IDEA</a>, <a class="ref" href="rc2.html">RC2</a>, <a class="ref" href="rc4.html">RC4</a></td></tr></table></div>
+<p>Nennt ein Format oder ein Programm den Algorithmus, nehmen Sie diesen. Die übrigen Chiffren der Liste sind solide oder kaum untersucht, aber selten anzutreffen. <a class="ref" href="xor.html">XOR</a> ist überhaupt kein Schutz.</p>
+</section>
+<section id="kinds">
+<h2>Block, Strom, Tag</h2>
+<p>Eine Blockchiffre wie AES verschlüsselt Stücke fester Größe, meist 16 Bytes, bei älteren 8. Der Modus bestimmt, wie es von einem Block zum nächsten weitergeht, und die Auffüllung ergänzt den letzten. Im Modus ECB bleiben gleiche Blöcke gleich, er taugt also nur für einzelne Blöcke.</p>
+<p>Eine Stromchiffre wie ChaCha20 verknüpft die Daten per XOR mit einem Strom aus dem Schlüssel: keine Blöcke, keine Auffüllung, und das Ergebnis ist so lang wie die Eingabe. Die Modi CTR, OFB und CFB machen aus einer Blockchiffre eine Stromchiffre.</p>
+<p>Beide merken nicht, wenn jemand die verschlüsselten Bytes ändert. Die Modi mit Tag schon: GCM, CCM, OCB, EAX, SIV und MGM, dazu die Chiffren ChaCha20-Poly1305, AEGIS und ASCON-AEAD128. Entschlüsseln endet dann mit einem Fehler, statt falsche Daten auszugeben. Nehmen Sie für neue Daten immer eine davon.</p>
+</section>
+<section id="decrypt">
+<h2>Was das Entschlüsseln braucht</h2>
+<p>Jede Einstellung der Verschlüsselung: den Algorithmus und seinen Typ, den Schlüssel, den Modus, den IV oder die Nonce, die Auffüllung und bei einem Tag auch die Zusatzdaten. Den verschlüsselten Bytes sieht man nichts davon an, schreiben Sie es also auf. Der IV muss nicht geheim sein, aber bei jeder Nachricht ein anderer.</p>
+<p>Viele Programme stellen den IV vor die verschlüsselten Daten: Geben Sie die ersten Bytes der Datei als IV ein und wählen Sie nur den Rest aus. Eine Datei, die mit <code>Salted__</code> beginnt, stammt von OpenSSL, ihr Schlüssel aus einem Passwort: siehe <a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a> und <a class="ref" href="pbkdf2.html">PBKDF2</a>.</p>
+<p>Mit einer falschen Einstellung endet der Lauf mit einem Fehler des Tags oder der Auffüllung. Ohne Tag und Auffüllung gibt es keinen Fehler, nur sinnlose Bytes.</p>
+</section>
+<section id="algorithms">
+<h2>Algorithmen</h2>
+<ul class="algs">
+<li><a class="ref" href="aes.html">AES 128/192/256</a><br>Die meistgenutzte Chiffre: HTTPS, WLAN, Datenträger, Archive. Schlüssel mit 128, 192 oder 256 Bit, alle üblichen Betriebsmodi.</li>
+<li><a class="ref" href="aria.html">ARIA 128/192/256</a><br>Die südkoreanische Standardchiffre (RFC 5794), ähnlich wie AES aufgebaut. Schlüssel mit 128, 192 oder 256 Bit.</li>
+<li><a class="ref" href="camellia.html">CAMELLIA 128/192/256</a><br>Die japanische Chiffre von NTT und Mitsubishi Electric (RFC 3713), so stark wie AES. Schlüssel mit 128, 192 oder 256 Bit.</li>
+<li><a class="ref" href="seed.html">SEED</a><br>Eine koreanische Chiffre von 1998 (RFC 4269) mit 128-Bit-Schlüssel, lange im Onlinebanking des Landes verwendet.</li>
+<li><a class="ref" href="sm4.html">SM4 (GB/T 32907-2016)</a><br>Chinas Standardchiffre, früher SMS4, mit 128-Bit-Schlüssel. Funknetze, TLS 1.3.</li>
+<li><a class="ref" href="twofish.html">TWOFISH</a><br>Bruce Schneiers Chiffre, Finalist des AES-Wettbewerbs. Schlüssel bis 256 Bit; VeraCrypt, GnuPG.</li>
+<li><a class="ref" href="serpent.html">SERPENT</a><br>Zweiter im AES-Wettbewerb: langsamer als AES, mit größerer Sicherheitsreserve. Schlüssel bis 256 Bit; VeraCrypt.</li>
+<li><a class="ref" href="lea.html">LEA 128/192/256</a><br>Eine leichte koreanische Chiffre von 2013, schnell auch ohne AES-Befehle (ISO/IEC 29192-2). Schlüssel mit 128, 192 oder 256 Bit.</li>
+<li><a class="ref" href="blowfish.html">BLOWFISH</a><br>Bruce Schneiers Chiffre von 1993, in OpenVPN und anderen älteren Programmen. Für neue Daten nehmen Sie AES.</li>
+<li><a class="ref" href="cast5.html">CAST5</a><br>CAST-128 (RFC 2144), die Chiffre älterer PGP- und GnuPG-Dateien. Für neue Daten nehmen Sie AES.</li>
+<li><a class="ref" href="des.html">DES</a><br>Der US-Standard von 1977. Sein 56-Bit-Schlüssel ist heute schnell gefunden: nur zum Lesen alter Daten.</li>
+<li><a class="ref" href="tripledes.html">3DES</a><br>Triple DES: DES dreimal ausgeführt. Zahlungskarten, PKCS-#12-Dateien. Für neue Daten nehmen Sie AES.</li>
+<li><a class="ref" href="desx.html">DESX</a><br>DES mit zwei weiteren, per XOR verknüpften Schlüsseln, wie im EFS von Windows 2000. Nur für alte Daten.</li>
+<li><a class="ref" href="idea.html">IDEA</a><br>Die Chiffre der ersten PGP-Versionen (1991), mit 128-Bit-Schlüssel. Für neue Daten nehmen Sie AES.</li>
+<li><a class="ref" href="rc2.html">RC2</a><br>Ron Rivests Chiffre von 1987, in alten S/MIME-Mails und PKCS-#12-Dateien. Für neue Daten nehmen Sie AES.</li>
+<li><a class="ref" href="rc4.html">RC4</a><br>Eine gebrochene Stromchiffre: WEP, alte PDF- und Office-Dateien, altes TLS. Nur zum Lesen alter Daten.</li>
+<li><a class="ref" href="rc5.html">RC5</a><br>Ron Rivests kurze Chiffre von 1994, mit wählbarer Wortgröße, Rundenzahl und Schlüssellänge. Für neue Daten nehmen Sie AES.</li>
+<li><a class="ref" href="rc6.html">RC6</a><br>Der Nachfolger von RC5, Finalist des AES-Wettbewerbs. Wenige Programme haben ihn; für neue Daten nehmen Sie AES.</li>
+<li><a class="ref" href="tea.html">TEA/XTEA</a><br>Winzige Chiffren aus wenigen Zeilen Code, in Spielen und kleinen Geräten. Für neue Daten nehmen Sie AES.</li>
+<li><a class="ref" href="skipjack.html">SKIPJACK</a><br>Die Chiffre der NSA für den Clipper-Chip (1993), mit 80-Bit-Schlüssel. Nur für alte Daten.</li>
+<li><a class="ref" href="hight.html">HIGHT</a><br>Eine koreanische Chiffre von 2006 für kleinste Geräte, mit 128-Bit-Schlüssel (ISO/IEC 18033-3).</li>
+<li><a class="ref" href="noekeon.html">NOEKEON</a><br>Eine kleine Chiffre von 2000, von den Autoren von AES und Kollegen, mit 128-Bit-Schlüssel. Wenige Programme haben sie.</li>
+<li><a class="ref" href="mars.html">MARS</a><br>IBMs Chiffre, Finalist des AES-Wettbewerbs, mit Schlüsseln bis 448 Bit. Wenige Programme haben sie.</li>
+<li><a class="ref" href="safer.html">SAFER</a><br>James Masseys Chiffren der 1990er Jahre, K und SK, mit Schlüsseln von 64 oder 128 Bit. Für neue Daten nehmen Sie AES.</li>
+<li><a class="ref" href="shacal2.html">SHACAL-2</a><br>Das Innere des Hashes SHA-256 als Chiffre: Blöcke von 256 Bit, Schlüssel bis 512.</li>
+<li><a class="ref" href="simon.html">SIMON</a><br>Die leichte Chiffre der NSA von 2013 für kleinste Chips wie Funketiketten. Speck ist die Schwester für Programme.</li>
+<li><a class="ref" href="speck.html">SPECK</a><br>Die leichte Chiffre der NSA von 2013, sehr schnell auch ohne AES-Befehle. Simon ist die Schwester für Chips.</li>
+<li><a class="ref" href="threefish.html">THREEFISH</a><br>Die Chiffre im Hash Skein, mit Blöcken und Schlüsseln von 256, 512 oder 1024 Bit und einem Tweak.</li>
+<li><a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a><br>Bernsteins schnelle Stromchiffre aus TLS, SSH und WireGuard. Mit Poly1305 fallen auch Änderungen auf.</li>
+<li><a class="ref" href="salsa20.html">SALSA20/XSALSA20</a><br>Der Vorgänger von ChaCha20, in KeePass-Dateien; XSalsa20 ist die Chiffre von NaCl und libsodium.</li>
+<li><a class="ref" href="hc.html">HC-128/256</a><br>Die Stromchiffren von Hongjun Wu, bei langen Daten sehr schnell. Wenige Programme haben sie.</li>
+<li><a class="ref" href="rabbit.html">RABBIT</a><br>Eine schnelle Stromchiffre aus Dänemark (RFC 4503) mit 128-Bit-Schlüssel. Wenige Programme haben sie.</li>
+<li><a class="ref" href="sosemanuk.html">SOSEMANUK</a><br>Eine französische Stromchiffre aus Teilen von Serpent und SNOW 2.0. Wenige Programme haben sie.</li>
+<li><a class="ref" href="zuc.html">ZUC</a><br>Die Stromchiffre Chinas (GM/T 0001-2012), die auch den Funkverkehr von LTE und 5G verschlüsselt.</li>
+<li><a class="ref" href="xor.html">XOR</a><br>Verknüpft die Daten mit einem wiederholten Schlüssel. Kein Schutz, aber in Spielen und Schadprogrammen üblich.</li>
+<li><a class="ref" href="aegis.html">AEGIS</a><br>Eine sehr schnelle Chiffre aus den Runden von AES (RFC 10032). Ihr Tag zeigt jede Änderung.</li>
+<li><a class="ref" href="asconaead.html">ASCON-AEAD128</a><br>Die Chiffre des NIST für kleine Geräte (SP 800-232). Ihr Tag von 16 Bytes zeigt jede Änderung.</li>
+<li><a class="ref" href="belt.html">BELT (СТБ 34.101.31-2020)</a><br>Die Blockchiffre von Belarus mit eigenen Modi: mit Tag, für Schlüssel, Festplatten und Ziffern.</li>
+<li><a class="ref" href="fernet.html">FERNET</a><br>Die verschlüsselten Text-Token von Python-Programmen: AES, ein Tag und die Zeit in einer Zeile.</li>
+<li><a class="ref" href="kalyna.html">KALYNA (Калина, ДСТУ 7624:2014)</a><br>Die Blockchiffre der Ukraine (DSTU 7624:2014), mit Blöcken und Schlüsseln bis 512 Bit.</li>
+<li><a class="ref" href="kuznyechik.html">KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018)</a><br>Russlands neue Blockchiffre (GOST 34.12-2018), mit 256-Bit-Schlüssel und den Modi MGM und ACPKM.</li>
+<li><a class="ref" href="magma.html">MAGMA (Магма, ГОСТ 34.12-2018)</a><br>Die sowjetische Chiffre GOST 28147-89, heute Magma, mit Blöcken von 8 Bytes und 256-Bit-Schlüssel. Beide Formen.</li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Alle Algorithmen</a> · <a href="../../">Support für Otok Hex</a></footer>
+</body>
+</html>
