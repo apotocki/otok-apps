@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ja" data-page="gmac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GMAC · Otok Hex のアルゴリズム</title>
+<meta name="description" content="暗号化しないデータに対する GCM のタグ（NIST SP 800-38D）。高速で、メッセージごとに一意の IV を使います。IPsec、MACsec。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>言語 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja" selected>日本語</option><option value="zh">中文</option></select></label><label>テーマ <select id="theme"><option value="auto">システム</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">アルゴリズム</a> › <a href="hashes.html">ハッシュ</a></div>
+  <h1>GMAC</h1>
+  <p class="summary">暗号化しないデータに対する GCM のタグ（NIST SP 800-38D）。高速で、メッセージごとに一意の IV を使います。IPsec、MACsec。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex は iPhone、iPad、Android 用の16進エディタです。ファイルのすべてのバイトを表示・編集し、選択範囲にチェックサム、ハッシュ、暗号、圧縮を実行できます。このページでは、そのアルゴリズムをアプリで試せる例とともに説明します。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>概要</h2>
+<p>GMAC（McGrew と Viega、2004 年。NIST SP 800-38D）は、認証付き暗号のモード GCM のタグを、暗号化せず認証だけするデータに使うものです。秘密鍵を持つ人だけが計算できるタグです。データは GHASH、つまり点 <code>H = E(K, 0)</code> での GF(2^128) 上の多項式でハッシュされ、そのハッシュを IV のカウンタブロックで暗号化します。16 バイトのブロックごとに乗算 1 回と高速で、プロセッサはこれをキャリーレス乗算で行います。<a class="ref" href="cmac.html">CMAC</a> や <a class="ref" href="hmac.html">HMAC</a> と違い、IV が必要です。</p>
+<p>IV は同じ鍵のもとでメッセージごとに一意でなければなりません。同じ IV の 2 つのタグから <code>H</code> が分かり、誰でもタグを偽造できるようになります。GMAC は暗号化しない IPsec パケット（RFC 4543、AES-GMAC）、MACsec フレーム（IEEE 802.1AE）、そしてすべての GCM メッセージの関連データ（TLS レコードのヘッダーなど）を守ります。タグは一定時間で比較し、途中で抜けるバイトごとの比較はしないでください。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/gmac/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
+</section>
+<section id="rows">
+<h2>フォームの行</h2>
+<div class="row" id="row-gmaccipher">
+<h3>暗号<a class="anchor" href="#row-gmaccipher">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>GMAC の土台となる 128 ビットブロック暗号。普通は AES-128 です。</p>
+<p>GMAC の土台となるブロック暗号で、GCM が必要とする 128 ビットブロックのものです（AES、ARIA、Camellia、SM4、Kuznyechik など）。最初は AES-128、つまり NIST SP 800-38D と IPsec（RFC 4543）の AES-GMAC が選ばれています。相手が使う暗号を選んでください。</p>
+
+</div>
+<div class="row" id="row-gmackey">
+<h3>鍵<a class="anchor" href="#row-gmackey">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>秘密鍵。暗号の鍵と同じ長さで、短い鍵はゼロで埋められます。</p>
+<p>秘密鍵で、暗号が取るバイト数です。AES-128、-192、-256 なら 16、24、32、Kuznyechik なら 32 です。短い鍵はゼロバイトで埋められ、長い鍵は切り詰められます（アプリ内のその暗号自身のアルゴリズムと同じ）。Twofish と Serpent は入力どおりの鍵を、それぞれが許す長さで使います。鍵は 16 進バイトで入力するか、行のボタンでテキストとして入力します。</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>初期化ベクトル。秘密ではありませんが、同じ鍵で繰り返してはいけません。</p>
+<p>初期化ベクトル。メッセージごとにアルゴリズムを別の状態から始めさせるバイトです。秘密である必要はありませんが、同じ鍵で繰り返してはいけません。サイズと役割はアルゴリズムが決めます。IV は 16 進バイトで入力するか、行のボタンでテキストとして入力します。</p>
+<p>GMAC は空でない任意の IV を取り、ここでは 64 バイトまでです。IV がないと実行はエラーになります。普通の IV は 12 バイトでそのまま使われ、ほかのサイズは先に GHASH でハッシュされます。同じ鍵で IV を 2 度使ってはいけません。</p>
+</div>
+<div class="row" id="row-gmactagsz">
+<h3>タグ長（バイト）<a class="anchor" href="#row-gmactagsz">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>タグのバイト数（先頭のバイト）。16 ならブロック全体です。</p>
+<p>タグのバイト数です。16（ブロック全体、最初の選択）、15、14、13、12、8、4 で、NIST SP 800-38D のサイズです。短いタグは完全なタグの先頭のバイトです。16 か少なくとも 12 を選んでください。規格は 8 と 4 を、まれにしか使わない鍵での短いメッセージにだけ認めています。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>実行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>選択したバイトに対してアルゴリズムを実行します。選択範囲がない場合、入力は空です。「バイト」以外の表示方法では、ファイル全体が入力になります。</p>
+<p>ボタンには入力が表示されます。ファイルの一部なら <i>9 Bytes に実行</i>、すべてを選択したとき、またはファイルを画像・テキストなど
+        「バイト」以外の表示方法で表示しているときは <i>ファイル全体に実行、9 Bytes</i>、選択範囲がなければ <i>空の入力で実行</i> です。
+        空の入力のチェックサムはアルゴリズムの初期値で、実装を手早く確かめるのに使えます。</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>結果（新しいタブ）<a class="anchor" href="#row-document">#</a></h3>
+<p>結果は独立したドキュメントです。入力の名前にアルゴリズムの拡張子を付けた名前の新しいタブで開きます。<code>notes.txt.sha256</code>、オフセット 7 からの 9 バイトなら <code>notes.txt[7:9].sha256</code> です。そのバイト列が値で、ほかのプログラムは通常、小文字の 16 進数 1 行で表示します。</p>
+<p>タグは 16 バイトで、<a class="ref" href="#row-gmactagsz">タグ長（バイト）</a> がそれより小さければその長さです。OpenSSL では <code>openssl mac -cipher AES-128-GCM -macopt hexkey:000102030405060708090A0B0C0D0E0F -macopt hexiv:CAFEBABEFACEDBADDECAF888 -in file GMAC</code> で最初の例のタグが得られます。拡張子は暗号を示します：<code>.gmac.aes-128</code>, <code>.gmac.sm4</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>例</h2>
+<div class="example" id="example-fox">
+<h3>1 つの文<a class="anchor" href="#example-fox">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#fox" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
+<ol>
+<li>テキスト <code>The quick brown fox jumps over the lazy dog</code> のファイルを開き、そのバイトをすべて選択します。</li>
+<li>「アルゴリズム」セクションで <b>GMAC</b>（「ハッシュ」グループ）を選びます。<a class="ref" href="#row-gmaccipher">暗号</a> は AES-128 です。</li>
+<li><a class="ref" href="#row-gmackey">鍵</a> に 16 バイト <code>00 01 02 03 … 0E 0F</code> を、<a class="ref" href="#row-iv">IV</a> に 12 バイト <code>CA FE BA BE FA CE DB AD DE CA F8 88</code> を入力します。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。タグが新しいタブで開きます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">04 DE 82 C1 0D 34 BD E2 DD 39 11 31 AE FF B0 B7</span></p>
+<p>鍵はバイト 0 から 15、IV は GCM の仕様書の例のものです。OpenSSL も同じタグを返します。</p>
+</div>
+<div class="example" id="example-part">
+<h3>ファイルの一部のタグ<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>Message: The quick brown fox jumps over the lazy dog.</code> · <span class="mono">4D 65 73 73 61 67 65 3A 20 54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67 2E</span></dd><dt>選択範囲</dt><dd>オフセット 9、サイズ 43: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
+<ol>
+<li>テキスト <code>Message: The quick brown fox jumps over the lazy dog.</code> のファイルを開きます。</li>
+<li>文の 43 バイトを選択します。オフセット 9 からです。</li>
+<li><b>GMAC</b> を選び、最初の例の鍵と IV を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">04 DE 82 C1 0D 34 BD E2 DD 39 11 31 AE FF B0 B7</span></p>
+<p>選択したバイトだけが対象です。結果は前の例と同じです。</p>
+</div>
+<div class="example" id="example-otheriv">
+<h3>別の IV<a class="anchor" href="#example-otheriv">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#otheriv" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 89</span></dd></dl>
+<ol>
+<li>最初の例のファイルを開き、そのバイトをすべて選択します。</li>
+<li><b>GMAC</b> を選び、最初の例の鍵と、最後のビットを変えた IV <code>CA FE BA BE FA CE DB AD DE CA F8 89</code> を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">BD 07 E5 B4 0D 2C B0 1E 6C 6F B4 8A 4F F3 4D B6</span></p>
+<p>同じデータと鍵でも別のタグになります。メッセージごとに固有の IV があり、相手側もそれを必要とするので、メッセージと一緒に送られます。</p>
+</div>
+<div class="example" id="example-aes256">
+<h3>AES-256<a class="anchor" href="#example-aes256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#aes256" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>暗号</dt><dd><code>AES-256</code></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
+<ol>
+<li>最初の例のファイルを開き、そのバイトをすべて選択します。</li>
+<li><b>GMAC</b> を選び、<a class="ref" href="#row-gmaccipher">暗号</a> で AES-256 を選び、<a class="ref" href="#row-gmackey">鍵</a> に 32 バイト <code>00 01 02 03 … 1E 1F</code> を、さらに最初の例の IV を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">9F A3 3B F9 A1 3F 30 09 19 59 8A 61 8C 96 A7 CC</span></p>
+<p>256 ビットの鍵でも、タグは同じ 16 バイト、AES のブロックです。</p>
+</div>
+<div class="example" id="example-tag12">
+<h3>12 バイトのタグ<a class="anchor" href="#example-tag12">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#tag12" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd><dt>タグ長（バイト）</dt><dd><code>12</code></dd></dl>
+<ol>
+<li>最初の例のファイルを開き、そのバイトをすべて選択します。</li>
+<li><b>GMAC</b> を選び、最初の例の鍵と IV を入力し、<a class="ref" href="#row-gmactagsz">タグ長（バイト）</a> で 12 を選んで <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">04 DE 82 C1 0D 34 BD E2 DD 39 11 31</span></p>
+<p>最初の例のタグの先頭 12 バイトです。</p>
+</div>
+<div class="example" id="example-sm4">
+<h3>SM4<a class="anchor" href="#example-sm4">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#sm4" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>暗号</dt><dd><code>SM4</code></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
+<ol>
+<li>最初の例のファイルを開き、そのバイトをすべて選択します。</li>
+<li><b>GMAC</b> を選び、<a class="ref" href="#row-gmaccipher">暗号</a> で SM4 を選び、最初の例の鍵と IV を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">47 A2 AD CD 84 BB D8 83 5D E6 72 EA 8E 93 FB 1C</span></p>
+<p>中国のブロック暗号で、これも 128 ビットです。SM4 の GCM は TLS 1.3（RFC 8998）にあります。OpenSSL も同じタグを返します。</p>
+</div>
+<div class="example" id="example-empty">
+<h3>空の入力<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#empty" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd><dt>鍵</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<ol>
+<li>選択を解除します。</li>
+<li><b>GMAC</b> を選び、<a class="ref" href="#row-gmackey">鍵</a> に 16 個のゼロバイト、<a class="ref" href="#row-iv">IV</a> に 12 個のゼロバイトを入力して <a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>空の入力で実行</i> と表示されます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">58 E2 FC CE FA 7E 30 61 36 7F 1D 57 A4 E7 45 5A</span></p>
+<p>GCM の仕様書のテストケース 1。データがなければタグは <code>E(K, IV ‖ 00 00 00 01)</code>、暗号化したカウンタブロックそのものです。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考資料</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/38/d/final">NIST SP 800-38D：GCM と GMAC（英語）</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4543">RFC 4543：IPsec の ESP と AH における GMAC（英語）</a></li>
+<li><a href="https://ja.wikipedia.org/wiki/Galois/Counter_Mode">ウィキペディアの Galois/Counter Mode</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">すべてのアルゴリズム</a> · <a href="../../">Otok Hex サポート</a></footer>
+</body>
+</html>

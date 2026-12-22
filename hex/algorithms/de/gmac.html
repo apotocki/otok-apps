@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="de" data-page="gmac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GMAC · Algorithmen von Otok Hex</title>
+<meta name="description" content="Das Tag von GCM über Daten, die nicht verschlüsselt werden (NIST SP 800-38D): schnell, mit einem eigenen IV je Nachricht; IPsec, MACsec.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Sprache <select id="lang"><option value="en">English</option><option value="de" selected>Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thema <select id="theme"><option value="auto">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmen</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>GMAC</h1>
+  <p class="summary">Das Tag von GCM über Daten, die nicht verschlüsselt werden (NIST SP 800-38D): schnell, mit einem eigenen IV je Nachricht; IPsec, MACsec.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex ist ein Hex-Editor für iPhone, iPad und Android: Er zeigt und bearbeitet jedes Byte einer Datei und wendet Prüfsummen, Hashes, Chiffren und Kompressoren auf eine Auswahl an. Diese Seiten beschreiben seine Algorithmen, mit Beispielen zum Ausprobieren in der App.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Beschreibung</h2>
+<p>GMAC (McGrew und Viega, 2004; NIST SP 800-38D) ist das Tag von GCM, dem Modus der authentifizierten Verschlüsselung, für Daten, die nur authentifiziert und nicht verschlüsselt werden: ein Tag, das nur ein Inhaber des geheimen Schlüssels berechnen kann. Die Daten werden mit GHASH gehasht, einem Polynom über GF(2^128) an der Stelle <code>H = E(K, 0)</code>, und der Hash wird mit dem Zählerblock des IV verschlüsselt. Es ist schnell – eine Multiplikation je 16-Byte-Block, die Prozessoren mit ihrer carry-losen Multiplikation erledigen – und es braucht einen IV, anders als <a class="ref" href="cmac.html">CMAC</a> und <a class="ref" href="hmac.html">HMAC</a>.</p>
+<p>Der IV muss für jede Nachricht unter einem Schlüssel eindeutig sein: Zwei Tags mit einem IV verraten <code>H</code>, und dann kann jeder Tags fälschen. GMAC schützt IPsec-Pakete, die nicht verschlüsselt werden (RFC 4543, AES-GMAC), MACsec-Rahmen (IEEE 802.1AE) und die zugehörigen Daten jeder GCM-Nachricht, etwa den Kopf eines TLS-Records. Vergleichen Sie Tags in konstanter Zeit, nicht Byte für Byte mit vorzeitigem Abbruch.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/gmac/">In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind</a></p>
+</section>
+<section id="rows">
+<h2>Die Zeilen</h2>
+<div class="row" id="row-gmaccipher">
+<h3>Chiffre<a class="anchor" href="#row-gmaccipher">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Die 128-Bit-Blockchiffre, auf der GMAC aufbaut; üblich ist AES-128.</p>
+<p>Die Blockchiffre, auf der GMAC aufbaut: eine mit einem 128-Bit-Block, wie GCM ihn braucht (AES, ARIA, Camellia, SM4, Kusnjetschik und andere). AES-128 ist voreingestellt, das AES-GMAC von NIST SP 800-38D und von IPsec (RFC 4543); nehmen Sie die Chiffre, die die andere Seite verwendet.</p>
+
+</div>
+<div class="row" id="row-gmackey">
+<h3>Schlüssel<a class="anchor" href="#row-gmackey">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Der geheime Schlüssel, so lang wie der Schlüssel der Chiffre; ein kürzerer wird mit Nullen aufgefüllt.</p>
+<p>Der geheime Schlüssel, so viele Bytes, wie die Chiffre nimmt: 16, 24 oder 32 für AES-128, -192 und -256, 32 für Kusnjetschik. Ein kürzerer Schlüssel wird mit Nullbytes aufgefüllt und ein längerer gekürzt, wie es der eigene Algorithmus der Chiffre in der App tut; Twofish und Serpent nehmen den Schlüssel wie eingegeben, in den Längen, die sie erlauben. Der Schlüssel wird als Hex-Bytes eingegeben oder mit der Schaltfläche in der Zeile als Text.</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Der Initialisierungsvektor: nicht geheim, aber unter einem Schlüssel nie wiederholt.</p>
+<p>Der Initialisierungsvektor: Bytes, die den Algorithmus für jede Nachricht in einem anderen Zustand beginnen lassen. Er muss nicht geheim sein, darf sich aber unter einem Schlüssel nicht wiederholen; seine Größe und seine Rolle bestimmt der Algorithmus. Der IV wird als Hex-Bytes eingegeben oder mit der Schaltfläche in der Zeile als Text.</p>
+<p>GMAC nimmt jeden nicht leeren IV, hier bis zu 64 Bytes; ohne einen ist der Lauf ein Fehler. Der übliche hat 12 Bytes und wird unverändert verwendet; eine andere Größe wird zuerst mit GHASH gehasht. Verwenden Sie einen IV nie zweimal mit demselben Schlüssel.</p>
+</div>
+<div class="row" id="row-gmactagsz">
+<h3>Taglänge (Bytes)<a class="anchor" href="#row-gmactagsz">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Die Größe des Tags in Bytes, seine ersten Bytes; 16 ist der ganze Block.</p>
+<p>Die Größe des Tags in Bytes: 16 (der ganze Block, voreingestellt), 15, 14, 13, 12, 8 oder 4, die Größen von NIST SP 800-38D. Ein kürzeres Tag besteht aus den ersten Bytes des ganzen. Nehmen Sie 16 oder mindestens 12; der Standard erlaubt 8 und 4 nur für kurze Nachrichten unter einem selten verwendeten Schlüssel.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ausführen<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Führt den Algorithmus auf den ausgewählten Bytes aus. Ohne Auswahl ist die Eingabe leer; in einer anderen Ansicht als „Bytes“ ist es die ganze Datei.</p>
+<p>Die Schaltfläche nennt ihre Eingabe: <i>Auf 9 Bytes ausführen</i> für einen Teil der Datei, <i>Auf ganze Datei ausführen, 9 Bytes</i>,
+        wenn alles ausgewählt ist oder die Datei als Bild, als Text oder in einer anderen Ansicht als „Bytes“ gezeigt wird,
+        <i>Auf leere Eingabe ausführen</i> ohne Auswahl.
+        Die Prüfsumme der leeren Eingabe ist der Startwert des Algorithmus: ein schneller Test einer Implementierung.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Ergebnis (neuer Tab)<a class="anchor" href="#row-document">#</a></h3>
+<p>Das Ergebnis ist ein eigenes Dokument: Es öffnet sich in einem neuen Tab, benannt nach der Eingabe mit der Endung des Algorithmus – <code>notes.txt.sha256</code> oder <code>notes.txt[7:9].sha256</code> für die 9 Bytes ab Offset 7. Seine Bytes sind der Wert; andere Programme geben sie als eine Zeile Hexadezimalziffern aus, meist in Kleinbuchstaben.</p>
+<p>Das Tag hat 16 Bytes, sofern <a class="ref" href="#row-gmactagsz">Taglänge (Bytes)</a> nicht kleiner ist. OpenSSL ergibt das des ersten Beispiels mit <code>openssl mac -cipher AES-128-GCM -macopt hexkey:000102030405060708090A0B0C0D0E0F -macopt hexiv:CAFEBABEFACEDBADDECAF888 -in file GMAC</code>. Die Endung nennt die Chiffre: <code>.gmac.aes-128</code>, <code>.gmac.sm4</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Beispiele</h2>
+<div class="example" id="example-fox">
+<h3>Ein Satz<a class="anchor" href="#example-fox">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#fox" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>The quick brown fox jumps over the lazy dog</code> und markieren Sie alle ihre Bytes.</li>
+<li>Wählen Sie im Abschnitt „Algorithmus“ <b>GMAC</b> (Gruppe „Hashes“); <a class="ref" href="#row-gmaccipher">Chiffre</a> ist AES-128.</li>
+<li>Geben Sie die 16 Bytes <code>00 01 02 03 … 0E 0F</code> in <a class="ref" href="#row-gmackey">Schlüssel</a> und die 12 Bytes <code>CA FE BA BE FA CE DB AD DE CA F8 88</code> in <a class="ref" href="#row-iv">IV</a> ein.</li>
+<li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Das Tag öffnet sich in einem neuen Tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">04 DE 82 C1 0D 34 BD E2 DD 39 11 31 AE FF B0 B7</span></p>
+<p>Der Schlüssel aus den Bytes 0 bis 15 und der IV der Beispiele der GCM-Spezifikation; OpenSSL ergibt dasselbe Tag.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Das Tag eines Teils einer Datei<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#part" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>Message: The quick brown fox jumps over the lazy dog.</code> · <span class="mono">4D 65 73 73 61 67 65 3A 20 54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67 2E</span></dd><dt>Auswahl</dt><dd>Offset 9, Größe 43: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>Message: The quick brown fox jumps over the lazy dog.</code>.</li>
+<li>Markieren Sie die 43 Bytes des Satzes: ab Offset 9.</li>
+<li>Wählen Sie <b>GMAC</b>, geben Sie den Schlüssel und den IV des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">04 DE 82 C1 0D 34 BD E2 DD 39 11 31 AE FF B0 B7</span></p>
+<p>Nur die markierten Bytes zählen: Das Ergebnis ist das des vorigen Beispiels.</p>
+</div>
+<div class="example" id="example-otheriv">
+<h3>Ein anderer IV<a class="anchor" href="#example-otheriv">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#otheriv" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 89</span></dd></dl>
+<ol>
+<li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
+<li>Wählen Sie <b>GMAC</b>, geben Sie den Schlüssel des ersten Beispiels und den IV <code>CA FE BA BE FA CE DB AD DE CA F8 89</code> ein, dessen letztes Bit geändert ist, und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">BD 07 E5 B4 0D 2C B0 1E 6C 6F B4 8A 4F F3 4D B6</span></p>
+<p>Dieselben Daten und derselbe Schlüssel ergeben ein anderes Tag: Jede Nachricht bekommt ihren eigenen IV, und die andere Seite braucht ihn auch – er wird mit der Nachricht gesendet.</p>
+</div>
+<div class="example" id="example-aes256">
+<h3>AES-256<a class="anchor" href="#example-aes256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#aes256" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chiffre</dt><dd><code>AES-256</code></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
+<ol>
+<li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
+<li>Wählen Sie <b>GMAC</b>, wählen Sie AES-256 in <a class="ref" href="#row-gmaccipher">Chiffre</a>, geben Sie die 32 Bytes <code>00 01 02 03 … 1E 1F</code> in <a class="ref" href="#row-gmackey">Schlüssel</a> und den IV des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">9F A3 3B F9 A1 3F 30 09 19 59 8A 61 8C 96 A7 CC</span></p>
+<p>Ein 256-Bit-Schlüssel, dasselbe 16-Byte-Tag: der Block von AES.</p>
+</div>
+<div class="example" id="example-tag12">
+<h3>Ein 12-Byte-Tag<a class="anchor" href="#example-tag12">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#tag12" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd><dt>Taglänge (Bytes)</dt><dd><code>12</code></dd></dl>
+<ol>
+<li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
+<li>Wählen Sie <b>GMAC</b>, geben Sie den Schlüssel und den IV des ersten Beispiels ein, wählen Sie 12 in <a class="ref" href="#row-gmactagsz">Taglänge (Bytes)</a> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">04 DE 82 C1 0D 34 BD E2 DD 39 11 31</span></p>
+<p>Die ersten 12 Bytes des Tags aus dem ersten Beispiel.</p>
+</div>
+<div class="example" id="example-sm4">
+<h3>SM4<a class="anchor" href="#example-sm4">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#sm4" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chiffre</dt><dd><code>SM4</code></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
+<ol>
+<li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
+<li>Wählen Sie <b>GMAC</b>, wählen Sie SM4 in <a class="ref" href="#row-gmaccipher">Chiffre</a>, geben Sie den Schlüssel und den IV des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">47 A2 AD CD 84 BB D8 83 5D E6 72 EA 8E 93 FB 1C</span></p>
+<p>Chinas Blockchiffre, ebenfalls mit 128 Bit: Das GCM von SM4 gehört zu TLS 1.3 (RFC 8998). OpenSSL ergibt dasselbe Tag.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>Die leere Eingabe<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#empty" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd><dt>Schlüssel</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<ol>
+<li>Heben Sie die Auswahl auf.</li>
+<li>Wählen Sie <b>GMAC</b>, geben Sie 16 Nullbytes in <a class="ref" href="#row-gmackey">Schlüssel</a> und 12 Nullbytes in <a class="ref" href="#row-iv">IV</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Die Schaltfläche zeigt <i>Auf leere Eingabe ausführen</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">58 E2 FC CE FA 7E 30 61 36 7F 1D 57 A4 E7 45 5A</span></p>
+<p>Testfall 1 der GCM-Spezifikation: Ohne Daten ist das Tag <code>E(K, IV ‖ 00 00 00 01)</code>, allein der verschlüsselte Zählerblock.</p>
+</div>
+</section>
+<section id="references">
+<h2>Quellen</h2>
+<ul>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/38/d/final">NIST SP 800-38D: GCM und GMAC (auf Englisch)</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4543">RFC 4543: GMAC in IPsec ESP und AH (auf Englisch)</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Galois/Counter_Mode">Galois/Counter Mode in der Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Alle Algorithmen</a> · <a href="../../">Support für Otok Hex</a></footer>
+</body>
+</html>

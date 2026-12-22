@@ -71,6 +71,7 @@
 <li><a class="ref" href="shake.html">SHAKE</a><br>FIPS 202 の SHA-3 の関数で、出力は任意の長さ。SHAKE128 と SHAKE256：Ed448、ML-KEM、ML-DSA、KMAC で使われます。</li>
 <li><a class="ref" href="hmac.html">HMAC</a><br>ハッシュから作る MAC（RFC 2104）。鍵を持つ人だけが計算できるタグで、HMAC-SHA256 は JWT、API リクエスト、TLS 1.2 の署名に使われます。</li>
 <li><a class="ref" href="cmac.html">CMAC</a><br>ブロック暗号から作る MAC（RFC 4493、NIST SP 800-38B）。LTE と 5G、Bluetooth、IPsec の AES-CMAC で、Kuznyechik と組めば GOST R 34.13-2015 の MAC になります。</li>
+<li><a class="ref" href="gmac.html">GMAC</a><br>暗号化しないデータに対する GCM のタグ（NIST SP 800-38D）。高速で、メッセージごとに一意の IV を使います。IPsec、MACsec。</li>
 </ul>
 </section>
 </main>
