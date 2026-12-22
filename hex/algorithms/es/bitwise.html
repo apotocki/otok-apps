@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="es" data-page="bitwise">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BITWISE · Algoritmos de Otok Hex</title>
+<meta name="description" content="Operaciones sencillas sobre cada byte: AND, OR, ADD, SUB con una clave, NOT, bits desplazados o rotados.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › Operaciones bit a bit</div>
+  <h1>BITWISE</h1>
+  <p class="summary">Operaciones sencillas sobre cada byte: AND, OR, ADD, SUB con una clave, NOT, bits desplazados o rotados.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex es un editor hexadecimal para iPhone, iPad y Android: muestra y edita cada byte de un archivo y aplica sumas de verificación, hashes, cifrados y compresores a una selección. Estas páginas describen sus algoritmos, con ejemplos para probar en la app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descripción</h2>
+<p>Operaciones sencillas sobre los bits de cada byte: poner algunos a 1 o a 0, invertirlos, sumar un número, moverlos a la izquierda o a la derecha. Sirven para leer datos que un formato, una línea de transmisión o un disfraz sencillo ha cambiado así, y para ver qué hace un programa con sus bytes. El resultado tiene la longitud de la entrada.</p>
+<div class="table"><table><tr><th>Operación</th><th>Lo que da</th><th>La deshace</th></tr><tr><td>AND</td><td>1 donde el bit del byte y el de la clave son ambos 1: un 0 en la clave pone el bit a 0</td><td>nada</td></tr><tr><td>OR</td><td>1 donde al menos uno de los dos bits es 1: un 1 en la clave pone el bit a 1</td><td>nada</td></tr><tr><td>ADD</td><td>el byte más el byte de la clave; a partir de 256 se vuelve a empezar en 0</td><td>SUB, la misma clave</td></tr><tr><td>SUB</td><td>el byte menos el byte de la clave; por debajo de 0 se sigue desde 255</td><td>ADD, la misma clave</td></tr><tr><td>NOT</td><td>cada bit invertido: <code>00</code> se convierte en <code>FF</code></td><td>NOT</td></tr><tr><td>SHL, SHR</td><td>los bits desplazados a la izquierda o a la derecha, entran ceros</td><td>nada: los bits que salen se pierden</td></tr><tr><td>ROL, ROR</td><td>los bits movidos a la izquierda o a la derecha; los que salen entran por el otro extremo</td><td>la otra de las dos, los mismos bits y el mismo alcance</td></tr></table></div>
+<p>Aquí no hay cifrar ni descifrar: para deshacer una operación, ejecute la de la última columna. Ninguna protege los datos. XOR es un algoritmo aparte, en el grupo Cifrado.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/bitwise/">En C++: la biblioteca dataforge, ejemplos que son sus pruebas</a></p>
+</section>
+<section id="rows">
+<h2>Las filas</h2>
+<div class="row" id="row-bitop">
+<h3>Operación<a class="anchor" href="#row-bitop">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>AND, OR, ADD, SUB usan la clave; SHL, SHR desplazan los bits, ROL, ROR los rotan; NOT los invierte.</p>
+<p>Lo que se hace con los bits; la tabla de arriba dice qué da cada operación. De entrada está elegida AND. AND, OR, ADD y SUB usan <a class="ref" href="#row-bitkey">Clave</a>, los desplazamientos SHL y SHR y las rotaciones ROL y ROR usan <a class="ref" href="#row-bitn">Bits</a> y <a class="ref" href="#row-bitscope">Alcance</a>, NOT no necesita nada.</p>
+
+</div>
+<div class="row" id="row-bitkey">
+<h3>Clave<a class="anchor" href="#row-bitkey">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Los bytes que se combinan con los datos, repetidos hasta su final; uno solo se aplica a todos.</p>
+<p>Para AND, OR, ADD y SUB: los bytes que se combinan con los datos, el primero con el primer byte seleccionado, el segundo con el segundo, y otra vez desde el principio cuando la clave se acaba. Un solo byte se aplica a todos. De 1 a 1024 bytes: sin clave la ejecución termina con un error. La clave se escribe como bytes hexadecimales, o como texto con el botón de la fila.</p>
+
+</div>
+<div class="row" id="row-bitn">
+<h3>Bits<a class="anchor" href="#row-bitn">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Cuántos bits desplazar o rotar: de 1 a 7.</p>
+<p>Para los desplazamientos y las rotaciones: cuántos bits, de 1 a 7. Mover 8 bits sería mover un byte entero.</p>
+
+</div>
+<div class="row" id="row-bitscope">
+<h3>Alcance<a class="anchor" href="#row-bitscope">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Cada byte: los bits se mueven dentro de cada byte. Datos completos: pasan de un byte a otro.</p>
+<p>Para los desplazamientos y las rotaciones. <b>Cada byte</b>, elegido de entrada, mueve los bits dentro de cada byte, sin contar con sus vecinos. <b>Datos completos</b> toma la entrada como una larga fila de bits, con el bit más alto del primer byte al principio: los bits que salen de un byte entran en el vecino.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ejecutar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Ejecuta el algoritmo sobre los bytes seleccionados. Sin selección, la entrada está vacía; en una vista distinta de «Bytes», es todo el archivo.</p>
+<p>El botón nombra su entrada: <i>Ejecutar en 9 Bytes</i> para una parte del archivo, <i>Ejecutar en todo el archivo, 9 Bytes</i>
+        cuando está todo seleccionado o el archivo se muestra como imagen, como texto o en una vista distinta de «Bytes»,
+        <i>Ejecutar con entrada vacía</i> sin selección.
+        La suma de comprobación de la entrada vacía es el valor inicial del algoritmo: una prueba rápida de una implementación.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Resultado (pestaña nueva)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>El resultado es un documento propio y se abre en una pestaña nueva; la entrada no cambia. Lleva el nombre de la entrada con una extensión añadida; si se seleccionó una parte del archivo, delante va el lugar: <code>notes.txt[7:9]</code> son los 9 bytes desde el desplazamiento 7.</p>
+<p>BITWISE: la extensión es la operación en minúsculas, con el número de bits si es un desplazamiento o una rotación: <code>.and</code>, <code>.rol3</code>, <code>.rol3-data</code> para los datos completos.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Ejemplos</h2>
+<div class="example" id="example-parity">
+<h3>AND: quitar el bit de paridad<a class="anchor" href="#example-parity">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#parity" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">C8 E5 EC EC EF</span></dd><dt>Selección</dt><dd>todo: <span class="mono">C8 E5 EC EC EF</span></dd><dt>Clave</dt><dd><span class="mono">7F</span></dd></dl>
+<ol>
+<li>Abra un archivo con los bytes <code>C8 E5 EC EC EF</code> y selecciónelos todos.</li>
+<li>En la sección Algoritmo elija <b>BITWISE</b> (grupo Operaciones bit a bit); <a class="ref" href="#row-bitop">Operación</a> es AND.</li>
+<li>Escriba <code>7F</code> en <a class="ref" href="#row-bitkey">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">Hello</code></p>
+<p>Un texto de un ordenador antiguo o de una línea serie, con el bit más alto de cada byte a 1. <code>7F</code> solo tiene un 0 ahí.</p>
+</div>
+<div class="example" id="example-lower">
+<h3>OR: de mayúsculas a minúsculas<a class="anchor" href="#example-lower">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#lower" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>Hello World</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64</span></dd><dt>Selección</dt><dd>todo: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64</span></dd><dt>Operación</dt><dd><code>OR</code></dd><dt>Clave</dt><dd><span class="mono">20</span></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>Hello World</code> y seleccione todos sus bytes.</li>
+<li>Elija <b>BITWISE</b>, ponga <a class="ref" href="#row-bitop">Operación</a> en OR, escriba <code>20</code> en <a class="ref" href="#row-bitkey">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">hello world</code></p>
+<p>En ASCII una minúscula es la mayúscula con el bit <code>20</code> a 1. AND con <code>DF</code> hace lo contrario, pero también convierte el espacio en <code>00</code>.</p>
+</div>
+<div class="example" id="example-sub">
+<h3>SUB: una clave de varios bytes<a class="anchor" href="#example-sub">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#sub" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>Igomq</code> · <span class="mono">49 67 6F 6D 71</span></dd><dt>Selección</dt><dd>todo: <span class="mono">49 67 6F 6D 71</span></dd><dt>Operación</dt><dd><code>SUB</code></dd><dt>Clave</dt><dd><span class="mono">01 02 03</span></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>Igomq</code> y seleccione todos sus bytes.</li>
+<li>Elija <b>BITWISE</b>, ponga <a class="ref" href="#row-bitop">Operación</a> en SUB, escriba <code>01 02 03</code> en <a class="ref" href="#row-bitkey">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">Hello</code></p>
+<p>Se restan 1, 2 y 3, y luego otra vez 1 y 2. ADD con la misma clave devuelve <code>Igomq</code>.</p>
+</div>
+<div class="example" id="example-invert">
+<h3>NOT: bytes invertidos<a class="anchor" href="#example-invert">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#invert" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">B7 9A 93 93 90</span></dd><dt>Selección</dt><dd>todo: <span class="mono">B7 9A 93 93 90</span></dd><dt>Operación</dt><dd><code>NOT</code></dd></dl>
+<ol>
+<li>Abra un archivo con los bytes <code>B7 9A 93 93 90</code> y selecciónelos todos.</li>
+<li>Elija <b>BITWISE</b>, ponga <a class="ref" href="#row-bitop">Operación</a> en NOT y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">Hello</code></p>
+<p>Una segunda ejecución sobre el resultado devuelve los primeros bytes.</p>
+</div>
+<div class="example" id="example-rotate">
+<h3>ROR: rotar los bits de cada byte<a class="anchor" href="#example-rotate">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#rotate" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>B+cc{</code> · <span class="mono">42 2B 63 63 7B</span></dd><dt>Selección</dt><dd>todo: <span class="mono">42 2B 63 63 7B</span></dd><dt>Operación</dt><dd><code>ROR</code></dd><dt>Bits</dt><dd><code>3</code></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>B+cc{</code> y seleccione todos sus bytes.</li>
+<li>Elija <b>BITWISE</b>, ponga <a class="ref" href="#row-bitop">Operación</a> en ROR y <a class="ref" href="#row-bitn">Bits</a> en 3; <a class="ref" href="#row-bitscope">Alcance</a> es «Cada byte».</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">Hello</code></p>
+<p>Los bytes se habían rotado con ROL 3. Si no conoce el número, pruebe de 1 a 7: ROR de 5 es lo mismo que ROL de 3.</p>
+</div>
+<div class="example" id="example-stream">
+<h3>SHL: un flujo que empieza un bit tarde<a class="anchor" href="#example-stream">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#stream" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">A4 32 B6 36 37 80</span></dd><dt>Selección</dt><dd>todo: <span class="mono">A4 32 B6 36 37 80</span></dd><dt>Operación</dt><dd><code>SHL</code></dd><dt>Alcance</dt><dd><code>Datos completos</code></dd></dl>
+<ol>
+<li>Abra un archivo con los bytes <code>A4 32 B6 36 37 80</code> y selecciónelos todos.</li>
+<li>Elija <b>BITWISE</b>, ponga <a class="ref" href="#row-bitop">Operación</a> en SHL, <a class="ref" href="#row-bitn">Bits</a> en 1 y <a class="ref" href="#row-bitscope">Alcance</a> en «Datos completos».</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">48 65 6C 6C 6F 00</span></p>
+<p>El texto <code>Hello</code> tras un bit de más, como puede registrarlo un receptor de radio o un analizador lógico. Con «Cada byte» el resultado es <code>48 64 6C 6C 6E 00</code>: se pierde el bit más alto de cada byte.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referencias</h2>
+<ul>
+<li><a href="https://gchq.github.io/CyberChef/">CyberChef: las mismas operaciones en su grupo Arithmetic / Logic (en inglés)</a></li>
+<li><a href="https://es.wikipedia.org/wiki/Operador_a_nivel_de_bits">Operador a nivel de bits en Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos los algoritmos</a> · <a href="../../">Soporte de Otok Hex</a></footer>
+</body>
+</html>

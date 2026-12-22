@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="textencoding">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Encoding Converter · Otok Hex algorithms</title>
+<meta name="description" content="The same text in other bytes: from the file&#x27;s Encoding (Display section) to UTF-8, UTF-16, Windows, DOS and other encodings.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a> › Converters</div>
+  <h1>Text Encoding Converter</h1>
+  <p class="summary">The same text in other bytes: from the file&#x27;s Encoding (Display section) to UTF-8, UTF-16, Windows, DOS and other encodings.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>About</h2>
+<p>A file holds a text as bytes, and the encoding says which bytes stand for which character. The converter reads the
+            text in the encoding of the file and writes the same characters in another one: an old Windows or DOS text
+            becomes UTF-8, a UTF-8 text becomes what an old program can read.</p>
+<p>The encoding of the input is not a row of the algorithm: it is <b>Encoding</b> in the Display section, the one the
+            text column shows the file in. The app can&#x27;t know it by itself: UTF-8 is set first. Look at the text column and
+            change Encoding until the text reads well, then convert.</p>
+<p>Nothing is dropped. What can&#x27;t be converted is written as an escape sequence:</p>
+<div class="table"><table><tr><th>In the input</th><th>In the result</th></tr><tr><td>a character the result encoding doesn&#x27;t have, <code>€</code></td><td><code>\u20ac</code>, its Unicode number</td></tr><tr><td>the same with a number above FFFF, <code>👌</code></td><td><code>\U0001f44c</code></td></tr><tr><td>a byte that is no character in the file&#x27;s encoding, <code>E9</code></td><td><code>\xe9</code></td></tr></table></div>
+<p>No byte order mark is added. One at the beginning of the input is a character as any other: UTF-16 and UTF-32 keep it, in a
+            Windows or DOS encoding it becomes <code>\ufeff</code>, so select the text without it. Line breaks stay as they
+            are.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/textencoding/">In C++: the dataforge library, examples that are its tests</a></p>
+</section>
+<section id="rows">
+<h2>The rows</h2>
+<div class="row" id="row-cvt_enc">
+<h3>Result Encoding<a class="anchor" href="#row-cvt_enc">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The encoding the text is written in. The input&#x27;s own is Encoding in the Display section.</p>
+<p>The encoding the text is written in; UTF-8 is chosen first. The list is grouped by script and region: names with
+        <code>windows</code> are Windows code pages, <code>ibm</code> are those of DOS (<code>ibm-866</code> is Russian DOS),
+        <code>x-Mac</code> are the old Macintosh ones. LE and BE are the byte orders of UTF-16 and UTF-32: LE, the low byte
+        first, is what Windows uses.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Run<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Runs the algorithm on the selected bytes. Without a selection the input is empty; outside the bytes view it is the whole file.</p>
+<p>The button names its input: <i>Run on 9 Bytes</i> for a part of the file, <i>Run on Whole File, 9 Bytes</i>
+        when all of it is selected or the file is shown as a picture, a text or another presentation than the bytes,
+        <i>Run on Empty Input</i> without a selection.
+        A checksum of the empty input is the algorithm&#x27;s start value: a quick check of an implementation.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Result (a new tab)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>The result is a document of its own and opens in a new tab; the input stays as it is. Its name is the input&#x27;s with an
+        extension added; for a selected part of the file the place stands before it: <code>notes.txt[7:9]</code> is the 9 bytes
+        from offset 7.</p>
+<p>Text Encoding Converter: the extension is the encoding&#x27;s name in lower case, <code>notes.txt.windows-1251</code>. The
+            new tab shows the text in that encoding.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="example" id="example-utf16">
+<h3>UTF-8 to UTF-16<a class="anchor" href="#example-utf16">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#utf16" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>Привет</code> · <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Selection</dt><dd>all: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Result Encoding</dt><dd><code>UTF-16LE</code></dd></dl>
+<ol>
+<li>Open a UTF-8 file with the text <code>Привет</code> (12 bytes) and select all of its bytes.</li>
+<li>In the Algorithm section choose <b>Text Encoding Converter</b> (group Converters).</li>
+<li>Set <a class="ref" href="#row-cvt_enc">Result Encoding</a> to UTF-16LE and tap <a class="ref" href="#row-run">Run</a>: the result opens in a new tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">1F 04 40 04 38 04 32 04 35 04 42 04</span></p>
+<p>Two bytes a letter, the low byte first: <code>1F 04</code> is U+041F, <code>П</code>.</p>
+</div>
+<div class="example" id="example-legacy">
+<h3>A text for an old program<a class="anchor" href="#example-legacy">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#legacy" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>Привет</code> · <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Selection</dt><dd>all: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Result Encoding</dt><dd><code>windows-1251</code></dd></dl>
+<ol>
+<li>Open the same file and select all of its bytes.</li>
+<li>Choose <b>Text Encoding Converter</b>, set <a class="ref" href="#row-cvt_enc">Result Encoding</a> to windows-1251 (group Cyrillic) and tap
+            <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">CF F0 E8 E2 E5 F2</span></p>
+<p>One byte a letter. For the way back, set Encoding of this result to windows-1251 and convert it to UTF-8.</p>
+</div>
+<div class="example" id="example-missing">
+<h3>A character the encoding doesn&#x27;t have<a class="anchor" href="#example-missing">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#missing" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>Café, 5 €</code> · <span class="mono">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>Selection</dt><dd>all: <span class="mono">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>Result Encoding</dt><dd><code>ISO-8859-1</code></dd></dl>
+<ol>
+<li>Open a UTF-8 file with the text <code>Café, 5 €</code> and select all of its bytes.</li>
+<li>Choose <b>Text Encoding Converter</b>, set <a class="ref" href="#row-cvt_enc">Result Encoding</a> to ISO-8859-1 and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">43 61 66 E9 2C 20 35 20 5C 75 32 30 61 63</span></p>
+<p><code>é</code> is the byte <code>E9</code>; the euro sign is younger than ISO-8859-1 and becomes the 6 characters
+            <code>\u20ac</code>. windows-1252 and ISO-8859-15 have it.</p>
+</div>
+<div class="example" id="example-wrong">
+<h3>The wrong encoding of the file<a class="anchor" href="#example-wrong">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#wrong" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><span class="mono">43 61 66 E9 2E</span></dd><dt>Selection</dt><dd>all: <span class="mono">43 61 66 E9 2E</span></dd></dl>
+<ol>
+<li>Open a file with the bytes <code>43 61 66 E9 2E</code>, the word <code>Café.</code> in windows-1252, and select all of
+            them. Leave Encoding in the Display section at UTF-8.</li>
+<li>Choose <b>Text Encoding Converter</b> with <a class="ref" href="#row-cvt_enc">Result Encoding</a> UTF-8 and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">Caf\xe9.</code></p>
+<p>An <code>\x</code> in the result says that the file isn&#x27;t in the encoding set for it. Set Encoding to windows-1252
+            and run again: the result is <code>Café.</code>.</p>
+</div>
+</section>
+<section id="references">
+<h2>References</h2>
+<ul>
+<li><a href="https://unicode-org.github.io/icu/userguide/conversion/converters.html">The converters of ICU, the library used here</a></li>
+<li><a href="https://www.unicode.org/faq/utf_bom.html">UTF-8, UTF-16, UTF-32 and the BOM: questions and answers of the Unicode Consortium</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Character_encoding">Character encoding on Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>

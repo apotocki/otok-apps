@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="bitwise">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BITWISE · Otok Hex 算法</title>
+<meta name="description" content="对每个字节的简单运算：与密钥做 AND、OR、ADD、SUB，NOT，以及位的移动或循环移动。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › 位运算</div>
+  <h1>BITWISE</h1>
+  <p class="summary">对每个字节的简单运算：与密钥做 AND、OR、ADD、SUB，NOT，以及位的移动或循环移动。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>对每个字节的位进行的简单运算：把某些位置 1 或清 0、取反、加上一个数、向左或向右移动。它们用来读取被某种格式、传输线路或简单伪装这样改动过的数据，也可用来了解程序对字节做了什么。结果与输入等长。</p>
+<div class="table"><table><tr><th>运算</th><th>结果</th><th>如何还原</th></tr><tr><td>AND</td><td>字节的位和密钥的位都是 1 时为 1：密钥中的 0 把该位清 0</td><td>无法还原</td></tr><tr><td>OR</td><td>两个位中至少有一个是 1 时为 1：密钥中的 1 把该位置 1</td><td>无法还原</td></tr><tr><td>ADD</td><td>字节加上密钥的字节；到 256 时重新从 0 开始</td><td>SUB，相同的密钥</td></tr><tr><td>SUB</td><td>字节减去密钥的字节；小于 0 时从 255 继续</td><td>ADD，相同的密钥</td></tr><tr><td>NOT</td><td>每一位都取反：<code>00</code> 变成 <code>FF</code></td><td>NOT</td></tr><tr><td>SHL, SHR</td><td>位向左或向右移动，空出的位置补 0</td><td>无法还原：移出的位已丢失</td></tr><tr><td>ROL, ROR</td><td>位向左或向右移动，移出的位从另一端进入</td><td>两者中的另一个，位数和范围相同</td></tr></table></div>
+<p>这里没有“加密”和“解密”：要还原一种运算，请运行最后一列中的运算。它们都不能保护数据。XOR 是单独的算法，在“加密”组中。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/bitwise/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-bitop">
+<h3>运算<a class="anchor" href="#row-bitop">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>AND、OR、ADD、SUB 使用密钥；SHL、SHR 移位，ROL、ROR 循环移位；NOT 取反。</p>
+<p>对位做什么；每种运算的结果见上表。默认为 AND。AND、OR、ADD 和 SUB 使用 <a class="ref" href="#row-bitkey">密钥</a>；移位 SHL、SHR 和循环移位 ROL、ROR 使用 <a class="ref" href="#row-bitn">位数</a> 和 <a class="ref" href="#row-bitscope">范围</a>；NOT 不需要任何参数。</p>
+
+</div>
+<div class="row" id="row-bitkey">
+<h3>密钥<a class="anchor" href="#row-bitkey">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>与数据一起运算的字节，重复到数据结束；只有一个字节时用于每个字节。</p>
+<p>用于 AND、OR、ADD 和 SUB：与数据一起运算的字节，第一个对应选中的第一个字节，第二个对应第二个，密钥用完后再从头开始。只有一个字节时，它用于每个字节。长度为 1 到 1024 字节：没有密钥时运行会以错误结束。密钥以十六进制字节输入，或用该行的按钮以文本输入。</p>
+
+</div>
+<div class="row" id="row-bitn">
+<h3>位数<a class="anchor" href="#row-bitn">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>移位或循环移位的位数：1 到 7。</p>
+<p>用于移位和循环移位：移动的位数，1 到 7。移动 8 位就是移动一整个字节。</p>
+
+</div>
+<div class="row" id="row-bitscope">
+<h3>范围<a class="anchor" href="#row-bitscope">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>每个字节：位只在各字节内移动。整个数据：位会从一个字节移到另一个字节。</p>
+<p>用于移位和循环移位。默认的<b>每个字节</b>只在各字节内移动位，与相邻字节无关。<b>整个数据</b>把输入看作一长串位，第一个字节的最高位在最前：移出一个字节的位会进入相邻的字节。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>结果（新标签页）<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>结果是一个单独的文档，在新标签页中打开；输入保持不变。它的名称是输入的名称加上扩展名；若只选中了文件的一部分，扩展名前会标出位置：<code>notes.txt[7:9]</code> 表示从偏移 7 开始的 9 个字节。</p>
+<p>BITWISE：扩展名是小写的运算名称，移位和循环移位还带上位数：<code>.and</code>、<code>.rol3</code>，作用于整个数据时为 <code>.rol3-data</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-parity">
+<h3>AND：清除奇偶校验位<a class="anchor" href="#example-parity">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#parity" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">C8 E5 EC EC EF</span></dd><dt>选区</dt><dd>全部: <span class="mono">C8 E5 EC EC EF</span></dd><dt>密钥</dt><dd><span class="mono">7F</span></dd></dl>
+<ol>
+<li>打开包含字节 <code>C8 E5 EC EC EF</code> 的文件并全部选中。</li>
+<li>在“算法”部分选择 <b>BITWISE</b>（“位运算”组）；<a class="ref" href="#row-bitop">运算</a> 为 AND。</li>
+<li>在 <a class="ref" href="#row-bitkey">密钥</a> 中输入 <code>7F</code>，然后点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello</code></p>
+<p>来自旧计算机或串行线路的文本，每个字节的最高位都是 1。<code>7F</code> 只有这一位是 0。</p>
+</div>
+<div class="example" id="example-lower">
+<h3>OR：大写字母变小写<a class="anchor" href="#example-lower">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#lower" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>Hello World</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64</span></dd><dt>运算</dt><dd><code>OR</code></dd><dt>密钥</dt><dd><span class="mono">20</span></dd></dl>
+<ol>
+<li>打开内容为 <code>Hello World</code> 的文件，并选中全部字节。</li>
+<li>选择 <b>BITWISE</b>，将 <a class="ref" href="#row-bitop">运算</a> 设为 OR，在 <a class="ref" href="#row-bitkey">密钥</a> 中输入 <code>20</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">hello world</code></p>
+<p>在 ASCII 中，小写字母就是 <code>20</code> 这一位为 1 的大写字母。用 <code>DF</code> 做 AND 则相反，但空格也会变成 <code>00</code>。</p>
+</div>
+<div class="example" id="example-sub">
+<h3>SUB：多个字节的密钥<a class="anchor" href="#example-sub">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#sub" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>Igomq</code> · <span class="mono">49 67 6F 6D 71</span></dd><dt>选区</dt><dd>全部: <span class="mono">49 67 6F 6D 71</span></dd><dt>运算</dt><dd><code>SUB</code></dd><dt>密钥</dt><dd><span class="mono">01 02 03</span></dd></dl>
+<ol>
+<li>打开内容为 <code>Igomq</code> 的文件，并选中全部字节。</li>
+<li>选择 <b>BITWISE</b>，将 <a class="ref" href="#row-bitop">运算</a> 设为 SUB，在 <a class="ref" href="#row-bitkey">密钥</a> 中输入 <code>01 02 03</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello</code></p>
+<p>依次减去 1、2、3，然后又是 1、2。用同一密钥做 ADD 会得回 <code>Igomq</code>。</p>
+</div>
+<div class="example" id="example-invert">
+<h3>NOT：取反的字节<a class="anchor" href="#example-invert">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#invert" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">B7 9A 93 93 90</span></dd><dt>选区</dt><dd>全部: <span class="mono">B7 9A 93 93 90</span></dd><dt>运算</dt><dd><code>NOT</code></dd></dl>
+<ol>
+<li>打开包含字节 <code>B7 9A 93 93 90</code> 的文件并全部选中。</li>
+<li>选择 <b>BITWISE</b>，将 <a class="ref" href="#row-bitop">运算</a> 设为 NOT，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello</code></p>
+<p>对结果再运行一次，就会得回原来的字节。</p>
+</div>
+<div class="example" id="example-rotate">
+<h3>ROR：循环移动每个字节的位<a class="anchor" href="#example-rotate">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#rotate" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>B+cc{</code> · <span class="mono">42 2B 63 63 7B</span></dd><dt>选区</dt><dd>全部: <span class="mono">42 2B 63 63 7B</span></dd><dt>运算</dt><dd><code>ROR</code></dd><dt>位数</dt><dd><code>3</code></dd></dl>
+<ol>
+<li>打开内容为 <code>B+cc{</code> 的文件，并选中全部字节。</li>
+<li>选择 <b>BITWISE</b>，将 <a class="ref" href="#row-bitop">运算</a> 设为 ROR，<a class="ref" href="#row-bitn">位数</a> 设为 3；<a class="ref" href="#row-bitscope">范围</a> 为“每个字节”。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello</code></p>
+<p>这些字节原先经过 ROL 3。如果不知道位数，可从 1 试到 7：ROR 5 位与 ROL 3 位相同。</p>
+</div>
+<div class="example" id="example-stream">
+<h3>SHL：晚一位开始的数据流<a class="anchor" href="#example-stream">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#stream" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">A4 32 B6 36 37 80</span></dd><dt>选区</dt><dd>全部: <span class="mono">A4 32 B6 36 37 80</span></dd><dt>运算</dt><dd><code>SHL</code></dd><dt>范围</dt><dd><code>整个数据</code></dd></dl>
+<ol>
+<li>打开包含字节 <code>A4 32 B6 36 37 80</code> 的文件并全部选中。</li>
+<li>选择 <b>BITWISE</b>，将 <a class="ref" href="#row-bitop">运算</a> 设为 SHL，<a class="ref" href="#row-bitn">位数</a> 设为 1，<a class="ref" href="#row-bitscope">范围</a> 设为“整个数据”。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">48 65 6C 6C 6F 00</span></p>
+<p>文本 <code>Hello</code> 前面多了一位，无线电接收机或逻辑分析仪记录的数据就可能如此。若选“每个字节”，结果是 <code>48 64 6C 6C 6E 00</code>：每个字节的最高位都会丢失。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://gchq.github.io/CyberChef/">CyberChef：Arithmetic / Logic 组中的相同运算（英文）</a></li>
+<li><a href="https://zh.wikipedia.org/wiki/%E4%BD%8D%E6%93%8D%E4%BD%9C">维基百科上的位操作</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>
