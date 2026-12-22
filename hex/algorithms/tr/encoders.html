@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="tr" data-page="encoders">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kodlayıcılar · Otok Hex algoritmaları</title>
+<meta name="description" content="Baytlar yazdırılabilir metin olarak yazılır ve geri çevrilir; metin için yapılmış yerlerden geçmek içindir. Şifreleme değildir: kodu herkes çözebilir.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a></div>
+  <h1>Kodlayıcılar</h1>
+  <p class="summary">Baytlar yazdırılabilir metin olarak yazılır ve geri çevrilir; metin için yapılmış yerlerden geçmek içindir. Şifreleme değildir: kodu herkes çözebilir.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex, iPhone, iPad ve Android için bir hex düzenleyicidir: bir dosyanın her baytını gösterir ve düzenler, bir seçim üzerinde sağlama toplamları, özetler, şifreler ve sıkıştırıcılar çalıştırır. Bu sayfalar, uygulamada denenebilecek örneklerle algoritmalarını anlatır.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="what">
+<h2>Kodlayıcı ne işe yarar</h2>
+<p>Kodlayıcı, herhangi baytları yazdırılabilir metin olarak yazar; böylece metin için yapılmış yerlerden geçebilirler: bir e-posta, bir web sayfası, bir ayar dosyası, bir QR kodu, bir telefon konuşması. Kod çözme metni yeniden aynı baytlara çevirir. Bedeli boyuttur: metinde ne kadar az farklı karakter bulunabilirse metin o kadar uzun olur.</p>
+<p>Bu, şifreleme değildir. Anahtar yoktur ve metni elinde bulunduran herkes kodunu çözebilir: veriyi gizlemek için önce şifreleyin, sonuç metin olmak zorundaysa sonra kodlayın.</p>
+</section>
+<section id="compare">
+<h2>Karşılaştırma</h2>
+<div class="table"><table><tr><th>Algoritma</th><th><code>Hello World!</code> kodlanınca</th><th>Uzama</th><th>Kullanıldığı yer</th></tr><tr><td><a class="ref" href="base16.html">Base16</a></td><td><code>48656C6C6F20576F726C6421</code></td><td>%100</td><td>özetler, anahtarlar, dökümler</td></tr><tr><td><a class="ref" href="base32.html">Base32</a></td><td><code>JBSWY3DPEBLW64TMMQQQ====</code></td><td>%60</td><td>kimlik doğrulama uygulamalarının gizli anahtarları, elle yazılacak kodlar</td></tr><tr><td><a class="ref" href="base58.html">Base58</a></td><td><code>2NEpo7TZRRrLZSi2U</code></td><td>%37</td><td>Bitcoin ve XRP adresleri, IPFS</td></tr><tr><td><a class="ref" href="base64.html">Base64</a></td><td><code>SGVsbG8gV29ybGQh</code></td><td>%33</td><td>e-posta, web sayfaları, JSON, sertifikalar</td></tr><tr><td><a class="ref" href="ascii85.html">Ascii85</a></td><td><code>87cURD]i,&quot;Ebo80</code></td><td>%25</td><td>PDF ve PostScript dosyaları</td></tr><tr><td><a class="ref" href="z85.html">Z85</a></td><td><code>nm=QNzY&amp;b1A+]nf</code></td><td>%25</td><td>ZeroMQ anahtarları, program kodu</td></tr></table></div>
+<p>Base58 veriyi tek bir sayı olarak ele alır; bu yüzden büyük veride yavaştır ve en çok 65536 bayt alır. Ötekiler parça parça çalışır ve her boyutta dosya alır.</p>
+</section>
+<section id="recognize">
+<h2>Bu metin hangi kodlamayla yazılmış</h2>
+<p>Karakterlerine bakın:</p>
+<div class="table"><table><tr><th>Metinde bulunan</th><th>Büyük olasılıkla</th></tr><tr><td>yalnızca <code>0-9</code> ve <code>A-F</code> ya da <code>a-f</code></td><td><a class="ref" href="base16.html">Base16</a></td></tr><tr><td>yalnızca büyük harfler ve <code>2-7</code>, belki sonda <code>=</code></td><td><a class="ref" href="base32.html">Base32</a></td></tr><tr><td>büyük ve küçük harfler ile rakamlar; <code>0</code>, <code>O</code>, <code>I</code>, <code>l</code> yok</td><td><a class="ref" href="base58.html">Base58</a></td></tr><tr><td>büyük ve küçük harfler ile rakamlar, <code>+</code> ve <code>/</code> ya da <code>-</code> ve <code>_</code>, belki sonda <code>=</code></td><td><a class="ref" href="base64.html">Base64</a></td></tr><tr><td>çok sayıda noktalama işareti, çevresinde <code>&lt;~</code> ve <code>~&gt;</code></td><td><a class="ref" href="ascii85.html">Ascii85</a></td></tr><tr><td>çok sayıda noktalama işareti, ama tırnak ve <code>\</code> yok</td><td><a class="ref" href="z85.html">Z85</a></td></tr></table></div>
+<p>Kısa bir metin birkaçına uyabilir. Kod çözmedeki bir hata seçeneklerden birini eler; hatasız bir çalıştırma ise doğru olduğunu kanıtlamaz: sonucun anlamlı olup olmadığına bakın, örneğin okunur bir metin ya da bir dosyanın bilinen başlangıcı, ZIP arşivindeki <code>PK</code> gibi.</p>
+</section>
+<section id="choose">
+<h2>Hangisini seçmeli</h2>
+<p>Kodlamayı bir biçim ya da program belirtiyorsa onu, türüyle birlikte kullanın: alfabe, dolgu, sağlama toplamı.</p>
+<p>Kendi verileriniz için olağan seçim Base64&#x27;tür: her dil ve program onu bilir. Baytlar gözle karşılaştırılacaksa Base16; metin sesli okunacak, elle yazılacak ya da dosya adı olacaksa Base32; elle kopyalanan kısa bir kod için sağlama toplamlı Base58; her karakterin önemli olduğu program kodundaki ya da ayar dosyasındaki bir anahtar için Z85 seçin.</p>
+</section>
+<section id="algorithms">
+<h2>Algoritmalar</h2>
+<ul class="algs">
+<li><a class="ref" href="base16.html">Base16</a><br>Onaltılık: her bayt iki rakamla yazılır, 0-9 ve A-F. Özetler ve anahtarlar genellikle böyle yazılır; metin verinin iki katı uzunluktadır.</li>
+<li><a class="ref" href="base32.html">Base32</a><br>Baytlar, büyük-küçük harf karışmadan harf ve rakamlarla yazılır, 5 bayt 8 karakter olur: kimlik doğrulama uygulamalarının gizli anahtarları, okunacak ya da elle yazılacak kodlar.</li>
+<li><a class="ref" href="base58.html">Base58</a><br>Baytlar tek bir sayı olarak, birbirine benzemeyen harf ve rakamlarla yazılır: Bitcoin ve XRP adresleri, IPFS; sağlama toplamıyla ya da onsuz.</li>
+<li><a class="ref" href="base64.html">Base64</a><br>Baytları metne koymanın olağan yolu, 3 bayt 4 karakter olur: e-posta ekleri, web sayfaları, JSON, anahtarlar, sertifikalar.</li>
+<li><a class="ref" href="ascii85.html">Ascii85</a><br>4 bayt 5 yazdırılabilir karakter olur, Base64&#x27;ten kısadır: PDF ve PostScript dosyalarındaki verinin metin biçimi.</li>
+<li><a class="ref" href="z85.html">Z85</a><br>ZeroMQ&#x27;nun Base85 biçimi, 4 bayt tırnak ve ters eğik çizgi içermeyen 5 karakter olur: program kodunda ve ayar dosyalarında anahtarlar.</li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tüm algoritmalar</a> · <a href="../../">Otok Hex desteği</a></footer>
+</body>
+</html>

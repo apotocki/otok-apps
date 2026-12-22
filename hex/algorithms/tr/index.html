@@ -83,11 +83,15 @@
 </ul>
 </section>
 <section class="group">
-<h2>Kodlayıcılar</h2>
+<h2><a href="encoders.html">Kodlayıcılar</a></h2>
+<p class="group">Baytlar yazdırılabilir metin olarak yazılır ve geri çevrilir; metin için yapılmış yerlerden geçmek içindir. Şifreleme değildir: kodu herkes çözebilir. <a href="encoders.html">Daha fazla…</a></p>
 <ul class="algs">
 <li data-keywords="Base16, hex, hexadecimal, hex string, hex digits, encode, decode, binary to text, RFC 4648, xxd, 0x Base16, hex, RFC 4648, xxd, 0x, onaltılık, on altılı, onaltılık dizgi, kodlama, kod çözme, ikiliden metne"><a class="ref" href="base16.html">Base16</a><br>Onaltılık: her bayt iki rakamla yazılır, 0-9 ve A-F. Özetler ve anahtarlar genellikle böyle yazılır; metin verinin iki katı uzunluktadır.</li>
 <li data-keywords="Base32, base32hex, Crockford, z-base-32, zbase32, encode, decode, binary to text, RFC 4648, TOTP, 2FA, authenticator, secret, otpauth, onion, NSEC3 Base32, base32hex, Crockford, z-base-32, zbase32, RFC 4648, TOTP, 2FA, otpauth, onion, NSEC3, kimlik doğrulayıcı, gizli anahtar, iki adımlı, kodlama, kod çözme"><a class="ref" href="base32.html">Base32</a><br>Baytlar, büyük-küçük harf karışmadan harf ve rakamlarla yazılır, 5 bayt 8 karakter olur: kimlik doğrulama uygulamalarının gizli anahtarları, okunacak ya da elle yazılacak kodlar.</li>
 <li data-keywords="Base58, Base58Check, base58btc, Bitcoin, address, WIF, Flickr, GMP, Ripple, XRP, Solana, IPFS, CID, encode, decode, checksum, binary to text Base58, Base58Check, base58btc, Bitcoin, WIF, Flickr, GMP, Ripple, XRP, Solana, IPFS, CID, adres, sağlama toplamı, kodlama, kod çözme"><a class="ref" href="base58.html">Base58</a><br>Baytlar tek bir sayı olarak, birbirine benzemeyen harf ve rakamlarla yazılır: Bitcoin ve XRP adresleri, IPFS; sağlama toplamıyla ya da onsuz.</li>
+<li data-keywords="Base64, base64url, MIME, PEM, data URL, JWT, Basic authentication, attachment, encode, decode, padding, binary to text, RFC 4648 Base64, base64url, MIME, PEM, data URL, JWT, RFC 4648, temel kimlik doğrulama, ek, dolgu, kodlama, kod çözme"><a class="ref" href="base64.html">Base64</a><br>Baytları metne koymanın olağan yolu, 3 bayt 4 karakter olur: e-posta ekleri, web sayfaları, JSON, anahtarlar, sertifikalar.</li>
+<li data-keywords="Ascii85, Base85, btoa, ASCII85Decode, PDF, PostScript, encode, decode, binary to text Ascii85, Base85, btoa, ASCII85Decode, PDF, PostScript, kodlama, kod çözme"><a class="ref" href="ascii85.html">Ascii85</a><br>4 bayt 5 yazdırılabilir karakter olur, Base64&#x27;ten kısadır: PDF ve PostScript dosyalarındaki verinin metin biçimi.</li>
+<li data-keywords="Z85, ZeroMQ, 0MQ, Base85, CurveZMQ, Curve25519, encode, decode, binary to text Z85, ZeroMQ, 0MQ, Base85, CurveZMQ, Curve25519, kodlama, kod çözme"><a class="ref" href="z85.html">Z85</a><br>ZeroMQ&#x27;nun Base85 biçimi, 4 bayt tırnak ve ters eğik çizgi içermeyen 5 karakter olur: program kodunda ve ayar dosyalarında anahtarlar.</li>
 </ul>
 </section>
 <p class="none hidden" id="none">Algoritma bulunamadı</p>

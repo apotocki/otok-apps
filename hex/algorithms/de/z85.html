@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="de" data-page="z85">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z85 · Algorithmen von Otok Hex</title>
+<meta name="description" content="Das Base85 von ZeroMQ, 4 Bytes als 5 Zeichen ohne Anführungszeichen und Backslash: Schlüssel in Programmcode und Einstellungsdateien.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Sprache <select id="lang"><option value="en">English</option><option value="de" selected>Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thema <select id="theme"><option value="auto">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmen</a> › <a href="encoders.html">Kodierer</a></div>
+  <h1>Z85</h1>
+  <p class="summary">Das Base85 von ZeroMQ, 4 Bytes als 5 Zeichen ohne Anführungszeichen und Backslash: Schlüssel in Programmcode und Einstellungsdateien.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex ist ein Hex-Editor für iPhone, iPad und Android: Er zeigt und bearbeitet jedes Byte einer Datei und wendet Prüfsummen, Hashes, Chiffren und Kompressoren auf eine Auswahl an. Diese Seiten beschreiben seine Algorithmen, mit Beispielen zum Ausprobieren in der App.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Beschreibung</h2>
+<p>Z85 ist die Variante von <a class="ref" href="ascii85.html">Ascii85</a> aus dem Projekt ZeroMQ: Auch hier werden je 4 Bytes zu 5 Zeichen, die 85 Zeichen sind aber so gewählt, dass der Text unverändert zwischen Anführungszeichen in Programmcode, JSON oder einer Einstellungsdatei stehen kann: Anführungszeichen und <code>\</code> kommen nicht vor. Es ist eine Schreibweise, keine Verschlüsselung.</p>
+<div class="table"><table><tr><th></th><th>Z85</th><th>Ascii85</th></tr><tr><td>Zeichen</td><td><code>0-9 a-z A-Z .-:+=^!/*?&amp;&lt;&gt;()[]{}@%$#</code></td><td><code>!</code> bis <code>u</code></td></tr><tr><td>4 Nullbytes</td><td><code>00000</code></td><td><code>z</code></td></tr><tr><td>Markierungen um den Text</td><td>nein</td><td><code>&lt;~</code> und <code>~&gt;</code> in vielen Dateien</td></tr></table></div>
+<p>Die Zeichen <code>&lt;</code>, <code>&gt;</code> und <code>&amp;</code> müssen in HTML und XML trotzdem maskiert werden, und <code>$</code>, <code>!</code> oder <code>*</code> haben auf der Kommandozeile eine eigene Bedeutung.</p>
+<p>Die Spezifikation von ZeroMQ nimmt nur Daten, deren Größe ein Vielfaches von 4 ist. Dieser Algorithmus nimmt jede Größe: 1, 2 oder 3 Bytes am Ende ergeben 2, 3 oder 4 Zeichen wie bei Ascii85, und andere Programme lehnen einen solchen Text womöglich ab. Das Dekodieren überspringt Leerzeichen und Zeilenumbrüche; jedes andere Zeichen, das nicht zu den 85 gehört, ist ein Fehler.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/z85/">In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind</a></p>
+</section>
+<section id="rows">
+<h2>Die Zeilen</h2>
+<div class="row" id="row-operation_type">
+<h3>Modus<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Die Richtung: vorwärts (Kodieren, Verschlüsseln, Komprimieren) oder zurück (Dekodieren, Entschlüsseln, Entpacken).</p>
+<p>Die Richtung der Ausführung. Die erste Auswahl, voreingestellt, geht vorwärts: „Kodieren“, „Verschlüsseln“, „Komprimieren“. Die zweite macht es rückgängig: „Dekodieren“, „Entschlüsseln“, „Entpacken“. Wird die Datei als Text, Bild oder in einer anderen Darstellung als den Bytes gezeigt, fehlt die Zeile: Die ganze Datei geht nur vorwärts.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ausführen<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Führt den Algorithmus auf den ausgewählten Bytes aus. Ohne Auswahl ist die Eingabe leer; in einer anderen Ansicht als „Bytes“ ist es die ganze Datei.</p>
+<p>Die Schaltfläche nennt ihre Eingabe: <i>Auf 9 Bytes ausführen</i> für einen Teil der Datei, <i>Auf ganze Datei ausführen, 9 Bytes</i>,
+        wenn alles ausgewählt ist oder die Datei als Bild, als Text oder in einer anderen Ansicht als „Bytes“ gezeigt wird,
+        <i>Auf leere Eingabe ausführen</i> ohne Auswahl.
+        Die Prüfsumme der leeren Eingabe ist der Startwert des Algorithmus: ein schneller Test einer Implementierung.</p>
+
+</div>
+<div class="row" id="row-coded">
+<h3>Ergebnis (neuer Tab)<a class="anchor" href="#row-coded">#</a></h3>
+<p>Das Ergebnis ist ein eigenes Dokument und öffnet sich in einem neuen Tab. Beim Kodieren wird die Endung der Kodierung an den Namen der Eingabe gehängt: Aus <code>notes.txt</code> wird <code>notes.txt.base64</code>. Beim Dekodieren wird sie wieder entfernt; an einen Namen ohne sie wird <code>.decoded</code> gehängt. Das kodierte Dokument ist Text in einer Zeile, ohne Zeilenumbruch am Ende.</p>
+<p>Z85: Die Endung ist <code>.z85</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Beispiele</h2>
+<div class="example" id="example-bytes">
+<h3>Bytes kodieren<a class="anchor" href="#example-bytes">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#bytes" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><span class="mono">86 4F D2 6F B5 59 F7 5B</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">86 4F D2 6F B5 59 F7 5B</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit den 8 Bytes <code>86 4F D2 6F B5 59 F7 5B</code> und wählen Sie alle aus.</li>
+<li>Wählen Sie im Abschnitt „Algorithmus“ <b>Z85</b> (Gruppe „Kodierer“); <a class="ref" href="#row-operation_type">Modus</a> ist „Kodieren“.</li>
+<li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Der Text öffnet sich in einem neuen Tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">HelloWorld</code></p>
+<p>Der Test aus der Spezifikation: Die Bytes sind so gewählt, dass sie diese Worte ergeben.</p>
+</div>
+<div class="example" id="example-text">
+<h3>Einen Text kodieren<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#text" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>Hello World!</code> (12 Bytes) und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie <b>Z85</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">nm=QNzY&amp;b1A+]nf</code></p>
+<p>15 Zeichen, so viele wie bei Ascii85, aber andere: Ein Text lässt sich nur mit dem Algorithmus dekodieren, der ihn kodiert hat.</p>
+</div>
+<div class="example" id="example-tail">
+<h3>Eine Länge, die kein Vielfaches von 4 ist<a class="anchor" href="#example-tail">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#tail" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>foobar</code> (6 Bytes) und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie <b>Z85</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">w]zP%vr8</code></p>
+<p>5 Zeichen für <code>foob</code> und 3 für die letzten beiden Bytes. Für ZeroMQ bringen Sie die Daten zuerst auf ein Vielfaches von 4.</p>
+</div>
+<div class="example" id="example-key">
+<h3>Ein Schlüssel in einer Einstellungsdatei<a class="anchor" href="#example-key">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#key" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>public-key = &quot;rq:rM&gt;}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7&quot;</code> · <span class="mono">70 75 62 6C 69 63 2D 6B 65 79 20 3D 20 22 72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37 22</span></dd><dt>Auswahl</dt><dd>Offset 14, Größe 40: <span class="mono">72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37</span></dd><dt>Modus</dt><dd><code>Dekodieren</code></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>public-key = &quot;rq:rM&gt;}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7&quot;</code>, einer Zeile eines CurveZMQ-Zertifikats.</li>
+<li>Wählen Sie die 40 Zeichen zwischen den Anführungszeichen aus: ab Offset 14.</li>
+<li>Wählen Sie <b>Z85</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Dekodieren“ und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">54 FC BA 24 E9 32 49 96 93 16 FB 61 7C 87 2B B0 C1 D1 FF 14 80 04 27 C5 94 CB FA CF 1B C2 D6 52</span></p>
+<p>Die 32 Bytes eines öffentlichen Curve25519-Schlüssels, das Beispiel aus der Dokumentation von ZeroMQ.</p>
+</div>
+</section>
+<section id="references">
+<h2>Quellen</h2>
+<ul>
+<li><a href="https://rfc.zeromq.org/spec/32/">32/Z85: die Spezifikation von ZeroMQ (auf Englisch)</a></li>
+<li><a href="https://libzmq.readthedocs.io/en/latest/zmq_curve.html">zmq_curve: Schlüssel in Z85 (auf Englisch)</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Base85">Base85 in der Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Alle Algorithmen</a> · <a href="../../">Support für Otok Hex</a></footer>
+</body>
+</html>

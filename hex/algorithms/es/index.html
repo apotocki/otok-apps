@@ -83,11 +83,15 @@
 </ul>
 </section>
 <section class="group">
-<h2>Codificadores</h2>
+<h2><a href="encoders.html">Codificadores</a></h2>
+<p class="group">Bytes escritos como texto imprimible y al revés, para pasar por sitios hechos para texto. No es un cifrado: cualquiera puede decodificarlos. <a href="encoders.html">Más información…</a></p>
 <ul class="algs">
 <li data-keywords="Base16, hex, hexadecimal, hex string, hex digits, encode, decode, binary to text, RFC 4648, xxd, 0x Base16, hex, RFC 4648, xxd, 0x, hexadecimal, dígitos hexadecimales, cadena hexadecimal, codificar, decodificar, binario a texto"><a class="ref" href="base16.html">Base16</a><br>Hexadecimal: cada byte en dos dígitos, 0-9 y A-F. Así suelen escribirse los hashes y las claves; el texto ocupa el doble que los datos.</li>
 <li data-keywords="Base32, base32hex, Crockford, z-base-32, zbase32, encode, decode, binary to text, RFC 4648, TOTP, 2FA, authenticator, secret, otpauth, onion, NSEC3 Base32, base32hex, Crockford, z-base-32, zbase32, RFC 4648, TOTP, 2FA, otpauth, onion, NSEC3, autenticador, secreto, dos factores, codificar, decodificar"><a class="ref" href="base32.html">Base32</a><br>Bytes como letras y números sin mezclar mayúsculas y minúsculas, 5 bytes en 8 signos: secretos de apps de autenticación, códigos para dictar o teclear.</li>
 <li data-keywords="Base58, Base58Check, base58btc, Bitcoin, address, WIF, Flickr, GMP, Ripple, XRP, Solana, IPFS, CID, encode, decode, checksum, binary to text Base58, Base58Check, base58btc, Bitcoin, WIF, Flickr, GMP, Ripple, XRP, Solana, IPFS, CID, dirección, suma de verificación, codificar, decodificar"><a class="ref" href="base58.html">Base58</a><br>Bytes como un solo número, en letras y cifras sin signos que se confundan: direcciones de Bitcoin y XRP, IPFS, con o sin suma de verificación.</li>
+<li data-keywords="Base64, base64url, MIME, PEM, data URL, JWT, Basic authentication, attachment, encode, decode, padding, binary to text, RFC 4648 Base64, base64url, MIME, PEM, data URL, JWT, RFC 4648, autenticación Basic, adjunto, relleno, codificar, decodificar"><a class="ref" href="base64.html">Base64</a><br>La forma habitual de poner bytes en un texto, 3 bytes en 4 signos: adjuntos de correo, páginas web, JSON, claves, certificados.</li>
+<li data-keywords="Ascii85, Base85, btoa, ASCII85Decode, PDF, PostScript, encode, decode, binary to text Ascii85, Base85, btoa, ASCII85Decode, PDF, PostScript, codificar, decodificar"><a class="ref" href="ascii85.html">Ascii85</a><br>4 bytes en 5 caracteres imprimibles, más corto que Base64: la forma de texto de los datos en archivos PDF y PostScript.</li>
+<li data-keywords="Z85, ZeroMQ, 0MQ, Base85, CurveZMQ, Curve25519, encode, decode, binary to text Z85, ZeroMQ, 0MQ, Base85, CurveZMQ, Curve25519, codificar, decodificar"><a class="ref" href="z85.html">Z85</a><br>El Base85 de ZeroMQ, 4 bytes en 5 caracteres sin comillas ni barra invertida: claves en código y archivos de configuración.</li>
 </ul>
 </section>
 <p class="none hidden" id="none">No se encontraron algoritmos</p>

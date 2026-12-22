@@ -83,11 +83,15 @@
 </ul>
 </section>
 <section class="group">
-<h2>编码器</h2>
+<h2><a href="encoders.html">编码器</a></h2>
+<p class="group">把字节写成可打印的文本，也可还原，以便通过只为文本设计的地方。这不是加密：任何人都能解码。 <a href="encoders.html">了解更多…</a></p>
 <ul class="algs">
 <li data-keywords="Base16, hex, hexadecimal, hex string, hex digits, encode, decode, binary to text, RFC 4648, xxd, 0x Base16, hex, RFC 4648, xxd, 0x, 十六进制, 十六进制字符串, 编码, 解码, 二进制转文本"><a class="ref" href="base16.html">Base16</a><br>十六进制：每个字节写成两个数字，0-9 和 A-F。哈希和密钥通常这样书写；文本长度是数据的两倍。</li>
 <li data-keywords="Base32, base32hex, Crockford, z-base-32, zbase32, encode, decode, binary to text, RFC 4648, TOTP, 2FA, authenticator, secret, otpauth, onion, NSEC3 Base32, base32hex, Crockford, z-base-32, zbase32, RFC 4648, TOTP, 2FA, otpauth, onion, NSEC3, 身份验证器, 密钥, 双重验证, 编码, 解码"><a class="ref" href="base32.html">Base32</a><br>用字母和数字表示字节，不混用大小写，5 个字节写成 8 个字符：身份验证器的密钥，以及要念出或手动输入的代码。</li>
 <li data-keywords="Base58, Base58Check, base58btc, Bitcoin, address, WIF, Flickr, GMP, Ripple, XRP, Solana, IPFS, CID, encode, decode, checksum, binary to text Base58, Base58Check, base58btc, Bitcoin, WIF, Flickr, GMP, Ripple, XRP, Solana, IPFS, CID, 比特币, 地址, 校验和, 编码, 解码"><a class="ref" href="base58.html">Base58</a><br>把字节当作一个大数，用不易混淆的字母和数字书写：比特币和 XRP 地址、IPFS，可带或不带校验和。</li>
+<li data-keywords="Base64, base64url, MIME, PEM, data URL, JWT, Basic authentication, attachment, encode, decode, padding, binary to text, RFC 4648 Base64, base64url, MIME, PEM, data URL, JWT, RFC 4648, 基本认证, 附件, 填充, 编码, 解码"><a class="ref" href="base64.html">Base64</a><br>把字节写成文本的常用方法，3 个字节写成 4 个字符：邮件附件、网页、JSON、密钥、证书。</li>
+<li data-keywords="Ascii85, Base85, btoa, ASCII85Decode, PDF, PostScript, encode, decode, binary to text Ascii85, Base85, btoa, ASCII85Decode, PDF, PostScript, 编码, 解码"><a class="ref" href="ascii85.html">Ascii85</a><br>4 个字节写成 5 个可打印字符，比 Base64 更短：PDF 和 PostScript 文件中数据的文本形式。</li>
+<li data-keywords="Z85, ZeroMQ, 0MQ, Base85, CurveZMQ, Curve25519, encode, decode, binary to text Z85, ZeroMQ, 0MQ, Base85, CurveZMQ, Curve25519, 编码, 解码"><a class="ref" href="z85.html">Z85</a><br>ZeroMQ 的 Base85，4 个字节写成 5 个字符，不含引号和反斜杠：用于程序代码和配置文件中的密钥。</li>
 </ul>
 </section>
 <p class="none hidden" id="none">未找到算法</p>

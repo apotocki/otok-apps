@@ -83,11 +83,15 @@
 </ul>
 </section>
 <section class="group">
-<h2>エンコーダー</h2>
+<h2><a href="encoders.html">エンコーダー</a></h2>
+<p class="group">バイトを印字可能なテキストに変換し、元に戻します。テキスト用の場所にデータを通すためのもので、暗号化ではなく、誰でもデコードできます。 <a href="encoders.html">詳しく…</a></p>
 <ul class="algs">
 <li data-keywords="Base16, hex, hexadecimal, hex string, hex digits, encode, decode, binary to text, RFC 4648, xxd, 0x Base16, hex, RFC 4648, xxd, 0x, 16 進数, 十六進, 16 進文字列, エンコード, デコード, バイナリからテキスト"><a class="ref" href="base16.html">Base16</a><br>16 進表記。1 バイトを 0-9 と A-F の 2 桁で表します。ハッシュや鍵によく使われ、テキストはデータの 2 倍の長さになります。</li>
 <li data-keywords="Base32, base32hex, Crockford, z-base-32, zbase32, encode, decode, binary to text, RFC 4648, TOTP, 2FA, authenticator, secret, otpauth, onion, NSEC3 Base32, base32hex, Crockford, z-base-32, zbase32, RFC 4648, TOTP, 2FA, otpauth, onion, NSEC3, 認証アプリ, 秘密鍵, 二要素認証, エンコード, デコード"><a class="ref" href="base32.html">Base32</a><br>バイトを大文字と小文字を混ぜない英数字で表し、5 バイトが 8 文字になります。認証アプリの秘密鍵や、読み上げたり手で入力したりするコードに使われます。</li>
 <li data-keywords="Base58, Base58Check, base58btc, Bitcoin, address, WIF, Flickr, GMP, Ripple, XRP, Solana, IPFS, CID, encode, decode, checksum, binary to text Base58, Base58Check, base58btc, Bitcoin, WIF, Flickr, GMP, Ripple, XRP, Solana, IPFS, CID, ビットコイン, アドレス, チェックサム, エンコード, デコード"><a class="ref" href="base58.html">Base58</a><br>バイト全体を 1 つの数とみなし、見間違えにくい英数字で表します。Bitcoin や XRP のアドレス、IPFS で使われ、チェックサムの有無を選べます。</li>
+<li data-keywords="Base64, base64url, MIME, PEM, data URL, JWT, Basic authentication, attachment, encode, decode, padding, binary to text, RFC 4648 Base64, base64url, MIME, PEM, data URL, JWT, RFC 4648, Basic 認証, 添付ファイル, パディング, エンコード, デコード"><a class="ref" href="base64.html">Base64</a><br>バイトをテキストで表す最も一般的な方法で、3 バイトが 4 文字になります。メールの添付ファイル、Web ページ、JSON、鍵、証明書で使われます。</li>
+<li data-keywords="Ascii85, Base85, btoa, ASCII85Decode, PDF, PostScript, encode, decode, binary to text Ascii85, Base85, btoa, ASCII85Decode, PDF, PostScript, エンコード, デコード"><a class="ref" href="ascii85.html">Ascii85</a><br>4 バイトを印字可能な 5 文字で表し、Base64 より短くなります。PDF や PostScript ファイルでデータをテキストにするときの形式です。</li>
+<li data-keywords="Z85, ZeroMQ, 0MQ, Base85, CurveZMQ, Curve25519, encode, decode, binary to text Z85, ZeroMQ, 0MQ, Base85, CurveZMQ, Curve25519, エンコード, デコード"><a class="ref" href="z85.html">Z85</a><br>ZeroMQ の Base85 で、4 バイトを引用符もバックスラッシュも含まない 5 文字で表します。プログラムのコードや設定ファイルに鍵を書くときに使われます。</li>
 </ul>
 </section>
 <p class="none hidden" id="none">アルゴリズムが見つかりません</p>

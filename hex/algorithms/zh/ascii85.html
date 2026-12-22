@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="ascii85">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascii85 · Otok Hex 算法</title>
+<meta name="description" content="4 个字节写成 5 个可打印字符，比 Base64 更短：PDF 和 PostScript 文件中数据的文本形式。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › <a href="encoders.html">编码器</a></div>
+  <h1>Ascii85</h1>
+  <p class="summary">4 个字节写成 5 个可打印字符，比 Base64 更短：PDF 和 PostScript 文件中数据的文本形式。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>Ascii85 也叫 Base85，用 85 个字符书写字节：按顺序从 <code>!</code> 到 <code>u</code> 的 ASCII 字符。每 4 个字节变成 5 个字符，所以文本比数据长 25%，比 <a class="ref" href="base64.html">Base64</a> 短。PostScript 和 PDF 文件用这种形式存放图片和字体。它只是一种写法，不是加密。</p>
+<div class="table"><table><tr><th>字节</th><th>写作</th></tr><tr><td>4 个字节</td><td>5 个字符</td></tr><tr><td>4 个零字节</td><td><code>z</code></td></tr><tr><td>4 个空格</td><td>5 个字符；启用 <a class="ref" href="#row-ascii85-mode">y 缩写</a> 时为 <code>y</code></td></tr><tr><td>末尾剩余的 1、2 或 3 个字节</td><td>2、3 或 4 个字符，无填充</td></tr></table></div>
+<p>这些字符包括引号、<code>\</code>、<code>&lt;</code> 和 <code>&amp;</code>，因此在程序代码、JSON 或 HTML 中需要转义；<a class="ref" href="base64.html">Base64</a> 在这些场合则不需要。</p>
+<p>编码结果只有一行，前后没有标记。解码会跳过空格和换行符；许多文件在文本前后加上的标记 <code>&lt;~</code> 和 <code>~&gt;</code>，可以一并选中，也可以不选。其他任何字符都是错误。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/ascii85/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-operation_type">
+<h3>模式<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>方向：正向（编码、加密、压缩）或反向（解码、解密、解压）。</p>
+<p>运行的方向。第一项（默认）是正向：“编码”、“加密”、“压缩”。第二项是反向：“解码”、“解密”、“解压”。当文件以文本、图片或字节以外的其他形式显示时，没有这一行：整个文件只能正向处理。</p>
+
+</div>
+<div class="row" id="row-ascii85-mode">
+<h3>y 缩写<a class="anchor" href="#row-ascii85-mode">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>是：4 个空格写成一个 y，与 btoa 相同。PostScript 和 PDF 没有这种写法：选否。</p>
+<p><b>是</b>：把 4 个空格写成一个 <code>y</code>，与 btoa 程序相同，解码时也照此读取。<b>否</b>：即 PostScript 和 PDF 的 Ascii85，空格与其他字节一样编码，待解码文本中出现 <code>y</code> 则为错误。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-coded">
+<h3>结果（新标签页）<a class="anchor" href="#row-coded">#</a></h3>
+<p>结果是一个单独的文档，在新标签页中打开。编码时在输入的名称后加上该编码的扩展名：<code>notes.txt</code> 变成 <code>notes.txt.base64</code>。解码时去掉它；名称没有该扩展名时则加上 <code>.decoded</code>。编码后的文档是单行文本，末尾没有换行符。</p>
+<p>Ascii85：扩展名是 <code>.ascii85</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-text">
+<h3>编码一段文本<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#text" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
+<ol>
+<li>打开内容为 <code>Hello World!</code>（12 个字节）的文件并选中它的全部字节。</li>
+<li>在“算法”部分选择 <b>Ascii85</b>（“编码器”组）；<a class="ref" href="#row-operation_type">模式</a> 为“编码”，<a class="ref" href="#row-ascii85-mode">y 缩写</a> 为“否”。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：文本会在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">87cURD]i,&quot;Ebo80</code></p>
+<p>12 个字节用 15 个字符；Base64 需要 16 个。</p>
+</div>
+<div class="example" id="example-tail">
+<h3>长度不是 4 的倍数<a class="anchor" href="#example-tail">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#tail" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>全部: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<ol>
+<li>打开内容为 <code>foobar</code> 的文件（6 个字节），并选中它的全部字节。</li>
+<li>选择 <b>Ascii85</b>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">AoDTs@&lt;)</code></p>
+<p><code>foob</code> 用 5 个字符，最后两个字节用 3 个。</p>
+</div>
+<div class="example" id="example-zeros">
+<h3>零字节<a class="anchor" href="#example-zeros">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#zeros" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">00 00 00 00 66 6F 6F 62</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 00 00 00 66 6F 6F 62</span></dd></dl>
+<ol>
+<li>打开包含 8 个字节 <code>00 00 00 00 66 6F 6F 62</code> 的文件并全部选中。</li>
+<li>选择 <b>Ascii85</b>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">zAoDTs</code></p>
+<p>前 4 个字节是零：写成一个 <code>z</code>。它只代表完整的一组 4 个字节。</p>
+</div>
+<div class="example" id="example-spaces">
+<h3>把空格写成 y<a class="anchor" href="#example-spaces">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#spaces" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>name    value   </code> · <span class="mono">6E 61 6D 65 20 20 20 20 76 61 6C 75 65 20 20 20</span></dd><dt>选区</dt><dd>全部: <span class="mono">6E 61 6D 65 20 20 20 20 76 61 6C 75 65 20 20 20</span></dd><dt>y 缩写</dt><dd><code>是</code></dd></dl>
+<ol>
+<li>打开内容为 <code>name</code>、4 个空格、<code>value</code>、3 个空格（16 个字节）的文件并选中它的全部字节。</li>
+<li>选择 <b>Ascii85</b>，将 <a class="ref" href="#row-ascii85-mode">y 缩写</a> 设为“是”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">DIIBnyG%#30AKW*&lt;</code></p>
+<p><code>name</code> 之后的 4 个空格就是 <code>y</code>。选“否”时则写成 <code>+&lt;VdL</code>。</p>
+</div>
+<div class="example" id="example-decode">
+<h3>解码<a class="anchor" href="#example-decode">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#decode" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>87cUR D]i,&quot;  Ebo80</code> · <span class="mono">38 37 63 55 52 20 44 5D 69 2C 22 20 20 45 62 6F 38 30</span></dd><dt>选区</dt><dd>全部: <span class="mono">38 37 63 55 52 20 44 5D 69 2C 22 20 20 45 62 6F 38 30</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
+<ol>
+<li>打开内容为 <code>87cUR D]i,&quot;  Ebo80</code> 的文件并选中它的全部字节。</li>
+<li>选择 <b>Ascii85</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解码”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello World!</code></p>
+<p>第一个示例的逆过程；空格会被跳过。</p>
+</div>
+<div class="example" id="example-pdf">
+<h3>PDF 文件中的流<a class="anchor" href="#example-pdf">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#pdf" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>stream 6&lt;#&#x27;U87cURD^cf.C*5rE~&gt; endstream</code> · <span class="mono">73 74 72 65 61 6D 20 36 3C 23 27 55 38 37 63 55 52 44 5E 63 66 2E 43 2A 35 72 45 7E 3E 20 65 6E 64 73 74 72 65 61 6D</span></dd><dt>选区</dt><dd>偏移 7，大小 20: <span class="mono">36 3C 23 27 55 38 37 63 55 52 44 5E 63 66 2E 43 2A 35 72 45</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
+<ol>
+<li>打开内容为 <code>stream 6&lt;#&#x27;U87cURD^cf.C*5rE~&gt; endstream</code> 的文件，这是 PDF 文件的一段，其中的流使用过滤器 <code>/ASCII85Decode</code>。</li>
+<li>选中 <code>stream</code> 与 <code>~&gt;</code> 之间的 20 个字符：从偏移 7 开始。</li>
+<li>选择 <b>Ascii85</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解码”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">BT (Hello) Tj ET</code></p>
+<p>这些是绘制单词 Hello 的命令。如果流还带有 <code>/FlateDecode</code>，这里得到的就是压缩数据。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf">PDF 规范 7.4.3：ASCII85Decode（英文）</a></li>
+<li><a href="https://www.adobe.com/jp/print/postscript/pdfs/PLRM.pdf">PostScript Language Reference （英文）</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Ascii85">维基百科上的 Ascii85（英文）</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>

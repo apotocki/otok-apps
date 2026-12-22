@@ -83,11 +83,15 @@
 </ul>
 </section>
 <section class="group">
-<h2>Encodeurs</h2>
+<h2><a href="encoders.html">Encodeurs</a></h2>
+<p class="group">Des octets écrits en texte imprimable, et l’inverse, pour les endroits prévus pour du texte. Ce n’est pas un chiffrement : n’importe qui peut les décoder. <a href="encoders.html">En savoir plus…</a></p>
 <ul class="algs">
 <li data-keywords="Base16, hex, hexadecimal, hex string, hex digits, encode, decode, binary to text, RFC 4648, xxd, 0x Base16, hex, RFC 4648, xxd, 0x, hexadécimal, chiffres hexadécimaux, chaîne hexadécimale, encoder, décoder, binaire en texte"><a class="ref" href="base16.html">Base16</a><br>Hexadécimal : chaque octet en deux chiffres, 0-9 et A-F. Les hachages et les clés s’écrivent souvent ainsi ; le texte est deux fois plus long que les données.</li>
 <li data-keywords="Base32, base32hex, Crockford, z-base-32, zbase32, encode, decode, binary to text, RFC 4648, TOTP, 2FA, authenticator, secret, otpauth, onion, NSEC3 Base32, base32hex, Crockford, z-base-32, zbase32, RFC 4648, TOTP, 2FA, otpauth, onion, NSEC3, authentification, secret, double facteur, encoder, décoder"><a class="ref" href="base32.html">Base32</a><br>Des octets en lettres et chiffres sans casse mêlée, 5 octets en 8 signes : secrets des applications d’authentification, codes à dicter ou à saisir.</li>
 <li data-keywords="Base58, Base58Check, base58btc, Bitcoin, address, WIF, Flickr, GMP, Ripple, XRP, Solana, IPFS, CID, encode, decode, checksum, binary to text Base58, Base58Check, base58btc, Bitcoin, WIF, Flickr, GMP, Ripple, XRP, Solana, IPFS, CID, adresse, somme de contrôle, encoder, décoder"><a class="ref" href="base58.html">Base58</a><br>Des octets écrits comme un seul nombre, en lettres et chiffres sans signes ambigus : adresses Bitcoin et XRP, IPFS, avec ou sans somme de contrôle.</li>
+<li data-keywords="Base64, base64url, MIME, PEM, data URL, JWT, Basic authentication, attachment, encode, decode, padding, binary to text, RFC 4648 Base64, base64url, MIME, PEM, data URL, JWT, RFC 4648, authentification Basic, pièce jointe, remplissage, encoder, décoder"><a class="ref" href="base64.html">Base64</a><br>La façon courante d’écrire des octets dans du texte, 3 octets en 4 signes : pièces jointes, pages web, JSON, clés, certificats.</li>
+<li data-keywords="Ascii85, Base85, btoa, ASCII85Decode, PDF, PostScript, encode, decode, binary to text Ascii85, Base85, btoa, ASCII85Decode, PDF, PostScript, encoder, décoder"><a class="ref" href="ascii85.html">Ascii85</a><br>4 octets en 5 caractères imprimables, plus court que Base64 : la forme texte des données dans les fichiers PDF et PostScript.</li>
+<li data-keywords="Z85, ZeroMQ, 0MQ, Base85, CurveZMQ, Curve25519, encode, decode, binary to text Z85, ZeroMQ, 0MQ, Base85, CurveZMQ, Curve25519, encoder, décoder"><a class="ref" href="z85.html">Z85</a><br>Le Base85 de ZeroMQ, 4 octets en 5 caractères sans guillemets ni barre oblique inverse : clés dans du code et des fichiers de configuration.</li>
 </ul>
 </section>
 <p class="none hidden" id="none">Aucun algorithme trouvé</p>

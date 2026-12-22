@@ -83,11 +83,15 @@
 </ul>
 </section>
 <section class="group">
-<h2>Encoders</h2>
+<h2><a href="encoders.html">Encoders</a></h2>
+<p class="group">Bytes written as printable text and back, to pass through places made for text. No encryption: anyone can decode them. <a href="encoders.html">More…</a></p>
 <ul class="algs">
 <li data-keywords="Base16, hex, hexadecimal, hex string, hex digits, encode, decode, binary to text, RFC 4648, xxd, 0x"><a class="ref" href="base16.html">Base16</a><br>Hex: every byte as two digits, 0-9 and A-F. Hashes and keys are usually written so; the text is twice as long as the data.</li>
 <li data-keywords="Base32, base32hex, Crockford, z-base-32, zbase32, encode, decode, binary to text, RFC 4648, TOTP, 2FA, authenticator, secret, otpauth, onion, NSEC3"><a class="ref" href="base32.html">Base32</a><br>Bytes as letters and digits without mixed case, 5 bytes as 8 digits: authenticator secrets, codes to read aloud or type.</li>
 <li data-keywords="Base58, Base58Check, base58btc, Bitcoin, address, WIF, Flickr, GMP, Ripple, XRP, Solana, IPFS, CID, encode, decode, checksum, binary to text"><a class="ref" href="base58.html">Base58</a><br>Bytes as one number in letters and digits without look-alikes: Bitcoin and XRP addresses, IPFS, with or without a checksum.</li>
+<li data-keywords="Base64, base64url, MIME, PEM, data URL, JWT, Basic authentication, attachment, encode, decode, padding, binary to text, RFC 4648"><a class="ref" href="base64.html">Base64</a><br>The usual way to put bytes into text, 3 bytes as 4 digits: mail attachments, web pages, JSON, keys, certificates.</li>
+<li data-keywords="Ascii85, Base85, btoa, ASCII85Decode, PDF, PostScript, encode, decode, binary to text"><a class="ref" href="ascii85.html">Ascii85</a><br>4 bytes as 5 printable characters, shorter than Base64: the text form of data in PDF and PostScript files.</li>
+<li data-keywords="Z85, ZeroMQ, 0MQ, Base85, CurveZMQ, Curve25519, encode, decode, binary to text"><a class="ref" href="z85.html">Z85</a><br>ZeroMQ&#x27;s Base85, 4 bytes as 5 characters without quotes or backslashes: keys in program code and settings files.</li>
 </ul>
 </section>
 <p class="none hidden" id="none">No algorithms found</p>

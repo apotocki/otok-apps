@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="tr" data-page="ascii85">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ascii85 · Otok Hex algoritmaları</title>
+<meta name="description" content="4 bayt 5 yazdırılabilir karakter olur, Base64&#x27;ten kısadır: PDF ve PostScript dosyalarındaki verinin metin biçimi.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a> › <a href="encoders.html">Kodlayıcılar</a></div>
+  <h1>Ascii85</h1>
+  <p class="summary">4 bayt 5 yazdırılabilir karakter olur, Base64&#x27;ten kısadır: PDF ve PostScript dosyalarındaki verinin metin biçimi.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex, iPhone, iPad ve Android için bir hex düzenleyicidir: bir dosyanın her baytını gösterir ve düzenler, bir seçim üzerinde sağlama toplamları, özetler, şifreler ve sıkıştırıcılar çalıştırır. Bu sayfalar, uygulamada denenebilecek örneklerle algoritmalarını anlatır.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Açıklama</h2>
+<p>Base85 adıyla da bilinen Ascii85, baytları 85 karakterle yazar: sırasıyla <code>!</code> ile <code>u</code> arasındaki ASCII karakterleri. Her 4 bayt 5 karakter olur, yani metin veriden %25 uzundur, <a class="ref" href="base64.html">Base64</a> metninden ise kısadır. PostScript ve PDF dosyaları resimleri ve yazı tiplerini bu biçimde taşır. Bu bir gösterimdir, şifreleme değil.</p>
+<div class="table"><table><tr><th>Baytlar</th><th>Yazılışı</th></tr><tr><td>4 bayt</td><td>5 karakter</td></tr><tr><td>4 sıfır baytı</td><td><code>z</code></td></tr><tr><td>4 boşluk</td><td>5 karakter ya da <a class="ref" href="#row-ascii85-mode">y Kısaltması</a> ile <code>y</code></td></tr><tr><td>Sonda kalan 1, 2 ya da 3 bayt</td><td>2, 3 ya da 4 karakter, dolgu yok</td></tr></table></div>
+<p>Karakterler arasında tırnaklar, <code>\</code>, <code>&lt;</code> ve <code>&amp;</code> da vardır; bu yüzden metin program kodunda, JSON ya da HTML içinde kaçış dizileriyle yazılmalıdır. <a class="ref" href="base64.html">Base64</a> için orada buna gerek yoktur.</p>
+<p>Kodlama, çevresinde işaret olmayan tek bir satır yazar. Kod çözme boşlukları ve satır sonlarını atlar; birçok dosyada metnin çevresinde bulunan <code>&lt;~</code> ve <code>~&gt;</code> işaretleri metinle birlikte seçilebilir ya da dışarıda bırakılabilir. Başka her karakter hatadır.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/ascii85/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
+</section>
+<section id="rows">
+<h2>Satırlar</h2>
+<div class="row" id="row-operation_type">
+<h3>Mod<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Yön: ileri (kodlama, şifreleme, sıkıştırma) ya da geri (kod çözme, şifre çözme, açma).</p>
+<p>Çalıştırmanın yönü. Önce seçili olan ilk seçenek ileri gider: kodlama, şifreleme, sıkıştırma. İkincisi geri alır: kod çözme, şifre çözme, açma. Dosya metin, resim ya da baytlardan başka bir görünümde gösterildiğinde bu satır yoktur: dosyanın tamamı yalnızca ileri yönde işlenir.</p>
+
+</div>
+<div class="row" id="row-ascii85-mode">
+<h3>y Kısaltması<a class="anchor" href="#row-ascii85-mode">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Evet: 4 boşluk, btoa&#x27;daki gibi tek bir y olarak yazılır. PostScript ve PDF&#x27;de bu yoktur: Hayır.</p>
+<p><b>Evet</b>, btoa programı gibi 4 boşluğu tek bir <code>y</code> olarak yazar ve geri okur. <b>Hayır</b>, PostScript ve PDF&#x27;nin Ascii85 biçimidir: boşluklar öteki baytlar gibi kodlanır, kodu çözülecek metindeki bir <code>y</code> ise hatadır.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Çalıştır<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Algoritmayı seçili baytlar üzerinde çalıştırır. Seçim yoksa girdi boştur; “Baytlar” dışındaki bir gösterimde girdi tüm dosyadır.</p>
+<p>Düğme girdisini adlandırır: dosyanın bir kısmı için <i>9 Bytes üzerinde çalıştır</i>, tamamı seçiliyken ya da dosya
+        görüntü, metin veya “Baytlar” dışında bir gösterimle gösterildiğinde <i>Tüm dosyada çalıştır, 9 Bytes</i>,
+        seçim yokken <i>Boş girdiyle çalıştır</i>.
+        Boş girdinin sağlama toplamı algoritmanın başlangıç değeridir: bir gerçekleştirimin hızlı bir sınaması.</p>
+
+</div>
+<div class="row" id="row-coded">
+<h3>Sonuç (yeni sekme)<a class="anchor" href="#row-coded">#</a></h3>
+<p>Sonuç ayrı bir belgedir ve yeni bir sekmede açılır. Kodlama, girdinin adına kodlamanın uzantısını ekler: <code>notes.txt</code> dosyasından <code>notes.txt.base64</code> çıkar. Kod çözme onu geri kaldırır; uzantısı olmayan bir ada <code>.decoded</code> ekler. Kodlanmış belge tek satırlık metindir, sonunda satır sonu yoktur.</p>
+<p>Ascii85: uzantı <code>.ascii85</code> olur.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Örnekler</h2>
+<div class="example" id="example-text">
+<h3>Bir metni kodlama<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#text" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
+<ol>
+<li><code>Hello World!</code> metnini (12 bayt) içeren bir dosya açın ve tüm baytlarını seçin.</li>
+<li>Algoritma bölümünde <b>Ascii85</b> algoritmasını seçin (“Kodlayıcılar” grubu); <a class="ref" href="#row-operation_type">Mod</a> “Kodla”, <a class="ref" href="#row-ascii85-mode">y Kısaltması</a> “Hayır” durumundadır.</li>
+<li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: metin yeni bir sekmede açılır.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">87cURD]i,&quot;Ebo80</code></p>
+<p>12 bayt için 15 karakter; Base64 için 16 gerekir.</p>
+</div>
+<div class="example" id="example-tail">
+<h3>4&#x27;ün katı olmayan bir uzunluk<a class="anchor" href="#example-tail">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#tail" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<ol>
+<li><code>foobar</code> metnini içeren bir dosya açın (6 bayt) ve tüm baytlarını seçin.</li>
+<li><b>Ascii85</b> algoritmasını seçin ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">AoDTs@&lt;)</code></p>
+<p><code>foob</code> için 5, son iki bayt için 3 karakter.</p>
+</div>
+<div class="example" id="example-zeros">
+<h3>Sıfır baytları<a class="anchor" href="#example-zeros">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#zeros" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono">00 00 00 00 66 6F 6F 62</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">00 00 00 00 66 6F 6F 62</span></dd></dl>
+<ol>
+<li>8 baytlık <code>00 00 00 00 66 6F 6F 62</code> dosyasını açın ve hepsini seçin.</li>
+<li><b>Ascii85</b> algoritmasını seçin ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">zAoDTs</code></p>
+<p>İlk 4 bayt sıfırdır: tek bir <code>z</code>. Yalnızca 4&#x27;lük bütün bir grubun yerine geçer.</p>
+</div>
+<div class="example" id="example-spaces">
+<h3>y olarak boşluklar<a class="anchor" href="#example-spaces">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#spaces" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>name    value   </code> · <span class="mono">6E 61 6D 65 20 20 20 20 76 61 6C 75 65 20 20 20</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">6E 61 6D 65 20 20 20 20 76 61 6C 75 65 20 20 20</span></dd><dt>y Kısaltması</dt><dd><code>Evet</code></dd></dl>
+<ol>
+<li><code>name</code>, 4 boşluk, <code>value</code> ve 3 boşluktan oluşan metni (16 bayt) içeren bir dosya açın ve tüm baytlarını seçin.</li>
+<li><b>Ascii85</b> algoritmasını seçin, <a class="ref" href="#row-ascii85-mode">y Kısaltması</a> satırını “Evet” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">DIIBnyG%#30AKW*&lt;</code></p>
+<p><code>name</code> sonrasındaki 4 boşluk <code>y</code> olur. “Hayır” ile <code>+&lt;VdL</code> olurlar.</p>
+</div>
+<div class="example" id="example-decode">
+<h3>Kod çözme<a class="anchor" href="#example-decode">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#decode" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>87cUR D]i,&quot;  Ebo80</code> · <span class="mono">38 37 63 55 52 20 44 5D 69 2C 22 20 20 45 62 6F 38 30</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">38 37 63 55 52 20 44 5D 69 2C 22 20 20 45 62 6F 38 30</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
+<ol>
+<li><code>87cUR D]i,&quot;  Ebo80</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
+<li><b>Ascii85</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Kodu Çöz” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">Hello World!</code></p>
+<p>İlk örneğin tersi; boşluklar atlanır.</p>
+</div>
+<div class="example" id="example-pdf">
+<h3>Bir PDF dosyasının akışı<a class="anchor" href="#example-pdf">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#pdf" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>stream 6&lt;#&#x27;U87cURD^cf.C*5rE~&gt; endstream</code> · <span class="mono">73 74 72 65 61 6D 20 36 3C 23 27 55 38 37 63 55 52 44 5E 63 66 2E 43 2A 35 72 45 7E 3E 20 65 6E 64 73 74 72 65 61 6D</span></dd><dt>Seçim</dt><dd>ofset 7, boyut 20: <span class="mono">36 3C 23 27 55 38 37 63 55 52 44 5E 63 66 2E 43 2A 35 72 45</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
+<ol>
+<li><code>stream 6&lt;#&#x27;U87cURD^cf.C*5rE~&gt; endstream</code> metnini içeren bir dosya açın; bu, akışının süzgeci <code>/ASCII85Decode</code> olan bir PDF dosyasının parçasıdır.</li>
+<li><code>stream</code> ile <code>~&gt;</code> arasındaki 20 karakteri seçin: ofset 7&#x27;den başlayarak.</li>
+<li><b>Ascii85</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Kodu Çöz” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">BT (Hello) Tj ET</code></p>
+<p>Hello sözcüğünü çizen komutlar. <code>/FlateDecode</code> süzgeci de olan bir akış burada sıkıştırılmış veri verir.</p>
+</div>
+</section>
+<section id="references">
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf">PDF belirtimi, 7.4.3: ASCII85Decode (İngilizce)</a></li>
+<li><a href="https://www.adobe.com/jp/print/postscript/pdfs/PLRM.pdf">PostScript Language Reference (İngilizce)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Ascii85">Vikipedi&#x27;de Ascii85 (İngilizce)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tüm algoritmalar</a> · <a href="../../">Otok Hex desteği</a></footer>
+</body>
+</html>
