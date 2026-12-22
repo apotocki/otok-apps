@@ -33,7 +33,7 @@
 <section id="about">
 <h2>Beschreibung</h2>
 <p>PBKDF2 (RSA Laboratories, 2000; RFC 8018, NIST SP 800-132) macht aus einem Passwort einen Schlüssel. Es wiederholt <a class="ref" href="hmac.html">HMAC</a> mit dem Passwort als Schlüssel viele tausendmal, beginnend mit dem Salt, sodass jeder Rateversuch so viel kostet wie der ganze Lauf. Die ausgewählten Bytes sind das Passwort, das Ergebnis ist der Schlüssel.</p>
-<p>Es ist die älteste der Passwortableitungen und überall zu finden: WPA2-Schlüssel im WLAN, LUKS1-Datenträger, BIP-39-Wallets, die Passwort-Hashes von Django. Es braucht fast keinen Speicher, daher probieren Grafikkarten Passwörter schnell durch: Für etwas Neues ist ARGON2 oder SCRYPT besser, PBKDF2 dort, wo ein Standard es verlangt. Für ein Geheimnis, das bereits stark ist, genügt <a class="ref" href="hkdf.html">HKDF</a>.</p>
+<p>Es ist die älteste der Passwortableitungen und überall zu finden: WPA2-Schlüssel im WLAN, LUKS1-Datenträger, BIP-39-Wallets, die Passwort-Hashes von Django. Es braucht fast keinen Speicher, daher probieren Grafikkarten Passwörter schnell durch: Für etwas Neues ist <a class="ref" href="argon2.html">ARGON2</a> oder <a class="ref" href="scrypt.html">SCRYPT</a> besser, PBKDF2 dort, wo ein Standard es verlangt. Für ein Geheimnis, das bereits stark ist, genügt <a class="ref" href="hkdf.html">HKDF</a>.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/pbkdf2/">In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind</a></p>
 </section>
 <section id="rows">

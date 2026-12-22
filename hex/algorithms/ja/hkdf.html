@@ -33,7 +33,7 @@
 <section id="about">
 <h2>概要</h2>
 <p>HKDF（Krawczyk、2010 年。RFC 5869）は、すでに十分強い秘密、つまり Diffie-Hellman 交換の共有秘密やランダムなマスター鍵から鍵を作ります。<a class="ref" href="hmac.html">HMAC</a> を 2 段階で使います。抽出は秘密を擬似ランダム鍵 <code>PRK = HMAC(salt, secret)</code> にまとめ、展開はそれを必要なバイト数までブロックごとに伸ばし、各ブロックに Info を入れます。選択したバイトが秘密、結果が鍵です。</p>
-<p>1 つの秘密から、Info ごとに 1 つずつ、多くの独立した鍵ができます。TLS 1.3、Signal、WireGuard、HPKE（RFC 9180）はこの方法で鍵を導出します。HKDF は高速なので、パスワードには向きません。推測 1 回の手間が導出と同じくらい小さいためです。パスワードには PBKDF2、SCRYPT、ARGON2、BCRYPT を使ってください。</p>
+<p>1 つの秘密から、Info ごとに 1 つずつ、多くの独立した鍵ができます。TLS 1.3、Signal、WireGuard、HPKE（RFC 9180）はこの方法で鍵を導出します。HKDF は高速なので、パスワードには向きません。推測 1 回の手間が導出と同じくらい小さいためです。パスワードには <a class="ref" href="pbkdf2.html">PBKDF2</a>、<a class="ref" href="scrypt.html">SCRYPT</a>、<a class="ref" href="argon2.html">ARGON2</a>、<a class="ref" href="bcrypt.html">BCRYPT</a> を使ってください。</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/hkdf/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
 </section>
 <section id="rows">

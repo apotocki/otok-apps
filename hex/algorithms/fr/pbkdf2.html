@@ -33,7 +33,7 @@
 <section id="about">
 <h2>Description</h2>
 <p>PBKDF2 (RSA Laboratories, 2000 ; RFC 8018, NIST SP 800-132) fait une clé à partir d’un mot de passe. Il répète <a class="ref" href="hmac.html">HMAC</a>, avec le mot de passe pour clé, des milliers de fois en partant du sel, si bien que chaque essai coûte autant que l’exécution entière. Les octets sélectionnés sont le mot de passe, le résultat est la clé.</p>
-<p>C’est la plus ancienne des dérivations de mot de passe, et on la trouve partout : clés Wi-Fi WPA2, disques LUKS1, portefeuilles BIP-39, hachages de mots de passe de Django. Elle ne demande presque pas de mémoire, si bien que les cartes graphiques essaient vite les mots de passe : pour du nouveau, ARGON2 ou SCRYPT vaut mieux, PBKDF2 là où une norme l’exige. Pour un secret déjà fort, <a class="ref" href="hkdf.html">HKDF</a> suffit.</p>
+<p>C’est la plus ancienne des dérivations de mot de passe, et on la trouve partout : clés Wi-Fi WPA2, disques LUKS1, portefeuilles BIP-39, hachages de mots de passe de Django. Elle ne demande presque pas de mémoire, si bien que les cartes graphiques essaient vite les mots de passe : pour du nouveau, <a class="ref" href="argon2.html">ARGON2</a> ou <a class="ref" href="scrypt.html">SCRYPT</a> vaut mieux, PBKDF2 là où une norme l’exige. Pour un secret déjà fort, <a class="ref" href="hkdf.html">HKDF</a> suffit.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/pbkdf2/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
 </section>
 <section id="rows">

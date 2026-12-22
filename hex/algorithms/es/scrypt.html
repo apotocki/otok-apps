@@ -33,7 +33,7 @@
 <section id="about">
 <h2>Descripción</h2>
 <p>scrypt (Percival, 2009; RFC 7914) hace una clave a partir de una contraseña y es lento a propósito, como <a class="ref" href="pbkdf2.html">PBKDF2</a>, pero además necesita memoria: llena una tabla grande y la lee en un orden que depende de los datos. Una tarjeta gráfica o un chip especial tiene muchos núcleos y poca memoria para cada uno, así que adivinar en ellos rinde mucho menos. Los bytes seleccionados son la contraseña, el resultado es la clave.</p>
-<p>Se creó para el servicio de copias de seguridad Tarsnap y protege los archivos de claves de los monederos de Ethereum; Litecoin y Dogecoin lo usan, con poca memoria, como prueba de trabajo. Para contraseñas guardadas OWASP pone primero ARGON2 y después scrypt. Todos los números –coste, tamaño de bloque, paralelismo, longitud– son parte de la receta: si cambia uno, la clave es otra.</p>
+<p>Se creó para el servicio de copias de seguridad Tarsnap y protege los archivos de claves de los monederos de Ethereum; Litecoin y Dogecoin lo usan, con poca memoria, como prueba de trabajo. Para contraseñas guardadas OWASP pone primero <a class="ref" href="argon2.html">ARGON2</a> y después scrypt. Todos los números –coste, tamaño de bloque, paralelismo, longitud– son parte de la receta: si cambia uno, la clave es otra.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/scrypt/">En C++: la biblioteca dataforge, ejemplos que son sus pruebas</a></p>
 </section>
 <section id="rows">

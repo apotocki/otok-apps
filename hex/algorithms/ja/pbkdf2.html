@@ -33,7 +33,7 @@
 <section id="about">
 <h2>概要</h2>
 <p>PBKDF2（RSA Laboratories、2000 年。RFC 8018、NIST SP 800-132）はパスワードから鍵を作ります。パスワードを鍵とする <a class="ref" href="hmac.html">HMAC</a> を、ソルトから始めて何万回も繰り返すので、推測 1 回ごとに実行全体と同じ手間がかかります。選択したバイトがパスワード、結果が鍵です。</p>
-<p>パスワードからの導出では最も古く、WPA2 の Wi-Fi の鍵、LUKS1 のディスク、BIP-39 のウォレット、Django のパスワードハッシュなど、いたるところで使われています。メモリをほとんど使わないため、グラフィックカードはパスワードを高速に試せます。新しく作るものには ARGON2 か SCRYPT が適しており、PBKDF2 は規格が求める場合に使います。すでに十分強い秘密には <a class="ref" href="hkdf.html">HKDF</a> で足ります。</p>
+<p>パスワードからの導出では最も古く、WPA2 の Wi-Fi の鍵、LUKS1 のディスク、BIP-39 のウォレット、Django のパスワードハッシュなど、いたるところで使われています。メモリをほとんど使わないため、グラフィックカードはパスワードを高速に試せます。新しく作るものには <a class="ref" href="argon2.html">ARGON2</a> か <a class="ref" href="scrypt.html">SCRYPT</a> が適しており、PBKDF2 は規格が求める場合に使います。すでに十分強い秘密には <a class="ref" href="hkdf.html">HKDF</a> で足ります。</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/pbkdf2/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
 </section>
 <section id="rows">

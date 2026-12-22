@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="es" data-page="beltkrp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BELT-KRP (СТБ 34.101.31-2020) · Algoritmos de Otok Hex</title>
+<meta name="description" content="Una clave nueva a partir de una fuerte, con belt, el cifrado por bloques de Bielorrusia (STB 34.101.31-2020): para renovar una clave o hacer varias.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>BELT-KRP (СТБ 34.101.31-2020)</h1>
+  <p class="summary">Una clave nueva a partir de una fuerte, con belt, el cifrado por bloques de Bielorrusia (STB 34.101.31-2020): para renovar una clave o hacer varias.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex es un editor hexadecimal para iPhone, iPad y Android: muestra y edita cada byte de un archivo y aplica sumas de verificación, hashes, cifrados y compresores a una selección. Estas páginas describen sus algoritmos, con ejemplos para probar en la app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descripción</h2>
+<p>BELT-KRP hace una clave nueva a partir de una que ya es fuerte. Es el algoritmo belt-keyrep de STB 34.101.31-2020, la norma bielorrusa del cifrado belt; la biblioteca Bee2 lo llama KRP. Los bytes seleccionados son la clave, 16, 24 o 32, y el resultado es la clave nueva.</p>
+<p>Sirve para dos cosas. Una clave se puede renovar al cabo de un tiempo: la nueva ocupa su lugar, y quien descubra la nueva no puede hallar la antigua. Y una clave puede dar varias, una por encabezado: para el cifrado, para <a class="ref" href="beltmac.html">BELT-MAC (СТБ 34.101.31-2020)</a>, para otro usuario. Las dos partes necesitan la misma clave, el mismo nivel y el mismo encabezado para llegar al mismo resultado.</p>
+<p>Es rápido, así que no sirve para contraseñas: para ellas use <a class="ref" href="pbkdf2.html">PBKDF2</a> o <a class="ref" href="argon2.html">ARGON2</a>. Fuera de las normas de Bielorrusia, <a class="ref" href="hkdf.html">HKDF</a> hace el mismo trabajo.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/beltkrp/">En C++: la biblioteca dataforge, ejemplos que son sus pruebas</a></p>
+</section>
+<section id="rows">
+<h2>Las filas</h2>
+<div class="row" id="row-krpkeysz">
+<h3>Tamaño de clave<a class="anchor" href="#row-krpkeysz">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>El tamaño de la clave nueva; no mayor que el de la seleccionada.</p>
+<p>El tamaño de la clave nueva: 128, 192 o 256 bits, 256 elegido de entrada. No puede ser más larga que la seleccionada: una clave de 16 bytes solo da una de 128 bits. El tamaño entra en el cálculo, así que una clave más corta no es el comienzo de una más larga.</p>
+
+</div>
+<div class="row" id="row-krplevel">
+<h3>Nivel<a class="anchor" href="#row-krplevel">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Cuántas veces se renovó la clave: 01, luego 02, etc.; se rellena con ceros hasta 12 bytes.</p>
+<p>El nivel de la clave seleccionada, 12 bytes; uno más corto se rellena con ceros. Cuenta cuántas veces se renovó la clave, con el byte menos significativo primero: el ejemplo de la norma empieza en <code>01</code>. El nivel de la clave nueva es uno más: escriba <code>02</code> cuando se renueve a su vez.</p>
+
+</div>
+<div class="row" id="row-krpheader">
+<h3>Encabezado<a class="anchor" href="#row-krpheader">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Para qué es la clave nueva: otro encabezado da otra clave. Se rellena con ceros hasta 16 bytes.</p>
+<p>El encabezado de la clave nueva, 16 bytes; uno más corto se rellena con ceros. Distingue las claves hechas a partir de una misma: ponga para qué o para quién es la clave. No es secreto. Se escribe como bytes hexadecimales, o como texto con el botón de la fila.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ejecutar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Ejecuta el algoritmo sobre los bytes seleccionados. Sin selección, la entrada está vacía; en una vista distinta de «Bytes», es todo el archivo.</p>
+<p>El botón nombra su entrada: <i>Ejecutar en 9 Bytes</i> para una parte del archivo, <i>Ejecutar en todo el archivo, 9 Bytes</i>
+        cuando está todo seleccionado o el archivo se muestra como imagen, como texto o en una vista distinta de «Bytes»,
+        <i>Ejecutar con entrada vacía</i> sin selección.
+        La suma de comprobación de la entrada vacía es el valor inicial del algoritmo: una prueba rápida de una implementación.</p>
+<p>BELT-KRP (СТБ 34.101.31-2020): una selección que no sea de 16, 24 o 32 bytes es un error.</p>
+</div>
+<div class="row" id="row-document">
+<h3>Resultado (pestaña nueva)<a class="anchor" href="#row-document">#</a></h3>
+<p>El resultado es un documento propio: se abre en una pestaña nueva, con el nombre de la entrada y la extensión del algoritmo: <code>notes.txt.sha256</code>, o <code>notes.txt[7:9].sha256</code> para los 9 bytes desde el desplazamiento 7. Sus bytes son el valor; otros programas los muestran en una línea de dígitos hexadecimales, normalmente en minúsculas.</p>
+<p>BELT-KRP (СТБ 34.101.31-2020): la clave nueva, 16, 24 o 32 bytes. La extensión indica su tamaño: <code>.belt-krp256</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Ejemplos</h2>
+<div class="example" id="example-stb">
+<h3>El ejemplo de la norma<a class="anchor" href="#example-stb">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#stb" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Selección</dt><dd>todo: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Nivel</dt><dd><span class="mono">01</span></dd><dt>Encabezado</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>Abra un archivo con la clave, los 32 bytes <code>E9 DE E7 2C … 8B F6</code>, y selecciónelos todos.</li>
+<li>En la sección Algoritmo elija <b>BELT-KRP (СТБ 34.101.31-2020)</b> (grupo Hashes); <a class="ref" href="#row-krpkeysz">Tamaño de clave</a> es 256.</li>
+<li>Escriba <code>01</code> en <a class="ref" href="#row-krplevel">Nivel</a> y <code>5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</code> en <a class="ref" href="#row-krpheader">Encabezado</a>.</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>: la clave nueva se abre en una pestaña nueva.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">76 E1 66 E6 AB 21 25 6B 67 39 39 7B 67 2B 87 96 14 B8 1C F0 59 55 FC 3A B0 93 43 A7 45 C4 8F 77</span></p>
+<p>La tabla A.28 de STB 34.101.31-2020, la clave de 256 bits.</p>
+</div>
+<div class="example" id="example-key128">
+<h3>Una clave más corta<a class="anchor" href="#example-key128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#key128" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Selección</dt><dd>todo: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Tamaño de clave</dt><dd><code>128</code></dd><dt>Nivel</dt><dd><span class="mono">01</span></dd><dt>Encabezado</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>Abra el archivo del primer ejemplo y seleccione todos sus bytes.</li>
+<li>Elija <b>BELT-KRP (СТБ 34.101.31-2020)</b>, rellene las filas como en el primer ejemplo, elija 128 en <a class="ref" href="#row-krpkeysz">Tamaño de clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">6B BB C2 33 66 70 D3 1A B8 3D AA 90 D5 2C 05 41</span></p>
+<p>La clave de 128 bits de la misma tabla: no son los primeros 16 bytes de la de 256 bits.</p>
+</div>
+<div class="example" id="example-part">
+<h3>La clave como parte de un archivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#part" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">4B 45 59 3D E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Selección</dt><dd>desplazamiento 4, tamaño 32: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Nivel</dt><dd><span class="mono">01</span></dd><dt>Encabezado</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>KEY=</code> seguido de los 32 bytes de la clave.</li>
+<li>Seleccione los 32 bytes <code>E9 DE E7 2C … 8B F6</code>: desde el desplazamiento 4.</li>
+<li>Elija <b>BELT-KRP (СТБ 34.101.31-2020)</b>, rellene las filas como en el primer ejemplo y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">76 E1 66 E6 AB 21 25 6B 67 39 39 7B 67 2B 87 96 14 B8 1C F0 59 55 FC 3A B0 93 43 A7 45 C4 8F 77</span></p>
+<p>Solo cuentan los bytes seleccionados: el resultado es el del primer ejemplo.</p>
+</div>
+<div class="example" id="example-next">
+<h3>Renovar la clave nueva<a class="anchor" href="#example-next">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#next" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">76 E1 66 E6 AB 21 25 6B 67 39 39 7B 67 2B 87 96 14 B8 1C F0 59 55 FC 3A B0 93 43 A7 45 C4 8F 77</span></dd><dt>Selección</dt><dd>todo: <span class="mono">76 E1 66 E6 AB 21 25 6B 67 39 39 7B 67 2B 87 96 14 B8 1C F0 59 55 FC 3A B0 93 43 A7 45 C4 8F 77</span></dd><dt>Nivel</dt><dd><span class="mono">02</span></dd><dt>Encabezado</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>En la pestaña del resultado del primer ejemplo seleccione sus 32 bytes.</li>
+<li>Elija <b>BELT-KRP (СТБ 34.101.31-2020)</b>, escriba <code>02</code> en <a class="ref" href="#row-krplevel">Nivel</a> y el encabezado del primer ejemplo en <a class="ref" href="#row-krpheader">Encabezado</a>, y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">DF 3E D8 F1 9F 89 70 23 BA 4D 97 E3 92 16 1D B1 4A 9D EC 46 0C 86 09 06 39 C9 09 07 C8 D7 12 4E</span></p>
+<p>La segunda renovación: el nivel ha subido en uno.</p>
+</div>
+<div class="example" id="example-header">
+<h3>Una clave para cada fin<a class="anchor" href="#example-header">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#header" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Selección</dt><dd>todo: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Nivel</dt><dd><span class="mono">01</span></dd><dt>Encabezado</dt><dd><code>mail</code> · <span class="mono">6D 61 69 6C</span></dd></dl>
+<ol>
+<li>Abra el archivo del primer ejemplo y seleccione todos sus bytes.</li>
+<li>Elija <b>BELT-KRP (СТБ 34.101.31-2020)</b>, escriba <code>01</code> en <a class="ref" href="#row-krplevel">Nivel</a> y <code>mail</code> como texto en <a class="ref" href="#row-krpheader">Encabezado</a>, y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">9D F5 A2 CE 8C 0E 7E 93 C8 61 BE 35 FC 84 FE E8 C4 A9 73 36 CE 71 28 82 E1 00 7D 9A 35 41 F7 28</span></p>
+<p>Con el encabezado <code>disk</code> la clave es <code>B9 26 99 41 … 9E 55</code>: nada en común.</p>
+</div>
+<div class="example" id="example-short">
+<h3>Una clave de 16 bytes<a class="anchor" href="#example-short">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#short" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47</span></dd><dt>Selección</dt><dd>todo: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47</span></dd><dt>Tamaño de clave</dt><dd><code>128</code></dd><dt>Nivel</dt><dd><span class="mono">01</span></dd><dt>Encabezado</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>Abra un archivo con los 16 bytes <code>E9 DE E7 2C … 96 47</code> y selecciónelos todos.</li>
+<li>Elija <b>BELT-KRP (СТБ 34.101.31-2020)</b>, rellene las filas como en el primer ejemplo, elija 128 en <a class="ref" href="#row-krpkeysz">Tamaño de clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">D6 7F 7A 00 AD 71 AE 29 44 DE B5 3C 86 46 D2 7A</span></p>
+<p>Con 192 o 256 la ejecución termina con un error: la clave nueva no puede ser más larga que la antigua.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referencias</h2>
+<ul>
+<li><a href="https://apmi.bsu.by/assets/files/std/belt-spec372.pdf">STB 34.101.31-2020: la norma (en ruso)</a></li>
+<li><a href="https://apmi.bsu.by/resources/std.html">Las normas criptográficas de Bielorrusia (en ruso)</a></li>
+<li><a href="https://github.com/agievich/bee2">Bee2: la biblioteca de los autores de la norma (en inglés)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos los algoritmos</a> · <a href="../../">Soporte de Otok Hex</a></footer>
+</body>
+</html>

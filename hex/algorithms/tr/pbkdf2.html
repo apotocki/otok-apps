@@ -33,7 +33,7 @@
 <section id="about">
 <h2>Açıklama</h2>
 <p>PBKDF2 (RSA Laboratories, 2000; RFC 8018, NIST SP 800-132) paroladan anahtar üretir. Parolayı anahtar olarak kullanan <a class="ref" href="hmac.html">HMAC</a> işlemini tuzdan başlayarak binlerce kez yineler; böylece her tahmin bütün çalıştırma kadar pahalı olur. Seçili baytlar paroladır, sonuç anahtardır.</p>
-<p>Paroladan türetmelerin en eskisidir ve her yerde bulunur: WPA2 Wi-Fi anahtarları, LUKS1 diskleri, BIP-39 cüzdanları, Django&#x27;nun parola özetleri. Neredeyse hiç bellek istemez, bu yüzden ekran kartları parolaları hızla dener: yeni bir şey için ARGON2 ya da SCRYPT daha iyidir, PBKDF2 ise bir standardın istediği yerde. Zaten güçlü olan bir sır için <a class="ref" href="hkdf.html">HKDF</a> yeterlidir.</p>
+<p>Paroladan türetmelerin en eskisidir ve her yerde bulunur: WPA2 Wi-Fi anahtarları, LUKS1 diskleri, BIP-39 cüzdanları, Django&#x27;nun parola özetleri. Neredeyse hiç bellek istemez, bu yüzden ekran kartları parolaları hızla dener: yeni bir şey için <a class="ref" href="argon2.html">ARGON2</a> ya da <a class="ref" href="scrypt.html">SCRYPT</a> daha iyidir, PBKDF2 ise bir standardın istediği yerde. Zaten güçlü olan bir sır için <a class="ref" href="hkdf.html">HKDF</a> yeterlidir.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/pbkdf2/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
 </section>
 <section id="rows">

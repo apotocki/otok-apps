@@ -33,7 +33,7 @@
 <section id="about">
 <h2>简介</h2>
 <p>PBKDF2（RSA Laboratories，2000 年；RFC 8018，NIST SP 800-132）由口令生成密钥。它以口令为密钥，从盐值开始把 <a class="ref" href="hmac.html">HMAC</a> 重复成千上万次，使每猜一次口令的代价都与完整运行一次相同。选中的字节是口令，结果是密钥。</p>
-<p>它是最早的口令派生算法，随处可见：WPA2 无线网络密钥、LUKS1 磁盘、BIP-39 钱包、Django 的口令哈希。它几乎不需要内存，所以显卡可以很快地尝试口令：新的设计更适合用 ARGON2 或 SCRYPT，标准要求时才用 PBKDF2。对于本身已足够强的秘密，<a class="ref" href="hkdf.html">HKDF</a> 就够了。</p>
+<p>它是最早的口令派生算法，随处可见：WPA2 无线网络密钥、LUKS1 磁盘、BIP-39 钱包、Django 的口令哈希。它几乎不需要内存，所以显卡可以很快地尝试口令：新的设计更适合用 <a class="ref" href="argon2.html">ARGON2</a> 或 <a class="ref" href="scrypt.html">SCRYPT</a>，标准要求时才用 PBKDF2。对于本身已足够强的秘密，<a class="ref" href="hkdf.html">HKDF</a> 就够了。</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/pbkdf2/">C++ 版：dataforge 库，示例即其测试</a></p>
 </section>
 <section id="rows">

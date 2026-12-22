@@ -33,7 +33,7 @@
 <section id="about">
 <h2>Description</h2>
 <p>scrypt (Percival, 2009 ; RFC 7914) fait une clé à partir d’un mot de passe et, comme <a class="ref" href="pbkdf2.html">PBKDF2</a>, il est lent à dessein, mais il lui faut aussi de la mémoire : il remplit une grande table et la lit dans un ordre qui dépend des données. Une carte graphique ou une puce spécialisée a beaucoup de cœurs et peu de mémoire pour chacun, si bien qu’y essayer des mots de passe rapporte bien moins. Les octets sélectionnés sont le mot de passe, le résultat est la clé.</p>
-<p>Il a été créé pour le service de sauvegarde Tarsnap et protège les fichiers de clés des portefeuilles Ethereum ; Litecoin et Dogecoin l’utilisent, avec peu de mémoire, comme preuve de travail. Pour les mots de passe stockés, l’OWASP place ARGON2 en premier et scrypt ensuite. Tous les nombres – coût, taille de bloc, parallélisme, longueur – font partie de la recette : changez-en un et la clé est autre.</p>
+<p>Il a été créé pour le service de sauvegarde Tarsnap et protège les fichiers de clés des portefeuilles Ethereum ; Litecoin et Dogecoin l’utilisent, avec peu de mémoire, comme preuve de travail. Pour les mots de passe stockés, l’OWASP place <a class="ref" href="argon2.html">ARGON2</a> en premier et scrypt ensuite. Tous les nombres – coût, taille de bloc, parallélisme, longueur – font partie de la recette : changez-en un et la clé est autre.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/scrypt/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
 </section>
 <section id="rows">

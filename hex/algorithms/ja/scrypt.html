@@ -33,7 +33,7 @@
 <section id="about">
 <h2>概要</h2>
 <p>scrypt（Percival、2009 年。RFC 7914）はパスワードから鍵を作ります。<a class="ref" href="pbkdf2.html">PBKDF2</a> と同じく意図的に遅くしてありますが、メモリも必要とします。大きな表を埋め、データによって決まる順序で読み出すためです。グラフィックカードや専用チップはコアが多く、コアごとのメモリは少ないので、そこでの推測の利点はずっと小さくなります。選択したバイトがパスワード、結果が鍵です。</p>
-<p>バックアップサービス Tarsnap のために作られ、Ethereum のウォレットの鍵ファイルを守っています。Litecoin と Dogecoin は、少ないメモリの設定でプルーフ・オブ・ワークに使います。保存するパスワードについて、OWASP は ARGON2 を第一に、次に scrypt を勧めています。コスト、ブロックサイズ、並列度、長さはすべてレシピの一部で、1 つでも変えると別の鍵になります。</p>
+<p>バックアップサービス Tarsnap のために作られ、Ethereum のウォレットの鍵ファイルを守っています。Litecoin と Dogecoin は、少ないメモリの設定でプルーフ・オブ・ワークに使います。保存するパスワードについて、OWASP は <a class="ref" href="argon2.html">ARGON2</a> を第一に、次に scrypt を勧めています。コスト、ブロックサイズ、並列度、長さはすべてレシピの一部で、1 つでも変えると別の鍵になります。</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/scrypt/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
 </section>
 <section id="rows">

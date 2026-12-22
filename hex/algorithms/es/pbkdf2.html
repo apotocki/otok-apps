@@ -33,7 +33,7 @@
 <section id="about">
 <h2>Descripción</h2>
 <p>PBKDF2 (RSA Laboratories, 2000; RFC 8018, NIST SP 800-132) hace una clave a partir de una contraseña. Repite <a class="ref" href="hmac.html">HMAC</a>, con la contraseña como clave, muchos miles de veces empezando por la sal, de modo que cada intento cuesta tanto como la ejecución entera. Los bytes seleccionados son la contraseña, el resultado es la clave.</p>
-<p>Es la más antigua de las derivaciones de contraseñas y está en todas partes: claves Wi-Fi WPA2, discos LUKS1, monederos BIP-39, los hashes de contraseñas de Django. Casi no necesita memoria, así que las tarjetas gráficas prueban contraseñas deprisa: para algo nuevo es mejor ARGON2 o SCRYPT, y PBKDF2 donde un estándar lo pide. Para un secreto que ya es fuerte basta <a class="ref" href="hkdf.html">HKDF</a>.</p>
+<p>Es la más antigua de las derivaciones de contraseñas y está en todas partes: claves Wi-Fi WPA2, discos LUKS1, monederos BIP-39, los hashes de contraseñas de Django. Casi no necesita memoria, así que las tarjetas gráficas prueban contraseñas deprisa: para algo nuevo es mejor <a class="ref" href="argon2.html">ARGON2</a> o <a class="ref" href="scrypt.html">SCRYPT</a>, y PBKDF2 donde un estándar lo pide. Para un secreto que ya es fuerte basta <a class="ref" href="hkdf.html">HKDF</a>.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/pbkdf2/">En C++: la biblioteca dataforge, ejemplos que son sus pruebas</a></p>
 </section>
 <section id="rows">

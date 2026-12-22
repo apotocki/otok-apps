@@ -33,7 +33,7 @@
 <section id="about">
 <h2>简介</h2>
 <p>scrypt（Percival，2009 年；RFC 7914）由口令生成密钥。它与 <a class="ref" href="pbkdf2.html">PBKDF2</a> 一样故意放慢速度，但还需要内存：先填满一张大表，再按取决于数据的顺序读取。显卡或专用芯片核心很多，而每个核心的内存很少，所以在上面猜测口令的收益要小得多。选中的字节是口令，结果是密钥。</p>
-<p>它是为备份服务 Tarsnap 设计的，也用来保护以太坊钱包的密钥文件；莱特币和狗狗币以较小的内存用它作工作量证明。对于存储的口令，OWASP 首推 ARGON2，其次是 scrypt。所有数字——代价、分组大小、并行度、长度——都是配方的一部分：改动任何一个，密钥就不同。</p>
+<p>它是为备份服务 Tarsnap 设计的，也用来保护以太坊钱包的密钥文件；莱特币和狗狗币以较小的内存用它作工作量证明。对于存储的口令，OWASP 首推 <a class="ref" href="argon2.html">ARGON2</a>，其次是 scrypt。所有数字——代价、分组大小、并行度、长度——都是配方的一部分：改动任何一个，密钥就不同。</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/scrypt/">C++ 版：dataforge 库，示例即其测试</a></p>
 </section>
 <section id="rows">

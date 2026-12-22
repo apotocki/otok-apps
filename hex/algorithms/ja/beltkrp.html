@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ja" data-page="beltkrp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BELT-KRP (СТБ 34.101.31-2020) · Otok Hex のアルゴリズム</title>
+<meta name="description" content="ベラルーシのブロック暗号 belt（STB 34.101.31-2020）で、強い鍵から新しい鍵を作ります。鍵の更新や、複数の鍵を作るのに使います。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>言語 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja" selected>日本語</option><option value="zh">中文</option></select></label><label>テーマ <select id="theme"><option value="auto">システム</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">アルゴリズム</a> › <a href="hashes.html">ハッシュ</a></div>
+  <h1>BELT-KRP (СТБ 34.101.31-2020)</h1>
+  <p class="summary">ベラルーシのブロック暗号 belt（STB 34.101.31-2020）で、強い鍵から新しい鍵を作ります。鍵の更新や、複数の鍵を作るのに使います。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex は iPhone、iPad、Android 用の16進エディタです。ファイルのすべてのバイトを表示・編集し、選択範囲にチェックサム、ハッシュ、暗号、圧縮を実行できます。このページでは、そのアルゴリズムをアプリで試せる例とともに説明します。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>概要</h2>
+<p>BELT-KRP は、すでに十分に強い鍵から新しい鍵を作ります。ベラルーシの belt 暗号の規格 STB 34.101.31-2020 にある belt-keyrep というアルゴリズムで、ライブラリ Bee2 では KRP と呼ばれます。選択した 16、24、32 バイトが鍵、結果が新しい鍵です。</p>
+<p>用途は 2 つあります。1 つは鍵の更新です。しばらく使った鍵を新しい鍵に置き換えます。新しい鍵を知られても、古い鍵を求めることはできません。もう 1 つは、1 つの鍵からヘッダーごとに別の鍵を作ることです。暗号化用、<a class="ref" href="beltmac.html">BELT-MAC (СТБ 34.101.31-2020)</a> 用、別の利用者用などです。同じ結果を得るには、双方が同じ鍵、レベル、ヘッダーを使う必要があります。</p>
+<p>高速なので、パスワードには向きません。パスワードには <a class="ref" href="pbkdf2.html">PBKDF2</a> か <a class="ref" href="argon2.html">ARGON2</a> を使ってください。ベラルーシの規格以外では <a class="ref" href="hkdf.html">HKDF</a> が同じ役割を果たします。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/beltkrp/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
+</section>
+<section id="rows">
+<h2>フォームの行</h2>
+<div class="row" id="row-krpkeysz">
+<h3>鍵長<a class="anchor" href="#row-krpkeysz">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>新しい鍵のサイズ。選択した鍵より長くはできません。</p>
+<p>新しい鍵のサイズで、128、192、256 ビットです。最初は 256 です。選択した鍵より長くはできず、16 バイトの鍵からは 128 ビットの鍵だけが作れます。サイズも計算に入るので、短い鍵は長い鍵の先頭にはなりません。</p>
+
+</div>
+<div class="row" id="row-krplevel">
+<h3>レベル<a class="anchor" href="#row-krplevel">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>鍵を何回更新したか。01、次は 02 と続きます。12 バイトまでゼロで埋められます。</p>
+<p>選択した鍵のレベルで、12 バイトです。短ければゼロで埋められます。鍵を何回更新したかを、最下位バイトを先頭にして数えます。規格の例は <code>01</code> から始まります。新しい鍵のレベルは 1 つ大きくなり、それをさらに更新するときは <code>02</code> と入力します。</p>
+
+</div>
+<div class="row" id="row-krpheader">
+<h3>ヘッダー<a class="anchor" href="#row-krpheader">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>新しい鍵の用途。ヘッダーが違えば鍵も変わります。16 バイトまでゼロで埋められます。</p>
+<p>新しい鍵のヘッダーで、16 バイトです。短ければゼロで埋められます。1 つの鍵から作った複数の鍵を区別するためのもので、鍵の用途や持ち主を書きます。秘密ではありません。16 進バイトで入力するか、行のボタンでテキストとして入力します。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>実行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>選択したバイトに対してアルゴリズムを実行します。選択範囲がない場合、入力は空です。「バイト」以外の表示方法では、ファイル全体が入力になります。</p>
+<p>ボタンには入力が表示されます。ファイルの一部なら <i>9 Bytes に実行</i>、すべてを選択したとき、またはファイルを画像・テキストなど
+        「バイト」以外の表示方法で表示しているときは <i>ファイル全体に実行、9 Bytes</i>、選択範囲がなければ <i>空の入力で実行</i> です。
+        空の入力のチェックサムはアルゴリズムの初期値で、実装を手早く確かめるのに使えます。</p>
+<p>BELT-KRP (СТБ 34.101.31-2020)：選択範囲が 16、24、32 バイトのどれでもない場合はエラーになります。</p>
+</div>
+<div class="row" id="row-document">
+<h3>結果（新しいタブ）<a class="anchor" href="#row-document">#</a></h3>
+<p>結果は独立したドキュメントです。入力の名前にアルゴリズムの拡張子を付けた名前の新しいタブで開きます。<code>notes.txt.sha256</code>、オフセット 7 からの 9 バイトなら <code>notes.txt[7:9].sha256</code> です。そのバイト列が値で、ほかのプログラムは通常、小文字の 16 進数 1 行で表示します。</p>
+<p>BELT-KRP (СТБ 34.101.31-2020)：新しい鍵で、16、24、32 バイトのいずれかです。拡張子がサイズを示します：<code>.belt-krp256</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>例</h2>
+<div class="example" id="example-stb">
+<h3>規格の例<a class="anchor" href="#example-stb">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#stb" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>レベル</dt><dd><span class="mono">01</span></dd><dt>ヘッダー</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>鍵となる 32 バイト <code>E9 DE E7 2C … 8B F6</code> のファイルを開き、すべて選択します。</li>
+<li>「アルゴリズム」セクションで <b>BELT-KRP (СТБ 34.101.31-2020)</b>（「ハッシュ」グループ）を選びます。<a class="ref" href="#row-krpkeysz">鍵長</a> は 256 です。</li>
+<li><a class="ref" href="#row-krplevel">レベル</a> に <code>01</code>、<a class="ref" href="#row-krpheader">ヘッダー</a> に <code>5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</code> を入力します。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。新しい鍵が新しいタブで開きます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">76 E1 66 E6 AB 21 25 6B 67 39 39 7B 67 2B 87 96 14 B8 1C F0 59 55 FC 3A B0 93 43 A7 45 C4 8F 77</span></p>
+<p>STB 34.101.31-2020 の表 A.28 にある 256 ビットの鍵です。</p>
+</div>
+<div class="example" id="example-key128">
+<h3>短い鍵<a class="anchor" href="#example-key128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#key128" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>鍵長</dt><dd><code>128</code></dd><dt>レベル</dt><dd><span class="mono">01</span></dd><dt>ヘッダー</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>最初の例のファイルを開き、そのバイトをすべて選択します。</li>
+<li><b>BELT-KRP (СТБ 34.101.31-2020)</b> を選び、各行を最初の例と同じように入力し、<a class="ref" href="#row-krpkeysz">鍵長</a> で 128 を選んで <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">6B BB C2 33 66 70 D3 1A B8 3D AA 90 D5 2C 05 41</span></p>
+<p>同じ表の 128 ビットの鍵です。256 ビットの鍵の最初の 16 バイトではありません。</p>
+</div>
+<div class="example" id="example-part">
+<h3>ファイルの一部が鍵の場合<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">4B 45 59 3D E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>選択範囲</dt><dd>オフセット 4、サイズ 32: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>レベル</dt><dd><span class="mono">01</span></dd><dt>ヘッダー</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>テキスト <code>KEY=</code> の後に鍵の 32 バイトが続くファイルを開きます。</li>
+<li>32 バイト <code>E9 DE E7 2C … 8B F6</code> を選択します。オフセット 4 からです。</li>
+<li><b>BELT-KRP (СТБ 34.101.31-2020)</b> を選び、各行を最初の例と同じように入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">76 E1 66 E6 AB 21 25 6B 67 39 39 7B 67 2B 87 96 14 B8 1C F0 59 55 FC 3A B0 93 43 A7 45 C4 8F 77</span></p>
+<p>選択したバイトだけが対象です。結果は最初の例と同じです。</p>
+</div>
+<div class="example" id="example-next">
+<h3>新しい鍵をさらに更新する<a class="anchor" href="#example-next">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#next" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">76 E1 66 E6 AB 21 25 6B 67 39 39 7B 67 2B 87 96 14 B8 1C F0 59 55 FC 3A B0 93 43 A7 45 C4 8F 77</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">76 E1 66 E6 AB 21 25 6B 67 39 39 7B 67 2B 87 96 14 B8 1C F0 59 55 FC 3A B0 93 43 A7 45 C4 8F 77</span></dd><dt>レベル</dt><dd><span class="mono">02</span></dd><dt>ヘッダー</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>最初の例の結果のタブで、32 バイトをすべて選択します。</li>
+<li><b>BELT-KRP (СТБ 34.101.31-2020)</b> を選び、<a class="ref" href="#row-krplevel">レベル</a> に <code>02</code>、<a class="ref" href="#row-krpheader">ヘッダー</a> に最初の例のヘッダーを入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">DF 3E D8 F1 9F 89 70 23 BA 4D 97 E3 92 16 1D B1 4A 9D EC 46 0C 86 09 06 39 C9 09 07 C8 D7 12 4E</span></p>
+<p>2 回目の更新です。レベルが 1 つ上がっています。</p>
+</div>
+<div class="example" id="example-header">
+<h3>用途ごとの鍵<a class="anchor" href="#example-header">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#header" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>レベル</dt><dd><span class="mono">01</span></dd><dt>ヘッダー</dt><dd><code>mail</code> · <span class="mono">6D 61 69 6C</span></dd></dl>
+<ol>
+<li>最初の例のファイルを開き、そのバイトをすべて選択します。</li>
+<li><b>BELT-KRP (СТБ 34.101.31-2020)</b> を選び、<a class="ref" href="#row-krplevel">レベル</a> に <code>01</code>、<a class="ref" href="#row-krpheader">ヘッダー</a> にテキストで <code>mail</code> と入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">9D F5 A2 CE 8C 0E 7E 93 C8 61 BE 35 FC 84 FE E8 C4 A9 73 36 CE 71 28 82 E1 00 7D 9A 35 41 F7 28</span></p>
+<p>ヘッダーを <code>disk</code> にすると鍵は <code>B9 26 99 41 … 9E 55</code> となり、共通点はありません。</p>
+</div>
+<div class="example" id="example-short">
+<h3>16 バイトの鍵<a class="anchor" href="#example-short">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#short" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47</span></dd><dt>鍵長</dt><dd><code>128</code></dd><dt>レベル</dt><dd><span class="mono">01</span></dd><dt>ヘッダー</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>16 バイト <code>E9 DE E7 2C … 96 47</code> のファイルを開き、すべて選択します。</li>
+<li><b>BELT-KRP (СТБ 34.101.31-2020)</b> を選び、各行を最初の例と同じように入力し、<a class="ref" href="#row-krpkeysz">鍵長</a> で 128 を選んで <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">D6 7F 7A 00 AD 71 AE 29 44 DE B5 3C 86 46 D2 7A</span></p>
+<p>192 や 256 ではエラーになります。新しい鍵を古い鍵より長くすることはできません。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考資料</h2>
+<ul>
+<li><a href="https://apmi.bsu.by/assets/files/std/belt-spec372.pdf">STB 34.101.31-2020：規格（ロシア語）</a></li>
+<li><a href="https://apmi.bsu.by/resources/std.html">ベラルーシの暗号規格（ロシア語）</a></li>
+<li><a href="https://github.com/agievich/bee2">Bee2：規格の作者のライブラリ（英語）</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">すべてのアルゴリズム</a> · <a href="../../">Otok Hex サポート</a></footer>
+</body>
+</html>

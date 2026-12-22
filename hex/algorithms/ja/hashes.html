@@ -38,7 +38,7 @@
 <section id="kinds">
 <h2>ハッシュ、MAC、鍵導出</h2>
 <p>このグループには、ハッシュを基にした 3 種類のアルゴリズムがあります。</p>
-<div class="table"><table><tr><th>種類</th><th>鍵</th><th>得られるもの</th><th>リストでは</th></tr><tr><td>ハッシュ</td><td>なし</td><td>データの指紋。誰でも計算・確認できます</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>秘密鍵</td><td>鍵の持ち主だけが作れるタグ。データがその人から来て、改ざんされていないことを示します</td><td><a class="ref" href="hmac.html">HMAC</a>, <a class="ref" href="cmac.html">CMAC</a>, <a class="ref" href="gmac.html">GMAC</a>, <a class="ref" href="kmac.html">KMAC</a>, <a class="ref" href="poly1305.html">POLY1305</a>, <a class="ref" href="siphash.html">SIPHASH</a></td></tr><tr><td>鍵導出</td><td>パスワードまたは秘密</td><td>パスワードや共有秘密から鍵を作ります。パスワード用は推測を高くつかせるため、わざと遅くしてあります</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
+<div class="table"><table><tr><th>種類</th><th>鍵</th><th>得られるもの</th><th>リストでは</th></tr><tr><td>ハッシュ</td><td>なし</td><td>データの指紋。誰でも計算・確認できます</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>秘密鍵</td><td>鍵の持ち主だけが作れるタグ。データがその人から来て、改ざんされていないことを示します</td><td><a class="ref" href="hmac.html">HMAC</a>, <a class="ref" href="cmac.html">CMAC</a>, <a class="ref" href="gmac.html">GMAC</a>, <a class="ref" href="kmac.html">KMAC</a>, <a class="ref" href="poly1305.html">POLY1305</a>, <a class="ref" href="siphash.html">SIPHASH</a></td></tr><tr><td>鍵導出</td><td>パスワードまたは秘密</td><td>パスワードや共有秘密から鍵を作ります。パスワード用は推測を高くつかせるため、わざと遅くしてあります</td><td><a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a>, <a class="ref" href="argon2.html">ARGON2</a>, <a class="ref" href="bcrypt.html">BCRYPT</a>, <a class="ref" href="hkdf.html">HKDF</a>, <a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a>, <a class="ref" href="beltkrp.html">BELT-KRP (СТБ 34.101.31-2020)</a></td></tr></table></div>
 <p>データの横に置いた単なるハッシュは、ハッシュ自体が信頼できる所から得たものである場合にしか守りになりません。データを変えられる者は、その横のハッシュも変えられるからです。MAC は鍵なしでは計算し直せないので、データと一緒に送れます。</p>
 </section>
 <section id="compare">
@@ -85,6 +85,7 @@
 <li><a class="ref" href="argon2.html">ARGON2</a><br>パスワードから鍵を作る、現在の第一候補です（RFC 9106）。時間とメモリを別々に設定できます。Argon2id、Argon2i、Argon2d。</li>
 <li><a class="ref" href="bcrypt.html">BCRYPT</a><br>サイトがパスワードを保存する形式です。ソルトを含む $2b$... という文字列を作り、パスワードを確かめ、中身を表示します。</li>
 <li><a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a><br>openssl enc が -pbkdf2 なしでパスワードから作る鍵と IV。Salted__ で始まるファイルに使います。</li>
+<li><a class="ref" href="beltkrp.html">BELT-KRP (СТБ 34.101.31-2020)</a><br>ベラルーシのブロック暗号 belt（STB 34.101.31-2020）で、強い鍵から新しい鍵を作ります。鍵の更新や、複数の鍵を作るのに使います。</li>
 </ul>
 </section>
 </main>

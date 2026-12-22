@@ -38,7 +38,7 @@
 <section id="kinds">
 <h2>哈希、MAC 与密钥派生</h2>
 <p>该组包含三类基于哈希的算法：</p>
-<div class="table"><table><tr><th>类别</th><th>密钥</th><th>作用</th><th>列表中的算法</th></tr><tr><td>哈希</td><td>无</td><td>数据的指纹：任何人都能计算和校验</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>秘密密钥</td><td>只有持有密钥的人才能生成的标签：数据来自他们且未被修改</td><td><a class="ref" href="hmac.html">HMAC</a>, <a class="ref" href="cmac.html">CMAC</a>, <a class="ref" href="gmac.html">GMAC</a>, <a class="ref" href="kmac.html">KMAC</a>, <a class="ref" href="poly1305.html">POLY1305</a>, <a class="ref" href="siphash.html">SIPHASH</a></td></tr><tr><td>密钥派生</td><td>密码或秘密</td><td>从密码或共享秘密得到密钥；用于密码时故意放慢，使猜测代价高昂</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
+<div class="table"><table><tr><th>类别</th><th>密钥</th><th>作用</th><th>列表中的算法</th></tr><tr><td>哈希</td><td>无</td><td>数据的指纹：任何人都能计算和校验</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>秘密密钥</td><td>只有持有密钥的人才能生成的标签：数据来自他们且未被修改</td><td><a class="ref" href="hmac.html">HMAC</a>, <a class="ref" href="cmac.html">CMAC</a>, <a class="ref" href="gmac.html">GMAC</a>, <a class="ref" href="kmac.html">KMAC</a>, <a class="ref" href="poly1305.html">POLY1305</a>, <a class="ref" href="siphash.html">SIPHASH</a></td></tr><tr><td>密钥派生</td><td>密码或秘密</td><td>从密码或共享秘密得到密钥；用于密码时故意放慢，使猜测代价高昂</td><td><a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a>, <a class="ref" href="argon2.html">ARGON2</a>, <a class="ref" href="bcrypt.html">BCRYPT</a>, <a class="ref" href="hkdf.html">HKDF</a>, <a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a>, <a class="ref" href="beltkrp.html">BELT-KRP (СТБ 34.101.31-2020)</a></td></tr></table></div>
 <p>数据旁边的普通哈希只有在哈希本身来自可信之处时才起保护作用：能改数据的人，也能改存放在旁边的哈希。MAC 没有密钥就无法重新计算，因此可以与数据一起传送。</p>
 </section>
 <section id="compare">
@@ -85,6 +85,7 @@
 <li><a class="ref" href="argon2.html">ARGON2</a><br>由口令得到密钥，如今的首选（RFC 9106）：时间与内存可分别设定。Argon2id、Argon2i、Argon2d。</li>
 <li><a class="ref" href="bcrypt.html">BCRYPT</a><br>网站存储口令的形式：内含盐值的 $2b$... 字符串。可生成字符串、核对口令、显示各部分。</li>
 <li><a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a><br>openssl enc 在不带 -pbkdf2 时由口令得到的密钥和 IV：用于以 Salted__ 开头的文件。</li>
+<li><a class="ref" href="beltkrp.html">BELT-KRP (СТБ 34.101.31-2020)</a><br>用白俄罗斯分组密码 belt（STB 34.101.31-2020）由强密钥得到新密钥：用于更新密钥或生成多个密钥。</li>
 </ul>
 </section>
 </main>

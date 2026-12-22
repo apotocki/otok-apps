@@ -38,7 +38,7 @@
 <section id="kinds">
 <h2>Хеши, MAC и выработка ключей</h2>
 <p>В группе три вида алгоритмов, построенных на хешах:</p>
-<div class="table"><table><tr><th>Вид</th><th>Ключ</th><th>Что даёт</th><th>В списке</th></tr><tr><td>Хеш</td><td>нет</td><td>отпечаток данных: вычислить и проверить его может каждый</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>секретный ключ</td><td>метку, которую может сделать только владелец ключа: данные пришли от него и не изменены</td><td><a class="ref" href="hmac.html">HMAC</a>, <a class="ref" href="cmac.html">CMAC</a>, <a class="ref" href="gmac.html">GMAC</a>, <a class="ref" href="kmac.html">KMAC</a>, <a class="ref" href="poly1305.html">POLY1305</a>, <a class="ref" href="siphash.html">SIPHASH</a></td></tr><tr><td>Выработка ключей</td><td>пароль или секрет</td><td>ключи из пароля или общего секрета; для паролей — нарочно медленно, чтобы перебор был дорогим</td><td>PBKDF2, scrypt, Argon2, bcrypt, HKDF</td></tr></table></div>
+<div class="table"><table><tr><th>Вид</th><th>Ключ</th><th>Что даёт</th><th>В списке</th></tr><tr><td>Хеш</td><td>нет</td><td>отпечаток данных: вычислить и проверить его может каждый</td><td>SHA-2, SHA-3, BLAKE2, BLAKE3, SHA-1, MD5, RIPEMD, Whirlpool, Streebog, SM3</td></tr><tr><td>MAC</td><td>секретный ключ</td><td>метку, которую может сделать только владелец ключа: данные пришли от него и не изменены</td><td><a class="ref" href="hmac.html">HMAC</a>, <a class="ref" href="cmac.html">CMAC</a>, <a class="ref" href="gmac.html">GMAC</a>, <a class="ref" href="kmac.html">KMAC</a>, <a class="ref" href="poly1305.html">POLY1305</a>, <a class="ref" href="siphash.html">SIPHASH</a></td></tr><tr><td>Выработка ключей</td><td>пароль или секрет</td><td>ключи из пароля или общего секрета; для паролей — нарочно медленно, чтобы перебор был дорогим</td><td><a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a>, <a class="ref" href="argon2.html">ARGON2</a>, <a class="ref" href="bcrypt.html">BCRYPT</a>, <a class="ref" href="hkdf.html">HKDF</a>, <a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a>, <a class="ref" href="beltkrp.html">BELT-KRP (СТБ 34.101.31-2020)</a></td></tr></table></div>
 <p>Простой хеш рядом с данными защищает, только если сам хеш получен из надёжного места: кто может изменить данные, может изменить и хеш, хранящийся рядом. MAC без ключа не пересчитать, поэтому он может передаваться вместе с данными.</p>
 </section>
 <section id="compare">
@@ -85,6 +85,7 @@
 <li><a class="ref" href="argon2.html">ARGON2</a><br>Ключ из пароля, сегодня первый выбор (RFC 9106): время и память задаются отдельно. Argon2id, Argon2i, Argon2d.</li>
 <li><a class="ref" href="bcrypt.html">BCRYPT</a><br>Пароли в том виде, в каком их хранят сайты: строка $2b$... с солью внутри. Создаёт её, проверяет пароль, показывает части.</li>
 <li><a class="ref" href="evpbytestokey.html">EVP_BYTESTOKEY</a><br>Ключ и IV, которые openssl enc получает из пароля без -pbkdf2: для файлов, начинающихся с Salted__.</li>
+<li><a class="ref" href="beltkrp.html">BELT-KRP (СТБ 34.101.31-2020)</a><br>Новый ключ из стойкого ключа на основе belt, блочного шифра Беларуси (СТБ 34.101.31-2020): чтобы сменить ключ или сделать несколько.</li>
 </ul>
 </section>
 </main>

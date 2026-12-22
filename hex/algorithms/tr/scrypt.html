@@ -33,7 +33,7 @@
 <section id="about">
 <h2>Açıklama</h2>
 <p>scrypt (Percival, 2009; RFC 7914) paroladan anahtar üretir ve <a class="ref" href="pbkdf2.html">PBKDF2</a> gibi bilerek yavaştır, ama bellek de ister: büyük bir tabloyu doldurur ve onu veriye bağlı bir sırayla okur. Bir ekran kartının ya da özel bir yonganın çok çekirdeği, her çekirdek için ise az belleği vardır; bu yüzden orada tahmin yapmak çok daha az kazandırır. Seçili baytlar paroladır, sonuç anahtardır.</p>
-<p>Tarsnap yedekleme hizmeti için yapılmıştır ve Ethereum cüzdanlarının anahtar dosyalarını korur; Litecoin ve Dogecoin onu az bellekle iş kanıtı olarak kullanır. Saklanan parolalar için OWASP önce ARGON2&#x27;yi, sonra scrypt&#x27;i önerir. Bütün sayılar – maliyet, blok boyutu, paralellik, uzunluk – tarifin parçasıdır: biri değişirse anahtar başka olur.</p>
+<p>Tarsnap yedekleme hizmeti için yapılmıştır ve Ethereum cüzdanlarının anahtar dosyalarını korur; Litecoin ve Dogecoin onu az bellekle iş kanıtı olarak kullanır. Saklanan parolalar için OWASP önce <a class="ref" href="argon2.html">ARGON2</a>&#x27;yi, sonra scrypt&#x27;i önerir. Bütün sayılar – maliyet, blok boyutu, paralellik, uzunluk – tarifin parçasıdır: biri değişirse anahtar başka olur.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/scrypt/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
 </section>
 <section id="rows">

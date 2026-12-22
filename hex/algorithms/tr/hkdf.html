@@ -33,7 +33,7 @@
 <section id="about">
 <h2>Açıklama</h2>
 <p>HKDF (Krawczyk, 2010; RFC 5869), zaten güçlü olan bir sırdan anahtar üretir: bir Diffie-Hellman değişiminin ortak sırrından ya da rastgele bir ana anahtardan. İki adımda <a class="ref" href="hmac.html">HMAC</a> kullanır. Çıkarma, sırrı sözde rastgele bir anahtarda toplar, <code>PRK = HMAC(salt, secret)</code>; genişletme onu gereken bayt sayısına blok blok uzatır, her blokta Info vardır. Seçili baytlar sırdır, sonuç anahtardır.</p>
-<p>Bir sır, her Info için bir tane olmak üzere çok sayıda bağımsız anahtar verir. TLS 1.3, Signal, WireGuard ve HPKE (RFC 9180) anahtarlarını böyle türetir. HKDF hızlıdır, bu yüzden parolalar için değildir: bir tahmin, türetme kadar ucuzdur. Parola için PBKDF2, SCRYPT, ARGON2 ya da BCRYPT kullanın.</p>
+<p>Bir sır, her Info için bir tane olmak üzere çok sayıda bağımsız anahtar verir. TLS 1.3, Signal, WireGuard ve HPKE (RFC 9180) anahtarlarını böyle türetir. HKDF hızlıdır, bu yüzden parolalar için değildir: bir tahmin, türetme kadar ucuzdur. Parola için <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a>, <a class="ref" href="argon2.html">ARGON2</a> ya da <a class="ref" href="bcrypt.html">BCRYPT</a> kullanın.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/hkdf/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
 </section>
 <section id="rows">

@@ -33,7 +33,7 @@
 <section id="about">
 <h2>Description</h2>
 <p>HKDF (Krawczyk, 2010 ; RFC 5869) fait des clés à partir d’un secret déjà fort : le secret partagé d’un échange Diffie-Hellman ou une clé maîtresse aléatoire. C’est <a class="ref" href="hmac.html">HMAC</a> en deux étapes. L’extraction rassemble le secret en une clé pseudo-aléatoire, <code>PRK = HMAC(salt, secret)</code> ; l’expansion l’étire en autant d’octets qu’il en faut, bloc par bloc, avec Info dans chaque bloc. Les octets sélectionnés sont le secret, le résultat est la clé.</p>
-<p>Un secret donne de nombreuses clés indépendantes, une pour chaque Info. TLS 1.3, Signal, WireGuard et HPKE (RFC 9180) dérivent ainsi leurs clés. HKDF est rapide, il n’est donc pas fait pour les mots de passe : un essai coûte aussi peu que la dérivation. Pour un mot de passe, prenez PBKDF2, SCRYPT, ARGON2 ou BCRYPT.</p>
+<p>Un secret donne de nombreuses clés indépendantes, une pour chaque Info. TLS 1.3, Signal, WireGuard et HPKE (RFC 9180) dérivent ainsi leurs clés. HKDF est rapide, il n’est donc pas fait pour les mots de passe : un essai coûte aussi peu que la dérivation. Pour un mot de passe, prenez <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a>, <a class="ref" href="argon2.html">ARGON2</a> ou <a class="ref" href="bcrypt.html">BCRYPT</a>.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/hkdf/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
 </section>
 <section id="rows">

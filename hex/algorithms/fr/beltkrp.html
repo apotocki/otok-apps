@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="beltkrp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BELT-KRP (СТБ 34.101.31-2020) · Algorithmes de Otok Hex</title>
+<meta name="description" content="Une nouvelle clé à partir d’une clé forte, avec belt, le chiffrement par blocs du Bélarus (STB 34.101.31-2020) : pour renouveler une clé ou en faire plusieurs.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a> › <a href="hashes.html">Hachages</a></div>
+  <h1>BELT-KRP (СТБ 34.101.31-2020)</h1>
+  <p class="summary">Une nouvelle clé à partir d’une clé forte, avec belt, le chiffrement par blocs du Bélarus (STB 34.101.31-2020) : pour renouveler une clé ou en faire plusieurs.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Description</h2>
+<p>BELT-KRP fait une nouvelle clé à partir d’une clé déjà forte. C’est l’algorithme belt-keyrep de STB 34.101.31-2020, la norme bélarusse du chiffrement belt ; la bibliothèque Bee2 l’appelle KRP. Les octets sélectionnés sont la clé, 16, 24 ou 32, et le résultat est la nouvelle clé.</p>
+<p>Il a deux usages. Une clé peut être renouvelée après un certain temps : la nouvelle prend sa place, et qui apprend la nouvelle ne peut pas retrouver l’ancienne. Et une clé peut en donner plusieurs, une par en-tête : pour le chiffrement, pour <a class="ref" href="beltmac.html">BELT-MAC (СТБ 34.101.31-2020)</a>, pour un autre utilisateur. Les deux côtés ont besoin de la même clé, du même niveau et du même en-tête pour obtenir le même résultat.</p>
+<p>Il est rapide, donc pas pour les mots de passe : pour eux, prenez <a class="ref" href="pbkdf2.html">PBKDF2</a> ou <a class="ref" href="argon2.html">ARGON2</a>. En dehors des normes du Bélarus, <a class="ref" href="hkdf.html">HKDF</a> rend le même service.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/beltkrp/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
+</section>
+<section id="rows">
+<h2>Les lignes</h2>
+<div class="row" id="row-krpkeysz">
+<h3>Taille de clé<a class="anchor" href="#row-krpkeysz">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La taille de la nouvelle clé ; pas plus que celle de la clé sélectionnée.</p>
+<p>La taille de la nouvelle clé : 128, 192 ou 256 bits, 256 choisi d’abord. Elle ne peut pas être plus longue que la clé sélectionnée : une clé de 16 octets n’en donne qu’une de 128 bits. La taille entre dans le calcul : une clé plus courte n’est donc pas le début d’une plus longue.</p>
+
+</div>
+<div class="row" id="row-krplevel">
+<h3>Niveau<a class="anchor" href="#row-krplevel">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Combien de fois la clé a été renouvelée : 01, puis 02, etc. ; complété par des zéros à 12 octets.</p>
+<p>Le niveau de la clé sélectionnée, 12 octets ; un niveau plus court est complété par des zéros. Il compte combien de fois la clé a été renouvelée, l’octet de poids faible en premier : l’exemple de la norme commence à <code>01</code>. Le niveau de la nouvelle clé est supérieur d’une unité : saisissez <code>02</code> quand elle est renouvelée à son tour.</p>
+
+</div>
+<div class="row" id="row-krpheader">
+<h3>En-tête<a class="anchor" href="#row-krpheader">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>À quoi sert la nouvelle clé : un autre en-tête donne une autre clé. Complété par des zéros à 16 octets.</p>
+<p>L’en-tête de la nouvelle clé, 16 octets ; un en-tête plus court est complété par des zéros. Il distingue les clés faites à partir d’une même clé : mettez-y à quoi ou à qui la clé est destinée. Il n’est pas secret. Il se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Exécuter<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Exécute l’algorithme sur les octets sélectionnés. Sans sélection, l’entrée est vide ; dans une vue autre que « Octets », c’est tout le fichier.</p>
+<p>Le bouton nomme son entrée : <i>Exécuter sur 9 Bytes</i> pour une partie du fichier, <i>Exécuter sur tout le fichier, 9 Bytes</i>
+        quand tout est sélectionné ou que le fichier est affiché comme image, comme texte ou dans une autre vue que « Octets »,
+        <i>Exécuter sur une entrée vide</i> sans sélection.
+        La somme de contrôle de l’entrée vide est la valeur initiale de l’algorithme : un test rapide d’une implémentation.</p>
+<p>BELT-KRP (СТБ 34.101.31-2020) : une sélection d’une autre taille que 16, 24 ou 32 octets est une erreur.</p>
+</div>
+<div class="row" id="row-document">
+<h3>Résultat (nouvel onglet)<a class="anchor" href="#row-document">#</a></h3>
+<p>Le résultat est un document à part : il s’ouvre dans un nouvel onglet, nommé d’après l’entrée avec l’extension de l’algorithme – <code>notes.txt.sha256</code>, ou <code>notes.txt[7:9].sha256</code> pour les 9 octets à partir du décalage 7. Ses octets sont la valeur ; d’autres programmes les affichent sur une ligne de chiffres hexadécimaux, généralement en minuscules.</p>
+<p>BELT-KRP (СТБ 34.101.31-2020) : la nouvelle clé, 16, 24 ou 32 octets. L’extension indique sa taille : <code>.belt-krp256</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemples</h2>
+<div class="example" id="example-stb">
+<h3>L’exemple de la norme<a class="anchor" href="#example-stb">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#stb" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Niveau</dt><dd><span class="mono">01</span></dd><dt>En-tête</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant la clé, les 32 octets <code>E9 DE E7 2C … 8B F6</code>, et sélectionnez-les tous.</li>
+<li>Dans la section Algorithme, choisissez <b>BELT-KRP (СТБ 34.101.31-2020)</b> (groupe Hachages) ; <a class="ref" href="#row-krpkeysz">Taille de clé</a> vaut 256.</li>
+<li>Saisissez <code>01</code> dans <a class="ref" href="#row-krplevel">Niveau</a> et <code>5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</code> dans <a class="ref" href="#row-krpheader">En-tête</a>.</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a> : la nouvelle clé s’ouvre dans un nouvel onglet.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">76 E1 66 E6 AB 21 25 6B 67 39 39 7B 67 2B 87 96 14 B8 1C F0 59 55 FC 3A B0 93 43 A7 45 C4 8F 77</span></p>
+<p>Le tableau A.28 de STB 34.101.31-2020, la clé de 256 bits.</p>
+</div>
+<div class="example" id="example-key128">
+<h3>Une clé plus courte<a class="anchor" href="#example-key128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#key128" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Taille de clé</dt><dd><code>128</code></dd><dt>Niveau</dt><dd><span class="mono">01</span></dd><dt>En-tête</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>Ouvrez le fichier du premier exemple et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>BELT-KRP (СТБ 34.101.31-2020)</b>, remplissez les lignes comme dans le premier exemple, choisissez 128 dans <a class="ref" href="#row-krpkeysz">Taille de clé</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">6B BB C2 33 66 70 D3 1A B8 3D AA 90 D5 2C 05 41</span></p>
+<p>La clé de 128 bits du même tableau : pas les 16 premiers octets de celle de 256 bits.</p>
+</div>
+<div class="example" id="example-part">
+<h3>La clé comme partie d’un fichier<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#part" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">4B 45 59 3D E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Sélection</dt><dd>décalage 4, taille 32: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Niveau</dt><dd><span class="mono">01</span></dd><dt>En-tête</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier avec le texte <code>KEY=</code> suivi des 32 octets de la clé.</li>
+<li>Sélectionnez les 32 octets <code>E9 DE E7 2C … 8B F6</code> : à partir du décalage 4.</li>
+<li>Choisissez <b>BELT-KRP (СТБ 34.101.31-2020)</b>, remplissez les lignes comme dans le premier exemple et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">76 E1 66 E6 AB 21 25 6B 67 39 39 7B 67 2B 87 96 14 B8 1C F0 59 55 FC 3A B0 93 43 A7 45 C4 8F 77</span></p>
+<p>Seuls les octets sélectionnés comptent : le résultat est celui du premier exemple.</p>
+</div>
+<div class="example" id="example-next">
+<h3>Renouveler la nouvelle clé<a class="anchor" href="#example-next">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#next" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">76 E1 66 E6 AB 21 25 6B 67 39 39 7B 67 2B 87 96 14 B8 1C F0 59 55 FC 3A B0 93 43 A7 45 C4 8F 77</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">76 E1 66 E6 AB 21 25 6B 67 39 39 7B 67 2B 87 96 14 B8 1C F0 59 55 FC 3A B0 93 43 A7 45 C4 8F 77</span></dd><dt>Niveau</dt><dd><span class="mono">02</span></dd><dt>En-tête</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>Dans l’onglet du résultat du premier exemple, sélectionnez ses 32 octets.</li>
+<li>Choisissez <b>BELT-KRP (СТБ 34.101.31-2020)</b>, saisissez <code>02</code> dans <a class="ref" href="#row-krplevel">Niveau</a> et l’en-tête du premier exemple dans <a class="ref" href="#row-krpheader">En-tête</a>, puis touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">DF 3E D8 F1 9F 89 70 23 BA 4D 97 E3 92 16 1D B1 4A 9D EC 46 0C 86 09 06 39 C9 09 07 C8 D7 12 4E</span></p>
+<p>Le second renouvellement : le niveau a augmenté d’une unité.</p>
+</div>
+<div class="example" id="example-header">
+<h3>Une clé pour chaque usage<a class="anchor" href="#example-header">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#header" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd><dt>Niveau</dt><dd><span class="mono">01</span></dd><dt>En-tête</dt><dd><code>mail</code> · <span class="mono">6D 61 69 6C</span></dd></dl>
+<ol>
+<li>Ouvrez le fichier du premier exemple et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>BELT-KRP (СТБ 34.101.31-2020)</b>, saisissez <code>01</code> dans <a class="ref" href="#row-krplevel">Niveau</a> et <code>mail</code> en texte dans <a class="ref" href="#row-krpheader">En-tête</a>, puis touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">9D F5 A2 CE 8C 0E 7E 93 C8 61 BE 35 FC 84 FE E8 C4 A9 73 36 CE 71 28 82 E1 00 7D 9A 35 41 F7 28</span></p>
+<p>Avec l’en-tête <code>disk</code>, la clé est <code>B9 26 99 41 … 9E 55</code> : rien en commun.</p>
+</div>
+<div class="example" id="example-short">
+<h3>Une clé de 16 octets<a class="anchor" href="#example-short">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltkrp/#short" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47</span></dd><dt>Taille de clé</dt><dd><code>128</code></dd><dt>Niveau</dt><dd><span class="mono">01</span></dd><dt>En-tête</dt><dd><span class="mono">5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant les 16 octets <code>E9 DE E7 2C … 96 47</code> et sélectionnez-les tous.</li>
+<li>Choisissez <b>BELT-KRP (СТБ 34.101.31-2020)</b>, remplissez les lignes comme dans le premier exemple, choisissez 128 dans <a class="ref" href="#row-krpkeysz">Taille de clé</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">D6 7F 7A 00 AD 71 AE 29 44 DE B5 3C 86 46 D2 7A</span></p>
+<p>Avec 192 ou 256, l’exécution se termine par une erreur : la nouvelle clé ne peut pas être plus longue que l’ancienne.</p>
+</div>
+</section>
+<section id="references">
+<h2>Références</h2>
+<ul>
+<li><a href="https://apmi.bsu.by/assets/files/std/belt-spec372.pdf">STB 34.101.31-2020 : la norme (en russe)</a></li>
+<li><a href="https://apmi.bsu.by/resources/std.html">Les normes cryptographiques du Bélarus (en russe)</a></li>
+<li><a href="https://github.com/agievich/bee2">Bee2 : la bibliothèque des auteurs de la norme (en anglais)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>
