@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="pt" data-page="siphash">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIPHASH · Algoritmos do Otok Hex</title>
+<meta name="description" content="Um hash com chave rápido para entradas curtas, contra a inundação de hash: as tabelas hash do Python, Rust, Ruby; uma etiqueta de 8 ou 16 bytes.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt" selected>Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>SIPHASH</h1>
+  <p class="summary">Um hash com chave rápido para entradas curtas, contra a inundação de hash: as tabelas hash do Python, Rust, Ruby; uma etiqueta de 8 ou 16 bytes.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex é um editor hexadecimal para iPhone, iPad e Android: mostra e edita cada byte de um arquivo e executa somas de verificação, hashes, cifras e compressores em uma seleção. Estas páginas descrevem seus algoritmos, com exemplos para experimentar no app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descrição</h2>
+<p>O SipHash (Aumasson e Bernstein, 2012) é um hash com chave rápido para entradas curtas: uma função pseudoaleatória com uma chave de 16 bytes e uma saída de 8 bytes, 16 como SipHash128. Foi criado contra a inundação de hash: uma tabela hash que usa uma função pública pode ser enchida por um atacante com chaves que caem todas no mesmo balde, e um servidor fica lentíssimo; com uma chave secreta aleatória o atacante não consegue prever os baldes. As suas rodadas somam, rotacionam e combinam com XOR palavras de 64 bits.</p>
+<p>O SipHash resume as strings do Python, Ruby, Rust e de muitas outras linguagens nas suas tabelas hash, e o kernel Linux o usa para os seus hashes de dados de rede. Como MAC, a sua etiqueta de 8 bytes é curta: basta para verificações de vida curta, mas use o SipHash128 ou um MAC maior para dados guardados. Compare etiquetas em tempo constante, não byte a byte com saída antecipada.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/siphash/">Em C++: a biblioteca dataforge, exemplos que são os seus testes</a></p>
+</section>
+<section id="rows">
+<h2>As linhas</h2>
+<div class="row" id="row-sipbits">
+<h3>Bits<a class="anchor" href="#row-sipbits">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>64: SipHash, uma etiqueta de 8 bytes; 128: SipHash128, uma etiqueta de 16 bytes.</p>
+<p>64: SipHash, uma etiqueta de 8 bytes, o hash das tabelas hash. 128: SipHash128, uma etiqueta de 16 bytes, para um MAC que tem que resistir por mais tempo às tentativas de adivinhar. 64 vem escolhido.</p>
+
+</div>
+<div class="row" id="row-siprounds">
+<h3>Rodadas<a class="anchor" href="#row-siprounds">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>As rodadas por bloco e no fim: 2-4, o original, ou o mais rápido 1-3.</p>
+<p>As rodadas por bloco de 8 bytes e no fim. 2-4 é o SipHash do artigo, escolhido de início; 1-3 é mais rápido e continua sem ser quebrado, o das tabelas hash do Python e do Rust.</p>
+
+</div>
+<div class="row" id="row-sipkey">
+<h3>Chave<a class="anchor" href="#row-sipkey">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>A chave secreta, 16 bytes; uma mais curta é completada com zeros.</p>
+<p>A chave secreta, 16 bytes; uma mais curta é completada com bytes zero. Para uma tabela hash ela é aleatória, nova a cada execução do programa. A chave é digitada como bytes hexadecimais, ou como texto com o botão da linha.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Executar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Executa o algoritmo nos bytes selecionados. Sem seleção, a entrada fica vazia; em uma visualização diferente de “Bytes”, é o arquivo inteiro.</p>
+<p>O botão nomeia sua entrada: <i>Executar em 9 Bytes</i> para uma parte do arquivo, <i>Executar no arquivo inteiro, 9 Bytes</i>
+        quando tudo está selecionado ou o arquivo é exibido como imagem, como texto ou em uma visualização diferente de “Bytes”,
+        <i>Executar com entrada vazia</i> sem seleção.
+        A soma de verificação da entrada vazia é o valor inicial do algoritmo: um teste rápido de uma implementação.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Resultado (nova aba)<a class="anchor" href="#row-document">#</a></h3>
+<p>O resultado é um documento próprio: abre numa nova aba, com o nome da entrada e a extensão do algoritmo – <code>notes.txt.sha256</code>, ou <code>notes.txt[7:9].sha256</code> para os 9 bytes a partir do deslocamento 7. Os seus bytes são o valor; outros programas mostram-nos numa linha de dígitos hexadecimais, geralmente em minúsculas.</p>
+<p>A etiqueta tem 8 ou 16 bytes, as palavras de 64 bits em ordem little-endian, como o código de referência as dá: um programa que quer o número lê os bytes assim. A extensão nomeia a variante: <code>.siphash-2-4</code>, <code>.siphash128-1-3</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemplos</h2>
+<div class="example" id="example-paper">
+<h3>O exemplo do artigo<a class="anchor" href="#example-paper">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#paper" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<ol>
+<li>Abra um arquivo com os 15 bytes <code>00 01 02 03 … 0D 0E</code> e selecione todos eles.</li>
+<li>Na seção Algoritmo escolha <b>SIPHASH</b> (grupo Hashes); <a class="ref" href="#row-sipbits">Bits</a> é 64 e <a class="ref" href="#row-siprounds">Rodadas</a> 2-4.</li>
+<li>Digite os 16 bytes <code>00 01 02 03 … 0E 0F</code> em <a class="ref" href="#row-sipkey">Chave</a>.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>: a etiqueta abre-se numa nova aba.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">E5 45 BE 49 61 CA 29 A1</span></p>
+<p>O exemplo do artigo do SipHash, que imprime a etiqueta como o número <code>A129CA6149BE45E5</code>: os mesmos bytes em ordem inversa.</p>
+</div>
+<div class="example" id="example-part">
+<h3>A etiqueta de uma parte de um arquivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#part" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono">FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E FF</span></dd><dt>Seleção</dt><dd>deslocamento 1, tamanho 15: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<ol>
+<li>Abra um arquivo com os 17 bytes <code>FF 00 01 … 0E FF</code>.</li>
+<li>Selecione os 15 bytes <code>00 01 02 03 … 0D 0E</code>: a partir do deslocamento 1.</li>
+<li>Escolha <b>SIPHASH</b>, digite a chave do primeiro exemplo em <a class="ref" href="#row-sipkey">Chave</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">E5 45 BE 49 61 CA 29 A1</span></p>
+<p>Só os bytes selecionados contam: o resultado é o do primeiro exemplo.</p>
+</div>
+<div class="example" id="example-sip128">
+<h3>SipHash128<a class="anchor" href="#example-sip128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#sip128" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Bits</dt><dd><code>128</code></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<ol>
+<li>Abra o arquivo do primeiro exemplo e selecione todos os seus bytes.</li>
+<li>Escolha <b>SIPHASH</b>, selecione 128 em <a class="ref" href="#row-sipbits">Bits</a>, digite a chave do primeiro exemplo e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">54 93 E9 99 33 B0 A8 11 7E 08 EC 0F 97 CF C3 D9</span></p>
+<p>A variante de 16 bytes: um vetor de teste do código de referência.</p>
+</div>
+<div class="example" id="example-sip13">
+<h3>SipHash-1-3<a class="anchor" href="#example-sip13">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#sip13" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Rodadas</dt><dd><code>1-3</code></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<ol>
+<li>Abra o arquivo do primeiro exemplo e selecione todos os seus bytes.</li>
+<li>Escolha <b>SIPHASH</b>, selecione 1-3 em <a class="ref" href="#row-siprounds">Rodadas</a>, digite a chave do primeiro exemplo e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">56 99 51 2A 6D D8 20 D3</span></p>
+<p>Menos rodadas, outra etiqueta: a variante das tabelas hash do Python e do Rust.</p>
+</div>
+<div class="example" id="example-text">
+<h3>Um texto e uma chave de texto<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#text" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>hello</code> · <span class="mono">68 65 6C 6C 6F</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">68 65 6C 6C 6F</span></dd><dt>Chave</dt><dd><code>0123456789ABCDEF</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 41 42 43 44 45 46</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>hello</code> e selecione todos os seus bytes.</li>
+<li>Escolha <b>SIPHASH</b>, mude <a class="ref" href="#row-sipkey">Chave</a> para texto com o seu botão, digite os 16 caracteres <code>0123456789ABCDEF</code> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">E2 8C 74 48 E9 74 19 3D</span></p>
+<p>A chave são os 16 bytes do texto; uma tabela hash usaria bytes aleatórios em vez disso.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>A entrada vazia<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#empty" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Seleção</dt><dd>nenhuma (entrada vazia)</dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<ol>
+<li>Desfaça a seleção.</li>
+<li>Escolha <b>SIPHASH</b>, digite a chave do primeiro exemplo em <a class="ref" href="#row-sipkey">Chave</a> e toque em <a class="ref" href="#row-run">Executar</a>: o botão diz <i>Executar com entrada vazia</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">31 0E 0E DD 47 DB 6F 72</span></p>
+<p>O primeiro vetor de teste do código de referência: a mensagem vazia com a chave dos bytes 0 a 15.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referências</h2>
+<ul>
+<li><a href="https://cr.yp.to/siphash/siphash-20120918.pdf">SipHash: uma função pseudoaleatória rápida para entradas curtas, o artigo (em inglês)</a></li>
+<li><a href="https://github.com/veorq/SipHash">A implementação de referência e os seus vetores de teste (em inglês)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/SipHash">SipHash na Wikipédia (em inglês)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos os algoritmos</a> · <a href="../../">Suporte do Otok Hex</a></footer>
+</body>
+</html>
