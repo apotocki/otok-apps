@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="tea">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEA/XTEA · Algorithmes de Otok Hex</title>
+<meta name="description" content="De minuscules chiffrements de quelques lignes de code, dans des jeux et de petits appareils. Pour de nouvelles données, prenez AES.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a> › Chiffrement</div>
+  <h1>TEA/XTEA</h1>
+  <p class="summary">De minuscules chiffrements de quelques lignes de code, dans des jeux et de petits appareils. Pour de nouvelles données, prenez AES.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Description</h2>
+<p>TEA, Tiny Encryption Algorithm, a été conçu par David Wheeler et Roger Needham à Cambridge (1994). Il tient en quelques lignes de code : additions, décalages et XOR de nombres de 32 bits. XTEA (1997) en est la version corrigée, après la découverte de faiblesses dans les clés de TEA.</p>
+<p>On les rencontre dans des jeux, dans le micrologiciel de petits appareils et dans des formats maison. Les octets d’un nombre vont ici du plus fort au plus faible ; beaucoup de programmes commencent par le plus faible, et les résultats diffèrent alors. Leurs blocs de 8 octets sont trop petits pour beaucoup de données : après quelques gigaoctets chiffrés avec une même clé, des parties des données transparaissent (l’attaque Sweet32).</p>
+<p>Pour de nouvelles données, prenez <a class="ref" href="aes.html">AES 128/192/256</a>. Pour déchiffrer, il faut la clé, <a class="ref" href="#row-cmode">Mode de chiffrement</a>, l’IV et le remplissage du chiffrement.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/tea/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
+</section>
+<section id="rows">
+<h2>Les lignes</h2>
+<div class="row" id="row-operation_type">
+<h3>Mode<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le sens : à l’aller (Encoder, Chiffrer, Compresser) ou au retour (Décoder, Déchiffrer, Décompresser).</p>
+<p>Le sens de l’exécution. Le premier choix, sélectionné au départ, va à l’aller : « Encoder », « Chiffrer », « Compresser ». Le second fait le retour : « Décoder », « Déchiffrer », « Décompresser ». Quand le fichier est affiché comme texte, image ou autre présentation que les octets, la ligne n’est pas là : le fichier entier ne va qu’à l’aller.</p>
+
+</div>
+<div class="row" id="row-teatype">
+<h3>Type<a class="anchor" href="#row-teatype">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>TEA ou sa version corrigée XTEA. Aucun des deux ne lit les données de l’autre.</p>
+<p>TEA, choisi d’emblée, ou XTEA, la version plus récente sans les faiblesses de ses clés. Aucun des deux ne lit les données de l’autre. XXTEA est un troisième chiffrement, absent ici.</p>
+
+</div>
+<div class="row" id="row-teacycles">
+<h3>Cycles<a class="anchor" href="#row-teacycles">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Combien de fois le chiffrement parcourt un bloc. L’usage est 32 ; un cycle vaut deux tours.</p>
+<p>Combien de fois le chiffrement parcourt un bloc, de 1 à 255 ; vide vaut 32, le nombre courant. Un cycle vaut deux tours, les programmes qui comptent les tours disent donc 64. Il faut le nombre avec lequel les données ont été chiffrées.</p>
+
+</div>
+<div class="row" id="row-teakey">
+<h3>Clé<a class="anchor" href="#row-teakey">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La clé secrète, 16 octets : plus longue, elle est coupée ; plus courte, elle est complétée par des zéros.</p>
+<p>La clé secrète, 16 octets : plus longue, elle est coupée ; plus courte, elle est complétée à la fin par des zéros. Dans TEA, chaque clé en a trois autres qui font la même chose. La clé se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne. Un mot de passe n’est pas une clé : tirez-en une avec <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> ou <a class="ref" href="argon2.html">ARGON2</a>.</p>
+
+</div>
+<div class="row" id="row-cmode">
+<h3>Mode de chiffrement<a class="anchor" href="#row-cmode">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La façon d’enchaîner les blocs. Pour de nouvelles données, GCM ; pour déchiffrer, le mode du chiffrement.</p>
+<p>La façon dont le chiffrement passe d’un bloc au suivant ; la liste contient les modes que cet algorithme connaît. Pour déchiffrer, il faut le mode avec lequel les données ont été chiffrées. CBC est choisi d’abord, car c’est le plus courant dans les fichiers anciens ; pour de nouvelles données, prenez GCM.</p>
+<p>ECB, CBC, PCBC, CFB, OFB et CTR ne font que cacher les données : une modification passe inaperçue. ECB chiffre chaque bloc séparément, si bien que des blocs égaux restent égaux ; il ne convient qu’à des blocs isolés. CFB-8, CFB-1 et CBC-CS1, CBC-CS2, CBC-CS3 (ciphertext stealing) se passent de remplissage : le résultat est aussi long que l’entrée.</p>
+<p>GCM, CCM, OCB, EAX, SIV et GCM-SIV ajoutent aussi un tag, et le déchiffrement se termine par une erreur si la clé est fausse ou si quoi que ce soit a changé. XTS sert aux secteurs d’un disque, KW et KWP à chiffrer une autre clé.</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le vecteur d’initialisation : pas secret, mais jamais répété sous une même clé.</p>
+<p>Le vecteur d’initialisation : des octets qui font démarrer l’algorithme dans un autre état pour chaque message. Il n’a pas à être secret, mais ne doit pas se répéter sous une même clé ; sa taille et son rôle sont ceux de l’algorithme. L’IV se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne.</p>
+<p>8 octets dans tous les modes sauf ECB, qui n’en a pas ; un IV plus court est complété par des zéros. Pour CBC, prenez des octets aléatoires. Dans CTR et OFB, un IV utilisé deux fois avec une même clé trahit les données.</p>
+</div>
+<div class="row" id="row-padding">
+<h3>Remplissage<a class="anchor" href="#row-padding">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Ce qui complète le dernier bloc. PKCS est l’usage ; les zéros restent dans les données déchiffrées.</p>
+<p>Ce qui complète le dernier bloc. PKCS, choisi d’abord, est celui de presque tous les programmes. PKCS, ISO 7816-4, ANSI X9.23 et ISO 10126 ajoutent toujours quelque chose, jusqu’à un bloc entier, que le déchiffrement vérifie et retire : une erreur ici signale le plus souvent une clé, un IV ou un mode faux.</p>
+<p>« Zéros » n’ajoute des octets nuls que si le dernier bloc n’est pas plein, et le déchiffrement les laisse. Prenez-le pour des données qui forment déjà des blocs entiers. Les données chiffrées par un autre programme en CTR, CFB ou OFB n’ont le plus souvent pas de remplissage : déchiffrez-les avec « Zéros ». ISO 10126 ajoute des octets aléatoires : chaque exécution donne un autre résultat.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Exécuter<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Exécute l’algorithme sur les octets sélectionnés. Sans sélection, l’entrée est vide ; dans une vue autre que « Octets », c’est tout le fichier.</p>
+<p>Le bouton nomme son entrée : <i>Exécuter sur 9 Bytes</i> pour une partie du fichier, <i>Exécuter sur tout le fichier, 9 Bytes</i>
+        quand tout est sélectionné ou que le fichier est affiché comme image, comme texte ou dans une autre vue que « Octets »,
+        <i>Exécuter sur une entrée vide</i> sans sélection.
+        La somme de contrôle de l’entrée vide est la valeur initiale de l’algorithme : un test rapide d’une implémentation.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Résultat (nouvel onglet)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Le résultat est un document à part et s’ouvre dans un nouvel onglet ; l’entrée ne change pas. Il porte le nom de l’entrée avec une extension ajoutée ; pour une partie sélectionnée du fichier, l’emplacement la précède : <code>notes.txt[7:9]</code>, ce sont les 9 octets à partir du décalage 7.</p>
+<p>Chiffrer ajoute <code>.tea</code> ou <code>.xtea</code>, Déchiffrer l’enlève, ou ajoute <code>.decrypted</code>. Le résultat ne contient que les données chiffrées : ni la clé ni l’IV n’y sont, conservez donc aussi l’IV.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemples</h2>
+<div class="example" id="example-encrypt">
+<h3>Une phrase chiffrée<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tea/#encrypt" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>The quick brown fox jumps over the lazy dog</code> et sélectionnez tous ses octets.</li>
+<li>Dans la section Algorithme, choisissez <b>TEA/XTEA</b> (groupe Chiffrement) ; <a class="ref" href="#row-operation_type">Mode</a> vaut « Chiffrer », <a class="ref" href="#row-teatype">Type</a> vaut TEA, <a class="ref" href="#row-cmode">Mode de chiffrement</a> vaut CBC, <a class="ref" href="#row-padding">Remplissage</a> vaut PKCS.</li>
+<li>Saisissez les 16 octets <code>00 01 02 … 0E 0F</code> dans <a class="ref" href="#row-teakey">Clé</a> et les 8 octets <code>F0 F1 F2 … F6 F7</code> dans <a class="ref" href="#row-iv">IV</a>.</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a> : le résultat s’ouvre dans un nouvel onglet.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">FA C3 E0 22 2A 54 8F 5D 85 20 59 5A 7C F8 F9 66 8B 20 87 DF 44 3C 70 08 11 2B 98 65 67 CB 7A 28 B1 57 10 02 E4 8B CA 57 50 00 CA 24 CE 99 CF 11</span></p>
+<p>43 octets et 5 de remplissage font 6 blocs. OpenSSL n’a pas ce chiffrement. Une clé comme celle-ci ne sert qu’aux essais.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>Et retour<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tea/#decrypt" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">FA C3 E0 22 2A 54 8F 5D 85 20 59 5A 7C F8 F9 66 8B 20 87 DF 44 3C 70 08 11 2B 98 65 67 CB 7A 28 B1 57 10 02 E4 8B CA 57 50 00 CA 24 CE 99 CF 11</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">FA C3 E0 22 2A 54 8F 5D 85 20 59 5A 7C F8 F9 66 8B 20 87 DF 44 3C 70 08 11 2B 98 65 67 CB 7A 28 B1 57 10 02 E4 8B CA 57 50 00 CA 24 CE 99 CF 11</span></dd><dt>Mode</dt><dd><code>Déchiffrer</code></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<ol>
+<li>Ouvrez le résultat du premier exemple et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>TEA/XTEA</b>, mettez <a class="ref" href="#row-operation_type">Mode</a> sur « Déchiffrer », saisissez la clé et l’IV du premier exemple et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Avec une autre clé, l’exécution se termine presque toujours par une erreur de remplissage. Avec un autre IV, seuls les 8 premiers octets sont faux.</p>
+</div>
+<div class="example" id="example-block">
+<h3>Un bloc, un exemple publié<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tea/#block" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">00 00 00 00 00 00 00 00</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">00 00 00 00 00 00 00 00</span></dd><dt>Clé</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Mode de chiffrement</dt><dd><code>ECB</code></dd><dt>Remplissage</dt><dd><code>Zéros</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant les octets <code>00 00 00 00 00 00 00 00</code> et sélectionnez-les tous.</li>
+<li>Choisissez <b>TEA/XTEA</b>, mettez <a class="ref" href="#row-cmode">Mode de chiffrement</a> sur ECB et <a class="ref" href="#row-padding">Remplissage</a> sur « Zéros », saisissez les 16 octets <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> dans <a class="ref" href="#row-teakey">Clé</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">41 EA 3A 0A 94 BA A9 40</span></p>
+<p>Un exemple des auteurs de TEA : un contrôle rapide de tout programme TEA. S’il donne d’autres octets, c’est qu’il les prend dans un autre ordre. Avec PKCS, un second bloc suivrait, le remplissage.</p>
+</div>
+<div class="example" id="example-xtea">
+<h3>La même chose avec XTEA<a class="anchor" href="#example-xtea">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tea/#xtea" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Type</dt><dd><code>XTEA</code></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<ol>
+<li>Ouvrez le fichier du premier exemple et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>TEA/XTEA</b>, mettez <a class="ref" href="#row-teatype">Type</a> sur XTEA, saisissez la clé et l’IV du premier exemple et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">73 93 1E 29 19 D2 CD 6D 63 5D D3 59 0B 21 C9 42 1A 0D 1D EB A4 CD 87 98 22 1F F9 40 05 97 B0 CB 43 2F 2A 91 AB 06 64 9B 9D 8C BC 65 19 78 34 D7</span></p>
+<p>Tous les octets diffèrent de ceux du premier exemple : XTEA est un autre chiffrement, pas un mode de TEA.</p>
+</div>
+</section>
+<section id="references">
+<h2>Références</h2>
+<ul>
+<li><a href="https://link.springer.com/chapter/10.1007/3-540-60590-8_29">TEA, a Tiny Encryption Algorithm : l’article de ses auteurs</a></li>
+<li><a href="https://www.cix.co.uk/~klockstone/teavect.htm">Vecteurs de test pour TEA et XTEA</a></li>
+<li><a href="https://fr.wikipedia.org/wiki/Tiny_Encryption_Algorithm">TEA sur Wikipédia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>

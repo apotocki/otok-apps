@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="rc6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC6 · Otok Hex 算法</title>
+<meta name="description" content="RC5 的后继者，AES 竞赛决赛算法之一。支持它的程序很少；新数据请用 AES。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › 加密</div>
+  <h1>RC6</h1>
+  <p class="summary">RC5 的后继者，AES 竞赛决赛算法之一。支持它的程序很少；新数据请用 AES。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>RC6 由 Ron Rivest、Matt Robshaw、Ray Sidney 和 Yiqun Lisa Yin 在 <a class="ref" href="rc5.html">RC5</a> 的基础上设计（1998 年），参加了 <a class="ref" href="aes.html">AES 128/192/256</a> 胜出的那场竞赛，是五个决赛算法之一。使用 32 位的字时，块为 16 字节，符合竞赛的要求。目前没有已知的可行破解方法。</p>
+<p>它的专利到 2010 年代才到期，因此支持它的程序很少。</p>
+<p>新数据请用 <a class="ref" href="aes.html">AES 128/192/256</a>。解密时需要加密时所用的密钥、<a class="ref" href="#row-cmode">加密模式</a>、IV 和填充。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/rc6/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-operation_type">
+<h3>模式<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>方向：正向（编码、加密、压缩）或反向（解码、解密、解压）。</p>
+<p>运行的方向。第一项（默认）是正向：“编码”、“加密”、“压缩”。第二项是反向：“解码”、“解密”、“解压”。当文件以文本、图片或字节以外的其他形式显示时，没有这一行：整个文件只能正向处理。</p>
+
+</div>
+<div class="row" id="row-wordsz">
+<h3>字长<a class="anchor" href="#row-wordsz">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>算法所用数字的位数，也决定块的大小。通常为 32。</p>
+<p>算法计算时所用数字的位数；默认选中 32，也是通常的值。它还决定块的大小：RC5 为两个字，RC6 为四个字。4 字节和 8 字节的块只适合少量数据。</p>
+<p>GCM 需要 16 字节的块，所以在该模式下没有这一行：RC5 使用 64 位的字，RC6 使用 32 位的字。</p>
+
+</div>
+<div class="row" id="row-rounds">
+<h3>轮数<a class="anchor" href="#row-rounds">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>算法对一个块处理多少遍。RC5 通常为 12，RC6 通常为 20。</p>
+<p>算法对一个块处理多少遍，1 到 255；留空为通常的次数，RC5 为 12，RC6 为 20。轮数越多越慢，也越安全。必须与加密数据时的轮数相同。</p>
+
+</div>
+<div class="row" id="row-key">
+<h3>密钥<a class="anchor" href="#row-key">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>密钥，按输入原样使用：长度会影响结果。RC2 最长 128 字节，RC5 和 RC6 最长 255。</p>
+<p>密钥。按输入原样使用，不截断也不补足：长度会影响结果，因此必须正是加密数据时所用的密钥。密钥以十六进制字节输入，或用该行的按钮以文本输入。密码并不是密钥：请用 <a class="ref" href="pbkdf2.html">PBKDF2</a>、<a class="ref" href="scrypt.html">SCRYPT</a> 或 <a class="ref" href="argon2.html">ARGON2</a> 由密码生成密钥。</p>
+<p>RC6 最多使用 255 字节，通常为 16、24 或 32。</p>
+</div>
+<div class="row" id="row-cmode">
+<h3>加密模式<a class="anchor" href="#row-cmode">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>各块如何组合。新数据请选 GCM；解密时须与加密时的模式相同。</p>
+<p>加密算法如何从一块进到下一块；列表中是该算法支持的模式。解密时须使用加密时的模式。默认为 CBC，它在较旧的文件中最常见；新数据请选 GCM。</p>
+<p>ECB、CBC、PCBC、CFB、OFB 和 CTR 只隐藏数据：数据被改动时不会察觉。ECB 对每块单独加密，相同的块结果仍相同，因此只适合单个块。CFB-8、CFB-1 以及 CBC-CS1、CBC-CS2、CBC-CS3（密文窃取）不需要填充：结果与输入等长。</p>
+<p>GCM、CCM、OCB、EAX、SIV 和 GCM-SIV 还会加上标签；密钥错误或任何内容被改动时，解密会报错。XTS 用于磁盘扇区，KW 和 KWP 用于加密另一个密钥。</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>初始化向量：无需保密，但同一密钥下绝不能重复。</p>
+<p>初始化向量：让算法对每条消息从不同状态开始的字节。它无需保密，但在同一密钥下不得重复；其长度和作用由算法决定。IV 以十六进制字节输入，或用该行的按钮以文本输入。</p>
+<p>与块等长，块的大小取决于 <a class="ref" href="#row-wordsz">字长</a>：8、16 或 32 字节；较短的 IV 用零补足。GCM 一般为 12 字节，ECB 没有 IV。CBC 请使用随机字节。在 GCM、CTR 和 OFB 中，同一密钥重复使用一个 IV 会泄露数据。</p>
+</div>
+<div class="row" id="row-aad">
+<h3>关联数据<a class="anchor" href="#row-aad">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>受防篡改保护但不加密的数据。解密时需要相同的字节。</p>
+<p>用于带标签的模式：受防篡改保护但不加密的数据，例如头部或记录编号。它不在结果中，因此解密时需要再次输入相同的字节。最多 1024 字节，可以为空。</p>
+
+</div>
+<div class="row" id="row-tagsz">
+<h3>标签长度（字节）<a class="anchor" href="#row-tagsz">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>加密数据之后标签的长度。越短越容易被伪造。</p>
+<p>标签的长度；加密时标签放在加密数据之后，解密时予以检查。默认为完整长度；越短越容易被伪造。解密时须使用加密时的长度。</p>
+
+</div>
+<div class="row" id="row-padding">
+<h3>填充<a class="anchor" href="#row-padding">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用什么填满最后一块。通常用 PKCS；零填充在解密后仍留在数据中。</p>
+<p>用什么填满最后一块。默认为 PKCS，几乎所有程序都用它。PKCS、ISO 7816-4、ANSI X9.23 和 ISO 10126 总会添加内容，最多一整块；解密时会检查并去掉它：此处出错多半说明密钥、IV 或模式不对。</p>
+<p>“零”只在最后一块不满时添加零字节，解密后它们仍会保留。适用于本来就由整块组成的数据。其他程序以 CTR、CFB 或 OFB 加密的数据通常没有填充：请用“零”解密。ISO 10126 添加随机字节，因此每次运行的结果都不同。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>结果（新标签页）<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>结果是一个单独的文档，在新标签页中打开；输入保持不变。它的名称是输入的名称加上扩展名；若只选中了文件的一部分，扩展名前会标出位置：<code>notes.txt[7:9]</code> 表示从偏移 7 开始的 9 个字节。</p>
+<p>“加密”加上 <code>.rc6</code>，“解密”再把它去掉，或加上 <code>.decrypted</code>。结果中只有加密数据和标签：密钥和 IV 都不在其中，因此 IV 也要保存好。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-encrypt">
+<h3>加密一句话<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc6/#encrypt" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>打开内容为 <code>The quick brown fox jumps over the lazy dog</code> 的文件，并选中全部字节。</li>
+<li>在“算法”部分选择 <b>RC6</b>（“加密”组）；<a class="ref" href="#row-operation_type">模式</a> 为“加密”，<a class="ref" href="#row-wordsz">字长</a> 为 32，<a class="ref" href="#row-cmode">加密模式</a> 为 CBC，<a class="ref" href="#row-padding">填充</a> 为 PKCS。</li>
+<li>在 <a class="ref" href="#row-key">密钥</a> 中输入这 32 个字节 <code>00 01 02 … 1E 1F</code>，在 <a class="ref" href="#row-iv">IV</a> 中输入这 16 个字节 <code>F0 F1 F2 … FE FF</code>。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">6B E5 24 35 EC AD 3B 86 66 FE A6 26 E1 49 FD D6 05 B4 F9 BD 0B A5 41 45 20 74 F7 D7 34 04 E3 DC 64 E3 34 BA 62 2A F4 A6 11 B6 A1 EF 5A 8A 44 78</span></p>
+<p>43 个字节加 5 个填充字节，共 3 块。OpenSSL 没有这种算法。这样的密钥只适合试用。</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>再还原<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc6/#decrypt" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">6B E5 24 35 EC AD 3B 86 66 FE A6 26 E1 49 FD D6 05 B4 F9 BD 0B A5 41 45 20 74 F7 D7 34 04 E3 DC 64 E3 34 BA 62 2A F4 A6 11 B6 A1 EF 5A 8A 44 78</span></dd><dt>选区</dt><dd>全部: <span class="mono">6B E5 24 35 EC AD 3B 86 66 FE A6 26 E1 49 FD D6 05 B4 F9 BD 0B A5 41 45 20 74 F7 D7 34 04 E3 DC 64 E3 34 BA 62 2A F4 A6 11 B6 A1 EF 5A 8A 44 78</span></dd><dt>模式</dt><dd><code>解密</code></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>打开第一个示例的结果，并选中全部字节。</li>
+<li>选择 <b>RC6</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解密”，输入第一个示例的密钥和 IV，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>换用其他密钥时，运行几乎总会因填充错误而结束。换用其他 IV 时，只有前 16 个字节是错的。</p>
+</div>
+<div class="example" id="example-block">
+<h3>单个块：已公布的示例<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc6/#block" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">02 13 24 35 46 57 68 79 8A 9B AC BD CE DF E0 F1</span></dd><dt>选区</dt><dd>全部: <span class="mono">02 13 24 35 46 57 68 79 8A 9B AC BD CE DF E0 F1</span></dd><dt>密钥</dt><dd><span class="mono">01 23 45 67 89 AB CD EF 01 12 23 34 45 56 67 78 89 9A AB BC CD DE EF F0 10 32 54 76 98 BA DC FE</span></dd><dt>加密模式</dt><dd><code>ECB</code></dd><dt>填充</dt><dd><code>零</code></dd></dl>
+<ol>
+<li>打开包含字节 <code>02 13 24 35 46 57 68 79 8A 9B AC BD CE DF E0 F1</code> 的文件并全部选中。</li>
+<li>选择 <b>RC6</b>，将 <a class="ref" href="#row-cmode">加密模式</a> 设为 ECB，将 <a class="ref" href="#row-padding">填充</a> 设为“零”，输入密钥：在 <a class="ref" href="#row-key">密钥</a> 中填入这 32 个字节 <code>01 23 45 67 89 AB CD EF 01 12 23 34 45 56 67 78 89 9A AB BC CD DE EF F0 10 32 54 76 98 BA DC FE</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">C8 24 18 16 F0 D7 E4 89 20 AD 16 A1 67 4E 5D 48</span></p>
+<p>RC6 论文中的示例，密钥为 256 位，可快速检验任何 RC6 程序。若用 PKCS，后面还会多出一个填充块。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://people.csail.mit.edu/rivest/pubs/RRSY98.pdf">RC6 分组密码：设计者的论文</a></li>
+<li><a href="https://zh.wikipedia.org/wiki/RC6">维基百科上的 RC6</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>

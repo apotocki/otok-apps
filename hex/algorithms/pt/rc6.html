@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="pt" data-page="rc6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC6 · Algoritmos do Otok Hex</title>
+<meta name="description" content="O sucessor do RC5, finalista do concurso AES. Poucos programas o têm; para dados novos use AES.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt" selected>Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › Criptografia</div>
+  <h1>RC6</h1>
+  <p class="summary">O sucessor do RC5, finalista do concurso AES. Poucos programas o têm; para dados novos use AES.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex é um editor hexadecimal para iPhone, iPad e Android: mostra e edita cada byte de um arquivo e executa somas de verificação, hashes, cifras e compressores em uma seleção. Estas páginas descrevem seus algoritmos, com exemplos para experimentar no app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descrição</h2>
+<p>O RC6 é obra de Ron Rivest, Matt Robshaw, Ray Sidney e Yiqun Lisa Yin (1998), a partir do <a class="ref" href="rc5.html">RC5</a>, para o concurso vencido pelo <a class="ref" href="aes.html">AES 128/192/256</a>, do qual foi um dos cinco finalistas. Com palavras de 32 bits tem blocos de 16 bytes, como o concurso pedia. Não se conhece um modo prático de quebrá-lo.</p>
+<p>Foi patenteado até a década de 2010, por isso poucos programas o têm.</p>
+<p>Para dados novos use <a class="ref" href="aes.html">AES 128/192/256</a>. Para decifrar são precisos a chave, <a class="ref" href="#row-cmode">Modo de cifra</a>, o IV e o preenchimento usados ao cifrar.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/rc6/">Em C++: a biblioteca dataforge, exemplos que são os seus testes</a></p>
+</section>
+<section id="rows">
+<h2>As linhas</h2>
+<div class="row" id="row-operation_type">
+<h3>Modo<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>A direção: de ida (Codificar, Cifrar, Comprimir) ou de volta (Decodificar, Decifrar, Descomprimir).</p>
+<p>A direção da execução. A primeira opção, escolhida de início, vai para a frente: “Codificar”, “Cifrar”, “Comprimir”. A segunda desfaz: “Decodificar”, “Decifrar”, “Descomprimir”. Quando o arquivo é mostrado como texto, imagem ou outra apresentação que não os bytes, a linha não aparece: o arquivo inteiro só vai para a frente.</p>
+
+</div>
+<div class="row" id="row-wordsz">
+<h3>Tamanho da palavra<a class="anchor" href="#row-wordsz">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O tamanho em bits dos números da cifra; define também o do bloco. Quase sempre 32.</p>
+<p>O tamanho em bits dos números com que a cifra calcula; 32 é o escolhido de início e o comum. Também define o bloco: duas palavras no RC5, quatro no RC6. Blocos de 4 e 8 bytes servem só para poucos dados.</p>
+<p>O GCM precisa de um bloco de 16 bytes, por isso a linha não aparece nesse modo: o RC5 usa palavras de 64 bits e o RC6, de 32.</p>
+
+</div>
+<div class="row" id="row-rounds">
+<h3>Rodadas<a class="anchor" href="#row-rounds">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Quantas vezes a cifra percorre um bloco. O comum é 12 no RC5 e 20 no RC6.</p>
+<p>Quantas vezes a cifra percorre um bloco, de 1 a 255; vazio é o número comum, 12 no RC5 e 20 no RC6. Mais rodadas são mais lentas e mais seguras. Deve ser o número com que os dados foram cifrados.</p>
+
+</div>
+<div class="row" id="row-key">
+<h3>Chave<a class="anchor" href="#row-key">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>A chave secreta, como foi digitada: o tamanho importa. O RC2 usa até 128 bytes, RC5 e RC6 até 255.</p>
+<p>A chave secreta. É usada como foi digitada, nada é cortado nem completado: o tamanho importa, portanto deve ser exatamente aquela com que os dados foram cifrados. A chave é digitada como bytes hexadecimais, ou como texto com o botão da linha. Uma senha não é uma chave: obtenha uma a partir dela com <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> ou <a class="ref" href="argon2.html">ARGON2</a>.</p>
+<p>O RC6 usa até 255 bytes, quase sempre 16, 24 ou 32.</p>
+</div>
+<div class="row" id="row-cmode">
+<h3>Modo de cifra<a class="anchor" href="#row-cmode">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Como os blocos são combinados. Para dados novos, GCM; para decifrar, o modo com que foram cifrados.</p>
+<p>Como a cifra passa de um bloco ao seguinte; a lista tem os modos que este algoritmo aceita. Para decifrar é preciso o modo com que os dados foram cifrados. De início está escolhido CBC, o mais comum em arquivos antigos; para dados novos use GCM.</p>
+<p>ECB, CBC, PCBC, CFB, OFB e CTR só escondem os dados: uma alteração não é notada. O ECB cifra cada bloco separadamente, por isso blocos iguais continuam iguais; só serve para blocos isolados. CFB-8, CFB-1 e CBC-CS1, CBC-CS2, CBC-CS3 (ciphertext stealing) dispensam o preenchimento: o resultado é tão longo quanto a entrada.</p>
+<p>GCM, CCM, OCB, EAX, SIV e GCM-SIV acrescentam ainda uma tag, e Decifrar termina com um erro se a chave estiver errada ou se algo tiver mudado. XTS é para os setores de um disco; KW e KWP, para cifrar outra chave.</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O vetor de inicialização: não é secreto, mas nunca se repete com a mesma chave.</p>
+<p>O vetor de inicialização: bytes que fazem o algoritmo começar em outro estado para cada mensagem. Não precisa ser secreto, mas não pode se repetir com a mesma chave; o seu tamanho e o seu papel são os do algoritmo. O IV é digitado como bytes hexadecimais, ou como texto com o botão da linha.</p>
+<p>Tão longo quanto um bloco, que depende de <a class="ref" href="#row-wordsz">Tamanho da palavra</a>: 8, 16 ou 32 bytes; um IV mais curto é completado com zeros. O GCM usa em geral 12, o ECB não tem. Para CBC use bytes aleatórios. Em GCM, CTR e OFB, um IV usado duas vezes com a mesma chave revela os dados.</p>
+</div>
+<div class="row" id="row-aad">
+<h3>Dados associados<a class="anchor" href="#row-aad">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Dados protegidos contra alterações, mas não cifrados. Para decifrar são precisos os mesmos bytes.</p>
+<p>Para os modos com tag: dados protegidos contra alterações, mas não cifrados, como um cabeçalho ou o número de um registro. Não estão no resultado, por isso para decifrar são precisos outra vez os mesmos bytes. Até 1024 bytes; pode ficar vazia.</p>
+
+</div>
+<div class="row" id="row-tagsz">
+<h3>Tamanho da tag (bytes)<a class="anchor" href="#row-tagsz">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O tamanho da tag que vem depois dos dados cifrados. Uma mais curta é mais fácil de falsificar.</p>
+<p>O tamanho da tag que Cifrar põe depois dos dados cifrados e que Decifrar verifica. De início está escolhida a inteira; uma mais curta é mais fácil de falsificar. Para decifrar é preciso o tamanho usado ao cifrar.</p>
+
+</div>
+<div class="row" id="row-padding">
+<h3>Preenchimento<a class="anchor" href="#row-padding">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>O que completa o último bloco. O comum é PKCS; os zeros ficam nos dados depois de decifrar.</p>
+<p>O que completa o último bloco. PKCS, escolhido de início, é o de quase todos os programas. PKCS, ISO 7816-4, ANSI X9.23 e ISO 10126 sempre acrescentam algo, até um bloco inteiro, e Decifrar o verifica e retira: um erro aqui indica quase sempre chave, IV ou modo errados.</p>
+<p>“Zeros” acrescenta bytes zero só quando o último bloco não está cheio, e Decifrar os deixa. Use-o para dados que já formam blocos inteiros. Dados que outro programa cifrou em CTR, CFB ou OFB quase nunca têm preenchimento: decifre-os com “Zeros”. ISO 10126 acrescenta bytes aleatórios, por isso cada execução dá outro resultado.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Executar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Executa o algoritmo nos bytes selecionados. Sem seleção, a entrada fica vazia; em uma visualização diferente de “Bytes”, é o arquivo inteiro.</p>
+<p>O botão nomeia sua entrada: <i>Executar em 9 Bytes</i> para uma parte do arquivo, <i>Executar no arquivo inteiro, 9 Bytes</i>
+        quando tudo está selecionado ou o arquivo é exibido como imagem, como texto ou em uma visualização diferente de “Bytes”,
+        <i>Executar com entrada vazia</i> sem seleção.
+        A soma de verificação da entrada vazia é o valor inicial do algoritmo: um teste rápido de uma implementação.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Resultado (nova aba)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>O resultado é um documento próprio e abre em uma nova aba; a entrada não muda. Ele tem o nome da entrada com uma extensão acrescentada; se foi selecionada uma parte do arquivo, antes dela vem o lugar: <code>notes.txt[7:9]</code> são os 9 bytes a partir do deslocamento 7.</p>
+<p>Cifrar acrescenta <code>.rc6</code>, Decifrar o retira, ou acrescenta <code>.decrypted</code>. O resultado só tem os dados cifrados e a tag: nem a chave nem o IV estão nele, por isso guarde também o IV.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemplos</h2>
+<div class="example" id="example-encrypt">
+<h3>Uma frase cifrada<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc6/#encrypt" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>The quick brown fox jumps over the lazy dog</code> e selecione todos os seus bytes.</li>
+<li>Na seção Algoritmo escolha <b>RC6</b> (grupo Criptografia); <a class="ref" href="#row-operation_type">Modo</a> é “Cifrar”, <a class="ref" href="#row-wordsz">Tamanho da palavra</a> é 32, <a class="ref" href="#row-cmode">Modo de cifra</a> é CBC, <a class="ref" href="#row-padding">Preenchimento</a> é PKCS.</li>
+<li>Digite os 32 bytes <code>00 01 02 … 1E 1F</code> em <a class="ref" href="#row-key">Chave</a> e os 16 bytes <code>F0 F1 F2 … FE FF</code> em <a class="ref" href="#row-iv">IV</a>.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>: o resultado abre-se numa nova aba.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">6B E5 24 35 EC AD 3B 86 66 FE A6 26 E1 49 FD D6 05 B4 F9 BD 0B A5 41 45 20 74 F7 D7 34 04 E3 DC 64 E3 34 BA 62 2A F4 A6 11 B6 A1 EF 5A 8A 44 78</span></p>
+<p>43 bytes e 5 de preenchimento formam 3 blocos. O OpenSSL não tem esta cifra. Uma chave como esta é só para testar.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>E de volta<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc6/#decrypt" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono">6B E5 24 35 EC AD 3B 86 66 FE A6 26 E1 49 FD D6 05 B4 F9 BD 0B A5 41 45 20 74 F7 D7 34 04 E3 DC 64 E3 34 BA 62 2A F4 A6 11 B6 A1 EF 5A 8A 44 78</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">6B E5 24 35 EC AD 3B 86 66 FE A6 26 E1 49 FD D6 05 B4 F9 BD 0B A5 41 45 20 74 F7 D7 34 04 E3 DC 64 E3 34 BA 62 2A F4 A6 11 B6 A1 EF 5A 8A 44 78</span></dd><dt>Modo</dt><dd><code>Decifrar</code></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>Abra o resultado do primeiro exemplo e selecione todos os seus bytes.</li>
+<li>Escolha <b>RC6</b>, coloque <a class="ref" href="#row-operation_type">Modo</a> em “Decifrar”, digite a chave e o IV do primeiro exemplo e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Com outra chave a execução termina quase sempre com um erro de preenchimento. Com outro IV só os primeiros 16 bytes ficam errados.</p>
+</div>
+<div class="example" id="example-block">
+<h3>Um bloco, um exemplo publicado<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc6/#block" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono">02 13 24 35 46 57 68 79 8A 9B AC BD CE DF E0 F1</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">02 13 24 35 46 57 68 79 8A 9B AC BD CE DF E0 F1</span></dd><dt>Chave</dt><dd><span class="mono">01 23 45 67 89 AB CD EF 01 12 23 34 45 56 67 78 89 9A AB BC CD DE EF F0 10 32 54 76 98 BA DC FE</span></dd><dt>Modo de cifra</dt><dd><code>ECB</code></dd><dt>Preenchimento</dt><dd><code>Zeros</code></dd></dl>
+<ol>
+<li>Abra um arquivo com os bytes <code>02 13 24 35 46 57 68 79 8A 9B AC BD CE DF E0 F1</code> e selecione todos.</li>
+<li>Escolha <b>RC6</b>, coloque <a class="ref" href="#row-cmode">Modo de cifra</a> em ECB e <a class="ref" href="#row-padding">Preenchimento</a> em “Zeros”, digite os 32 bytes <code>01 23 45 67 89 AB CD EF 01 12 23 34 45 56 67 78 89 9A AB BC CD DE EF F0 10 32 54 76 98 BA DC FE</code> em <a class="ref" href="#row-key">Chave</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">C8 24 18 16 F0 D7 E4 89 20 AD 16 A1 67 4E 5D 48</span></p>
+<p>Um exemplo do artigo sobre o RC6, com uma chave de 256 bits: uma verificação rápida de qualquer programa de RC6. Com PKCS viria um segundo bloco, o preenchimento.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referências</h2>
+<ul>
+<li><a href="https://people.csail.mit.edu/rivest/pubs/RRSY98.pdf">A cifra de blocos RC6: o artigo dos seus autores</a></li>
+<li><a href="https://pt.wikipedia.org/wiki/RC6">RC6 na Wikipédia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos os algoritmos</a> · <a href="../../">Suporte do Otok Hex</a></footer>
+</body>
+</html>

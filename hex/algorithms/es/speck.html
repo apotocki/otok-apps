@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="es" data-page="speck">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPECK · Algoritmos de Otok Hex</title>
+<meta name="description" content="El cifrado ligero de la NSA de 2013, muy rápido sin instrucciones AES. Simon es su hermano para chips.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › Cifrado</div>
+  <h1>SPECK</h1>
+  <p class="summary">El cifrado ligero de la NSA de 2013, muy rápido sin instrucciones AES. Simon es su hermano para chips.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex es un editor hexadecimal para iPhone, iPad y Android: muestra y edita cada byte de un archivo y aplica sumas de verificación, hashes, cifrados y compresores a una selección. Estas páginas describen sus algoritmos, con ejemplos para probar en la app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descripción</h2>
+<p>Speck es un cifrado ligero para programas, uno de los más rápidos en procesadores sin instrucciones para <a class="ref" href="aes.html">AES 128/192/256</a>. Es obra de la NSA y se publicó en 2013 junto con <a class="ref" href="simon.html">SIMON</a>: Speck está pensado para programas, y Simon para circuitos. No se conoce una forma práctica de romperlo.</p>
+<p>Es norma para etiquetas de radio (ISO/IEC 29167-22). Como sus autores contaron poco de cómo lo habían probado, muchos no se fían: en 2018 la ISO se negó a hacerlo norma general, y Linux lo retiró a los pocos meses.</p>
+<p>Para datos nuevos use <a class="ref" href="aes.html">AES 128/192/256</a>. Para descifrar hacen falta la clave, <a class="ref" href="#row-cmode">Modo de cifrado</a>, el IV y el relleno con que se cifró.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/speck/">En C++: la biblioteca dataforge, ejemplos que son sus pruebas</a></p>
+</section>
+<section id="rows">
+<h2>Las filas</h2>
+<div class="row" id="row-operation_type">
+<h3>Modo<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>La dirección: de ida (Codificar, Cifrar, Comprimir) o de vuelta (Decodificar, Descifrar, Descomprimir).</p>
+<p>La dirección de la ejecución. La primera opción, elegida de entrada, va hacia delante: «Codificar», «Cifrar», «Comprimir». La segunda lo deshace: «Decodificar», «Descifrar», «Descomprimir». Cuando el archivo se muestra como texto, imagen u otra presentación distinta de los bytes, la fila no aparece: el archivo entero solo va hacia delante.</p>
+
+</div>
+<div class="row" id="row-specktype">
+<h3>Tipo<a class="anchor" href="#row-specktype">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>El tipo: el tamaño del bloque y de la clave en bits. Para descifrar debe ser el mismo.</p>
+<p>El tamaño de un bloque y el de la clave, en bits; 128/256 es el elegido al principio. Los datos solo se leen con el tipo con el que se cifraron.</p>
+<p>Los modos GCM, CCM, OCB, EAX, SIV, XTS, KW y KWP necesitan un bloque de 128 bits. Los tipos con un bloque de 64 bits, 8 bytes, sirven solo para pocos datos.</p>
+
+</div>
+<div class="row" id="row-speckkey">
+<h3>Clave<a class="anchor" href="#row-speckkey">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>La clave secreta. Si es más larga, se corta al tamaño de clave; si es más corta, se completa con ceros.</p>
+<p>La clave secreta, con tantos bytes como dice <a class="ref" href="#row-specktype">Tipo</a>: una más larga se corta, una más corta se completa al final con ceros. La clave se escribe como bytes hexadecimales, o como texto con el botón de la fila. Una contraseña no es una clave: obtenga una a partir de ella con <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> o <a class="ref" href="argon2.html">ARGON2</a>.</p>
+
+</div>
+<div class="row" id="row-cmode">
+<h3>Modo de cifrado<a class="anchor" href="#row-cmode">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Cómo se combinan los bloques. Para datos nuevos, GCM; para descifrar, el modo con que se cifró.</p>
+<p>Cómo pasa el cifrado de un bloque al siguiente; la lista tiene los modos que admite este algoritmo. Para descifrar hace falta el modo con que se cifraron los datos. De entrada está elegido CBC, el más frecuente en archivos antiguos; para datos nuevos tome GCM.</p>
+<p>ECB, CBC, PCBC, CFB, OFB y CTR solo ocultan los datos: un cambio no se nota. ECB cifra cada bloque por separado, así que los bloques iguales siguen siendo iguales; solo sirve para bloques sueltos. CFB-8, CFB-1 y CBC-CS1, CBC-CS2, CBC-CS3 (ciphertext stealing) no necesitan relleno: el resultado es tan largo como la entrada.</p>
+<p>GCM, CCM, OCB, EAX, SIV y GCM-SIV añaden además una etiqueta, y Descifrar termina con un error si la clave es incorrecta o si algo ha cambiado. XTS es para los sectores de un disco; KW y KWP, para cifrar otra clave.</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>El vector de inicialización: no es secreto, pero nunca se repite con una misma clave.</p>
+<p>El vector de inicialización: bytes que hacen empezar el algoritmo en otro estado para cada mensaje. No tiene que ser secreto, pero no debe repetirse con una misma clave; su tamaño y su papel los fija el algoritmo. El IV se escribe como bytes hexadecimales, o como texto con el botón de la fila.</p>
+<p>CBC, PCBC, CFB, OFB y CTR toman 16 bytes (8 con los tipos 64/96 y 64/128); un IV más corto se completa con ceros. GCM toma por lo general 12, CCM de 7 a 13, OCB de 1 a 15; EAX hasta 16, y en SIV puede quedar vacío. ECB, XTS, KW y KWP no tienen. Para CBC tome bytes aleatorios. En GCM y CTR, un IV usado dos veces con una clave delata los datos.</p>
+</div>
+<div class="row" id="row-aad">
+<h3>Datos asociados<a class="anchor" href="#row-aad">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Datos protegidos contra cambios pero sin cifrar. Para descifrar hacen falta los mismos bytes.</p>
+<p>Para los modos con etiqueta: datos protegidos contra cambios pero sin cifrar, como una cabecera o el número de un registro. No están en el resultado, así que para descifrar hacen falta otra vez los mismos bytes. Hasta 1024 bytes; puede quedar vacía.</p>
+
+</div>
+<div class="row" id="row-tagsz">
+<h3>Tamaño de la etiqueta (bytes)<a class="anchor" href="#row-tagsz">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>El tamaño de la etiqueta que sigue a los datos cifrados. Una más corta es más fácil de falsificar.</p>
+<p>El tamaño de la etiqueta que Cifrar pone tras los datos cifrados y que Descifrar comprueba. De entrada está elegida la entera; una más corta es más fácil de falsificar. Para descifrar hace falta el tamaño usado al cifrar.</p>
+
+</div>
+<div class="row" id="row-ccmtagsz">
+<h3>Tamaño de la etiqueta (bytes)<a class="anchor" href="#row-ccmtagsz">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>El tamaño de la etiqueta de CCM, de 4 a 16 bytes. Para descifrar hace falta el mismo.</p>
+<p>El tamaño de la etiqueta de CCM: 16, elegido de entrada, o un número par hasta 4. Para descifrar hace falta el tamaño usado al cifrar: en CCM otro tamaño da otra etiqueta, no una parte de la más larga.</p>
+
+</div>
+<div class="row" id="row-xtskey2">
+<h3>Clave 2<a class="anchor" href="#row-xtskey2">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>XTS: la clave de los números de sector, distinta de la primera. SIV: la segunda mitad de la clave.</p>
+<p>Para XTS: la clave de los números de sector, tan larga como la primera y distinta de ella. Para SIV: la segunda mitad de la clave entera, la que cifra; la primera mitad, en la fila Clave, calcula la etiqueta. Los programas suelen guardar las dos claves como una de tamaño doble: córtela por la mitad.</p>
+
+</div>
+<div class="row" id="row-xtssector">
+<h3>Número de sector<a class="anchor" href="#row-xtssector">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>El número del primer sector de la entrada. Vacío: 0.</p>
+<p>Para XTS: el número del primer sector de la entrada. Hace las veces de IV: los mismos datos dan otro resultado en otro sector. Vacío significa 0.</p>
+
+</div>
+<div class="row" id="row-xtssectorsz">
+<h3>Tamaño del sector (bytes)<a class="anchor" href="#row-xtssectorsz">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>El tamaño de un sector, casi siempre 512 o 4096. Vacío: toda la entrada es un sector.</p>
+<p>Para XTS: el tamaño de un sector en bytes, en los discos casi siempre 512 o 4096, como mínimo 16. El número crece en 1 con cada sector. Vacío significa que toda la entrada es un sector.</p>
+
+</div>
+<div class="row" id="row-padding">
+<h3>Relleno<a class="anchor" href="#row-padding">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Lo que completa el último bloque. Lo habitual es PKCS; los ceros quedan en los datos al descifrar.</p>
+<p>Lo que completa el último bloque. PKCS, elegido de entrada, es el de casi todos los programas. PKCS, ISO 7816-4, ANSI X9.23 e ISO 10126 siempre añaden algo, hasta un bloque entero, y Descifrar lo comprueba y lo quita: un error aquí indica casi siempre una clave, un IV o un modo incorrectos.</p>
+<p>«Ceros» añade bytes cero solo cuando el último bloque no está lleno, y Descifrar los deja. Tómelo para datos que ya forman bloques enteros. Los datos que otro programa cifró en CTR, CFB u OFB casi nunca tienen relleno: descífrelos con «Ceros». ISO 10126 añade bytes aleatorios, así que cada ejecución da otro resultado.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ejecutar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Ejecuta el algoritmo sobre los bytes seleccionados. Sin selección, la entrada está vacía; en una vista distinta de «Bytes», es todo el archivo.</p>
+<p>El botón nombra su entrada: <i>Ejecutar en 9 Bytes</i> para una parte del archivo, <i>Ejecutar en todo el archivo, 9 Bytes</i>
+        cuando está todo seleccionado o el archivo se muestra como imagen, como texto o en una vista distinta de «Bytes»,
+        <i>Ejecutar con entrada vacía</i> sin selección.
+        La suma de comprobación de la entrada vacía es el valor inicial del algoritmo: una prueba rápida de una implementación.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Resultado (pestaña nueva)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>El resultado es un documento propio y se abre en una pestaña nueva; la entrada no cambia. Lleva el nombre de la entrada con una extensión añadida; si se seleccionó una parte del archivo, delante va el lugar: <code>notes.txt[7:9]</code> son los 9 bytes desde el desplazamiento 7.</p>
+<p>Cifrar añade <code>.speck</code>, Descifrar lo quita, o añade <code>.decrypted</code>. El resultado solo tiene los datos cifrados y la etiqueta: ni la clave ni el IV están en él, así que guarde también el IV.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Ejemplos</h2>
+<div class="example" id="example-encrypt">
+<h3>Una frase cifrada<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/speck/#encrypt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>The quick brown fox jumps over the lazy dog</code> y seleccione todos sus bytes.</li>
+<li>En la sección Algoritmo elija <b>SPECK</b> (grupo Cifrado); <a class="ref" href="#row-operation_type">Modo</a> es «Cifrar», <a class="ref" href="#row-specktype">Tipo</a> es 128/256, <a class="ref" href="#row-cmode">Modo de cifrado</a> es CBC, <a class="ref" href="#row-padding">Relleno</a> es PKCS.</li>
+<li>Escriba los 32 bytes <code>00 01 02 … 1E 1F</code> en <a class="ref" href="#row-speckkey">Clave</a> y los 16 bytes <code>F0 F1 F2 … FE FF</code> en <a class="ref" href="#row-iv">IV</a>.</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">22 1D 89 B1 4F DC E6 00 A1 64 6E D0 73 C5 A8 A2 CA AF 14 83 70 D4 EF 88 E6 00 32 29 D5 A2 14 0B 87 DF A0 25 01 1F 68 F4 F5 38 32 B3 D3 45 CB 02</span></p>
+<p>43 bytes y 5 de relleno forman 3 bloques. OpenSSL no tiene este cifrado; la biblioteca de C++ Crypto++ sí. Una clave como esta es solo para probar.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>Y de vuelta<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/speck/#decrypt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono">22 1D 89 B1 4F DC E6 00 A1 64 6E D0 73 C5 A8 A2 CA AF 14 83 70 D4 EF 88 E6 00 32 29 D5 A2 14 0B 87 DF A0 25 01 1F 68 F4 F5 38 32 B3 D3 45 CB 02</span></dd><dt>Selección</dt><dd>todo: <span class="mono">22 1D 89 B1 4F DC E6 00 A1 64 6E D0 73 C5 A8 A2 CA AF 14 83 70 D4 EF 88 E6 00 32 29 D5 A2 14 0B 87 DF A0 25 01 1F 68 F4 F5 38 32 B3 D3 45 CB 02</span></dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>Abra el resultado del primer ejemplo y seleccione todos sus bytes.</li>
+<li>Elija <b>SPECK</b>, ponga <a class="ref" href="#row-operation_type">Modo</a> en «Descifrar», escriba la clave y el IV del primer ejemplo y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Con otra clave la ejecución termina casi siempre con un error del relleno. Con otro IV solo son incorrectos los primeros 16 bytes.</p>
+</div>
+<div class="example" id="example-block">
+<h3>Un bloque, un ejemplo publicado<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/speck/#block" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>pooner. In those</code> · <span class="mono">70 6F 6F 6E 65 72 2E 20 49 6E 20 74 68 6F 73 65</span></dd><dt>Selección</dt><dd>todo: <span class="mono">70 6F 6F 6E 65 72 2E 20 49 6E 20 74 68 6F 73 65</span></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Modo de cifrado</dt><dd><code>ECB</code></dd><dt>Relleno</dt><dd><code>Ceros</code></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>pooner. In those</code> y seleccione todos sus bytes.</li>
+<li>Elija <b>SPECK</b>, ponga <a class="ref" href="#row-cmode">Modo de cifrado</a> en ECB y <a class="ref" href="#row-padding">Relleno</a> en «Ceros», escriba la clave del primer ejemplo y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">43 8F 18 9C 8D B4 EE 4E 3E F5 C0 05 04 01 09 41</span></p>
+<p>El ejemplo de los autores para 128/256: una comprobación rápida de cualquier programa de Speck. El artículo de los autores escribe los bytes en orden inverso. Con PKCS seguiría un segundo bloque, el relleno.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referencias</h2>
+<ul>
+<li><a href="https://eprint.iacr.org/2013/404">Las familias Simon y Speck: el artículo de los autores</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Speck_(cipher)">Speck en Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos los algoritmos</a> · <a href="../../">Soporte de Otok Hex</a></footer>
+</body>
+</html>

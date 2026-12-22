@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ja" data-page="speck">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPECK · Otok Hex のアルゴリズム</title>
+<meta name="description" content="NSA による 2013 年の軽量暗号で、AES 命令がなくてもとても高速です。チップ向けには姉妹の Simon があります。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>言語 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja" selected>日本語</option><option value="zh">中文</option></select></label><label>テーマ <select id="theme"><option value="auto">システム</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">アルゴリズム</a> › 暗号化</div>
+  <h1>SPECK</h1>
+  <p class="summary">NSA による 2013 年の軽量暗号で、AES 命令がなくてもとても高速です。チップ向けには姉妹の Simon があります。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex は iPhone、iPad、Android 用の16進エディタです。ファイルのすべてのバイトを表示・編集し、選択範囲にチェックサム、ハッシュ、暗号、圧縮を実行できます。このページでは、そのアルゴリズムをアプリで試せる例とともに説明します。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>概要</h2>
+<p>Speck はプログラム向けの軽量暗号で、<a class="ref" href="aes.html">AES 128/192/256</a> 用の命令がないプロセッサーでは最速級です。NSA が設計し、2013 年に <a class="ref" href="simon.html">SIMON</a> とともに公表しました。Speck はプログラム向け、Simon は回路向けです。現実的に破る方法は知られていません。</p>
+<p>無線タグ向けの標準です（ISO/IEC 29167-22）。設計者がどう検証したかをほとんど説明しなかったため、信用しない人も多く、2018 年に ISO は一般向けの標準とすることを見送りました。Linux も、いったん採用した後、数か月で取り除きました。</p>
+<p>新しいデータには <a class="ref" href="aes.html">AES 128/192/256</a> を使ってください。復号には、暗号化したときの鍵、<a class="ref" href="#row-cmode">暗号モード</a>、IV、パディングが必要です。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/speck/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
+</section>
+<section id="rows">
+<h2>フォームの行</h2>
+<div class="row" id="row-operation_type">
+<h3>モード<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>処理の向き。順方向（エンコード、暗号化、圧縮）か逆方向（デコード、復号、展開）です。</p>
+<p>処理の向きです。最初に選ばれている 1 つ目は順方向（エンコード、暗号化、圧縮）、2 つ目は元に戻す逆方向（デコード、復号、展開）です。ファイルがテキストや画像など、バイト以外の形で表示されているときは、この行はありません。ファイル全体は順方向にだけ処理できます。</p>
+
+</div>
+<div class="row" id="row-specktype">
+<h3>種類<a class="anchor" href="#row-specktype">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>種類（ブロックと鍵のビット数）です。復号でも同じ種類が必要です。</p>
+<p>ブロックの大きさと鍵の長さ（ビット）です。最初は 128/256 が選ばれています。データは、暗号化したときと同じ種類でしか読めません。</p>
+<p>GCM、CCM、OCB、EAX、SIV、XTS、KW、KWP の各モードには 128 ビットのブロックが必要です。ブロックが 64 ビット（8 バイト）の種類は、少量のデータにだけ向いています。</p>
+
+</div>
+<div class="row" id="row-speckkey">
+<h3>鍵<a class="anchor" href="#row-speckkey">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>秘密鍵です。長すぎると鍵長で切り捨てられ、短すぎるとゼロで補われます。</p>
+<p>秘密鍵で、バイト数は <a class="ref" href="#row-specktype">種類</a> のとおりです。長い鍵は切り詰められ、短い鍵は末尾がゼロで埋められます。鍵は 16 進バイトで入力するか、行のボタンでテキストとして入力します。パスワードは鍵ではありません。<a class="ref" href="pbkdf2.html">PBKDF2</a>、<a class="ref" href="scrypt.html">SCRYPT</a>、<a class="ref" href="argon2.html">ARGON2</a> のいずれかでパスワードから鍵を作ってください。</p>
+
+</div>
+<div class="row" id="row-cmode">
+<h3>暗号モード<a class="anchor" href="#row-cmode">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>ブロックのつなぎ方です。新しいデータには GCM を、復号には暗号化時と同じモードを選びます。</p>
+<p>暗号がブロックから次のブロックへどう進むかです。一覧には、このアルゴリズムで使えるモードが並びます。復号には、暗号化に使ったモードが必要です。最初は、古いファイルで最もよく見られる CBC が選ばれています。新しいデータには GCM を選んでください。</p>
+<p>ECB、CBC、PCBC、CFB、OFB、CTR はデータを隠すだけで、改変には気づけません。ECB は各ブロックを独立に暗号化するため、同じブロックは同じ結果のままになり、単独のブロックにしか向きません。CFB-8、CFB-1 と CBC-CS1、CBC-CS2、CBC-CS3（ciphertext stealing）はパディングが不要で、結果は入力と同じ長さです。</p>
+<p>GCM、CCM、OCB、EAX、SIV、GCM-SIV はタグも付け、鍵が違う場合や何かが変えられている場合、復号はエラーで終わります。XTS はディスクのセクター用、KW と KWP は別の鍵を暗号化するためのものです。</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>初期化ベクトル。秘密ではありませんが、同じ鍵で繰り返してはいけません。</p>
+<p>初期化ベクトル。メッセージごとにアルゴリズムを別の状態から始めさせるバイトです。秘密である必要はありませんが、同じ鍵で繰り返してはいけません。サイズと役割はアルゴリズムが決めます。IV は 16 進バイトで入力するか、行のボタンでテキストとして入力します。</p>
+<p>CBC、PCBC、CFB、OFB、CTR は 16 バイト（種類 64/96 と 64/128 では 8 バイト）を取り、短い IV はゼロで埋められます。GCM は通常 12 バイト、CCM は 7～13、OCB は 1～15、EAX は 16 まで、SIV では空でもかまいません。ECB、XTS、KW、KWP にはありません。CBC にはランダムなバイトを使ってください。GCM と CTR では、同じ鍵で IV を 2 度使うとデータが漏れます。</p>
+</div>
+<div class="row" id="row-aad">
+<h3>関連データ<a class="anchor" href="#row-aad">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>改変から保護されますが、暗号化はされないデータです。復号には同じバイト列が必要です。</p>
+<p>タグの付くモード用です。ヘッダーやレコード番号のように、改変から保護するが暗号化はしないデータです。結果には含まれないので、復号には同じバイト列がもう一度必要です。1024 バイトまでで、空でもかまいません。</p>
+
+</div>
+<div class="row" id="row-tagsz">
+<h3>タグ長（バイト）<a class="anchor" href="#row-tagsz">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>暗号化データの後ろに付くタグの長さです。短いほど偽造されやすくなります。</p>
+<p>暗号化が暗号化データの後ろに付け、復号が確認するタグの長さです。最初は全体の長さが選ばれています。短いほど偽造されやすくなります。復号には、暗号化したときと同じ長さが必要です。</p>
+
+</div>
+<div class="row" id="row-ccmtagsz">
+<h3>タグ長（バイト）<a class="anchor" href="#row-ccmtagsz">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>CCM のタグの長さで、4～16 バイトです。復号には同じ長さが必要です。</p>
+<p>CCM のタグの長さです。最初に選ばれている 16 か、4 までの偶数です。復号には、暗号化したときと同じ長さが必要です。CCM では長さが違うとタグも別のものになり、長いタグの一部にはなりません。</p>
+
+</div>
+<div class="row" id="row-xtskey2">
+<h3>鍵 2<a class="anchor" href="#row-xtskey2">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>XTS ではセクター番号用の鍵で、1 つ目とは異なるものです。SIV では鍵の後半です。</p>
+<p>XTS では、セクター番号用の鍵です。1 つ目と同じ長さで、異なるものにします。SIV では、鍵全体の後半で、暗号化に使われます。前半は「鍵」の行に入れ、タグの計算に使われます。プログラムは 2 つの鍵を倍の長さの 1 つの鍵として保存することが多いので、真ん中で分けてください。</p>
+
+</div>
+<div class="row" id="row-xtssector">
+<h3>セクター番号<a class="anchor" href="#row-xtssector">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>入力の最初のセクターの番号です。空なら 0 です。</p>
+<p>XTS 用で、入力の最初のセクターの番号です。IV の代わりになり、同じデータでもセクターが違えば結果が変わります。空なら 0 です。</p>
+
+</div>
+<div class="row" id="row-xtssectorsz">
+<h3>セクターサイズ（バイト）<a class="anchor" href="#row-xtssectorsz">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>セクターの大きさで、多くは 512 か 4096 です。空なら入力全体が 1 セクターです。</p>
+<p>XTS 用で、セクターの大きさ（バイト）です。ディスクでは多くが 512 か 4096 で、最小は 16 です。番号はセクターごとに 1 ずつ増えます。空なら入力全体が 1 セクターです。</p>
+
+</div>
+<div class="row" id="row-padding">
+<h3>パディング<a class="anchor" href="#row-padding">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>最後のブロックを埋める方法です。通常は PKCS です。ゼロは復号後もデータに残ります。</p>
+<p>最後のブロックを埋める方法です。最初に選ばれている PKCS は、ほとんどのプログラムが使うものです。PKCS、ISO 7816-4、ANSI X9.23、ISO 10126 は必ず何かを、最大で 1 ブロック分付け足し、復号がそれを確認して取り除きます。ここでのエラーは、たいてい鍵、IV、モードのどれかが違うことを意味します。</p>
+<p>「ゼロ」は最後のブロックが満ちていないときだけゼロバイトを付け足し、復号しても残ります。すでにブロック単位になっているデータに使ってください。ほかのプログラムが CTR、CFB、OFB で暗号化したデータには、たいていパディングがありません。「ゼロ」で復号してください。ISO 10126 はランダムなバイトを付け足すので、実行のたびに結果が変わります。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>実行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>選択したバイトに対してアルゴリズムを実行します。選択範囲がない場合、入力は空です。「バイト」以外の表示方法では、ファイル全体が入力になります。</p>
+<p>ボタンには入力が表示されます。ファイルの一部なら <i>9 Bytes に実行</i>、すべてを選択したとき、またはファイルを画像・テキストなど
+        「バイト」以外の表示方法で表示しているときは <i>ファイル全体に実行、9 Bytes</i>、選択範囲がなければ <i>空の入力で実行</i> です。
+        空の入力のチェックサムはアルゴリズムの初期値で、実装を手早く確かめるのに使えます。</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>結果（新しいタブ）<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>結果は独立したドキュメントで、新しいタブで開きます。入力は変わりません。名前は入力の名前に拡張子を付けたものです。ファイルの一部を選択した場合は、拡張子の前にその位置が入ります。<code>notes.txt[7:9]</code> はオフセット 7 からの 9 バイトです。</p>
+<p>「暗号化」は <code>.speck</code> を付け、「復号」はそれを取り除くか、<code>.decrypted</code> を付けます。結果に入るのは暗号化データとタグだけです。鍵も IV も含まれないので、IV も保管しておいてください。</p>
+</div>
+</section>
+<section id="examples">
+<h2>例</h2>
+<div class="example" id="example-encrypt">
+<h3>文を暗号化する<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/speck/#encrypt" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>テキスト <code>The quick brown fox jumps over the lazy dog</code> のファイルを開き、すべてのバイトを選択します。</li>
+<li>「アルゴリズム」セクションで <b>SPECK</b>（「暗号化」グループ）を選びます。<a class="ref" href="#row-operation_type">モード</a> は「暗号化」、<a class="ref" href="#row-specktype">種類</a> は 128/256、<a class="ref" href="#row-cmode">暗号モード</a> は CBC、<a class="ref" href="#row-padding">パディング</a> は PKCS です。</li>
+<li><a class="ref" href="#row-speckkey">鍵</a> に 32 バイト <code>00 01 02 … 1E 1F</code> を、<a class="ref" href="#row-iv">IV</a> に 16 バイト <code>F0 F1 F2 … FE FF</code> を入力します。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。結果が新しいタブで開きます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">22 1D 89 B1 4F DC E6 00 A1 64 6E D0 73 C5 A8 A2 CA AF 14 83 70 D4 EF 88 E6 00 32 29 D5 A2 14 0B 87 DF A0 25 01 1F 68 F4 F5 38 32 B3 D3 45 CB 02</span></p>
+<p>43 バイトとパディング 5 バイトで 3 ブロックになります。OpenSSL にこの暗号はありません。C++ のライブラリ Crypto++ にはあります。このような鍵は試すときだけにしてください。</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>元に戻す<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/speck/#decrypt" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">22 1D 89 B1 4F DC E6 00 A1 64 6E D0 73 C5 A8 A2 CA AF 14 83 70 D4 EF 88 E6 00 32 29 D5 A2 14 0B 87 DF A0 25 01 1F 68 F4 F5 38 32 B3 D3 45 CB 02</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">22 1D 89 B1 4F DC E6 00 A1 64 6E D0 73 C5 A8 A2 CA AF 14 83 70 D4 EF 88 E6 00 32 29 D5 A2 14 0B 87 DF A0 25 01 1F 68 F4 F5 38 32 B3 D3 45 CB 02</span></dd><dt>モード</dt><dd><code>復号</code></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<ol>
+<li>最初の例の結果を開き、すべてのバイトを選択します。</li>
+<li><b>SPECK</b> を選び、<a class="ref" href="#row-operation_type">モード</a> を「復号」にし、最初の例の鍵と IV を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>別の鍵では、ほとんどの場合パディングのエラーで終わります。別の IV では、最初の 16 バイトだけが正しくなくなります。</p>
+</div>
+<div class="example" id="example-block">
+<h3>1 ブロック：公開されている例<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/speck/#block" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>pooner. In those</code> · <span class="mono">70 6F 6F 6E 65 72 2E 20 49 6E 20 74 68 6F 73 65</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">70 6F 6F 6E 65 72 2E 20 49 6E 20 74 68 6F 73 65</span></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>暗号モード</dt><dd><code>ECB</code></dd><dt>パディング</dt><dd><code>ゼロ</code></dd></dl>
+<ol>
+<li>テキスト <code>pooner. In those</code> のファイルを開き、すべてのバイトを選択します。</li>
+<li><b>SPECK</b> を選び、<a class="ref" href="#row-cmode">暗号モード</a> を ECB に、<a class="ref" href="#row-padding">パディング</a> を「ゼロ」にし、最初の例の鍵を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">43 8F 18 9C 8D B4 EE 4E 3E F5 C0 05 04 01 09 41</span></p>
+<p>設計者による 128/256 の例です。Speck のプログラムを手早く確かめられます。設計者の論文では、バイトが逆の順序で書かれています。PKCS では、後ろにパディングだけの 2 つ目のブロックが付きます。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考資料</h2>
+<ul>
+<li><a href="https://eprint.iacr.org/2013/404">Simon と Speck のファミリー：設計者の論文</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Speck_(cipher)">ウィキペディアの Speck</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">すべてのアルゴリズム</a> · <a href="../../">Otok Hex サポート</a></footer>
+</body>
+</html>

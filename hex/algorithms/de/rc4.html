@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="de" data-page="rc4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RC4 · Algorithmen von Otok Hex</title>
+<meta name="description" content="Eine gebrochene Stromchiffre: WEP, alte PDF- und Office-Dateien, altes TLS. Nur zum Lesen alter Daten.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Sprache <select id="lang"><option value="en">English</option><option value="de" selected>Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thema <select id="theme"><option value="auto">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmen</a> › Verschlüsselung</div>
+  <h1>RC4</h1>
+  <p class="summary">Eine gebrochene Stromchiffre: WEP, alte PDF- und Office-Dateien, altes TLS. Nur zum Lesen alter Daten.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex ist ein Hex-Editor für iPhone, iPad und Android: Er zeigt und bearbeitet jedes Byte einer Datei und wendet Prüfsummen, Hashes, Chiffren und Kompressoren auf eine Auswahl an. Diese Seiten beschreiben seine Algorithmen, mit Beispielen zum Ausprobieren in der App.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Beschreibung</h2>
+<p>RC4 stammt von Ron Rivest (1987) und war ein Geheimnis von RSA, bis 1994 sein Code im Internet erschien. Es ist eine Stromchiffre: Aus dem Schlüssel macht es einen Strom von Bytes und verknüpft die Daten per XOR damit, das Ergebnis ist also so lang wie die Eingabe. Es ist sehr einfach und schnell.</p>
+<p>Sein Strom ist nicht zufällig genug, und es ist gebrochen: WLANs mit WEP wurden darüber geknackt, und TLS verbietet es seit 2015. Man trifft es in alten PDF- und Office-Dateien, im ersten WPA und in altem TLS.</p>
+<p>Für neue Daten nehmen Sie <a class="ref" href="aes.html">AES 128/192/256</a>. RC4 hat keinen IV: Zwei mit einem Schlüssel verschlüsselte Dateien verraten einander.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/rc4/">In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind</a></p>
+</section>
+<section id="rows">
+<h2>Die Zeilen</h2>
+<div class="row" id="row-operation_type">
+<h3>Modus<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Die Richtung: vorwärts (Kodieren, Verschlüsseln, Komprimieren) oder zurück (Dekodieren, Entschlüsseln, Entpacken).</p>
+<p>Die Richtung der Ausführung. Die erste Auswahl, voreingestellt, geht vorwärts: „Kodieren“, „Verschlüsseln“, „Komprimieren“. Die zweite macht es rückgängig: „Dekodieren“, „Entschlüsseln“, „Entpacken“. Wird die Datei als Text, Bild oder in einer anderen Darstellung als den Bytes gezeigt, fehlt die Zeile: Die ganze Datei geht nur vorwärts.</p>
+
+</div>
+<div class="row" id="row-rc4key">
+<h3>Schlüssel<a class="anchor" href="#row-rc4key">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Der geheime Schlüssel, 1 bis 256 Bytes, meist 16. Er wird genommen, wie er eingegeben ist.</p>
+<p>Der geheime Schlüssel, 1 bis 256 Bytes, meist 16; ohne einen endet der Lauf mit einem Fehler. Er wird genommen, wie er eingegeben ist, und wiederholt, bis er die Tabelle der Chiffre füllt: <code>AA</code> und <code>AA AA</code> sind also derselbe Schlüssel. Der Schlüssel wird als Hex-Bytes eingegeben oder mit der Schaltfläche in der Zeile als Text. Ein Passwort ist kein Schlüssel: Leiten Sie mit <a class="ref" href="pbkdf2.html">PBKDF2</a>, <a class="ref" href="scrypt.html">SCRYPT</a> oder <a class="ref" href="argon2.html">ARGON2</a> einen daraus ab.</p>
+
+</div>
+<div class="row" id="row-rc4n">
+<h3>N<a class="anchor" href="#row-rc4n">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Die Wortgröße in Bit. 8 ist das RC4 aller Programme; andere sind für Versuche.</p>
+<p>Die Größe der Wörter von RC4 in Bit. 8, das eine leere Zeile bedeutet, ist das RC4 aller Programme. Eine andere Zahl von 1 bis 16 ergibt eine Variante mit einer Tabelle von 2^N Wörtern, die nur für Versuche taugt.</p>
+
+</div>
+<div class="row" id="row-rc4skipbits">
+<h3>Übersprungene Bits<a class="anchor" href="#row-rc4skipbits">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>So viele Bits des Schlüsselstroms werden zuerst verworfen: 6144 bei RC4-drop[768]. Meist 0.</p>
+<p>Wie viele Bits des Schlüsselstroms vor dem ersten Byte der Daten verworfen werden; leer ist 0, das übliche RC4. Die ersten Bytes des Stroms sind die schwächsten, deshalb verwerfen manche Programme sie. Diese zählen in Bytes: Für RC4-drop[768] geben Sie 6144 ein, für RC4-drop[3072] 24576.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ausführen<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Führt den Algorithmus auf den ausgewählten Bytes aus. Ohne Auswahl ist die Eingabe leer; in einer anderen Ansicht als „Bytes“ ist es die ganze Datei.</p>
+<p>Die Schaltfläche nennt ihre Eingabe: <i>Auf 9 Bytes ausführen</i> für einen Teil der Datei, <i>Auf ganze Datei ausführen, 9 Bytes</i>,
+        wenn alles ausgewählt ist oder die Datei als Bild, als Text oder in einer anderen Ansicht als „Bytes“ gezeigt wird,
+        <i>Auf leere Eingabe ausführen</i> ohne Auswahl.
+        Die Prüfsumme der leeren Eingabe ist der Startwert des Algorithmus: ein schneller Test einer Implementierung.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Ergebnis (neuer Tab)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Das Ergebnis ist ein eigenes Dokument und öffnet sich in einem neuen Tab; die Eingabe bleibt unverändert. Es heißt wie die Eingabe mit einer angehängten Endung; bei einem ausgewählten Teil der Datei steht davor die Stelle: <code>notes.txt[7:9]</code> sind die 9 Bytes ab Offset 7.</p>
+<p>Verschlüsseln hängt <code>.rc4</code> an, Entschlüsseln nimmt es wieder weg oder hängt <code>.decrypted</code> an. Das Ergebnis enthält nur die verschlüsselten Daten, so lang wie die Eingabe.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Beispiele</h2>
+<div class="example" id="example-encrypt">
+<h3>Ein Satz verschlüsselt<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc4/#encrypt" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>The quick brown fox jumps over the lazy dog</code> und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie im Abschnitt „Algorithmus“ <b>RC4</b> (Gruppe „Verschlüsselung“); <a class="ref" href="#row-operation_type">Modus</a> ist „Verschlüsseln“.</li>
+<li>Geben Sie die 16 Bytes <code>00 01 02 … 0E 0F</code> in <a class="ref" href="#row-rc4key">Schlüssel</a> ein.</li>
+<li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Das Ergebnis öffnet sich in einem neuen Tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">BD F4 25 D9 36 97 70 AF 6D FB F5 B4 61 AA 44 6F B5 1E F9 7F 98 C2 2F 9E FC BE CA AF 9C 45 C3 76 33 5F 6B 73 51 79 9B 38 E5 38 5A</span></p>
+<p>OpenSSL liefert dasselbe mit <code>openssl enc -rc4 -K 000102030405060708090a0b0c0d0e0f -provider legacy -provider default -in file</code>. Ein Schlüssel wie dieser ist nur zum Ausprobieren.</p>
+</div>
+<div class="example" id="example-decrypt">
+<h3>Und zurück<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc4/#decrypt" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><span class="mono">BD F4 25 D9 36 97 70 AF 6D FB F5 B4 61 AA 44 6F B5 1E F9 7F 98 C2 2F 9E FC BE CA AF 9C 45 C3 76 33 5F 6B 73 51 79 9B 38 E5 38 5A</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">BD F4 25 D9 36 97 70 AF 6D FB F5 B4 61 AA 44 6F B5 1E F9 7F 98 C2 2F 9E FC BE CA AF 9C 45 C3 76 33 5F 6B 73 51 79 9B 38 E5 38 5A</span></dd><dt>Modus</dt><dd><code>Entschlüsseln</code></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<ol>
+<li>Öffnen Sie das Ergebnis des ersten Beispiels und wählen Sie alle seine Bytes aus.</li>
+<li>Wählen Sie <b>RC4</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Entschlüsseln“, geben Sie den Schlüssel des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Verschlüsseln tut hier dasselbe. Mit einem anderen Schlüssel gibt es keinen Fehler, nur sinnlose Bytes.</p>
+</div>
+<div class="example" id="example-known">
+<h3>Ein veröffentlichtes Beispiel<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc4/#known" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>Plaintext</code> · <span class="mono">50 6C 61 69 6E 74 65 78 74</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">50 6C 61 69 6E 74 65 78 74</span></dd><dt>Schlüssel</dt><dd><span class="mono">4B 65 79</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>Plaintext</code> und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie <b>RC4</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Verschlüsseln“, geben Sie die 3 Bytes <code>4B 65 79</code> in <a class="ref" href="#row-rc4key">Schlüssel</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">BB F3 16 E8 D9 40 AF 0A D3</span></p>
+<p>Der Schlüssel ist der Text „Key“. Das Beispiel steht in der Wikipedia: eine schnelle Prüfung für jedes RC4-Programm.</p>
+</div>
+<div class="example" id="example-drop">
+<h3>RC4-drop[768]<a class="anchor" href="#example-drop">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc4/#drop" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Übersprungene Bits</dt><dd><code>6144</code></dd></dl>
+<ol>
+<li>Öffnen Sie die Datei des ersten Beispiels und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie <b>RC4</b>, stellen Sie <a class="ref" href="#row-rc4skipbits">Übersprungene Bits</a> auf 6144, geben Sie den Schlüssel des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">2E 77 40 9C 0B 28 A1 77 80 80 25 44 05 34 53 45 6E A2 B0 CF CF D2 A8 63 E8 18 ED 0C 55 6D 0D DB 54 47 7C 24 FC 80 8E 87 0C 3D 11</span></p>
+<p>6144 Bits sind 768 Bytes: dasselbe, als würde man vor dem Satz 768 Bytes mehr verschlüsseln und sie dann abschneiden.</p>
+</div>
+</section>
+<section id="references">
+<h2>Quellen</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc6229.html">RFC 6229: Testvektoren für RC4</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7465.html">RFC 7465: kein RC4 in TLS</a></li>
+<li><a href="https://de.wikipedia.org/wiki/RC4">RC4 in der Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Alle Algorithmen</a> · <a href="../../">Support für Otok Hex</a></footer>
+</body>
+</html>
