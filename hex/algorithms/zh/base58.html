@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="base58">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base58 · Otok Hex 算法</title>
+<meta name="description" content="把字节当作一个大数，用不易混淆的字母和数字书写：比特币和 XRP 地址、IPFS，可带或不带校验和。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › 编码器</div>
+  <h1>Base58</h1>
+  <p class="summary">把字节当作一个大数，用不易混淆的字母和数字书写：比特币和 XRP 地址、IPFS，可带或不带校验和。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>Base58 用 58 个字符书写字节：数字和大小写字母，去掉容易混淆的 <code>0</code>、<code>O</code>、<code>I</code> 和 <code>l</code>。文本中没有标点，双击即可整段选中，长度比数据多约 37%。它只是一种写法，不是加密。</p>
+<div class="table"><table><tr><th>字母表</th><th>字符（按顺序）</th><th>用于</th></tr><tr><td>BITCOIN</td><td><code>1-9 A-Z a-z</code></td><td>比特币地址和密钥、Solana、IPFS（<code>Qm...</code>）</td></tr><tr><td>FLICKR</td><td><code>1-9 a-z A-Z</code></td><td>Flickr 的短链接</td></tr><tr><td>GMP</td><td><code>0-9 A-Z a-v</code>，不省略任何字母</td><td>GMP 库写出的数字</td></tr><tr><td>RIPPLE</td><td>自己的顺序，从 <code>r</code> 开始</td><td>XRP Ledger 账户（<code>r...</code>）</td></tr></table></div>
+<p>所有字节合成一个大数，用 58 进制书写；开头的每个零字节再多写一个首字符（BITCOIN 为 <code>1</code>）。因此改动一个字节，离它很远的文本也会变；文本的一部分无法单独解码；所需时间随大小的平方增长：编码最多接受 65536 个字节，解码最多 131072 个。Base58 用于密钥、哈希和地址，不适合文件。</p>
+<p>解码很严格：空格、换行符或字母表中没有的字符都是错误。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/base58/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-operation_type">
+<h3>模式<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>方向：正向（编码、加密、压缩）或反向（解码、解密、解压）。</p>
+<p>运行的方向。第一项（默认）是正向：“编码”、“加密”、“压缩”。第二项是反向：“解码”、“解密”、“解压”。当文件以文本、图片或字节以外的其他形式显示时，没有这一行：整个文件只能正向处理。</p>
+
+</div>
+<div class="row" id="row-b58type">
+<h3>字母表<a class="anchor" href="#row-b58type">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>58 个字符的顺序。解码时要用编码该文本时所用的字母表；通常是 BITCOIN。</p>
+<p>58 个字符的顺序。<b>BITCOIN</b> 是默认值，单说 Base58 时指的就是它。文本只能用编码时的字母表解码：换一种会出错，若没有校验和，则会得到别的字节。</p>
+
+</div>
+<div class="row" id="row-b58check">
+<h3>校验和<a class="anchor" href="#row-b58check">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>是：编码时附加 4 个字节的校验和，解码时加以验证并去除（Base58Check）。</p>
+<p><b>是</b>即 Base58Check：编码时在数据后附加校验和，即数据的 SHA-256 再取 SHA-256 后的前 4 个字节；解码时验证它，并且不放进结果，输错字符的文本会以错误结束。<b>否</b>只编码字节本身；这样解码带校验和的文本时，校验和就是最后 4 个字节。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-coded">
+<h3>结果（新标签页）<a class="anchor" href="#row-coded">#</a></h3>
+<p>结果是一个单独的文档，在新标签页中打开。编码时在输入的名称后加上该编码的扩展名：<code>notes.txt</code> 变成 <code>notes.txt.base64</code>。解码时去掉它；名称没有该扩展名时则加上 <code>.decoded</code>。编码后的文档是单行文本，末尾没有换行符。</p>
+<p>Base58：无论哪种字母表，扩展名都是 <code>.base58</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-text">
+<h3>编码一段文本<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#text" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
+<ol>
+<li>打开内容为 <code>Hello World!</code>（12 个字节）的文件并选中它的全部字节。</li>
+<li>在“算法”部分选择 <b>Base58</b>（“编码器”组）；<a class="ref" href="#row-operation_type">模式</a> 为“编码”，<a class="ref" href="#row-b58type">字母表</a> 为 BITCOIN，<a class="ref" href="#row-b58check">校验和</a> 为“否”。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：文本会在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">2NEpo7TZRRrLZSi2U</code></p>
+<p>Base58 的 Internet-Draft 中的测试向量。</p>
+</div>
+<div class="example" id="example-zeros">
+<h3>开头的零字节<a class="anchor" href="#example-zeros">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#zeros" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">00 00 28 7F B4 CD</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 00 28 7F B4 CD</span></dd></dl>
+<ol>
+<li>打开包含 6 个字节 <code>00 00 28 7F B4 CD</code> 的文件并全部选中。</li>
+<li>选择 <b>Base58</b>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">11233QC4</code></p>
+<p>同一草案中的向量。数的开头没有零，所以两个零字节各写成一个 <code>1</code>。</p>
+</div>
+<div class="example" id="example-flickr">
+<h3>另一种字母表<a class="anchor" href="#example-flickr">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#flickr" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>字母表</dt><dd><code>FLICKR</code></dd></dl>
+<ol>
+<li>打开第一个示例的文件，并选中它的全部字节。</li>
+<li>选择 <b>Base58</b>，在 <a class="ref" href="#row-b58type">字母表</a> 中选 FLICKR，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">2nePN7syqqRkyrH2t</code></p>
+<p>与第一个示例是同一个数：数字 <code>2</code> 和 <code>7</code> 不变，每个字母都换了。</p>
+</div>
+<div class="example" id="example-address">
+<h3>验证比特币地址<a class="anchor" href="#example-address">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#address" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>bitcoin:16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe?amount=0.1</code> · <span class="mono">62 69 74 63 6F 69 6E 3A 31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65 3F 61 6D 6F 75 6E 74 3D 30 2E 31</span></dd><dt>选区</dt><dd>偏移 8，大小 34: <span class="mono">31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65</span></dd><dt>模式</dt><dd><code>解码</code></dd><dt>校验和</dt><dd><code>是</code></dd></dl>
+<ol>
+<li>打开内容为 <code>bitcoin:16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe?amount=0.1</code> 的文件，付款二维码中就是这样的文本。</li>
+<li>选中地址的 34 个字符 <code>16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe</code>：从偏移 8 开始。</li>
+<li>选择 <b>Base58</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解码”，<a class="ref" href="#row-b58check">校验和</a> 设为“是”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></p>
+<p>21 个字节：版本 <code>00</code> 和公钥的 20 字节哈希。校验和正确，否则会报错；但它并不说明是否有人持有密钥。</p>
+</div>
+<div class="example" id="example-check">
+<h3>由哈希生成地址<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#check" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>校验和</dt><dd><code>是</code></dd></dl>
+<ol>
+<li>打开包含上一个结果的 21 个字节 <code>00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</code> 的文件并全部选中。</li>
+<li>选择 <b>Base58</b>，将 <a class="ref" href="#row-b58check">校验和</a> 设为“是”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe</code></p>
+<p>首字符是 <code>1</code>，因为版本是一个零字节。</p>
+</div>
+<div class="example" id="example-ripple">
+<h3>XRP Ledger 账户<a class="anchor" href="#example-ripple">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#ripple" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> · <span class="mono">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>选区</dt><dd>全部: <span class="mono">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>模式</dt><dd><code>解码</code></dd><dt>字母表</dt><dd><code>RIPPLE</code></dd><dt>校验和</dt><dd><code>是</code></dd></dl>
+<ol>
+<li>打开内容为 <code>rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> 的文件并选中它的全部字节。</li>
+<li>选择 <b>Base58</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解码”，在 <a class="ref" href="#row-b58type">字母表</a> 中选 RIPPLE，将 <a class="ref" href="#row-b58check">校验和</a> 设为“是”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">00 B5 F7 62 79 8A 53 D5 43 A0 14 CA F8 B2 97 CF F8 F2 F9 37 E8</span></p>
+<p>该账本的第一个账户：版本 <code>00</code> 和账户的 20 个字节。用 BITCOIN 字母表则会出错。</p>
+</div>
+<div class="example" id="example-ipfs">
+<h3>IPFS 地址中的哈希<a class="anchor" href="#example-ipfs">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#ipfs" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn</code> · <span class="mono">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>选区</dt><dd>全部: <span class="mono">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
+<ol>
+<li>打开内容为 <code>QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn</code> 的文件并选中它的全部字节。</li>
+<li>选择 <b>Base58</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解码”，然后点按 <a class="ref" href="#row-run">运行</a>；<a class="ref" href="#row-b58check">校验和</a> 保持“否”。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">12 20 59 94 84 39 06 5F 29 61 9E F4 12 80 CB B9 32 BE 52 C5 6D 99 C5 96 6B 65 E0 11 12 39 F0 98 BB EF</span></p>
+<p>空文件夹的地址：<code>12</code> 表示 SHA-256，<code>20</code> 是其长度 32 个字节，之后就是哈希。这类地址没有校验和。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://datatracker.ietf.org/doc/html/draft-msporny-base58-03">The Base58 Encoding Scheme（Internet-Draft，英文）</a></li>
+<li><a href="https://en.bitcoin.it/wiki/Base58Check_encoding">Bitcoin Wiki 上的 Base58Check（英文）</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Binary-to-text_encoding">维基百科上的二进制到文本编码（英文）</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ru" data-page="base58">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base58 · алгоритмы Otok Hex</title>
+<meta name="description" content="Байты как одно число из букв и цифр без похожих знаков: адреса Bitcoin и XRP, IPFS, с контрольной суммой или без неё.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru" selected>Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a> › Кодировщики</div>
+  <h1>Base58</h1>
+  <p class="summary">Байты как одно число из букв и цифр без похожих знаков: адреса Bitcoin и XRP, IPFS, с контрольной суммой или без неё.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex — hex-редактор для iPhone, iPad и Android: он показывает и правит каждый байт файла и запускает на выделении контрольные суммы, хеши, шифры и компрессоры. Эти страницы описывают его алгоритмы, с примерами, которые можно повторить в приложении.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Описание</h2>
+<p>Base58 записывает байты 58 знаками: цифрами и буквами обоих регистров без <code>0</code>, <code>O</code>, <code>I</code> и <code>l</code>, которые легко перепутать. В тексте нет знаков препинания, поэтому двойной щелчок выделяет его целиком; он примерно на 37 % длиннее данных. Это запись, а не шифрование.</p>
+<div class="table"><table><tr><th>Алфавит</th><th>Знаки по порядку</th><th>Где используется</th></tr><tr><td>BITCOIN</td><td><code>1-9 A-Z a-z</code></td><td>адреса и ключи Bitcoin, Solana, IPFS (<code>Qm...</code>)</td></tr><tr><td>FLICKR</td><td><code>1-9 a-z A-Z</code></td><td>короткие ссылки Flickr</td></tr><tr><td>GMP</td><td><code>0-9 A-Z a-v</code>, ни одна буква не пропущена</td><td>числа, записанные библиотекой GMP</td></tr><tr><td>RIPPLE</td><td>свой порядок, начиная с <code>r</code></td><td>счета XRP Ledger (<code>r...</code>)</td></tr></table></div>
+<p>Все байты вместе — одно большое число, записанное в системе счисления по основанию 58; каждый нулевой байт в начале — ещё один первый знак (<code>1</code> у BITCOIN). Поэтому изменение одного байта меняет текст и далеко от него, часть текста нельзя декодировать отдельно, а время растёт как квадрат размера: кодирование принимает не больше 65536 байт, декодирование — 131072. Base58 — для ключей, хешей и адресов, а не для файлов.</p>
+<p>Декодирование строгое: пробел, перевод строки или знак, которого нет в алфавите, — ошибка.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/base58/">На C++: библиотека dataforge, примеры, которые являются её тестами</a></p>
+</section>
+<section id="rows">
+<h2>Строки формы</h2>
+<div class="row" id="row-operation_type">
+<h3>Режим<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Направление: прямое (кодировать, зашифровать, сжать) или обратное (декодировать, расшифровать, распаковать).</p>
+<p>Направление запуска. Первый вариант, выбранный сначала, — прямой: «Кодировать», «Зашифровать», «Сжать». Второй — обратный: «Декодировать», «Расшифровать», «Распаковать». Когда файл показан как текст, картинка или в другом представлении, а не байтами, этой строки нет: весь файл обрабатывается только в прямом направлении.</p>
+
+</div>
+<div class="row" id="row-b58type">
+<h3>Алфавит<a class="anchor" href="#row-b58type">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Порядок 58 знаков. Декодируйте тем алфавитом, которым текст закодирован; обычный — BITCOIN.</p>
+<p>Порядок 58 знаков. <b>BITCOIN</b>, выбран сначала, — то, что называют просто Base58. Текст декодируется только тем алфавитом, которым закодирован: другой даст ошибку или, если контрольной суммы нет, другие байты.</p>
+
+</div>
+<div class="row" id="row-b58check">
+<h3>Контрольная сумма<a class="anchor" href="#row-b58check">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Да: при кодировании добавляются 4 байта контрольной суммы, при декодировании они проверяются и убираются (Base58Check).</p>
+<p><b>Да</b> — это Base58Check: при кодировании к данным добавляется контрольная сумма, первые 4 байта SHA-256 от их SHA-256; при декодировании она проверяется и в результат не попадает, а текст с опечаткой даёт ошибку. <b>Нет</b> — кодируются только сами байты; если декодировать так текст с контрольной суммой, она окажется в последних 4 байтах.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Выполнить<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Выполняет алгоритм для выделенных байтов. Без выделения входные данные пусты; в виде, отличном от «Байты», — весь файл.</p>
+<p>Кнопка называет свой вход: <i>Выполнить для 9 Bytes</i> для части файла, <i>Выполнить для всего файла, 9 Bytes</i>,
+        когда выделен весь файл или он показан как изображение, текст или в другом виде, кроме «Байты»,
+        <i>Выполнить для пустых данных</i> без выделения.
+        Контрольная сумма пустых данных — начальное значение алгоритма: быстрая проверка реализации.</p>
+
+</div>
+<div class="row" id="row-coded">
+<h3>Результат (новая вкладка)<a class="anchor" href="#row-coded">#</a></h3>
+<p>Результат — отдельный документ, он открывается в новой вкладке. При кодировании к имени входного файла добавляется расширение кодировки: из <code>notes.txt</code> получается <code>notes.txt.base64</code>. При декодировании оно убирается, а к имени без него добавляется <code>.decoded</code>. Закодированный документ — текст в одну строку, без перевода строки в конце.</p>
+<p>Base58: расширение <code>.base58</code> при любом алфавите.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Примеры</h2>
+<div class="example" id="example-text">
+<h3>Кодирование текста<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#text" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>Hello World!</code> (12 байт) и выделите все его байты.</li>
+<li>В разделе «Алгоритм» выберите <b>Base58</b> (группа «Кодировщики»); <a class="ref" href="#row-operation_type">Режим</a> — «Кодировать», <a class="ref" href="#row-b58type">Алфавит</a> — BITCOIN, <a class="ref" href="#row-b58check">Контрольная сумма</a> — «Нет».</li>
+<li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: текст откроется в новой вкладке.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">2NEpo7TZRRrLZSi2U</code></p>
+<p>Тестовый вектор из Internet-Draft о Base58.</p>
+</div>
+<div class="example" id="example-zeros">
+<h3>Нулевые байты в начале<a class="anchor" href="#example-zeros">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#zeros" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">00 00 28 7F B4 CD</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">00 00 28 7F B4 CD</span></dd></dl>
+<ol>
+<li>Откройте файл с 6 байтами <code>00 00 28 7F B4 CD</code> и выделите их все.</li>
+<li>Выберите <b>Base58</b> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">11233QC4</code></p>
+<p>Вектор из того же документа. У числа нет нулей в начале, поэтому каждый из двух нулевых байтов записан как <code>1</code>.</p>
+</div>
+<div class="example" id="example-flickr">
+<h3>Другой алфавит<a class="anchor" href="#example-flickr">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#flickr" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Алфавит</dt><dd><code>FLICKR</code></dd></dl>
+<ol>
+<li>Откройте файл первого примера и выделите все его байты.</li>
+<li>Выберите <b>Base58</b>, а в <a class="ref" href="#row-b58type">Алфавит</a> — FLICKR, и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">2nePN7syqqRkyrH2t</code></p>
+<p>То же число, что в первом примере: цифры <code>2</code> и <code>7</code> остались, а каждая буква другая.</p>
+</div>
+<div class="example" id="example-address">
+<h3>Проверка адреса Bitcoin<a class="anchor" href="#example-address">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#address" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>bitcoin:16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe?amount=0.1</code> · <span class="mono">62 69 74 63 6F 69 6E 3A 31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65 3F 61 6D 6F 75 6E 74 3D 30 2E 31</span></dd><dt>Выделение</dt><dd>смещение 8, размер 34: <span class="mono">31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd><dt>Контрольная сумма</dt><dd><code>Да</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>bitcoin:16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe?amount=0.1</code>, как в QR-коде платежа.</li>
+<li>Выделите 34 знака адреса, <code>16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe</code>: со смещения 8.</li>
+<li>Выберите <b>Base58</b>, в <a class="ref" href="#row-operation_type">Режим</a> — «Декодировать», в <a class="ref" href="#row-b58check">Контрольная сумма</a> — «Да», и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></p>
+<p>21 байт: версия <code>00</code> и 20-байтовый хеш открытого ключа. Контрольная сумма верна, иначе была бы ошибка; о том, есть ли у кого-нибудь ключ, она не говорит.</p>
+</div>
+<div class="example" id="example-check">
+<h3>Адрес из его хеша<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#check" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Контрольная сумма</dt><dd><code>Да</code></dd></dl>
+<ol>
+<li>Откройте файл с 21 байтом предыдущего результата, <code>00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</code>, и выделите их все.</li>
+<li>Выберите <b>Base58</b>, в <a class="ref" href="#row-b58check">Контрольная сумма</a> — «Да», и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe</code></p>
+<p>Первый знак — <code>1</code>, потому что версия — нулевой байт.</p>
+</div>
+<div class="example" id="example-ripple">
+<h3>Счёт XRP Ledger<a class="anchor" href="#example-ripple">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#ripple" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> · <span class="mono">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd><dt>Алфавит</dt><dd><code>RIPPLE</code></dd><dt>Контрольная сумма</dt><dd><code>Да</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> и выделите все его байты.</li>
+<li>Выберите <b>Base58</b>, в <a class="ref" href="#row-operation_type">Режим</a> — «Декодировать», в <a class="ref" href="#row-b58type">Алфавит</a> — RIPPLE, в <a class="ref" href="#row-b58check">Контрольная сумма</a> — «Да», и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">00 B5 F7 62 79 8A 53 D5 43 A0 14 CA F8 B2 97 CF F8 F2 F9 37 E8</span></p>
+<p>Первый счёт реестра: версия <code>00</code> и 20 байт счёта. С алфавитом BITCOIN это ошибка.</p>
+</div>
+<div class="example" id="example-ipfs">
+<h3>Хеш в адресе IPFS<a class="anchor" href="#example-ipfs">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#ipfs" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn</code> · <span class="mono">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn</code> и выделите все его байты.</li>
+<li>Выберите <b>Base58</b>, в <a class="ref" href="#row-operation_type">Режим</a> — «Декодировать», и нажмите <a class="ref" href="#row-run">Выполнить</a>; <a class="ref" href="#row-b58check">Контрольная сумма</a> остаётся «Нет».</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">12 20 59 94 84 39 06 5F 29 61 9E F4 12 80 CB B9 32 BE 52 C5 6D 99 C5 96 6B 65 E0 11 12 39 F0 98 BB EF</span></p>
+<p>Адрес пустой папки: <code>12</code> означает SHA-256, <code>20</code> — его размер, 32 байта, дальше сам хеш. У таких адресов нет контрольной суммы.</p>
+</div>
+</section>
+<section id="references">
+<h2>Ссылки</h2>
+<ul>
+<li><a href="https://datatracker.ietf.org/doc/html/draft-msporny-base58-03">The Base58 Encoding Scheme (Internet-Draft, на английском)</a></li>
+<li><a href="https://en.bitcoin.it/wiki/Base58Check_encoding">Base58Check в Bitcoin Wiki (на английском)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Binary-to-text_encoding">Кодирование двоичных данных в текст в Википедии (на английском)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Все алгоритмы</a> · <a href="../../">Поддержка Otok Hex</a></footer>
+</body>
+</html>
