@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="tr" data-page="poly1305">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POLY1305 · Otok Hex algoritmaları</title>
+<meta name="description" content="Tek kullanımlık bir doğrulayıcı (RFC 8439): yalnızca bir ileti için bir anahtarla 16 baytlık bir etiket; ChaCha20-Poly1305&#x27;in MAC&#x27;i.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a> › <a href="hashes.html">Hash Fonksiyonları</a></div>
+  <h1>POLY1305</h1>
+  <p class="summary">Tek kullanımlık bir doğrulayıcı (RFC 8439): yalnızca bir ileti için bir anahtarla 16 baytlık bir etiket; ChaCha20-Poly1305&#x27;in MAC&#x27;i.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex, iPhone, iPad ve Android için bir hex düzenleyicidir: bir dosyanın her baytını gösterir ve düzenler, bir seçim üzerinde sağlama toplamları, özetler, şifreler ve sıkıştırıcılar çalıştırır. Bu sayfalar, uygulamada denenebilecek örneklerle algoritmalarını anlatır.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Açıklama</h2>
+<p>Poly1305 (Bernstein, 2005; RFC 8439) tek kullanımlık bir doğrulayıcıdır: yalnızca bir ileti için kullanılan bir anahtarla verinin 16 baytlık etiketi. Adını veren 2<sup>130</sup> − 5 asal sayısına göre bir polinom hesaplar: 16 baytlık her blok, sonuna 01 baytı eklenerek bir toplayıcıya eklenir, toplayıcı sonra <code>r</code> ile çarpılır; etiket, toplayıcı artı <code>s</code> değerinin alt 128 bitidir. Hızlı ve basittir ve her ileti için yeni bir anahtarla güvenliği kanıtlanmıştır.</p>
+<p>Poly1305, ChaCha20-Poly1305&#x27;in – TLS 1.3, SSH, WireGuard, QUIC – ve NaCl ile libsodium&#x27;un secretbox ve box işlevlerinin MAC&#x27;idir: orada tek kullanımlık anahtar, şifrenin iletinin nonce değeri için anahtar akışının ilk 32 baytıdır. İlk biçimi Poly1305-AES, <code>s</code> değerini AES&#x27;ten alıyordu. Etiketleri sabit sürede karşılaştırın, erken çıkışlı bayt bayt karşılaştırmayla değil.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/poly1305/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
+</section>
+<section id="rows">
+<h2>Satırlar</h2>
+<div class="row" id="row-poly1305key">
+<h3>Anahtar<a class="anchor" href="#row-poly1305key">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Tek kullanımlık anahtar, 32 bayt (r ve s); asla iki ileti için kullanmayın.</p>
+<p>Tek kullanımlık anahtar, 32 bayt: ilk 16&#x27;sı <code>r</code>, son 16&#x27;sı <code>s</code>. <code>r</code> değerinin bitlerinden 22&#x27;si kullanılmadan önce sıfırlanır (kenetlenir). Bir anahtarı asla iki ileti için kullanmayın: aynı anahtarla iki etiket <code>r</code> değerini ele verir, sonra herkes etiket uydurabilir. Daha kısa bir anahtar sıfır baytlarla doldurulur, daha uzunu kesilir. Anahtar onaltılık bayt olarak ya da satırdaki düğmeyle metin olarak yazılır.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Çalıştır<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Algoritmayı seçili baytlar üzerinde çalıştırır. Seçim yoksa girdi boştur; “Baytlar” dışındaki bir gösterimde girdi tüm dosyadır.</p>
+<p>Düğme girdisini adlandırır: dosyanın bir kısmı için <i>9 Bytes üzerinde çalıştır</i>, tamamı seçiliyken ya da dosya
+        görüntü, metin veya “Baytlar” dışında bir gösterimle gösterildiğinde <i>Tüm dosyada çalıştır, 9 Bytes</i>,
+        seçim yokken <i>Boş girdiyle çalıştır</i>.
+        Boş girdinin sağlama toplamı algoritmanın başlangıç değeridir: bir gerçekleştirimin hızlı bir sınaması.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Sonuç (yeni sekme)<a class="anchor" href="#row-document">#</a></h3>
+<p>Sonuç ayrı bir belgedir: girdinin adına algoritmanın uzantısı eklenerek adlandırılan yeni bir sekmede açılır – <code>notes.txt.sha256</code>, ofset 7&#x27;den başlayan 9 bayt için <code>notes.txt[7:9].sha256</code>. Değer, onun baytlarıdır; başka programlar bunları genellikle küçük harfli tek satır onaltılık rakamlar olarak yazdırır.</p>
+<p>Etiket 16 bayttır. Uzantı <code>.poly1305</code> olur.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Örnekler</h2>
+<div class="example" id="example-rfc8439">
+<h3>RFC 8439&#x27;un örneği<a class="anchor" href="#example-rfc8439">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#rfc8439" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>Cryptographic Forum Research Group</code> · <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Anahtar</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<ol>
+<li><code>Cryptographic Forum Research Group</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
+<li>Algoritma bölümünde <b>POLY1305</b>&#x27;i seçin (“Hash Fonksiyonları” grubu).</li>
+<li><a class="ref" href="#row-poly1305key">Anahtar</a> satırına 32 bayt <code>85 D6 BE 78 … F5 1B</code> yazın.</li>
+<li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: etiket yeni bir sekmede açılır.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
+<p>RFC 8439&#x27;un 2.5.2. bölümündeki örnek.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Bir dosyanın bir parçasının etiketi<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#part" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>Message: Cryptographic Forum Research Group.</code> · <span class="mono">4D 65 73 73 61 67 65 3A 20 43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70 2E</span></dd><dt>Seçim</dt><dd>ofset 9, boyut 34: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Anahtar</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<ol>
+<li><code>Message: Cryptographic Forum Research Group.</code> metnini içeren bir dosya açın.</li>
+<li><code>Cryptographic Forum Research Group</code> metninin 34 baytını seçin: 9 konumundan başlayarak.</li>
+<li><b>POLY1305</b>&#x27;i seçin, <a class="ref" href="#row-poly1305key">Anahtar</a> satırına ilk örneğin anahtarını yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
+<p>Yalnızca seçili baytlar sayılır: sonuç önceki örneğinkidir.</p>
+</div>
+<div class="example" id="example-clamp">
+<h3>r&#x27;nin kenetlenen bitleri<a class="anchor" href="#example-clamp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#clamp" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Anahtar</dt><dd><span class="mono">FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<ol>
+<li><code>abc</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
+<li><b>POLY1305</b>&#x27;i seçin, <a class="ref" href="#row-poly1305key">Anahtar</a> satırına 16 bayt <code>FF</code> ve 16 bayt <code>00</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">4C 61 B8 0E A2 AC 88 0A A2 AC 88 0A A2 AC 88 0A</span></p>
+<p><code>FF FF FF 0F FC FF FF 0F FC FF FF 0F FC FF FF 0F</code> anahtarı ve ardından 16 sıfır bayt aynı etiketi verir: bu kenetlemeden sonraki <code>r</code> değeridir, sıfırlanan bitleri sayılmaz.</p>
+</div>
+<div class="example" id="example-rzero">
+<h3>Sıfır bir r<a class="anchor" href="#example-rzero">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#rzero" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Anahtar</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></dd></dl>
+<ol>
+<li>Önceki örneğin dosyasını açın ve bütün baytlarını seçin.</li>
+<li><b>POLY1305</b>&#x27;i seçin, <a class="ref" href="#row-poly1305key">Anahtar</a> satırına 16 sıfır bayt ve ardından <code>36 E5 F6 B5 … 86 3E</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></p>
+<p><code>r</code> sıfırken veri ne olursa olsun etiket <code>s</code> olur, RFC 8439&#x27;un A.3 ekindeki 2. test vektöründe olduğu gibi: anahtarın rastgele olması gerekmesinin bir nedeni.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>Boş girdi<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#empty" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd><dt>Anahtar</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<ol>
+<li>Seçimi kaldırın.</li>
+<li><b>POLY1305</b>&#x27;i seçin, <a class="ref" href="#row-poly1305key">Anahtar</a> satırına ilk örneğin anahtarını yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: düğmede <i>Boş girdiyle çalıştır</i> yazar.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></p>
+<p>Blok yokken toplayıcı sıfır kalır: etiket <code>s</code>, anahtarın son 16 baytıdır.</p>
+</div>
+</section>
+<section id="references">
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8439">RFC 8439: IETF protokolleri için ChaCha20 ve Poly1305 (İngilizce)</a></li>
+<li><a href="https://cr.yp.to/mac.html">Poly1305: Bernstein&#x27;ın sayfası (İngilizce)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Poly1305">Vikipedi&#x27;de Poly1305 (İngilizce)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tüm algoritmalar</a> · <a href="../../">Otok Hex desteği</a></footer>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="es" data-page="poly1305">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POLY1305 · Algoritmos de Otok Hex</title>
+<meta name="description" content="Un autenticador de un solo uso (RFC 8439): una etiqueta de 16 bytes con una clave para un único mensaje; el MAC de ChaCha20-Poly1305.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>POLY1305</h1>
+  <p class="summary">Un autenticador de un solo uso (RFC 8439): una etiqueta de 16 bytes con una clave para un único mensaje; el MAC de ChaCha20-Poly1305.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex es un editor hexadecimal para iPhone, iPad y Android: muestra y edita cada byte de un archivo y aplica sumas de verificación, hashes, cifrados y compresores a una selección. Estas páginas describen sus algoritmos, con ejemplos para probar en la app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descripción</h2>
+<p>Poly1305 (Bernstein, 2005; RFC 8439) es un autenticador de un solo uso: una etiqueta de 16 bytes de los datos con una clave que se usa para un único mensaje. Evalúa un polinomio módulo el primo 2<sup>130</sup> − 5, que le da su nombre: cada bloque de 16 bytes, con un byte 01 añadido, se suma a un acumulador, que luego se multiplica por <code>r</code>; la etiqueta es el acumulador más <code>s</code>, sus 128 bits bajos. Es rápido y sencillo, y con una clave nueva por mensaje es demostrablemente seguro.</p>
+<p>Poly1305 es el MAC de ChaCha20-Poly1305 –TLS 1.3, SSH, WireGuard, QUIC– y de secretbox y box de NaCl y libsodium: allí la clave de un solo uso son los primeros 32 bytes del flujo de clave del cifrado para el nonce del mensaje. Su primera forma, Poly1305-AES, tomaba <code>s</code> de AES. Compare las etiquetas en tiempo constante, no byte a byte con salida anticipada.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/poly1305/">En C++: la biblioteca dataforge, ejemplos que son sus pruebas</a></p>
+</section>
+<section id="rows">
+<h2>Las filas</h2>
+<div class="row" id="row-poly1305key">
+<h3>Clave<a class="anchor" href="#row-poly1305key">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>La clave de un solo uso, 32 bytes (r y s); nunca la use para dos mensajes.</p>
+<p>La clave de un solo uso, 32 bytes: <code>r</code>, los 16 primeros, y <code>s</code>, los 16 últimos. De los bits de <code>r</code>, 22 se ponen a cero (se fijan) antes de usarla. No use nunca una clave para dos mensajes: dos etiquetas con una misma clave revelan <code>r</code>, y entonces cualquiera puede falsificar etiquetas. Una clave más corta se completa con bytes cero y una más larga se corta. La clave se escribe como bytes hexadecimales, o como texto con el botón de la fila.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ejecutar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Ejecuta el algoritmo sobre los bytes seleccionados. Sin selección, la entrada está vacía; en una vista distinta de «Bytes», es todo el archivo.</p>
+<p>El botón nombra su entrada: <i>Ejecutar en 9 Bytes</i> para una parte del archivo, <i>Ejecutar en todo el archivo, 9 Bytes</i>
+        cuando está todo seleccionado o el archivo se muestra como imagen, como texto o en una vista distinta de «Bytes»,
+        <i>Ejecutar con entrada vacía</i> sin selección.
+        La suma de comprobación de la entrada vacía es el valor inicial del algoritmo: una prueba rápida de una implementación.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Resultado (pestaña nueva)<a class="anchor" href="#row-document">#</a></h3>
+<p>El resultado es un documento propio: se abre en una pestaña nueva, con el nombre de la entrada y la extensión del algoritmo: <code>notes.txt.sha256</code>, o <code>notes.txt[7:9].sha256</code> para los 9 bytes desde el desplazamiento 7. Sus bytes son el valor; otros programas los muestran en una línea de dígitos hexadecimales, normalmente en minúsculas.</p>
+<p>La etiqueta tiene 16 bytes. La extensión es <code>.poly1305</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Ejemplos</h2>
+<div class="example" id="example-rfc8439">
+<h3>El ejemplo de la RFC 8439<a class="anchor" href="#example-rfc8439">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#rfc8439" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>Cryptographic Forum Research Group</code> · <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Selección</dt><dd>todo: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Clave</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>Cryptographic Forum Research Group</code> y seleccione todos sus bytes.</li>
+<li>En la sección Algoritmo elija <b>POLY1305</b> (grupo Hashes).</li>
+<li>Escriba los 32 bytes <code>85 D6 BE 78 … F5 1B</code> en <a class="ref" href="#row-poly1305key">Clave</a>.</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>: la etiqueta se abre en una pestaña nueva.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
+<p>El ejemplo de la RFC 8439, sección 2.5.2.</p>
+</div>
+<div class="example" id="example-part">
+<h3>La etiqueta de una parte de un archivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#part" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>Message: Cryptographic Forum Research Group.</code> · <span class="mono">4D 65 73 73 61 67 65 3A 20 43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70 2E</span></dd><dt>Selección</dt><dd>desplazamiento 9, tamaño 34: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Clave</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>Message: Cryptographic Forum Research Group.</code>.</li>
+<li>Seleccione los 34 bytes de <code>Cryptographic Forum Research Group</code>: desde el desplazamiento 9.</li>
+<li>Elija <b>POLY1305</b>, escriba la clave del primer ejemplo en <a class="ref" href="#row-poly1305key">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
+<p>Solo cuentan los bytes seleccionados: el resultado es el del ejemplo anterior.</p>
+</div>
+<div class="example" id="example-clamp">
+<h3>Los bits fijados de r<a class="anchor" href="#example-clamp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#clamp" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Clave</dt><dd><span class="mono">FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>abc</code> y seleccione todos sus bytes.</li>
+<li>Elija <b>POLY1305</b>, escriba 16 bytes <code>FF</code> y 16 bytes <code>00</code> en <a class="ref" href="#row-poly1305key">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">4C 61 B8 0E A2 AC 88 0A A2 AC 88 0A A2 AC 88 0A</span></p>
+<p>La clave <code>FF FF FF 0F FC FF FF 0F FC FF FF 0F FC FF FF 0F</code> seguida de 16 bytes cero da la misma etiqueta: es <code>r</code> tras fijarlo, sus bits puestos a cero no cuentan.</p>
+</div>
+<div class="example" id="example-rzero">
+<h3>Un r nulo<a class="anchor" href="#example-rzero">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#rzero" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Clave</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></dd></dl>
+<ol>
+<li>Abra el archivo del ejemplo anterior y seleccione todos sus bytes.</li>
+<li>Elija <b>POLY1305</b>, escriba 16 bytes cero y luego <code>36 E5 F6 B5 … 86 3E</code> en <a class="ref" href="#row-poly1305key">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></p>
+<p>Con <code>r</code> nulo la etiqueta es <code>s</code> sean cuales sean los datos, como en el vector de prueba 2 del apéndice A.3 de la RFC 8439: una razón por la que la clave debe ser aleatoria.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>La entrada vacía<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#empty" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd><dt>Clave</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<ol>
+<li>Quite la selección.</li>
+<li>Elija <b>POLY1305</b>, escriba la clave del primer ejemplo en <a class="ref" href="#row-poly1305key">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>: el botón dice <i>Ejecutar con entrada vacía</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></p>
+<p>Sin bloques el acumulador queda en cero: la etiqueta es <code>s</code>, los 16 últimos bytes de la clave.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referencias</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8439">RFC 8439: ChaCha20 y Poly1305 para los protocolos de la IETF (en inglés)</a></li>
+<li><a href="https://cr.yp.to/mac.html">Poly1305: la página de Bernstein (en inglés)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Poly1305">Poly1305 en Wikipedia (en inglés)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos los algoritmos</a> · <a href="../../">Soporte de Otok Hex</a></footer>
+</body>
+</html>
