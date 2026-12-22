@@ -7,8 +7,8 @@
 <title>Hashes · Otok Hex algorithms</title>
 <meta name="description" content="Fixed-size fingerprints of data that nobody can forge, and the keyed codes (MACs) and key derivations built on them.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=ff13e5c044">
-<script src="../help.js?v=ff13e5c044" defer></script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
 </head>
 <body>
 <header>
@@ -101,6 +101,7 @@
 <li><a class="ref" href="pbkdf2.html">PBKDF2</a><br>A key from a password (RFC 8018): HMAC repeated many thousand times, so that guessing is slow.</li>
 <li><a class="ref" href="scrypt.html">SCRYPT</a><br>A key from a password that takes memory as well as time (RFC 7914), so graphics cards guess slowly.</li>
 <li><a class="ref" href="argon2.html">ARGON2</a><br>A key from a password, the first choice today (RFC 9106): time and memory are set apart. Argon2id, Argon2i, Argon2d.</li>
+<li><a class="ref" href="bcrypt.html">BCRYPT</a><br>Passwords as sites store them: a string $2b$... with the salt inside. Makes one, checks a password, shows the parts.</li>
 </ul>
 </section>
 </main>

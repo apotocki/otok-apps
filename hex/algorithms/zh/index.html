@@ -7,8 +7,8 @@
 <title>算法 · Otok Hex</title>
 <meta name="description" content="Otok Hex 的各个算法做什么、其设置的含义，以及可以尝试的示例。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=ff13e5c044">
-<script src="../help.js?v=ff13e5c044" defer></script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
 </head>
 <body>
 <header>
@@ -76,6 +76,7 @@
 <li data-keywords="PBKDF2, PKCS #5, RFC 8018, RFC 2898, HMAC, KDF, key derivation, password, salt, iterations, PBKDF2-HMAC-SHA256, WPA2, PSK, BIP-39, mnemonic, seed, LUKS PBKDF2, PKCS #5, RFC 8018, RFC 2898, HMAC, KDF, PBKDF2-HMAC-SHA256, WPA2, PSK, BIP-39, LUKS, 密钥派生, 口令, 密码, 盐值, 迭代, 助记词, 种子"><a class="ref" href="pbkdf2.html">PBKDF2</a><br>由口令得到密钥（RFC 8018）：把 HMAC 重复成千上万次，使猜测变慢。</li>
 <li data-keywords="scrypt, RFC 7914, KDF, key derivation, password, salt, memory-hard, cost, N, r, p, block size, parallelism, Tarsnap, Litecoin, Dogecoin, Ethereum, keystore, proof of work scrypt, RFC 7914, KDF, N, r, p, Tarsnap, Litecoin, Dogecoin, Ethereum, keystore, 密钥派生, 口令, 密码, 盐值, 内存困难, 代价, 分组大小, 并行度, 莱特币, 狗狗币, 以太坊, 工作量证明"><a class="ref" href="scrypt.html">SCRYPT</a><br>由口令得到密钥，既耗时间又耗内存（RFC 7914），使显卡猜测变慢。</li>
 <li data-keywords="Argon2, Argon2id, Argon2i, Argon2d, RFC 9106, KDF, key derivation, password hash, password, salt, pepper, memory-hard, passes, memory, lanes, parallelism, PHC, LUKS2, KeePass, OWASP Argon2, Argon2id, Argon2i, Argon2d, RFC 9106, KDF, PHC, LUKS2, KeePass, OWASP, 密钥派生, 口令哈希, 口令, 密码, 盐值, 胡椒值, 内存困难, 遍数, 内存, 通道, 并行度"><a class="ref" href="argon2.html">ARGON2</a><br>由口令得到密钥，如今的首选（RFC 9106）：时间与内存可分别设定。Argon2id、Argon2i、Argon2d。</li>
+<li data-keywords="bcrypt, Blowfish, EksBlowfish, OpenBSD, crypt, crypt_blowfish, password hash, password, salt, cost, work factor, 2a, 2b, 2y, password_hash, password_verify, PHP, htpasswd, verify, 72 bytes bcrypt, Blowfish, EksBlowfish, OpenBSD, crypt, crypt_blowfish, 2a, 2b, 2y, password_hash, password_verify, PHP, htpasswd, 口令哈希, 口令, 密码, 盐值, 代价, 成本, 验证, 72 字节"><a class="ref" href="bcrypt.html">BCRYPT</a><br>网站存储口令的形式：内含盐值的 $2b$... 字符串。可生成字符串、核对口令、显示各部分。</li>
 </ul>
 </section>
 <p class="none hidden" id="none">未找到算法</p>

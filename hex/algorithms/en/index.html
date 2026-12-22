@@ -7,8 +7,8 @@
 <title>Algorithms · Otok Hex</title>
 <meta name="description" content="What the algorithms of Otok Hex do, what their settings mean, and examples to try.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=ff13e5c044">
-<script src="../help.js?v=ff13e5c044" defer></script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
 </head>
 <body>
 <header>
@@ -76,6 +76,7 @@
 <li data-keywords="PBKDF2, PKCS #5, RFC 8018, RFC 2898, HMAC, KDF, key derivation, password, salt, iterations, PBKDF2-HMAC-SHA256, WPA2, PSK, BIP-39, mnemonic, seed, LUKS"><a class="ref" href="pbkdf2.html">PBKDF2</a><br>A key from a password (RFC 8018): HMAC repeated many thousand times, so that guessing is slow.</li>
 <li data-keywords="scrypt, RFC 7914, KDF, key derivation, password, salt, memory-hard, cost, N, r, p, block size, parallelism, Tarsnap, Litecoin, Dogecoin, Ethereum, keystore, proof of work"><a class="ref" href="scrypt.html">SCRYPT</a><br>A key from a password that takes memory as well as time (RFC 7914), so graphics cards guess slowly.</li>
 <li data-keywords="Argon2, Argon2id, Argon2i, Argon2d, RFC 9106, KDF, key derivation, password hash, password, salt, pepper, memory-hard, passes, memory, lanes, parallelism, PHC, LUKS2, KeePass, OWASP"><a class="ref" href="argon2.html">ARGON2</a><br>A key from a password, the first choice today (RFC 9106): time and memory are set apart. Argon2id, Argon2i, Argon2d.</li>
+<li data-keywords="bcrypt, Blowfish, EksBlowfish, OpenBSD, crypt, crypt_blowfish, password hash, password, salt, cost, work factor, 2a, 2b, 2y, password_hash, password_verify, PHP, htpasswd, verify, 72 bytes"><a class="ref" href="bcrypt.html">BCRYPT</a><br>Passwords as sites store them: a string $2b$... with the salt inside. Makes one, checks a password, shows the parts.</li>
 </ul>
 </section>
 <p class="none hidden" id="none">No algorithms found</p>

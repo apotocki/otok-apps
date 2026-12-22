@@ -7,8 +7,8 @@
 <title>Algoritmos · Otok Hex</title>
 <meta name="description" content="O que os algoritmos do Otok Hex fazem, o que suas configurações significam e exemplos para experimentar.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=ff13e5c044">
-<script src="../help.js?v=ff13e5c044" defer></script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
 </head>
 <body>
 <header>
@@ -76,6 +76,7 @@
 <li data-keywords="PBKDF2, PKCS #5, RFC 8018, RFC 2898, HMAC, KDF, key derivation, password, salt, iterations, PBKDF2-HMAC-SHA256, WPA2, PSK, BIP-39, mnemonic, seed, LUKS PBKDF2, PKCS #5, RFC 8018, RFC 2898, HMAC, KDF, PBKDF2-HMAC-SHA256, WPA2, PSK, BIP-39, LUKS, derivação de chaves, senha, sal, iterações, mnemônico, semente"><a class="ref" href="pbkdf2.html">PBKDF2</a><br>Uma chave a partir de uma senha (RFC 8018): HMAC repetido muitos milhares de vezes, para que adivinhar seja lento.</li>
 <li data-keywords="scrypt, RFC 7914, KDF, key derivation, password, salt, memory-hard, cost, N, r, p, block size, parallelism, Tarsnap, Litecoin, Dogecoin, Ethereum, keystore, proof of work scrypt, RFC 7914, KDF, N, r, p, Tarsnap, Litecoin, Dogecoin, Ethereum, keystore, derivação de chaves, senha, sal, memória, custo, tamanho de bloco, paralelismo, prova de trabalho"><a class="ref" href="scrypt.html">SCRYPT</a><br>Uma chave a partir de uma senha que custa memória além de tempo (RFC 7914): as placas de vídeo adivinham devagar.</li>
 <li data-keywords="Argon2, Argon2id, Argon2i, Argon2d, RFC 9106, KDF, key derivation, password hash, password, salt, pepper, memory-hard, passes, memory, lanes, parallelism, PHC, LUKS2, KeePass, OWASP Argon2, Argon2id, Argon2i, Argon2d, RFC 9106, KDF, PHC, LUKS2, KeePass, OWASP, derivação de chaves, hash de senha, senha, sal, pimenta, memória, passagens, pistas, paralelismo"><a class="ref" href="argon2.html">ARGON2</a><br>Uma chave a partir de uma senha, a primeira escolha hoje (RFC 9106): tempo e memória são ajustados separadamente. Argon2id, Argon2i, Argon2d.</li>
+<li data-keywords="bcrypt, Blowfish, EksBlowfish, OpenBSD, crypt, crypt_blowfish, password hash, password, salt, cost, work factor, 2a, 2b, 2y, password_hash, password_verify, PHP, htpasswd, verify, 72 bytes bcrypt, Blowfish, EksBlowfish, OpenBSD, crypt, crypt_blowfish, 2a, 2b, 2y, password_hash, password_verify, PHP, htpasswd, hash de senha, senha, sal, custo, verificar, 72 bytes"><a class="ref" href="bcrypt.html">BCRYPT</a><br>Senhas como os sites as armazenam: uma string $2b$... com o sal dentro. Cria uma, confere uma senha, mostra as partes.</li>
 </ul>
 </section>
 <p class="none hidden" id="none">Nenhum algoritmo encontrado</p>

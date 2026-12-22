@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="bcrypt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCRYPT · Otok Hex algorithms</title>
+<meta name="description" content="Passwords as sites store them: a string $2b$... with the salt inside. Makes one, checks a password, shows the parts.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>BCRYPT</h1>
+  <p class="summary">Passwords as sites store them: a string $2b$... with the salt inside. Makes one, checks a password, shows the parts.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>About</h2>
+<p>bcrypt (Provos, Mazières, 1999) was made for the passwords of OpenBSD and is still one of the most common
+            ways to store them: PHP&#x27;s <code>password_hash</code>, <code>htpasswd -B</code>, many web frameworks. It is built of
+            the Blowfish cipher, whose slow start is made slower still by the cost. The selected bytes are the password.</p>
+<p>The result is not a key but a string that has everything a check needs: <code>$2b$10$</code> is the version
+            and the cost, the next 22 characters are the salt, the last 31 the hash, in bcrypt&#x27;s own Base64. So nothing else
+            is stored beside it.</p>
+<p>bcrypt uses 4 KiB of memory, so graphics cards are held back less than by <a class="ref" href="argon2.html">ARGON2</a> or
+            <a class="ref" href="scrypt.html">SCRYPT</a>: for something new OWASP advises those. It takes only the first 72 bytes of a password.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/bcrypt/">In C++: the dataforge library, examples that are its tests</a></p>
+</section>
+<section id="rows">
+<h2>The rows</h2>
+<div class="row" id="row-bcryptmode">
+<h3>Mode<a class="anchor" href="#row-bcryptmode">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Hash makes the string of a password, Verify checks a password against one, Parse shows a string&#x27;s parts.</p>
+<p>Hash, chosen first, makes the bcrypt string of a password. Verify checks a password against a string made before.
+        Parse takes a bcrypt string as the input and shows its parts; it doesn&#x27;t look for the password.</p>
+
+</div>
+<div class="row" id="row-bcryptcost">
+<h3>Cost (log₂ N)<a class="anchor" href="#row-bcryptcost">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The rounds as a power of two; one more doubles the time. 10 or more for real passwords.</p>
+<p>How many times bcrypt sets up its cipher, as a power of two, 4 to 31: 12, chosen first, is 4096 times. One more
+        doubles the time, for every guess and for your own run. OWASP asks for 10 or more. The mode Hash only: a string
+        being verified has its own cost.</p>
+
+</div>
+<div class="row" id="row-bcryptversion">
+<h3>Version<a class="anchor" href="#row-bcryptversion">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The letters at the string&#x27;s start: 2b today, 2y in PHP, 2a the older one. The hash is the same.</p>
+<p>The letters at the start of the string. <code>2b</code> is today&#x27;s name, <code>2y</code> is what PHP and
+        <code>htpasswd</code> write, <code>2a</code> is the older one. The hash is the same under all three for passwords up to
+        254 bytes; choose the one the program you make the string for reads. The mode Hash only.</p>
+
+</div>
+<div class="row" id="row-bcryptsalt">
+<h3>Salt<a class="anchor" href="#row-bcryptsalt">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>16 bytes; leave it empty for a random one, kept in the string.</p>
+<p>The salt, 16 bytes, for the mode Hash. Leave it empty: a random one is taken and written into the string. Type one
+        only to get the very same string again; the mode Parse shows the salt of a string in hex.</p>
+
+</div>
+<div class="row" id="row-bcryptstring">
+<h3>bcrypt String<a class="anchor" href="#row-bcryptstring">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The string to check the password against: 60 characters, $2b$...</p>
+<p>The string to verify against, for the mode Verify: 60 characters, such as <code>$2b$12$...</code>, with nothing
+        before or after.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Run<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Runs the algorithm on the selected bytes. Without a selection the input is empty; outside the bytes view it is the whole file.</p>
+<p>The button names its input: <i>Run on 9 Bytes</i> for a part of the file, <i>Run on Whole File, 9 Bytes</i>
+        when all of it is selected or the file is shown as a picture, a text or another presentation than the bytes,
+        <i>Run on Empty Input</i> without a selection.
+        A checksum of the empty input is the algorithm&#x27;s start value: a quick check of an implementation.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Result (a new tab)<a class="anchor" href="#row-document">#</a></h3>
+<p>The result is a document of its own: it opens in a new tab, named after the input with the algorithm&#x27;s
+        extension - <code>notes.txt.sha256</code>, or <code>notes.txt[7:9].sha256</code> for the 9 bytes from offset 7.
+        Its bytes are the value; other programs print them as one line of hex digits, usually in lower case.</p>
+<p>BCRYPT: in the mode Hash the string itself, a text of 60 characters, the extension <code>.bcrypt</code>; in the
+            mode Parse a text of four lines, the extension <code>.bcrypt.txt</code>. The mode Verify opens no document: a
+            message says that the password matches, or that it doesn&#x27;t.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="example" id="example-hash">
+<h3>The string of a password<a class="anchor" href="#example-hash">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#hash" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Selection</dt><dd>all: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Cost (log₂ N)</dt><dd><code>10</code></dd><dt>Salt</dt><dd><span class="mono">3F FB 2A FB 03 50 91 E9 A2 CF 86 CE 4D BA 8E D2</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>password</code> and select all of its bytes.</li>
+<li>In the Algorithm section choose <b>BCRYPT</b> (group Hashes); <a class="ref" href="#row-bcryptmode">Mode</a> is Hash and
+            <a class="ref" href="#row-bcryptversion">Version</a> 2b.</li>
+<li>Type 10 into <a class="ref" href="#row-bcryptcost">Cost (log₂ N)</a> and the salt <code>3F FB 2A FB 03 50 91 E9 A2 CF 86 CE 4D BA 8E D2</code> into
+            <a class="ref" href="#row-bcryptsalt">Salt</a>.</li>
+<li>Tap <a class="ref" href="#row-run">Run</a>: the string opens in a new tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code></p>
+<p>With the salt left empty every run gives another string, and each of them is right.</p>
+</div>
+<div class="example" id="example-verify">
+<h3>Checking a password<a class="anchor" href="#example-verify">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#verify" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>rasmuslerdorf</code> · <span class="mono">72 61 73 6D 75 73 6C 65 72 64 6F 72 66</span></dd><dt>Selection</dt><dd>all: <span class="mono">72 61 73 6D 75 73 6C 65 72 64 6F 72 66</span></dd><dt>Mode</dt><dd><code>Verify</code></dd><dt>bcrypt String</dt><dd><code>$2y$12$4Umg0rCJwMswRw/l.SwHvuQV01coP0eWmGzd61QH2RvAOMANUBGC.</code></dd></dl>
+<ol>
+<li>Open a file with the text <code>rasmuslerdorf</code> and select all of its bytes.</li>
+<li>Choose <b>BCRYPT</b> and set <a class="ref" href="#row-bcryptmode">Mode</a> to Verify.</li>
+<li>Type or paste <code>$2y$12$4Umg0rCJwMswRw/l.SwHvuQV01coP0eWmGzd61QH2RvAOMANUBGC.</code> into <a class="ref" href="#row-bcryptstring">bcrypt String</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><b>Result</b>: The password matches the bcrypt string.</p>
+<p>The string of PHP&#x27;s manual. With another password the run ends with an error that says it doesn&#x27;t
+            match.</p>
+</div>
+<div class="example" id="example-part">
+<h3>The password as a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>password=password;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Selection</dt><dd>offset 9, size 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Mode</dt><dd><code>Verify</code></dd><dt>bcrypt String</dt><dd><code>$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code></dd></dl>
+<ol>
+<li>Open a file with the text <code>password=password;</code>.</li>
+<li>Select the second <code>password</code>, 8 bytes: from offset 9.</li>
+<li>Choose <b>BCRYPT</b>, set <a class="ref" href="#row-bcryptmode">Mode</a> to Verify, paste the first example&#x27;s string into
+            <a class="ref" href="#row-bcryptstring">bcrypt String</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><b>Result</b>: The password matches the bcrypt string.</p>
+<p>Only the selected bytes count. A line break selected with the password would make it another one.</p>
+</div>
+<div class="example" id="example-parse">
+<h3>What is in a string<a class="anchor" href="#example-parse">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#parse" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code> · <span class="mono">24 32 62 24 31 30 24 4E 39 71 6F 38 75 4C 4F 69 63 6B 67 78 32 5A 4D 52 5A 6F 4D 79 65 38 66 4F 73 69 54 57 5A 71 59 74 6B 78 76 58 6B 4B 6D 38 42 4D 7A 6A 54 37 74 2F 76 49 64 71</span></dd><dt>Selection</dt><dd>all: <span class="mono">24 32 62 24 31 30 24 4E 39 71 6F 38 75 4C 4F 69 63 6B 67 78 32 5A 4D 52 5A 6F 4D 79 65 38 66 4F 73 69 54 57 5A 71 59 74 6B 78 76 58 6B 4B 6D 38 42 4D 7A 6A 54 37 74 2F 76 49 64 71</span></dd><dt>Mode</dt><dd><code>Parse</code></dd></dl>
+<ol>
+<li>Open a file with the text <code>$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code> and select all of its bytes.</li>
+<li>Choose <b>BCRYPT</b>, set <a class="ref" href="#row-bcryptmode">Mode</a> to Parse and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: </p>
+<pre class="mono result-text">version=$2b$
+cost=10
+salt=3FFB2AFB035091E9A2CF86CE4DBA8ED2
+hash=FA142E91561BB1ABE6CF1666328F833B5955F6F07129FB
+</pre>
+<p>The salt is the one typed in the first example. The password can&#x27;t be read from the string.</p>
+</div>
+<div class="example" id="example-long">
+<h3>A password longer than 72 bytes<a class="anchor" href="#example-long">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#long" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789chars after 72 are ignored</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 61 62 63 64 65 66 67 68 69 6A 6B 6C 6D 6E 6F 70 71 72 73 74 75 76 77 78 79 7A 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 30 31 32 33 34 35 36 37 38 39 63 68 61 72 73 20 61 66 74 65 72 20 37 32 20 61 72 65 20 69 67 6E 6F 72 65 64</span></dd><dt>Selection</dt><dd>all: <span class="mono">30 31 32 33 34 35 36 37 38 39 61 62 63 64 65 66 67 68 69 6A 6B 6C 6D 6E 6F 70 71 72 73 74 75 76 77 78 79 7A 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 30 31 32 33 34 35 36 37 38 39 63 68 61 72 73 20 61 66 74 65 72 20 37 32 20 61 72 65 20 69 67 6E 6F 72 65 64</span></dd><dt>Cost (log₂ N)</dt><dd><code>5</code></dd><dt>Salt</dt><dd><span class="mono">71 D7 9F 82 18 A3 92 59 A7 A2 9A AB B2 DB AF C3</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789chars after 72 are ignored</code> and select all of its bytes.</li>
+<li>Choose <b>BCRYPT</b>, type 5 into <a class="ref" href="#row-bcryptcost">Cost (log₂ N)</a> and <code>71 D7 9F 82 18 A3 92 59 A7 A2 9A AB B2 DB AF C3</code> into
+            <a class="ref" href="#row-bcryptsalt">Salt</a>, and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">$2b$05$abcdefghijklmnopqrstuu5s2v8.iXieOjg/.AySBTTZIIVFJeBui</code></p>
+<p>A test vector of crypt_blowfish. Select only the first 72 bytes, up to the second <code>9</code>, and the
+            string is the same.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd><dt>Cost (log₂ N)</dt><dd><code>5</code></dd><dt>Salt</dt><dd><span class="mono">10 41 04 10 41 04 10 41 04 10 41 04 10 41 04 10</span></dd></dl>
+<ol>
+<li>Clear the selection.</li>
+<li>Choose <b>BCRYPT</b>, type 5 into <a class="ref" href="#row-bcryptcost">Cost (log₂ N)</a> and <code>10 41 04 10 41 04 10 41 04 10 41 04 10 41 04 10</code> into
+            <a class="ref" href="#row-bcryptsalt">Salt</a>, and tap <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Empty Input</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">$2b$05$CCCCCCCCCCCCCCCCCCCCC.7uG0VCzI2bS7j6ymqJi9CdcdxiRTWNy</code></p>
+<p>The string of an empty password.</p>
+</div>
+</section>
+<section id="references">
+<h2>References</h2>
+<ul>
+<li><a href="https://www.usenix.org/legacy/events/usenix99/provos.html">The paper of 1999, A Future-Adaptable Password Scheme</a></li>
+<li><a href="https://www.openwall.com/crypt/">crypt_blowfish, the implementation behind 2y</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP on storing passwords</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Bcrypt">bcrypt on Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>

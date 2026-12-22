@@ -7,8 +7,8 @@
 <title>Алгоритмы · Otok Hex</title>
 <meta name="description" content="Алгоритмы Otok Hex: что они делают, что означают их параметры, и примеры для проверки.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=ff13e5c044">
-<script src="../help.js?v=ff13e5c044" defer></script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
 </head>
 <body>
 <header>
@@ -76,6 +76,7 @@
 <li data-keywords="PBKDF2, PKCS #5, RFC 8018, RFC 2898, HMAC, KDF, key derivation, password, salt, iterations, PBKDF2-HMAC-SHA256, WPA2, PSK, BIP-39, mnemonic, seed, LUKS PBKDF2, PKCS #5, RFC 8018, RFC 2898, HMAC, KDF, PBKDF2-HMAC-SHA256, WPA2, PSK, BIP-39, LUKS, получение ключа, формирование ключа, пароль, соль, итерации, мнемоника, сид"><a class="ref" href="pbkdf2.html">PBKDF2</a><br>Ключ из пароля (RFC 8018): HMAC, повторённый многие тысячи раз, чтобы подбор был медленным.</li>
 <li data-keywords="scrypt, RFC 7914, KDF, key derivation, password, salt, memory-hard, cost, N, r, p, block size, parallelism, Tarsnap, Litecoin, Dogecoin, Ethereum, keystore, proof of work scrypt, RFC 7914, KDF, N, r, p, Tarsnap, Litecoin, Dogecoin, Ethereum, keystore, получение ключа, формирование ключа, пароль, соль, память, стоимость, размер блока, параллельность, доказательство работы"><a class="ref" href="scrypt.html">SCRYPT</a><br>Ключ из пароля, требующий не только времени, но и памяти (RFC 7914): видеокарты подбирают медленно.</li>
 <li data-keywords="Argon2, Argon2id, Argon2i, Argon2d, RFC 9106, KDF, key derivation, password hash, password, salt, pepper, memory-hard, passes, memory, lanes, parallelism, PHC, LUKS2, KeePass, OWASP Argon2, Argon2id, Argon2i, Argon2d, RFC 9106, KDF, PHC, LUKS2, KeePass, OWASP, получение ключа, формирование ключа, хеш пароля, пароль, соль, перец, память, проходы, дорожки, параллельность"><a class="ref" href="argon2.html">ARGON2</a><br>Ключ из пароля, сегодня первый выбор (RFC 9106): время и память задаются отдельно. Argon2id, Argon2i, Argon2d.</li>
+<li data-keywords="bcrypt, Blowfish, EksBlowfish, OpenBSD, crypt, crypt_blowfish, password hash, password, salt, cost, work factor, 2a, 2b, 2y, password_hash, password_verify, PHP, htpasswd, verify, 72 bytes bcrypt, Blowfish, EksBlowfish, OpenBSD, crypt, crypt_blowfish, 2a, 2b, 2y, password_hash, password_verify, PHP, htpasswd, хеш пароля, пароль, соль, стоимость, проверка пароля, 72 байта"><a class="ref" href="bcrypt.html">BCRYPT</a><br>Пароли в том виде, в каком их хранят сайты: строка $2b$... с солью внутри. Создаёт её, проверяет пароль, показывает части.</li>
 </ul>
 </section>
 <p class="none hidden" id="none">Алгоритмы не найдены</p>

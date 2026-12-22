@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ru" data-page="bcrypt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCRYPT · алгоритмы Otok Hex</title>
+<meta name="description" content="Пароли в том виде, в каком их хранят сайты: строка $2b$... с солью внутри. Создаёт её, проверяет пароль, показывает части.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru" selected>Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a> › <a href="hashes.html">Хеши</a></div>
+  <h1>BCRYPT</h1>
+  <p class="summary">Пароли в том виде, в каком их хранят сайты: строка $2b$... с солью внутри. Создаёт её, проверяет пароль, показывает части.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex — hex-редактор для iPhone, iPad и Android: он показывает и правит каждый байт файла и запускает на выделении контрольные суммы, хеши, шифры и компрессоры. Эти страницы описывают его алгоритмы, с примерами, которые можно повторить в приложении.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Описание</h2>
+<p>bcrypt (Провос, Мазьер, 1999) сделан для паролей OpenBSD и до сих пор остаётся одним из самых распространённых способов их хранить: <code>password_hash</code> в PHP, <code>htpasswd -B</code>, многие веб-фреймворки. Он построен на шифре Blowfish, медленный запуск которого стоимость делает ещё медленнее. Выделенные байты — пароль.</p>
+<p>Результат — не ключ, а строка, в которой есть всё нужное для проверки: <code>$2b$10$</code> — версия и стоимость, следующие 22 символа — соль, последние 31 — хеш, в собственном Base64 bcrypt. Поэтому рядом больше ничего хранить не нужно.</p>
+<p>bcrypt занимает 4 КиБ памяти и потому сдерживает видеокарты слабее, чем <a class="ref" href="argon2.html">ARGON2</a> или <a class="ref" href="scrypt.html">SCRYPT</a>: для нового OWASP советует их. От пароля он берёт только первые 72 байта.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/bcrypt/">На C++: библиотека dataforge, примеры, которые являются её тестами</a></p>
+</section>
+<section id="rows">
+<h2>Строки формы</h2>
+<div class="row" id="row-bcryptmode">
+<h3>Режим<a class="anchor" href="#row-bcryptmode">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>«Хешировать» создаёт строку пароля, «Проверить» сверяет пароль со строкой, «Разобрать» показывает её части.</p>
+<p>«Хешировать», выбрано сначала, создаёт строку bcrypt для пароля. «Проверить» сверяет пароль с созданной раньше строкой. «Разобрать» берёт на вход строку bcrypt и показывает её части; пароль оно не подбирает.</p>
+
+</div>
+<div class="row" id="row-bcryptcost">
+<h3>Стоимость (log₂ N)<a class="anchor" href="#row-bcryptcost">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Число раундов как степень двойки; на единицу больше — вдвое дольше. Для настоящих паролей — 10 и больше.</p>
+<p>Сколько раз bcrypt настраивает свой шифр, как степень двойки, от 4 до 31: 12, выбрано сначала, — это 4096 раз. На единицу больше — вдвое дольше и каждая попытка подбора, и ваш собственный запуск. OWASP требует не меньше 10. Только для режима «Хешировать»: у проверяемой строки стоимость своя.</p>
+
+</div>
+<div class="row" id="row-bcryptversion">
+<h3>Версия<a class="anchor" href="#row-bcryptversion">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Буквы в начале строки: сейчас 2b, в PHP 2y, раньше 2a. Сам хеш один и тот же.</p>
+<p>Буквы в начале строки. <code>2b</code> — нынешнее имя, <code>2y</code> пишут PHP и <code>htpasswd</code>, <code>2a</code> — старое. Для паролей до 254 байт хеш под всеми тремя один и тот же; выберите то, которое читает программа, для которой создаётся строка. Только для режима «Хешировать».</p>
+
+</div>
+<div class="row" id="row-bcryptsalt">
+<h3>Соль<a class="anchor" href="#row-bcryptsalt">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>16 байт; оставьте пустой — возьмётся случайная и запишется в строку.</p>
+<p>Соль, 16 байт, для режима «Хешировать». Оставьте её пустой: возьмётся случайная и запишется в строку. Вводите свою, только если нужно снова получить ту же самую строку; режим «Разобрать» показывает соль строки в hex.</p>
+
+</div>
+<div class="row" id="row-bcryptstring">
+<h3>Строка bcrypt<a class="anchor" href="#row-bcryptstring">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Строка, с которой сверяется пароль: 60 символов, $2b$...</p>
+<p>Строка, с которой идёт сверка в режиме «Проверить»: 60 символов, например <code>$2b$12$...</code>, без ничего до и после.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Выполнить<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Выполняет алгоритм для выделенных байтов. Без выделения входные данные пусты; в виде, отличном от «Байты», — весь файл.</p>
+<p>Кнопка называет свой вход: <i>Выполнить для 9 Bytes</i> для части файла, <i>Выполнить для всего файла, 9 Bytes</i>,
+        когда выделен весь файл или он показан как изображение, текст или в другом виде, кроме «Байты»,
+        <i>Выполнить для пустых данных</i> без выделения.
+        Контрольная сумма пустых данных — начальное значение алгоритма: быстрая проверка реализации.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Результат (новая вкладка)<a class="anchor" href="#row-document">#</a></h3>
+<p>Результат — отдельный документ: он открывается в новой вкладке, названной по входным данным с расширением алгоритма, — <code>notes.txt.sha256</code> или <code>notes.txt[7:9].sha256</code> для 9 байтов со смещения 7. Его байты и есть значение; другие программы печатают их одной строкой шестнадцатеричных цифр, обычно строчными.</p>
+<p>BCRYPT: в режиме «Хешировать» — сама строка, текст из 60 символов, расширение <code>.bcrypt</code>; в режиме «Разобрать» — текст из четырёх строк, расширение <code>.bcrypt.txt</code>. Режим «Проверить» документа не открывает: сообщение говорит, подходит пароль или нет.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Примеры</h2>
+<div class="example" id="example-hash">
+<h3>Строка для пароля<a class="anchor" href="#example-hash">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#hash" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Стоимость (log₂ N)</dt><dd><code>10</code></dd><dt>Соль</dt><dd><span class="mono">3F FB 2A FB 03 50 91 E9 A2 CF 86 CE 4D BA 8E D2</span></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>password</code> и выделите все его байты.</li>
+<li>В разделе «Алгоритм» выберите <b>BCRYPT</b> (группа «Хеши»); <a class="ref" href="#row-bcryptmode">Режим</a> — «Хешировать», <a class="ref" href="#row-bcryptversion">Версия</a> — 2b.</li>
+<li>Введите 10 в <a class="ref" href="#row-bcryptcost">Стоимость (log₂ N)</a> и соль <code>3F FB 2A FB 03 50 91 E9 A2 CF 86 CE 4D BA 8E D2</code> в <a class="ref" href="#row-bcryptsalt">Соль</a>.</li>
+<li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: строка откроется в новой вкладке.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code></p>
+<p>Если соль оставить пустой, каждый запуск даёт другую строку, и все они верны.</p>
+</div>
+<div class="example" id="example-verify">
+<h3>Проверка пароля<a class="anchor" href="#example-verify">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#verify" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>rasmuslerdorf</code> · <span class="mono">72 61 73 6D 75 73 6C 65 72 64 6F 72 66</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">72 61 73 6D 75 73 6C 65 72 64 6F 72 66</span></dd><dt>Режим</dt><dd><code>Проверить</code></dd><dt>Строка bcrypt</dt><dd><code>$2y$12$4Umg0rCJwMswRw/l.SwHvuQV01coP0eWmGzd61QH2RvAOMANUBGC.</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>rasmuslerdorf</code> и выделите все его байты.</li>
+<li>Выберите <b>BCRYPT</b> и в <a class="ref" href="#row-bcryptmode">Режим</a> — «Проверить».</li>
+<li>Введите или вставьте <code>$2y$12$4Umg0rCJwMswRw/l.SwHvuQV01coP0eWmGzd61QH2RvAOMANUBGC.</code> в <a class="ref" href="#row-bcryptstring">Строка bcrypt</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><b>Результат</b>: Пароль соответствует строке bcrypt.</p>
+<p>Строка из руководства PHP. С другим паролем запуск закончится ошибкой: пароль не подходит.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Пароль — часть файла<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#part" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>password=password;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Выделение</dt><dd>смещение 9, размер 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Режим</dt><dd><code>Проверить</code></dd><dt>Строка bcrypt</dt><dd><code>$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>password=password;</code>.</li>
+<li>Выделите второе <code>password</code>, 8 байт: со смещения 9.</li>
+<li>Выберите <b>BCRYPT</b>, в <a class="ref" href="#row-bcryptmode">Режим</a> — «Проверить», вставьте строку из первого примера в <a class="ref" href="#row-bcryptstring">Строка bcrypt</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><b>Результат</b>: Пароль соответствует строке bcrypt.</p>
+<p>Считаются только выделенные байты. Перевод строки, выделенный вместе с паролем, сделал бы его другим.</p>
+</div>
+<div class="example" id="example-parse">
+<h3>Что внутри строки<a class="anchor" href="#example-parse">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#parse" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code> · <span class="mono">24 32 62 24 31 30 24 4E 39 71 6F 38 75 4C 4F 69 63 6B 67 78 32 5A 4D 52 5A 6F 4D 79 65 38 66 4F 73 69 54 57 5A 71 59 74 6B 78 76 58 6B 4B 6D 38 42 4D 7A 6A 54 37 74 2F 76 49 64 71</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">24 32 62 24 31 30 24 4E 39 71 6F 38 75 4C 4F 69 63 6B 67 78 32 5A 4D 52 5A 6F 4D 79 65 38 66 4F 73 69 54 57 5A 71 59 74 6B 78 76 58 6B 4B 6D 38 42 4D 7A 6A 54 37 74 2F 76 49 64 71</span></dd><dt>Режим</dt><dd><code>Разобрать</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code> и выделите все его байты.</li>
+<li>Выберите <b>BCRYPT</b>, в <a class="ref" href="#row-bcryptmode">Режим</a> — «Разобрать», и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: </p>
+<pre class="mono result-text">version=$2b$
+cost=10
+salt=3FFB2AFB035091E9A2CF86CE4DBA8ED2
+hash=FA142E91561BB1ABE6CF1666328F833B5955F6F07129FB
+</pre>
+<p>Соль та же, что введена в первом примере. Пароль из строки прочитать нельзя.</p>
+</div>
+<div class="example" id="example-long">
+<h3>Пароль длиннее 72 байт<a class="anchor" href="#example-long">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#long" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789chars after 72 are ignored</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 61 62 63 64 65 66 67 68 69 6A 6B 6C 6D 6E 6F 70 71 72 73 74 75 76 77 78 79 7A 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 30 31 32 33 34 35 36 37 38 39 63 68 61 72 73 20 61 66 74 65 72 20 37 32 20 61 72 65 20 69 67 6E 6F 72 65 64</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">30 31 32 33 34 35 36 37 38 39 61 62 63 64 65 66 67 68 69 6A 6B 6C 6D 6E 6F 70 71 72 73 74 75 76 77 78 79 7A 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 30 31 32 33 34 35 36 37 38 39 63 68 61 72 73 20 61 66 74 65 72 20 37 32 20 61 72 65 20 69 67 6E 6F 72 65 64</span></dd><dt>Стоимость (log₂ N)</dt><dd><code>5</code></dd><dt>Соль</dt><dd><span class="mono">71 D7 9F 82 18 A3 92 59 A7 A2 9A AB B2 DB AF C3</span></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789chars after 72 are ignored</code> и выделите все его байты.</li>
+<li>Выберите <b>BCRYPT</b>, введите 5 в <a class="ref" href="#row-bcryptcost">Стоимость (log₂ N)</a> и <code>71 D7 9F 82 18 A3 92 59 A7 A2 9A AB B2 DB AF C3</code> в <a class="ref" href="#row-bcryptsalt">Соль</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">$2b$05$abcdefghijklmnopqrstuu5s2v8.iXieOjg/.AySBTTZIIVFJeBui</code></p>
+<p>Тестовый вектор crypt_blowfish. Выделите только первые 72 байта, до второй <code>9</code> включительно, — строка будет той же.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>Пустые данные<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#empty" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>нет (пустые данные)</dd><dt>Стоимость (log₂ N)</dt><dd><code>5</code></dd><dt>Соль</dt><dd><span class="mono">10 41 04 10 41 04 10 41 04 10 41 04 10 41 04 10</span></dd></dl>
+<ol>
+<li>Снимите выделение.</li>
+<li>Выберите <b>BCRYPT</b>, введите 5 в <a class="ref" href="#row-bcryptcost">Стоимость (log₂ N)</a> и <code>10 41 04 10 41 04 10 41 04 10 41 04 10 41 04 10</code> в <a class="ref" href="#row-bcryptsalt">Соль</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>: на кнопке написано <i>Выполнить для пустых данных</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">$2b$05$CCCCCCCCCCCCCCCCCCCCC.7uG0VCzI2bS7j6ymqJi9CdcdxiRTWNy</code></p>
+<p>Строка для пустого пароля.</p>
+</div>
+</section>
+<section id="references">
+<h2>Ссылки</h2>
+<ul>
+<li><a href="https://www.usenix.org/legacy/events/usenix99/provos.html">Статья 1999 года, A Future-Adaptable Password Scheme (на английском)</a></li>
+<li><a href="https://www.openwall.com/crypt/">crypt_blowfish, реализация, откуда взялось 2y (на английском)</a></li>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP о хранении паролей (на английском)</a></li>
+<li><a href="https://ru.wikipedia.org/wiki/Bcrypt">bcrypt в Википедии</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Все алгоритмы</a> · <a href="../../">Поддержка Otok Hex</a></footer>
+</body>
+</html>

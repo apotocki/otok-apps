@@ -7,8 +7,8 @@
 <title>Hashes · Algoritmos de Otok Hex</title>
 <meta name="description" content="Huellas de los datos de tamaño fijo que nadie sabe falsificar, y los códigos con clave (MAC) y derivaciones de claves basados en ellas.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=ff13e5c044">
-<script src="../help.js?v=ff13e5c044" defer></script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
 </head>
 <body>
 <header>
@@ -83,6 +83,7 @@
 <li><a class="ref" href="pbkdf2.html">PBKDF2</a><br>Una clave a partir de una contraseña (RFC 8018): HMAC repetido muchos miles de veces, para que adivinar sea lento.</li>
 <li><a class="ref" href="scrypt.html">SCRYPT</a><br>Una clave a partir de una contraseña que cuesta memoria además de tiempo (RFC 7914): las tarjetas gráficas adivinan despacio.</li>
 <li><a class="ref" href="argon2.html">ARGON2</a><br>Una clave a partir de una contraseña, la primera opción hoy (RFC 9106): el tiempo y la memoria se ajustan por separado. Argon2id, Argon2i, Argon2d.</li>
+<li><a class="ref" href="bcrypt.html">BCRYPT</a><br>Contraseñas como las guardan los sitios: una cadena $2b$... con la sal dentro. La crea, comprueba una contraseña, muestra sus partes.</li>
 </ul>
 </section>
 </main>

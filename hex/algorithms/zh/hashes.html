@@ -7,8 +7,8 @@
 <title>哈希 · Otok Hex 算法</title>
 <meta name="description" content="无人能伪造的固定长度数据指纹，以及基于它们的带密钥认证码（MAC）和密钥派生。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=ff13e5c044">
-<script src="../help.js?v=ff13e5c044" defer></script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
 </head>
 <body>
 <header>
@@ -83,6 +83,7 @@
 <li><a class="ref" href="pbkdf2.html">PBKDF2</a><br>由口令得到密钥（RFC 8018）：把 HMAC 重复成千上万次，使猜测变慢。</li>
 <li><a class="ref" href="scrypt.html">SCRYPT</a><br>由口令得到密钥，既耗时间又耗内存（RFC 7914），使显卡猜测变慢。</li>
 <li><a class="ref" href="argon2.html">ARGON2</a><br>由口令得到密钥，如今的首选（RFC 9106）：时间与内存可分别设定。Argon2id、Argon2i、Argon2d。</li>
+<li><a class="ref" href="bcrypt.html">BCRYPT</a><br>网站存储口令的形式：内含盐值的 $2b$... 字符串。可生成字符串、核对口令、显示各部分。</li>
 </ul>
 </section>
 </main>

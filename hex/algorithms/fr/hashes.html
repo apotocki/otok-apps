@@ -7,8 +7,8 @@
 <title>Hachages · Algorithmes de Otok Hex</title>
 <meta name="description" content="Des empreintes de taille fixe des données que personne ne sait falsifier, et les codes à clé (MAC) et dérivations de clés bâtis dessus.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=ff13e5c044">
-<script src="../help.js?v=ff13e5c044" defer></script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
 </head>
 <body>
 <header>
@@ -83,6 +83,7 @@
 <li><a class="ref" href="pbkdf2.html">PBKDF2</a><br>Une clé à partir d’un mot de passe (RFC 8018) : HMAC répété des milliers de fois, pour que les essais soient lents.</li>
 <li><a class="ref" href="scrypt.html">SCRYPT</a><br>Une clé à partir d’un mot de passe qui coûte de la mémoire autant que du temps (RFC 7914) : les cartes graphiques essaient lentement.</li>
 <li><a class="ref" href="argon2.html">ARGON2</a><br>Une clé à partir d’un mot de passe, le premier choix aujourd’hui (RFC 9106) : temps et mémoire se règlent séparément. Argon2id, Argon2i, Argon2d.</li>
+<li><a class="ref" href="bcrypt.html">BCRYPT</a><br>Les mots de passe tels que les sites les stockent : une chaîne $2b$... qui contient le sel. La crée, vérifie un mot de passe, montre ses parties.</li>
 </ul>
 </section>
 </main>

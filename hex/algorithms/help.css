@@ -51,6 +51,8 @@ dl.io { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; ma
 dl.io dt { color: var(--muted); } dl.io dd { margin: 0; }
 ol { margin: 0 0 10px; padding-left: 24px; }
 .result { font-size: 18px; }
+.result-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.result-text { padding: 6px 10px; margin: 6px 0 10px; }
 .ref { font-weight: 600; }
 /* what the app is, for the visitors from elsewhere than the app (THEME_SCRIPT: data-from) */
 /* the icon in the middle of the text's height, however many lines the width gives it */
