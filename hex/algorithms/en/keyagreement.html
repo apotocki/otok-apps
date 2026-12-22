@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="keyagreement">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEY AGREEMENT · Otok Hex algorithms</title>
+<meta name="description" content="Two sides compute the same secret from their own private key and the other’s public key: ECDH, X25519, DH, GOST, SM2, SM9.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a> › <a href="publickey.html">Public-Key Cryptography</a></div>
+  <h1>KEY AGREEMENT</h1>
+  <p class="summary">Two sides compute the same secret from their own private key and the other’s public key: ECDH, X25519, DH, GOST, SM2, SM9.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>About</h2>
+<p>Each side gives the other its public key and keeps the private one. From its own private key and the other’s public key each gets the same secret, and whoever sees only the two public keys can’t compute it. HTTPS, SSH and messengers begin a connection this way.</p>
+<p>The result is the bare secret, as the standards define it. Don’t encrypt with it directly: make a key from it with <a class="ref" href="hkdf.html">HKDF</a>, as programs do. The same two keys always give the same secret. It doesn’t prove who the other side is: make sure that the public key is really theirs.</p>
+<p>With an SM2 or SM9 key the app does the key exchange of these standards, and the result is a report. It takes two runs: the first shows your ephemeral public key; send it, enter the one you got, and the second shows the shared key and two confirmations by which the sides can check each other. The app sends nothing itself.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/keyagreement/">In C++: the dataforge library, examples that are its tests</a></p>
+</section>
+<section id="rows">
+<h2>The rows</h2>
+<div class="row" id="row-agrkey">
+<h3>Key<a class="anchor" href="#row-agrkey">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Your own private key, PEM or DER. Its type decides the algorithm.</p>
+<p>Your own private key, PEM or DER: X25519, X448, an EC key such as P-256, DH, GOST R 34.10, SM2, or a user key of SM9 made for Key Exchange. Its type decides which rows are shown. The app holds the key in memory only: after a restart choose the file again.</p>
+
+</div>
+<div class="row" id="row-keypass">
+<h3>Password<a class="anchor" href="#row-keypass">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The password of an encrypted private key. For a password of letters switch the row to text.</p>
+<p>The password of an encrypted private key: its first line says <code>ENCRYPTED PRIVATE KEY</code>. Other keys need none. A password is usually text: switch the row to text with its button, otherwise it takes hex bytes.</p>
+
+</div>
+<div class="row" id="row-agrpeer">
+<h3>Peer&#x27;s Key<a class="anchor" href="#row-agrpeer">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The other side’s public key, PEM or DER, of the same type as yours.</p>
+<p>The public key of the other side, PEM or DER. It must be of the same type as yours: P-256 with P-256, and DH with the same group. SM9 has no such row: there the ID of the other side takes its place.</p>
+
+</div>
+<div class="row" id="row-agrukm">
+<h3>UKM<a class="anchor" href="#row-agrukm">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For GOST keys: bytes that renew the secret for each message, the same on both sides.</p>
+<p>For GOST keys: bytes that make the shared secret a new one for each message though the keys stay the same (user keying material). They aren’t secret and are sent along; both sides enter the same. Empty means the number 1.</p>
+
+</div>
+<div class="row" id="row-agrvko">
+<h3>Hash Type<a class="anchor" href="#row-agrvko">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For GOST keys: the hash that makes the secret, of 32 or 64 bytes.</p>
+<p>For GOST keys: the hash that makes the shared secret, and with it its size: STREEBOG-256 gives 32 bytes, STREEBOG-512 64. Both sides take the same.</p>
+
+</div>
+<div class="row" id="row-kexrole">
+<h3>Role<a class="anchor" href="#row-kexrole">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For SM2 and SM9: whether you begin the exchange or answer. The other side takes the other role.</p>
+<p>For SM2 and SM9: which side you are. <b>Initiator</b> begins the exchange, <b>Responder</b> answers. The two sides must take different roles, otherwise the keys differ.</p>
+
+</div>
+<div class="row" id="row-kexid">
+<h3>User ID<a class="anchor" href="#row-kexid">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For SM2 and SM9: your own ID. SM2 takes 1234567812345678 if it is empty.</p>
+<p>For SM2 and SM9: your own ID, the one the other side knows you by. For SM2 empty means the usual <code>1234567812345678</code>. For SM9 it is required: the ID your key was made for. Text is typed after switching the row to text with its button.</p>
+
+</div>
+<div class="row" id="row-kexpeerid">
+<h3>Peer ID<a class="anchor" href="#row-kexpeerid">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For SM2 and SM9: the other side’s ID, exactly as it enters it itself.</p>
+<p>For SM2 and SM9: the ID of the other side, exactly as it enters it itself. For SM2 empty means <code>1234567812345678</code>, for SM9 it is required.</p>
+
+</div>
+<div class="row" id="row-kexeph">
+<h3>Ephemeral Key<a class="anchor" href="#row-kexeph">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For SM2 and SM9: 32 random secret bytes for this one exchange.</p>
+<p>For SM2 and SM9: 32 random bytes made for this one exchange, a second private key. Keep them secret and don’t use them again. The app doesn’t make them, since they are needed twice: first to get your ephemeral public key, then to compute the shared key.</p>
+
+</div>
+<div class="row" id="row-kexpeereph">
+<h3>Peer Ephemeral Key<a class="anchor" href="#row-kexpeereph">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For SM2 and SM9: the 65 bytes received from the other side. Empty: only your own is shown.</p>
+<p>For SM2 and SM9: the ephemeral public key you got from the other side, 65 bytes beginning with <code>04</code>. While it is empty, the report has only your own one to send.</p>
+
+</div>
+<div class="row" id="row-kexlen">
+<h3>Key Length (bytes)<a class="anchor" href="#row-kexlen">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For SM2 and SM9: the size of the shared key in bytes, the same on both sides.</p>
+<p>For SM2 and SM9: how many bytes the shared key has. 16, chosen first, is a key for SM4. Both sides take the same.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Run<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Runs the algorithm on the selected bytes. Without a selection the input is empty; outside the bytes view it is the whole file.</p>
+<p>The button names its input: <i>Run on 9 Bytes</i> for a part of the file, <i>Run on Whole File, 9 Bytes</i>
+        when all of it is selected or the file is shown as a picture, a text or another presentation than the bytes,
+        <i>Run on Empty Input</i> without a selection.
+        A checksum of the empty input is the algorithm&#x27;s start value: a quick check of an implementation.</p>
+<p>The opened file isn’t read, and the button says only <i>Generate</i>.</p>
+</div>
+<div class="row" id="row-newdoc">
+<h3>Result (a new tab)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>The result is a document of its own and opens in a new tab; the input stays as it is. Its name is the input&#x27;s with an
+        extension added; for a selected part of the file the place stands before it: <code>notes.txt[7:9]</code> is the 9 bytes
+        from offset 7.</p>
+<p>It is named after the key file: <code>.shared-secret</code> holds the bytes of the secret, <code>.kex.txt</code> the report for SM2 and SM9, in English.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="example" id="example-x25519">
+<h3>X25519: Alice and Bob<a class="anchor" href="#example-x25519">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keyagreement/#x25519" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VuBCIEIHcHbQpzGKV9PBbBclGyZkXfTC+H68CZKrF3+6UduSwq
+-----END PRIVATE KEY-----
+</pre></dd><dt>Peer&#x27;s Key</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VuAyEA3p7bfXt9wbTTW2HC7OQ1Nz+DQ8hbeGdNrfx+FG+IK08=
+-----END PUBLIC KEY-----
+</pre></dd></dl>
+<ol>
+<li>Open any file: its bytes aren’t used here.</li>
+<li>In the Algorithm section choose <b>KEY AGREEMENT</b> (group Public-Key Cryptography).</li>
+<li>Save the two keys shown above as files: choose the private one in <a class="ref" href="#row-agrkey">Key</a>, the public one in <a class="ref" href="#row-agrpeer">Peer&#x27;s Key</a>.</li>
+<li>Tap <a class="ref" href="#row-run">Run</a>: the result opens in a new tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">4A 5D 9D 5B A4 CE 2D E1 72 8E 3B F4 80 35 0F 25 E0 7E 21 C9 47 D1 9E 33 76 F0 9B 3C 1E 16 17 42</span></p>
+<p>The example of RFC 7748. Bob gets the same 32 bytes from his private key and Alice’s public one. OpenSSL too: <code>openssl pkeyutl -derive -inkey alice.pem -peerkey bob-pub.pem</code>.</p>
+</div>
+<div class="example" id="example-ecdh">
+<h3>ECDH with P-256<a class="anchor" href="#example-ecdh">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keyagreement/#ecdh" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCDIjwH1ENmsP3Ciktqi
+MW3lROmquK/oQEnGKpxXhi0UMw==
+-----END PRIVATE KEY-----
+</pre></dd><dt>Peer&#x27;s Key</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0S37UonI1PgSCLcCcDmMNCKWlwoL
+zLdMc2/HVUSUv2NW+/PKNmzCPoFXhUwTxY1qrCPwRq2jD4NT508zA5hyqw==
+-----END PUBLIC KEY-----
+</pre></dd></dl>
+<ol>
+<li>Open any file: its bytes aren’t used here.</li>
+<li>In the Algorithm section choose <b>KEY AGREEMENT</b> (group Public-Key Cryptography).</li>
+<li>Save the two keys shown above as files: choose the private one in <a class="ref" href="#row-agrkey">Key</a>, the public one in <a class="ref" href="#row-agrpeer">Peer&#x27;s Key</a>.</li>
+<li>Tap <a class="ref" href="#row-run">Run</a>: the result opens in a new tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">D6 84 0F 6B 42 F6 ED AF D1 31 16 E0 E1 25 65 20 2F EF 8E 9E CE 7D CE 03 81 24 64 D0 4B 94 42 DE</span></p>
+<p>The example of RFC 5903. The secret is the x-coordinate of a point of the curve; the y-coordinate is left out, as the standards say.</p>
+</div>
+<div class="example" id="example-sm2">
+<h3>The SM2 key exchange, its second run<a class="anchor" href="#example-sm2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keyagreement/#sm2" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MEECAQAwEwYHKoZIzj0CAQYIKoEcz1UBgi0EJzAlAgEBBCBQo6kH9CEPdHm4p05n
+0i2As7LxcMSGduDw0MI9MZGPWg==
+-----END PRIVATE KEY-----
+</pre></dd><dt>Peer&#x27;s Key</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEYaQyIwuq269g/TsAeU+fWiS6LgBm
+tC68xWGnZ0HGKqtJ4F7QRcqX8cJq2qH78257rRvchbyfdB+FRL3jb5S+PQ==
+-----END PUBLIC KEY-----
+</pre></dd><dt>User ID</dt><dd><code>ALICE123@YAHOO.COM</code> · <span class="mono">41 4C 49 43 45 31 32 33 40 59 41 48 4F 4F 2E 43 4F 4D</span></dd><dt>Peer ID</dt><dd><code>BILL456@YAHOO.COM</code> · <span class="mono">42 49 4C 4C 34 35 36 40 59 41 48 4F 4F 2E 43 4F 4D</span></dd><dt>Ephemeral Key</dt><dd><span class="mono">1E 52 3F 2A 1E 20 51 63 6E 00 B8 77 87 54 B1 98 FE 2B 1E 7B 31 67 FD DB 1C 6C 00 CE 40 80 C7 2E</span></dd><dt>Peer Ephemeral Key</dt><dd><span class="mono">04 78 40 5A C4 B2 9C E6 22 8E FC 2E 46 07 D8 0C 39 CE F7 09 D1 93 A8 86 BF FE 4E 21 F8 0F 56 3D E4 1C B3 CC 0D EC E1 5B 71 F6 98 58 DC 1A C3 2F EA FD E8 D1 83 C0 F0 EB A9 EC D5 BE 20 DA CA BA B0</span></dd></dl>
+<ol>
+<li>Open any file: its bytes aren’t used here.</li>
+<li>In the Algorithm section choose <b>KEY AGREEMENT</b> (group Public-Key Cryptography).</li>
+<li>Save the two keys shown above as files: choose the private one in <a class="ref" href="#row-agrkey">Key</a>, the public one in <a class="ref" href="#row-agrpeer">Peer&#x27;s Key</a>.</li>
+<li>Switch <a class="ref" href="#row-kexid">User ID</a> and <a class="ref" href="#row-kexpeerid">Peer ID</a> to text with the button in the row and enter the two IDs shown above.</li>
+<li>Enter the bytes shown above in <a class="ref" href="#row-kexeph">Ephemeral Key</a> and <a class="ref" href="#row-kexpeereph">Peer Ephemeral Key</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: </p>
+<pre class="mono result-text">SM2 key exchange (GM/T 0003.3), initiator
+Own ephemeral public key (to send): 0415090e6d0a23f824ae4af98f1ba6df73cad8a8a15c0eeccb57100d3989afc7088324e99c5d8daea02145052b2efd7949e13eae5ed41e3e6fcc113cc6553a7592
+Shared key (16 bytes): de3134b550a38c99150f9175a308f1ec
+Confirmation to send (SA): b9ede3215074cb90a3ad808fd1dfaf228348bdd7933766dc0ee54e956f8def43
+Confirmation expected from the responder (SB = S1): 26a0a0841c9d65e9a5d7e234ad4e6e241e6c2f5ccde12e41ba3fb63f2d417646
+</pre>
+<p>The other side, as Responder with its own keys, gets the same shared key, and its two confirmations are swapped. Never use the ephemeral key of an example for a real exchange.</p>
+</div>
+</section>
+<section id="references">
+<h2>References</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7748.html">RFC 7748: X25519 and X448</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/56/a/r3/final">NIST SP 800-56A: DH and ECDH</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7836.html">RFC 7836: the agreement with GOST keys (VKO)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Diffie–Hellman_key_exchange">Diffie–Hellman key exchange on Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>

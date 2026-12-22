@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="pubkeyenc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PUBLIC KEY ENCRYPTION · Otok Hex algorithms</title>
+<meta name="description" content="Encrypts a short message so that only the owner of one private key can read it: RSA, X25519 (libsodium), SM2 and SM9.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a> › <a href="publickey.html">Public-Key Cryptography</a></div>
+  <h1>PUBLIC KEY ENCRYPTION</h1>
+  <p class="summary">Encrypts a short message so that only the owner of one private key can read it: RSA, X25519 (libsodium), SM2 and SM9.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>About</h2>
+<p>With an ordinary cipher both sides need the same secret key. Here there are two: anybody may encrypt with the public key, but only the private key decrypts. So a message can be sent to someone with whom no secret was agreed before.</p>
+<p>RSA takes only a few bytes: 190 with a 2048-bit key and SHA-256. Programs therefore encrypt the data with a cipher such as <a class="ref" href="aes.html">AES 128/192/256</a> and only its key with RSA. The other types take longer data, up to 256 MB, all kept in memory. If the input is too long, the error says how much fits.</p>
+<p>Encrypting adds random bytes, so the result is different each time; decrypting gives the same data back. With crypto_box and a given nonce it is always the same. Except with crypto_box the recipient can’t tell who sent the message: for that, add a <a class="ref" href="signature.html">SIGNATURE</a>. EC keys such as P-256 don’t encrypt; for them there is <a class="ref" href="keyagreement.html">KEY AGREEMENT</a>. PGP and CMS (S/MIME) files aren’t read.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/">In C++: the dataforge library, examples that are its tests</a></p>
+</section>
+<section id="rows">
+<h2>The rows</h2>
+<div class="row" id="row-pkemode">
+<h3>Mode<a class="anchor" href="#row-pkemode">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Encrypt with the public key, or decrypt with the private one.</p>
+<p><b>Encrypt</b> needs only the recipient’s public key, <b>Decrypt</b> the private key that belongs to it.</p>
+
+</div>
+<div class="row" id="row-pkekey">
+<h3>Key<a class="anchor" href="#row-pkekey">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The key file, PEM or DER: the recipient’s public key to encrypt, your private one to decrypt.</p>
+<p>The key file, PEM or DER: an RSA, SM2, X25519 or SM9 key. To encrypt, take the recipient’s public key; to decrypt, your private one. For crypto_box it is always your private key. Its type decides which rows are shown. The app holds the key in memory only: after a restart choose the file again.</p>
+
+</div>
+<div class="row" id="row-keypass">
+<h3>Password<a class="anchor" href="#row-keypass">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The password of an encrypted private key. For a password of letters switch the row to text.</p>
+<p>The password of an encrypted private key: its first line says <code>ENCRYPTED PRIVATE KEY</code>. Other keys need none. A password is usually text: switch the row to text with its button, otherwise it takes hex bytes.</p>
+
+</div>
+<div class="row" id="row-pkersa">
+<h3>Padding<a class="anchor" href="#row-pkersa">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For RSA: OAEP, or the older PKCS#1 v1.5 for programs that need it.</p>
+<p>For RSA keys, how the data are filled up to the size of the key. OAEP is the one to take. PKCS#1 v1.5 is older and weaker, for programs that know nothing else. Decrypting needs the padding the data were encrypted with.</p>
+
+</div>
+<div class="row" id="row-pkehash">
+<h3>Hash Type<a class="anchor" href="#row-pkehash">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The hash of OAEP; the same on both sides. OpenSSL takes SHA-1 if not told another.</p>
+<p>The hash inside OAEP. Both sides must use the same one, and the encrypted data don’t tell which. OpenSSL takes SHA-1 if it isn’t told another. The longer the hash, the fewer bytes fit: a 2048-bit key takes 190 bytes with SHA-256.</p>
+
+</div>
+<div class="row" id="row-pkemgf">
+<h3>MGF1 Hash<a class="anchor" href="#row-pkemgf">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>OAEP’s second hash, nearly always the same as the first. Java often takes SHA-1 here.</p>
+<p>A second hash that OAEP uses for mixing. It is nearly always the same as the first. Java is the known exception: its <code>OAEPWithSHA-256AndMGF1Padding</code> takes SHA-1 here unless told otherwise.</p>
+
+</div>
+<div class="row" id="row-pkelabel">
+<h3>Label<a class="anchor" href="#row-pkelabel">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Bytes bound to the data in OAEP, the same on both sides. Usually empty.</p>
+<p>Bytes bound to the data in OAEP but not sent with them, for example what the message is for. Decrypting needs the same label. Nearly every program leaves it empty: do so too unless you were given one.</p>
+
+</div>
+<div class="row" id="row-pkesm2">
+<h3>Format<a class="anchor" href="#row-pkesm2">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For SM2: the order of the parts. C1C3C2 is today’s, C1C2C3 the old one, DER is OpenSSL’s.</p>
+<p>For SM2, how the three parts of the result are written: C1 a point of the curve, C2 the encrypted data, C3 a hash. C1C3C2 is the order of today’s standard, C1C2C3 that of older programs, DER the form OpenSSL uses. If decryption fails, try another format.</p>
+
+</div>
+<div class="row" id="row-pkebox">
+<h3>Type<a class="anchor" href="#row-pkebox">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For X25519: a sealed box from an unknown sender, or crypto_box between two known sides.</p>
+<p>For X25519 keys, two kinds of boxes from NaCl and libsodium. Sealed Box needs only the recipient’s public key and doesn’t tell who sent it. crypto_box takes your private key and the other side’s public key, so the recipient also knows that the data come from you.</p>
+
+</div>
+<div class="row" id="row-pkepeer">
+<h3>Peer&#x27;s Key<a class="anchor" href="#row-pkepeer">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For crypto_box: the other side’s public key, the recipient’s or the sender’s.</p>
+<p>For crypto_box: the public X25519 key of the other side, PEM or DER. To encrypt it is the recipient’s, to decrypt the sender’s. <a class="ref" href="#row-pkekey">Key</a> is your own private key both times.</p>
+
+</div>
+<div class="row" id="row-pkenonce">
+<h3>Nonce<a class="anchor" href="#row-pkenonce">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For crypto_box: 24 bytes, new for every message. Empty: random, put before the box.</p>
+<p>For crypto_box: 24 bytes that must differ for every message between the same two keys; they needn’t be secret. Left empty, Encrypt makes random ones and puts them before the box, and Decrypt reads them from there. Enter them when the other program sends the nonce apart.</p>
+
+</div>
+<div class="row" id="row-sm9id">
+<h3>User ID<a class="anchor" href="#row-sm9id">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The user’s ID, such as an e-mail address; in SM9 it takes the place of a public key.</p>
+<p>The ID of a user, for example an e-mail address. In SM9 it takes the place of a public key, so it must be the same everywhere, byte for byte. Text is typed after switching the row to text with its button.</p>
+<p>To encrypt it is the recipient’s ID, to decrypt your own.</p>
+</div>
+<div class="row" id="row-pkesm9fmt">
+<h3>Format<a class="anchor" href="#row-pkesm9fmt">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For SM9: the bare parts, or a DER structure that also names the cipher.</p>
+<p>For SM9, the form of the result: C1C3C2 is the bare parts one after another, DER wraps them in a structure that also names the cipher, as GmSSL writes it. Decrypting needs the form the data have.</p>
+
+</div>
+<div class="row" id="row-pkesm9mode">
+<h3>Cipher<a class="anchor" href="#row-pkesm9mode">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For SM9: what encrypts the data. C1C3C2 doesn’t tell it, so decrypt with the same.</p>
+<p>For SM9, what encrypts the data themselves: SM3-KDF, a stream made from the key, or the block cipher SM4 in one of its modes. The form C1C3C2 doesn’t tell which was used, so decrypting needs the same choice; DER tells it by itself.</p>
+
+</div>
+<div class="row" id="row-pkesm9mac">
+<h3>MAC<a class="anchor" href="#row-pkesm9mac">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>For SM9: the check value, SM3 as in the standard or HMAC-SM3 as in GmSSL.</p>
+<p>For SM9, how the check value C3 is computed: SM3 is the way of the standard, HMAC-SM3 that of GmSSL. It matters for encrypting only: when decrypting the app accepts both.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Run<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Runs the algorithm on the selected bytes. Without a selection the input is empty; outside the bytes view it is the whole file.</p>
+<p>The button names its input: <i>Run on 9 Bytes</i> for a part of the file, <i>Run on Whole File, 9 Bytes</i>
+        when all of it is selected or the file is shown as a picture, a text or another presentation than the bytes,
+        <i>Run on Empty Input</i> without a selection.
+        A checksum of the empty input is the algorithm&#x27;s start value: a quick check of an implementation.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Result (a new tab)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>The result is a document of its own and opens in a new tab; the input stays as it is. Its name is the input&#x27;s with an
+        extension added; for a selected part of the file the place stands before it: <code>notes.txt[7:9]</code> is the 9 bytes
+        from offset 7.</p>
+<p>Encrypt adds <code>.pke</code>, Decrypt takes it away or adds <code>.decrypted</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="example" id="example-rsa">
+<h3>A message for an RSA key, decrypted<a class="anchor" href="#example-rsa">#</a></h3>
+<dl class="io"><dt>File</dt><dd><span class="mono">0C 6F C6 E6 21 40 BF E4 30 B9 16 74 8C 5F 66 44 A3 06 80 94 61 CD 9A D0 05 E8 15 E0 2D EB E3 A6 14 B2 91 8A 51 C2 6A C3 F1 07 1A 5F 2D CD E0 D7 FF F5 84 B3 E7 DA 06 9B B5 EE 2A 85 AB 5A 71 4B 15 0D 30 5C A6 0A E5 59 A5 FC C8 8C 7C E1 B2 B2 32 8C 9C D7 BD 8B 88 A6 26 C5 07 CC 22 81 31 B1 51 22 1D BC 29 F1 C8 90 02 1D 23 FD 02 72 14 37 8E ED 2E FB 4D 51 CF EC 1F 65 38 F1 BC 4A 22 6C</span></dd><dt>Selection</dt><dd>all</dd><dt>Mode</dt><dd><code>Decrypt</code></dd><dt>Key</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MIICdQIBADANBgkqhkiG9w0BAQEFAASCAl8wggJbAgEAAoGBAMv4bB4NohW2nd/T
+hZVXD5a+6/u74RXY/j0qLk/3eafgvDZHCmBA3koKApkkSVtt073voT9YU7eNoKmD
+Y7H0Tm4x18A9HW77TM4teyYNgN3bVkbHw8KfDTWKfGMOaOm/WIqloXXAn3peL4Ve
+M//3R8jv2RpE/pXMl1PkSqcsTl23AgMBAAECgYBkRAIh4+HBeruww3HvL5TiLYgj
+fv/ulXSk7I9HkAellrvuko1vM3QSQUl1rnjBEQP9YkaJtQmyOVS4/3WKjOXgNMYI
+FQr/oY1sfytgw/Z0jxu4arBtiI/G+W4kAmBp9mNbP+rG7BGK9oGLQ0ezI2ZZcWSo
+X6XKPHeAg69m77eBAQJBAOYIzVsHzOIqXPLYPMPtRwOTY+2nOBpB8Urxo2abq9T1
+THWOLldQqDljVXO7/97h5DqUDeOoXEGCTanCdLVlUEcCQQDi/nYRrLQ+SIlpvk+U
+BjQSsHRQmdZqHZg3PLQ1ZwyHz327kMbxmabJum/Ucx40Ch9CSPnIhue1qSsjVE1s
+8S8RAkBqYJmuxh2uXU7ckrkPFhRoB+oHRfRA2Evgj3w0ADtnYQS5vEWb5VXWLCSh
+P8hk5uunVz5REFORi9OkdKOKG08TAkBOG49XH51Z/S3DhCfv4H6Um8E6ZuUf2JUj
+FLFR2ua16NDz9KpwQhXhPlTyvrX65CzDa0cAGGOs38wnOP/3Z7pxAkBU96Z4TbMl
+hbGTDVwVCUbr6tRzgcP6VocNdN5e5H7wA2QQ3EZE4ppAhKJ5hKaV1oVp3gDUL8gu
+kCLP0i8vES0W
+-----END PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>Open a file with the bytes shown above and select all of them.</li>
+<li>Choose <b>PUBLIC KEY ENCRYPTION</b> and set <a class="ref" href="#row-pkemode">Mode</a> to Decrypt.</li>
+<li>Save the key shown above as a file and choose it in <a class="ref" href="#row-pkekey">Key</a>.</li>
+<li>Tap <a class="ref" href="#row-run">Run</a>: the result opens in a new tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>OpenSSL encrypted it: <code>openssl pkeyutl -encrypt -pubin -inkey pub.pem -in fox.txt -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out fox.pke</code>. The key has only 1024 bits to keep the example short: take at least 2048 for real use.</p>
+</div>
+<div class="example" id="example-sealed">
+<h3>A sealed box opened<a class="anchor" href="#example-sealed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/#sealed" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><span class="mono">65 56 D1 F5 E7 45 9E E8 53 A6 69 6E 73 20 25 9A 3A 84 01 B8 78 A2 F5 79 D7 CF CE BB 84 48 12 4E C7 6C B9 7C C8 78 38 2E AB C5 A7 0A 44 39 28 6A EC D8 19 B1 96 72 F8 27 01 21 1C 04 61 7D 8B 79 3F 8B 7B 43 44 12 2F FD 19 64 78 73 43 F9 31 3E 9C 6D 42 4D F4 DF 8F F2 29 D4 09</span></dd><dt>Selection</dt><dd>all</dd><dt>Mode</dt><dd><code>Decrypt</code></dd><dt>Key</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VuBCIEIF2rCH5iSopLeeF/i4OADuZvO7EpJhi2/Rwviyf/iODr
+-----END PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>Open a file with the bytes shown above and select all of them.</li>
+<li>Choose <b>PUBLIC KEY ENCRYPTION</b> and set <a class="ref" href="#row-pkemode">Mode</a> to Decrypt.</li>
+<li>Save the key shown above as a file and choose it in <a class="ref" href="#row-pkekey">Key</a>.</li>
+<li>Tap <a class="ref" href="#row-run">Run</a>: the result opens in a new tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>libsodium opens the same bytes with <code>crypto_box_seal_open</code>. The box is 48 bytes longer than the message. The key is Bob’s from RFC 7748, for trying only.</p>
+</div>
+<div class="example" id="example-box">
+<h3>crypto_box from Alice to Bob<a class="anchor" href="#example-box">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/#box" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VuBCIEIHcHbQpzGKV9PBbBclGyZkXfTC+H68CZKrF3+6UduSwq
+-----END PRIVATE KEY-----
+</pre></dd><dt>Type</dt><dd><code>crypto_box</code></dd><dt>Peer&#x27;s Key</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VuAyEA3p7bfXt9wbTTW2HC7OQ1Nz+DQ8hbeGdNrfx+FG+IK08=
+-----END PUBLIC KEY-----
+</pre></dd><dt>Nonce</dt><dd><span class="mono">69 69 6E E9 55 B6 2B 73 CD 62 BD A8 75 FC 73 D6 82 19 E0 03 6B 7A 0B 37</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>The quick brown fox jumps over the lazy dog</code> and select all of its bytes.</li>
+<li>Choose <b>PUBLIC KEY ENCRYPTION</b> and set <a class="ref" href="#row-pkemode">Mode</a> to Encrypt.</li>
+<li>Save the two keys shown above as files. Choose the private one in <a class="ref" href="#row-pkekey">Key</a>, set <a class="ref" href="#row-pkebox">Type</a> to crypto_box, then choose the public one in <a class="ref" href="#row-pkepeer">Peer&#x27;s Key</a>.</li>
+<li>Enter the bytes shown above in <a class="ref" href="#row-pkenonce">Nonce</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">4A 28 94 9B 16 4B 85 60 C9 71 91 7F 03 C3 52 B7 64 F6 01 7A 05 9C 89 C5 66 A2 21 DE B6 60 14 95 7C 74 93 AD 30 5A 30 00 7F 29 53 28 30 F7 77 E2 4D 56 5B BF CA 1B E4 41 33 0F BF</span></p>
+<p>16 bytes of tag, then the encrypted sentence: the same as <code>crypto_box_easy</code> of libsodium. Bob opens it with his private key, Alice’s public key and the same nonce. The keys are the example of RFC 7748.</p>
+</div>
+</section>
+<section id="references">
+<h2>References</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8017.html">RFC 8017: RSA, OAEP and PKCS#1 v1.5</a></li>
+<li><a href="https://doc.libsodium.org/public-key_cryptography/sealed_boxes">Sealed boxes in the documentation of libsodium (English)</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/draft-shen-sm2-ecdsa-02">SM2: a draft description in English</a></li>
+<li><a href="https://en.wikipedia.org/wiki/RSA_cryptosystem">RSA on Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>

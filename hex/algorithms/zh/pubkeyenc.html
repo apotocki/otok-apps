@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="pubkeyenc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PUBLIC KEY ENCRYPTION · Otok Hex 算法</title>
+<meta name="description" content="加密短消息，只有某个私钥的持有者才能读取：RSA、X25519（libsodium）、SM2 和 SM9。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › <a href="publickey.html">公钥密码</a></div>
+  <h1>PUBLIC KEY ENCRYPTION</h1>
+  <p class="summary">加密短消息，只有某个私钥的持有者才能读取：RSA、X25519（libsodium）、SM2 和 SM9。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>普通的加密算法要求双方拥有相同的密钥。这里有两个密钥：任何人都可以用公钥加密，但只有私钥能解密。因此可以向从未事先约定过密钥的人发送消息。</p>
+<p>RSA 只能容纳少量字节：2048 位密钥配 SHA-256 时为 190 字节。因此程序通常用 <a class="ref" href="aes.html">AES 128/192/256</a> 之类的算法加密数据，只用 RSA 加密其密钥。其他类型可处理更长的数据，最多 256 MB，全部保存在内存中。输入过长时，错误信息会说明最多能容纳多少。</p>
+<p>加密时会混入随机字节，因此每次结果都不同，但解密得到的数据相同。使用 crypto_box 且指定 nonce 时，结果始终相同。除 crypto_box 外，接收方无法得知消息由谁发送：为此请再加上签名（<a class="ref" href="signature.html">SIGNATURE</a>）。P-256 等 EC 密钥不能用于加密，应使用 <a class="ref" href="keyagreement.html">KEY AGREEMENT</a>。不能读取 PGP 和 CMS（S/MIME）文件。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-pkemode">
+<h3>模式<a class="anchor" href="#row-pkemode">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用公钥加密，或用私钥解密。</p>
+<p><b>加密</b> 只需接收方的公钥，<b>解密</b> 需要与之对应的私钥。</p>
+
+</div>
+<div class="row" id="row-pkekey">
+<h3>密钥<a class="anchor" href="#row-pkekey">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>密钥文件，PEM 或 DER：加密用接收方的公钥，解密用自己的私钥。</p>
+<p>密钥文件，PEM 或 DER：RSA、SM2、X25519 或 SM9 密钥。加密时选择接收方的公钥，解密时选择自己的私钥。对于 crypto_box，始终是自己的私钥。密钥的类型决定显示哪些行。应用只把密钥保存在内存中：重新启动后请再次选择文件。</p>
+
+</div>
+<div class="row" id="row-keypass">
+<h3>密码<a class="anchor" href="#row-keypass">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>加密私钥的密码。要输入文字密码，请将该行切换到文本。</p>
+<p>加密私钥的密码：这种密钥的第一行写着 <code>ENCRYPTED PRIVATE KEY</code>。其他密钥不需要密码。密码通常是文本：请用该行的按钮切换到文本，否则该行接受十六进制字节。</p>
+
+</div>
+<div class="row" id="row-pkersa">
+<h3>填充<a class="anchor" href="#row-pkersa">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用于 RSA：OAEP，或供有需要的程序使用的旧式 PKCS#1 v1.5。</p>
+<p>用于 RSA 密钥：数据如何填充到密钥的长度。应选 OAEP。PKCS#1 v1.5 较旧也较弱，仅供只支持它的程序使用。解密时必须选择加密时所用的填充。</p>
+
+</div>
+<div class="row" id="row-pkehash">
+<h3>哈希类型<a class="anchor" href="#row-pkehash">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>OAEP 的哈希，双方必须相同。未指定时 OpenSSL 使用 SHA-1。</p>
+<p>OAEP 内部使用的哈希。双方必须相同，而从加密数据中看不出用的是哪一种。未指定时 OpenSSL 使用 SHA-1。哈希越长，能放入的字节越少：2048 位密钥配 SHA-256 时最多 190 字节。</p>
+
+</div>
+<div class="row" id="row-pkemgf">
+<h3>MGF1 哈希<a class="anchor" href="#row-pkemgf">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>OAEP 的第二个哈希，几乎总与第一个相同。Java 此处常用 SHA-1。</p>
+<p>OAEP 用于混合数据的第二个哈希，几乎总是与第一个相同。众所周知的例外是 Java：<code>OAEPWithSHA-256AndMGF1Padding</code> 在未另行指定时，此处使用 SHA-1。</p>
+
+</div>
+<div class="row" id="row-pkelabel">
+<h3>标签<a class="anchor" href="#row-pkelabel">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>OAEP 中与数据绑定的字节，双方必须相同。通常留空。</p>
+<p>OAEP 与数据绑定、但不随数据发送的字节，例如消息的用途。解密时需要相同的标签。几乎所有程序都留空：若没有人告诉您标签，也请留空。</p>
+
+</div>
+<div class="row" id="row-pkesm2">
+<h3>格式<a class="anchor" href="#row-pkesm2">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用于 SM2：各部分的顺序。C1C3C2 为现行，C1C2C3 为旧式，DER 为 OpenSSL 所用。</p>
+<p>用于 SM2：结果的三个部分如何排列。C1 是曲线上的点，C2 是加密后的数据，C3 是哈希。C1C3C2 是现行标准的顺序，C1C2C3 是旧程序的顺序，DER 是 OpenSSL 使用的形式。如果解密失败，请换一种格式再试。</p>
+
+</div>
+<div class="row" id="row-pkebox">
+<h3>类型<a class="anchor" href="#row-pkebox">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用于 X25519：不显示发送者的 Sealed Box，或双方已知的 crypto_box。</p>
+<p>用于 X25519 密钥：NaCl 和 libsodium 的两种“盒子”。Sealed Box 只需接收方的公钥，且不透露发送者。crypto_box 使用您的私钥和对方的公钥，因此接收方还能确认数据来自您。</p>
+
+</div>
+<div class="row" id="row-pkepeer">
+<h3>对方密钥<a class="anchor" href="#row-pkepeer">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用于 crypto_box：对方的公钥，即接收方或发送方的公钥。</p>
+<p>用于 crypto_box：对方的 X25519 公钥，PEM 或 DER。加密时是接收方的，解密时是发送方的。<a class="ref" href="#row-pkekey">密钥</a> 两种情况下都是您自己的私钥。</p>
+
+</div>
+<div class="row" id="row-pkenonce">
+<h3>Nonce<a class="anchor" href="#row-pkenonce">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用于 crypto_box：24 字节，每条消息都要更换。留空则随机生成并放在盒子之前。</p>
+<p>用于 crypto_box：24 个字节，同一对密钥之间的每条消息都必须不同；无需保密。留空时，“加密”会生成随机字节并放在盒子之前，“解密”则从那里读取。如果对方程序单独传送 nonce，请在此输入。</p>
+
+</div>
+<div class="row" id="row-sm9id">
+<h3>用户 ID<a class="anchor" href="#row-sm9id">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用户的 ID，如电子邮件地址；在 SM9 中它代替公钥。</p>
+<p>用户的 ID，例如电子邮件地址。在 SM9 中它代替公钥，因此在各处都必须逐字节相同。要输入文本，请先用该行的按钮切换到文本。</p>
+<p>加密时是接收方的 ID，解密时是您自己的 ID。</p>
+</div>
+<div class="row" id="row-pkesm9fmt">
+<h3>格式<a class="anchor" href="#row-pkesm9fmt">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用于 SM9：原始的各部分，或同时注明密码算法的 DER 结构。</p>
+<p>用于 SM9：结果的形式。C1C3C2 是各部分依次排列的原始字节；DER 则把它们装入一个同时注明密码算法的结构，与 GmSSL 的写法相同。解密时须选择数据实际的形式。</p>
+
+</div>
+<div class="row" id="row-pkesm9mode">
+<h3>密码算法<a class="anchor" href="#row-pkesm9mode">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用于 SM9：加密数据的算法。C1C3C2 不注明，解密时须选相同的。</p>
+<p>用于 SM9：数据本身用什么加密。SM3-KDF 是由密钥生成的密钥流，其余是分组密码 SM4 的各种模式。C1C3C2 形式不注明所用算法，因此解密时须作同样的选择；DER 中已注明。</p>
+
+</div>
+<div class="row" id="row-pkesm9mac">
+<h3>MAC<a class="anchor" href="#row-pkesm9mac">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>用于 SM9：校验值，标准用 SM3，GmSSL 用 HMAC-SM3。</p>
+<p>用于 SM9：校验值 C3 的计算方法。SM3 是标准的做法，HMAC-SM3 是 GmSSL 的做法。只在加密时需要选择：解密时应用两者都接受。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>结果（新标签页）<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>结果是一个单独的文档，在新标签页中打开；输入保持不变。它的名称是输入的名称加上扩展名；若只选中了文件的一部分，扩展名前会标出位置：<code>notes.txt[7:9]</code> 表示从偏移 7 开始的 9 个字节。</p>
+<p>“加密”添加 <code>.pke</code>，“解密”将其去掉，或添加 <code>.decrypted</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-rsa">
+<h3>解密发给 RSA 密钥的消息<a class="anchor" href="#example-rsa">#</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">0C 6F C6 E6 21 40 BF E4 30 B9 16 74 8C 5F 66 44 A3 06 80 94 61 CD 9A D0 05 E8 15 E0 2D EB E3 A6 14 B2 91 8A 51 C2 6A C3 F1 07 1A 5F 2D CD E0 D7 FF F5 84 B3 E7 DA 06 9B B5 EE 2A 85 AB 5A 71 4B 15 0D 30 5C A6 0A E5 59 A5 FC C8 8C 7C E1 B2 B2 32 8C 9C D7 BD 8B 88 A6 26 C5 07 CC 22 81 31 B1 51 22 1D BC 29 F1 C8 90 02 1D 23 FD 02 72 14 37 8E ED 2E FB 4D 51 CF EC 1F 65 38 F1 BC 4A 22 6C</span></dd><dt>选区</dt><dd>全部</dd><dt>模式</dt><dd><code>解密</code></dd><dt>密钥</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MIICdQIBADANBgkqhkiG9w0BAQEFAASCAl8wggJbAgEAAoGBAMv4bB4NohW2nd/T
+hZVXD5a+6/u74RXY/j0qLk/3eafgvDZHCmBA3koKApkkSVtt073voT9YU7eNoKmD
+Y7H0Tm4x18A9HW77TM4teyYNgN3bVkbHw8KfDTWKfGMOaOm/WIqloXXAn3peL4Ve
+M//3R8jv2RpE/pXMl1PkSqcsTl23AgMBAAECgYBkRAIh4+HBeruww3HvL5TiLYgj
+fv/ulXSk7I9HkAellrvuko1vM3QSQUl1rnjBEQP9YkaJtQmyOVS4/3WKjOXgNMYI
+FQr/oY1sfytgw/Z0jxu4arBtiI/G+W4kAmBp9mNbP+rG7BGK9oGLQ0ezI2ZZcWSo
+X6XKPHeAg69m77eBAQJBAOYIzVsHzOIqXPLYPMPtRwOTY+2nOBpB8Urxo2abq9T1
+THWOLldQqDljVXO7/97h5DqUDeOoXEGCTanCdLVlUEcCQQDi/nYRrLQ+SIlpvk+U
+BjQSsHRQmdZqHZg3PLQ1ZwyHz327kMbxmabJum/Ucx40Ch9CSPnIhue1qSsjVE1s
+8S8RAkBqYJmuxh2uXU7ckrkPFhRoB+oHRfRA2Evgj3w0ADtnYQS5vEWb5VXWLCSh
+P8hk5uunVz5REFORi9OkdKOKG08TAkBOG49XH51Z/S3DhCfv4H6Um8E6ZuUf2JUj
+FLFR2ua16NDz9KpwQhXhPlTyvrX65CzDa0cAGGOs38wnOP/3Z7pxAkBU96Z4TbMl
+hbGTDVwVCUbr6tRzgcP6VocNdN5e5H7wA2QQ3EZE4ppAhKJ5hKaV1oVp3gDUL8gu
+kCLP0i8vES0W
+-----END PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>打开含有上面所示字节的文件，并全部选中。</li>
+<li>选择 <b>PUBLIC KEY ENCRYPTION</b>，将 <a class="ref" href="#row-pkemode">模式</a> 设为“解密”。</li>
+<li>把上面所示的密钥保存为文件，并在 <a class="ref" href="#row-pkekey">密钥</a> 中选择它。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>该消息由 OpenSSL 加密：<code>openssl pkeyutl -encrypt -pubin -inkey pub.pem -in fox.txt -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out fox.pke</code>。为使示例简短，密钥只有 1024 位：实际使用请至少选 2048 位。</p>
+</div>
+<div class="example" id="example-sealed">
+<h3>打开 Sealed Box<a class="anchor" href="#example-sealed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/#sealed" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">65 56 D1 F5 E7 45 9E E8 53 A6 69 6E 73 20 25 9A 3A 84 01 B8 78 A2 F5 79 D7 CF CE BB 84 48 12 4E C7 6C B9 7C C8 78 38 2E AB C5 A7 0A 44 39 28 6A EC D8 19 B1 96 72 F8 27 01 21 1C 04 61 7D 8B 79 3F 8B 7B 43 44 12 2F FD 19 64 78 73 43 F9 31 3E 9C 6D 42 4D F4 DF 8F F2 29 D4 09</span></dd><dt>选区</dt><dd>全部</dd><dt>模式</dt><dd><code>解密</code></dd><dt>密钥</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VuBCIEIF2rCH5iSopLeeF/i4OADuZvO7EpJhi2/Rwviyf/iODr
+-----END PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>打开含有上面所示字节的文件，并全部选中。</li>
+<li>选择 <b>PUBLIC KEY ENCRYPTION</b>，将 <a class="ref" href="#row-pkemode">模式</a> 设为“解密”。</li>
+<li>把上面所示的密钥保存为文件，并在 <a class="ref" href="#row-pkekey">密钥</a> 中选择它。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>libsodium 用 <code>crypto_box_seal_open</code> 可打开相同的字节。盒子比消息长 48 字节。密钥是 RFC 7748 中 Bob 的，仅供试用。</p>
+</div>
+<div class="example" id="example-box">
+<h3>Alice 发给 Bob 的 crypto_box<a class="anchor" href="#example-box">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/#box" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VuBCIEIHcHbQpzGKV9PBbBclGyZkXfTC+H68CZKrF3+6UduSwq
+-----END PRIVATE KEY-----
+</pre></dd><dt>类型</dt><dd><code>crypto_box</code></dd><dt>对方密钥</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VuAyEA3p7bfXt9wbTTW2HC7OQ1Nz+DQ8hbeGdNrfx+FG+IK08=
+-----END PUBLIC KEY-----
+</pre></dd><dt>Nonce</dt><dd><span class="mono">69 69 6E E9 55 B6 2B 73 CD 62 BD A8 75 FC 73 D6 82 19 E0 03 6B 7A 0B 37</span></dd></dl>
+<ol>
+<li>打开内容为 <code>The quick brown fox jumps over the lazy dog</code> 的文件，并选中全部字节。</li>
+<li>选择 <b>PUBLIC KEY ENCRYPTION</b>，将 <a class="ref" href="#row-pkemode">模式</a> 设为“加密”。</li>
+<li>把上面所示的两个密钥分别保存为文件。在 <a class="ref" href="#row-pkekey">密钥</a> 中选择私钥，将 <a class="ref" href="#row-pkebox">类型</a> 设为 crypto_box，再在 <a class="ref" href="#row-pkepeer">对方密钥</a> 中选择公钥。</li>
+<li>在 <a class="ref" href="#row-pkenonce">Nonce</a> 中输入上面所示的字节，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">4A 28 94 9B 16 4B 85 60 C9 71 91 7F 03 C3 52 B7 64 F6 01 7A 05 9C 89 C5 66 A2 21 DE B6 60 14 95 7C 74 93 AD 30 5A 30 00 7F 29 53 28 30 F7 77 E2 4D 56 5B BF CA 1B E4 41 33 0F BF</span></p>
+<p>先是 16 字节的标签，然后是加密后的句子：与 libsodium 的 <code>crypto_box_easy</code> 相同。Bob 用自己的私钥、Alice 的公钥和同一 nonce 打开它。密钥是 RFC 7748 的示例。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8017.html">RFC 8017：RSA、OAEP 和 PKCS#1 v1.5</a></li>
+<li><a href="https://doc.libsodium.org/public-key_cryptography/sealed_boxes">libsodium 文档中的 Sealed boxes（英文）</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/draft-shen-sm2-ecdsa-02">SM2：英文说明草案</a></li>
+<li><a href="https://zh.wikipedia.org/wiki/RSA%E5%8A%A0%E5%AF%86%E6%BC%94%E7%AE%97%E6%B3%95">维基百科上的 RSA</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>

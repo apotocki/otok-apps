@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="es" data-page="keyagreement">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEY AGREEMENT · Algoritmos de Otok Hex</title>
+<meta name="description" content="Dos lados calculan el mismo secreto con su propia clave privada y la pública del otro: ECDH, X25519, DH, GOST, SM2, SM9.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es" selected>Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › <a href="publickey.html">Criptografía asimétrica</a></div>
+  <h1>KEY AGREEMENT</h1>
+  <p class="summary">Dos lados calculan el mismo secreto con su propia clave privada y la pública del otro: ECDH, X25519, DH, GOST, SM2, SM9.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex es un editor hexadecimal para iPhone, iPad y Android: muestra y edita cada byte de un archivo y aplica sumas de verificación, hashes, cifrados y compresores a una selección. Estas páginas describen sus algoritmos, con ejemplos para probar en la app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descripción</h2>
+<p>Cada lado da al otro su clave pública y guarda la privada. Con su clave privada y la pública del otro, cada uno obtiene el mismo secreto; quien solo ve las dos públicas no puede calcularlo. Así empiezan una conexión HTTPS, SSH y las apps de mensajería.</p>
+<p>El resultado es el secreto tal cual, como lo definen las normas. No cifre directamente con él: haga una clave a partir de él con <a class="ref" href="hkdf.html">HKDF</a>, como los programas. Las mismas dos claves dan siempre el mismo secreto. No demuestra quién es el otro extremo: asegúrese de que la clave pública es realmente suya.</p>
+<p>Con una clave SM2 o SM9 la app hace el intercambio de claves de estas normas, y el resultado es un informe. Hacen falta dos ejecuciones: la primera muestra su clave pública efímera; envíela, escriba la que ha recibido, y la segunda muestra la clave compartida y dos confirmaciones con las que los lados pueden comprobarse. La app no envía nada por sí misma.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/keyagreement/">En C++: la biblioteca dataforge, ejemplos que son sus pruebas</a></p>
+</section>
+<section id="rows">
+<h2>Las filas</h2>
+<div class="row" id="row-agrkey">
+<h3>Clave<a class="anchor" href="#row-agrkey">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Su propia clave privada, PEM o DER. Su tipo decide el algoritmo.</p>
+<p>Su propia clave privada, PEM o DER: X25519, X448, una clave EC como P-256, DH, GOST R 34.10, SM2 o una clave de usuario de SM9 creada para «Intercambio de claves». Su tipo decide qué filas se muestran. La app guarda la clave solo en memoria: tras reiniciarla, elija otra vez el archivo.</p>
+
+</div>
+<div class="row" id="row-keypass">
+<h3>Contraseña<a class="anchor" href="#row-keypass">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>La contraseña de una clave privada cifrada. Para una contraseña con letras, cambie la fila a texto.</p>
+<p>La contraseña de una clave privada cifrada: en su primera línea pone <code>ENCRYPTED PRIVATE KEY</code>. Las demás claves no la necesitan. Una contraseña suele ser texto: cambie la fila a texto con su botón; si no, espera bytes hexadecimales.</p>
+
+</div>
+<div class="row" id="row-agrpeer">
+<h3>Clave del otro extremo<a class="anchor" href="#row-agrpeer">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>La clave pública del otro extremo, PEM o DER, del mismo tipo que la suya.</p>
+<p>La clave pública del otro extremo, PEM o DER. Debe ser del mismo tipo que la suya: P-256 con P-256, y DH con el mismo grupo. SM9 no tiene esta fila: allí la sustituye el ID del otro extremo.</p>
+
+</div>
+<div class="row" id="row-agrukm">
+<h3>UKM<a class="anchor" href="#row-agrukm">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Para claves GOST: bytes que renuevan el secreto en cada mensaje, iguales en ambos lados.</p>
+<p>Para claves GOST: bytes que hacen nuevo el secreto compartido en cada mensaje aunque las claves sigan iguales (user keying material). No son secretos y se envían con el mensaje; ambos lados escriben los mismos. Vacío significa el número 1.</p>
+
+</div>
+<div class="row" id="row-agrvko">
+<h3>Tipo de hash<a class="anchor" href="#row-agrvko">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Para claves GOST: el hash que forma el secreto, de 32 o 64 bytes.</p>
+<p>Para claves GOST: el hash que forma el secreto compartido y, con él, su tamaño: STREEBOG-256 da 32 bytes, STREEBOG-512 64. Ambos lados eligen el mismo.</p>
+
+</div>
+<div class="row" id="row-kexrole">
+<h3>Rol<a class="anchor" href="#row-kexrole">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Para SM2 y SM9: si usted empieza el intercambio o contesta. El otro extremo tiene el otro papel.</p>
+<p>Para SM2 y SM9: qué lado es usted. <b>Iniciador</b> empieza el intercambio, <b>Respondedor</b> contesta. Los dos lados deben tener papeles distintos; si no, las claves no coinciden.</p>
+
+</div>
+<div class="row" id="row-kexid">
+<h3>ID de usuario<a class="anchor" href="#row-kexid">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Para SM2 y SM9: su propio ID. Si está vacío, SM2 toma 1234567812345678.</p>
+<p>Para SM2 y SM9: su propio ID, por el que le conoce el otro extremo. En SM2, vacío significa el habitual <code>1234567812345678</code>. En SM9 es obligatorio: el ID para el que se creó su clave. Para escribir texto, cambie antes la fila a texto con su botón.</p>
+
+</div>
+<div class="row" id="row-kexpeerid">
+<h3>ID del otro extremo<a class="anchor" href="#row-kexpeerid">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Para SM2 y SM9: el ID del otro extremo, tal como lo escribe él mismo.</p>
+<p>Para SM2 y SM9: el ID del otro extremo, exactamente como lo escribe él mismo. En SM2, vacío significa <code>1234567812345678</code>; en SM9 es obligatorio.</p>
+
+</div>
+<div class="row" id="row-kexeph">
+<h3>Clave efímera<a class="anchor" href="#row-kexeph">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Para SM2 y SM9: 32 bytes aleatorios y secretos para este único intercambio.</p>
+<p>Para SM2 y SM9: 32 bytes aleatorios creados para este único intercambio, una segunda clave privada. Manténgalos en secreto y no los reutilice. La app no los crea porque hacen falta dos veces: primero para obtener su clave pública efímera, luego para calcular la clave compartida.</p>
+
+</div>
+<div class="row" id="row-kexpeereph">
+<h3>Clave efímera del otro extremo<a class="anchor" href="#row-kexpeereph">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Para SM2 y SM9: los 65 bytes recibidos del otro extremo. Vacía: solo se muestra la suya.</p>
+<p>Para SM2 y SM9: la clave pública efímera recibida del otro extremo, 65 bytes que empiezan por <code>04</code>. Mientras esté vacía, el informe solo contiene la suya, para enviarla.</p>
+
+</div>
+<div class="row" id="row-kexlen">
+<h3>Longitud de la clave (bytes)<a class="anchor" href="#row-kexlen">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Para SM2 y SM9: el tamaño de la clave compartida en bytes, igual en ambos lados.</p>
+<p>Para SM2 y SM9: cuántos bytes tiene la clave compartida. 16, elegido de entrada, es una clave para SM4. Ambos lados toman la misma.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ejecutar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>Ejecuta el algoritmo sobre los bytes seleccionados. Sin selección, la entrada está vacía; en una vista distinta de «Bytes», es todo el archivo.</p>
+<p>El botón nombra su entrada: <i>Ejecutar en 9 Bytes</i> para una parte del archivo, <i>Ejecutar en todo el archivo, 9 Bytes</i>
+        cuando está todo seleccionado o el archivo se muestra como imagen, como texto o en una vista distinta de «Bytes»,
+        <i>Ejecutar con entrada vacía</i> sin selección.
+        La suma de comprobación de la entrada vacía es el valor inicial del algoritmo: una prueba rápida de una implementación.</p>
+<p>El archivo abierto no se lee, y el botón solo dice <i>Generar</i>.</p>
+</div>
+<div class="row" id="row-newdoc">
+<h3>Resultado (pestaña nueva)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>El resultado es un documento propio y se abre en una pestaña nueva; la entrada no cambia. Lleva el nombre de la entrada con una extensión añadida; si se seleccionó una parte del archivo, delante va el lugar: <code>notes.txt[7:9]</code> son los 9 bytes desde el desplazamiento 7.</p>
+<p>Lleva el nombre del archivo de clave: <code>.shared-secret</code> contiene los bytes del secreto, <code>.kex.txt</code> el informe de SM2 y SM9, en inglés.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Ejemplos</h2>
+<div class="example" id="example-x25519">
+<h3>X25519: Alice y Bob<a class="anchor" href="#example-x25519">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keyagreement/#x25519" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VuBCIEIHcHbQpzGKV9PBbBclGyZkXfTC+H68CZKrF3+6UduSwq
+-----END PRIVATE KEY-----
+</pre></dd><dt>Clave del otro extremo</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VuAyEA3p7bfXt9wbTTW2HC7OQ1Nz+DQ8hbeGdNrfx+FG+IK08=
+-----END PUBLIC KEY-----
+</pre></dd></dl>
+<ol>
+<li>Abra cualquier archivo: aquí no se usan sus bytes.</li>
+<li>En la sección Algoritmo elija <b>KEY AGREEMENT</b> (grupo Criptografía asimétrica).</li>
+<li>Guarde las dos claves mostradas arriba en archivos: elija la privada en <a class="ref" href="#row-agrkey">Clave</a> y la pública en <a class="ref" href="#row-agrpeer">Clave del otro extremo</a>.</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">4A 5D 9D 5B A4 CE 2D E1 72 8E 3B F4 80 35 0F 25 E0 7E 21 C9 47 D1 9E 33 76 F0 9B 3C 1E 16 17 42</span></p>
+<p>El ejemplo de la RFC 7748. Bob obtiene los mismos 32 bytes con su clave privada y la pública de Alice. OpenSSL también: <code>openssl pkeyutl -derive -inkey alice.pem -peerkey bob-pub.pem</code>.</p>
+</div>
+<div class="example" id="example-ecdh">
+<h3>ECDH con P-256<a class="anchor" href="#example-ecdh">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keyagreement/#ecdh" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCDIjwH1ENmsP3Ciktqi
+MW3lROmquK/oQEnGKpxXhi0UMw==
+-----END PRIVATE KEY-----
+</pre></dd><dt>Clave del otro extremo</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0S37UonI1PgSCLcCcDmMNCKWlwoL
+zLdMc2/HVUSUv2NW+/PKNmzCPoFXhUwTxY1qrCPwRq2jD4NT508zA5hyqw==
+-----END PUBLIC KEY-----
+</pre></dd></dl>
+<ol>
+<li>Abra cualquier archivo: aquí no se usan sus bytes.</li>
+<li>En la sección Algoritmo elija <b>KEY AGREEMENT</b> (grupo Criptografía asimétrica).</li>
+<li>Guarde las dos claves mostradas arriba en archivos: elija la privada en <a class="ref" href="#row-agrkey">Clave</a> y la pública en <a class="ref" href="#row-agrpeer">Clave del otro extremo</a>.</li>
+<li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">D6 84 0F 6B 42 F6 ED AF D1 31 16 E0 E1 25 65 20 2F EF 8E 9E CE 7D CE 03 81 24 64 D0 4B 94 42 DE</span></p>
+<p>El ejemplo de la RFC 5903. El secreto es la coordenada x de un punto de la curva; la y se omite, como dicen las normas.</p>
+</div>
+<div class="example" id="example-sm2">
+<h3>El intercambio de claves SM2, segunda ejecución<a class="anchor" href="#example-sm2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keyagreement/#sm2" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MEECAQAwEwYHKoZIzj0CAQYIKoEcz1UBgi0EJzAlAgEBBCBQo6kH9CEPdHm4p05n
+0i2As7LxcMSGduDw0MI9MZGPWg==
+-----END PRIVATE KEY-----
+</pre></dd><dt>Clave del otro extremo</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEYaQyIwuq269g/TsAeU+fWiS6LgBm
+tC68xWGnZ0HGKqtJ4F7QRcqX8cJq2qH78257rRvchbyfdB+FRL3jb5S+PQ==
+-----END PUBLIC KEY-----
+</pre></dd><dt>ID de usuario</dt><dd><code>ALICE123@YAHOO.COM</code> · <span class="mono">41 4C 49 43 45 31 32 33 40 59 41 48 4F 4F 2E 43 4F 4D</span></dd><dt>ID del otro extremo</dt><dd><code>BILL456@YAHOO.COM</code> · <span class="mono">42 49 4C 4C 34 35 36 40 59 41 48 4F 4F 2E 43 4F 4D</span></dd><dt>Clave efímera</dt><dd><span class="mono">1E 52 3F 2A 1E 20 51 63 6E 00 B8 77 87 54 B1 98 FE 2B 1E 7B 31 67 FD DB 1C 6C 00 CE 40 80 C7 2E</span></dd><dt>Clave efímera del otro extremo</dt><dd><span class="mono">04 78 40 5A C4 B2 9C E6 22 8E FC 2E 46 07 D8 0C 39 CE F7 09 D1 93 A8 86 BF FE 4E 21 F8 0F 56 3D E4 1C B3 CC 0D EC E1 5B 71 F6 98 58 DC 1A C3 2F EA FD E8 D1 83 C0 F0 EB A9 EC D5 BE 20 DA CA BA B0</span></dd></dl>
+<ol>
+<li>Abra cualquier archivo: aquí no se usan sus bytes.</li>
+<li>En la sección Algoritmo elija <b>KEY AGREEMENT</b> (grupo Criptografía asimétrica).</li>
+<li>Guarde las dos claves mostradas arriba en archivos: elija la privada en <a class="ref" href="#row-agrkey">Clave</a> y la pública en <a class="ref" href="#row-agrpeer">Clave del otro extremo</a>.</li>
+<li>Cambie <a class="ref" href="#row-kexid">ID de usuario</a> y <a class="ref" href="#row-kexpeerid">ID del otro extremo</a> a texto con el botón de la fila y escriba los dos ID mostrados arriba.</li>
+<li>Escriba los bytes mostrados arriba en <a class="ref" href="#row-kexeph">Clave efímera</a> y <a class="ref" href="#row-kexpeereph">Clave efímera del otro extremo</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: </p>
+<pre class="mono result-text">SM2 key exchange (GM/T 0003.3), initiator
+Own ephemeral public key (to send): 0415090e6d0a23f824ae4af98f1ba6df73cad8a8a15c0eeccb57100d3989afc7088324e99c5d8daea02145052b2efd7949e13eae5ed41e3e6fcc113cc6553a7592
+Shared key (16 bytes): de3134b550a38c99150f9175a308f1ec
+Confirmation to send (SA): b9ede3215074cb90a3ad808fd1dfaf228348bdd7933766dc0ee54e956f8def43
+Confirmation expected from the responder (SB = S1): 26a0a0841c9d65e9a5d7e234ad4e6e241e6c2f5ccde12e41ba3fb63f2d417646
+</pre>
+<p>El otro extremo, como «Respondedor» con sus propias claves, obtiene la misma clave compartida, y sus dos confirmaciones están intercambiadas. No use nunca la clave efímera de un ejemplo en un intercambio real.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referencias</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7748.html">RFC 7748: X25519 y X448</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/56/a/r3/final">NIST SP 800-56A: DH y ECDH</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7836.html">RFC 7836: el acuerdo con claves GOST (VKO)</a></li>
+<li><a href="https://es.wikipedia.org/wiki/Intercambio_de_claves_de_Diffie-Hellman">Diffie-Hellman en Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos los algoritmos</a> · <a href="../../">Soporte de Otok Hex</a></footer>
+</body>
+</html>

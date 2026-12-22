@@ -166,10 +166,14 @@
 </ul>
 </section>
 <section class="group">
-<h2>Public-Key Cryptography</h2>
+<h2><a href="publickey.html">Public-Key Cryptography</a></h2>
+<p class="group">Pairs of keys, a public and a private one: signing, encrypting, agreeing on a secret. Which algorithm to take, and what each key can do. <a href="publickey.html">More…</a></p>
 <ul class="algs">
 <li data-keywords="PEM, DER, PKCS#8, PKCS#1, SEC 1, SPKI, PBES2, OpenSSL, BEGIN PRIVATE KEY, BEGIN PUBLIC KEY, RSA, ECDSA, P-256, secp256k1, Ed25519, X25519, DSA, Diffie-Hellman, ML-KEM, ML-DSA, SLH-DSA, SM2, SM9, GOST R 34.10, private key, public key, key pair, key generation, key file, password"><a class="ref" href="keys.html">KEYS (PEM/DER)</a><br>Looks into key files (PEM, DER), makes new keys, converts, encrypts and decrypts them. Looking is free.</li>
 <li data-keywords="RSA, RSA-PSS, PKCS#1 v1.5, ECDSA, P-256, secp256k1, DSA, EdDSA, Ed25519, Ed448, ML-DSA, Dilithium, SLH-DSA, SPHINCS+, GOST R 34.10, SM2, SM9, .sig, OpenSSL, dgst, digital signature, sign, verify, private key, public key"><a class="ref" href="signature.html">SIGNATURE</a><br>Signs data with a private key and checks signatures with the public one: RSA, ECDSA, Ed25519, ML-DSA and more.</li>
+<li data-keywords="RSA, OAEP, RSAES-OAEP, PKCS#1 v1.5, MGF1, X25519, crypto_box, crypto_box_seal, sealed box, NaCl, libsodium, SM2, SM9, C1C3C2, OpenSSL, pkeyutl, .pke, asymmetric encryption, encrypt with a public key, decrypt with a private key"><a class="ref" href="pubkeyenc.html">PUBLIC KEY ENCRYPTION</a><br>Encrypts a short message so that only the owner of one private key can read it: RSA, X25519 (libsodium), SM2 and SM9.</li>
+<li data-keywords="ECDH, X25519, X448, Curve25519, P-256, secp256k1, Diffie-Hellman, DH, DHX, VKO, GOST R 34.10, UKM, SM2, SM9, GM/T 0003, GM/T 0044, OpenSSL, pkeyutl -derive, .shared-secret, key agreement, key exchange, shared secret, ephemeral key"><a class="ref" href="keyagreement.html">KEY AGREEMENT</a><br>Two sides compute the same secret from their own private key and the other’s public key: ECDH, X25519, DH, GOST, SM2, SM9.</li>
+<li data-keywords="KEM, ML-KEM, ML-KEM-512, ML-KEM-768, ML-KEM-1024, Kyber, CRYSTALS-Kyber, FIPS 203, X-Wing, RSA-KEM, KDF3, SM9, OpenSSL, pkeyutl -encap, .kem, .shared-secret, key encapsulation, post-quantum cryptography, quantum computer, shared secret"><a class="ref" href="kem.html">KEM</a><br>Makes a secret that only the owner of a key can get back: ML-KEM against quantum computers, X-Wing, RSA-KEM, SM9.</li>
 </ul>
 </section>
 <p class="none hidden" id="none">No algorithms found</p>

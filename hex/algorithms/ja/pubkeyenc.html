@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ja" data-page="pubkeyenc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PUBLIC KEY ENCRYPTION · Otok Hex のアルゴリズム</title>
+<meta name="description" content="短いメッセージを、ある秘密鍵の持ち主だけが読めるように暗号化します。RSA、X25519（libsodium）、SM2、SM9。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>言語 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja" selected>日本語</option><option value="zh">中文</option></select></label><label>テーマ <select id="theme"><option value="auto">システム</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">アルゴリズム</a> › <a href="publickey.html">公開鍵暗号</a></div>
+  <h1>PUBLIC KEY ENCRYPTION</h1>
+  <p class="summary">短いメッセージを、ある秘密鍵の持ち主だけが読めるように暗号化します。RSA、X25519（libsodium）、SM2、SM9。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex は iPhone、iPad、Android 用の16進エディタです。ファイルのすべてのバイトを表示・編集し、選択範囲にチェックサム、ハッシュ、暗号、圧縮を実行できます。このページでは、そのアルゴリズムをアプリで試せる例とともに説明します。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>概要</h2>
+<p>普通の暗号では、双方が同じ秘密の鍵を持つ必要があります。ここでは鍵が 2 つあり、公開鍵では誰でも暗号化できますが、復号できるのは秘密鍵だけです。そのため、前もって秘密を決めていない相手にもメッセージを送れます。</p>
+<p>RSA に入るのはわずかなバイトだけで、2048 ビットの鍵と SHA-256 なら 190 バイトです。そのためプログラムは、データを <a class="ref" href="aes.html">AES 128/192/256</a> などの暗号で暗号化し、その鍵だけを RSA で暗号化します。ほかの種類はもっと長いデータを扱え、上限は 256 MB で、すべてメモリに置かれます。入力が長すぎると、何バイトまで入るかがエラーに示されます。</p>
+<p>暗号化ではランダムなバイトが加わるので結果は毎回変わりますが、復号すれば同じデータに戻ります。crypto_box でナンスを指定した場合は常に同じです。crypto_box 以外では、受信者には誰が送ったか分かりません。それには署名（<a class="ref" href="signature.html">SIGNATURE</a>）を加えます。P-256 などの EC 鍵では暗号化できず、<a class="ref" href="keyagreement.html">KEY AGREEMENT</a> を使います。PGP と CMS（S/MIME）のファイルは読めません。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
+</section>
+<section id="rows">
+<h2>フォームの行</h2>
+<div class="row" id="row-pkemode">
+<h3>モード<a class="anchor" href="#row-pkemode">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>公開鍵で暗号化するか、秘密鍵で復号します。</p>
+<p><b>暗号化</b> には受信者の公開鍵だけが、<b>復号</b> には対になる秘密鍵が必要です。</p>
+
+</div>
+<div class="row" id="row-pkekey">
+<h3>鍵<a class="anchor" href="#row-pkekey">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>鍵のファイル（PEM または DER）。暗号化には受信者の公開鍵、復号には自分の秘密鍵。</p>
+<p>鍵のファイルで、PEM または DER です。RSA、SM2、X25519、SM9 の鍵が使えます。暗号化には受信者の公開鍵、復号には自分の秘密鍵を選びます。crypto_box では常に自分の秘密鍵です。鍵の種類によって表示される行が変わります。アプリは鍵をメモリにだけ置くので、再起動したらファイルを選び直してください。</p>
+
+</div>
+<div class="row" id="row-keypass">
+<h3>パスワード<a class="anchor" href="#row-keypass">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>暗号化された秘密鍵のパスワード。文字で入力するには行をテキストに切り替えます。</p>
+<p>暗号化された秘密鍵のパスワードです。そのような鍵は 1 行目に <code>ENCRYPTED PRIVATE KEY</code> とあります。ほかの鍵には要りません。パスワードはふつうテキストなので、行のボタンでテキストに切り替えます。切り替えないと 16 進バイトとして入力します。</p>
+
+</div>
+<div class="row" id="row-pkersa">
+<h3>パディング<a class="anchor" href="#row-pkersa">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>RSA 用。OAEP、または必要とするプログラム向けの古い PKCS#1 v1.5。</p>
+<p>RSA の鍵用で、データを鍵のサイズまでどう埋めるかです。OAEP を選んでください。PKCS#1 v1.5 は古くて弱く、それしか使えないプログラムのためのものです。復号には、暗号化したときと同じパディングが必要です。</p>
+
+</div>
+<div class="row" id="row-pkehash">
+<h3>ハッシュの種類<a class="anchor" href="#row-pkehash">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>OAEP のハッシュ。双方で同じものにします。OpenSSL の既定は SHA-1 です。</p>
+<p>OAEP の内部で使うハッシュです。双方で同じでなければならず、暗号化されたデータからは分かりません。OpenSSL は指定しないと SHA-1 を使います。ハッシュが長いほど入るバイト数は減り、2048 ビットの鍵では SHA-256 で 190 バイトです。</p>
+
+</div>
+<div class="row" id="row-pkemgf">
+<h3>MGF1 のハッシュ<a class="anchor" href="#row-pkemgf">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>OAEP の 2 つ目のハッシュ。ほぼ常に 1 つ目と同じですが、Java では SHA-1 のことが多いです。</p>
+<p>OAEP がデータを混ぜるのに使う 2 つ目のハッシュです。ほとんどの場合 1 つ目と同じです。よく知られた例外は Java で、<code>OAEPWithSHA-256AndMGF1Padding</code> は指定がなければここで SHA-1 を使います。</p>
+
+</div>
+<div class="row" id="row-pkelabel">
+<h3>ラベル<a class="anchor" href="#row-pkelabel">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>OAEP でデータに結び付けるバイト。双方で同じにします。普通は空です。</p>
+<p>OAEP がデータに結び付けるものの、データと一緒には送らないバイトです。例えばメッセージの用途を入れます。復号には同じラベルが必要です。ほとんどのプログラムは空のままなので、指定されていなければ空にしておきます。</p>
+
+</div>
+<div class="row" id="row-pkesm2">
+<h3>形式<a class="anchor" href="#row-pkesm2">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>SM2 用の各部分の順序。C1C3C2 が現行、C1C2C3 が旧式、DER が OpenSSL の形式です。</p>
+<p>SM2 用で、結果の 3 つの部分の書き方です。C1 は曲線上の点、C2 は暗号化されたデータ、C3 はハッシュです。C1C3C2 は現在の規格の順序、C1C2C3 は古いプログラムの順序、DER は OpenSSL の形式です。復号に失敗したら別の形式を試してください。</p>
+
+</div>
+<div class="row" id="row-pkebox">
+<h3>種類<a class="anchor" href="#row-pkebox">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>X25519 用。送り主の分からない Sealed Box か、互いを知る 2 者間の crypto_box。</p>
+<p>X25519 の鍵用で、NaCl と libsodium の 2 種類のボックスです。Sealed Box は受信者の公開鍵だけで作れ、送り主は分かりません。crypto_box は自分の秘密鍵と相手の公開鍵を使うので、受信者にはデータがあなたからのものだと分かります。</p>
+
+</div>
+<div class="row" id="row-pkepeer">
+<h3>相手の鍵<a class="anchor" href="#row-pkepeer">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>crypto_box 用。相手（受信者または送信者）の公開鍵。</p>
+<p>crypto_box 用で、相手の X25519 公開鍵（PEM または DER）です。暗号化では受信者の鍵、復号では送信者の鍵です。<a class="ref" href="#row-pkekey">鍵</a> はどちらの場合も自分の秘密鍵です。</p>
+
+</div>
+<div class="row" id="row-pkenonce">
+<h3>ナンス<a class="anchor" href="#row-pkenonce">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>crypto_box 用の 24 バイト。メッセージごとに変えます。空ならランダムに作りボックスの前に置きます。</p>
+<p>crypto_box 用の 24 バイトです。同じ 2 つの鍵の間ではメッセージごとに変えなければなりませんが、秘密にする必要はありません。空のままなら、「暗号化」がランダムに作ってボックスの前に置き、「復号」がそこから読みます。相手のプログラムがナンスを別に送る場合は入力します。</p>
+
+</div>
+<div class="row" id="row-sm9id">
+<h3>ユーザー ID<a class="anchor" href="#row-sm9id">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>ユーザーの ID（メールアドレスなど）。SM9 では公開鍵の代わりになります。</p>
+<p>ユーザーの ID で、メールアドレスなどです。SM9 では公開鍵の代わりになるので、どこでも 1 バイトも違わず同じでなければなりません。テキストで入力するときは、行のボタンでテキストに切り替えます。</p>
+<p>暗号化では受信者の ID、復号では自分の ID です。</p>
+</div>
+<div class="row" id="row-pkesm9fmt">
+<h3>形式<a class="anchor" href="#row-pkesm9fmt">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>SM9 用。各部分をそのまま並べるか、暗号の名前も含む DER 構造にします。</p>
+<p>SM9 用で、結果の形です。C1C3C2 は各部分をそのまま並べたもの、DER は暗号の名前も含む構造に入れたもので、GmSSL が書く形です。復号には、データの実際の形を選びます。</p>
+
+</div>
+<div class="row" id="row-pkesm9mode">
+<h3>暗号<a class="anchor" href="#row-pkesm9mode">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>SM9 用。データを暗号化する方式。C1C3C2 には書かれないので、復号でも同じにします。</p>
+<p>SM9 用で、データ自体を何で暗号化するかです。SM3-KDF は鍵から作るストリーム、ほかはブロック暗号 SM4 の各モードです。C1C3C2 の形には何を使ったかが書かれていないので、復号でも同じものを選びます。DER には書かれています。</p>
+
+</div>
+<div class="row" id="row-pkesm9mac">
+<h3>MAC<a class="anchor" href="#row-pkesm9mac">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>SM9 用の検査値。規格どおりの SM3 か、GmSSL と同じ HMAC-SM3。</p>
+<p>SM9 用で、検査値 C3 の計算方法です。SM3 は規格の方法、HMAC-SM3 は GmSSL の方法です。選ぶ必要があるのは暗号化のときだけで、復号ではどちらも受け付けます。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>実行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>選択したバイトに対してアルゴリズムを実行します。選択範囲がない場合、入力は空です。「バイト」以外の表示方法では、ファイル全体が入力になります。</p>
+<p>ボタンには入力が表示されます。ファイルの一部なら <i>9 Bytes に実行</i>、すべてを選択したとき、またはファイルを画像・テキストなど
+        「バイト」以外の表示方法で表示しているときは <i>ファイル全体に実行、9 Bytes</i>、選択範囲がなければ <i>空の入力で実行</i> です。
+        空の入力のチェックサムはアルゴリズムの初期値で、実装を手早く確かめるのに使えます。</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>結果（新しいタブ）<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>結果は独立したドキュメントで、新しいタブで開きます。入力は変わりません。名前は入力の名前に拡張子を付けたものです。ファイルの一部を選択した場合は、拡張子の前にその位置が入ります。<code>notes.txt[7:9]</code> はオフセット 7 からの 9 バイトです。</p>
+<p>「暗号化」は <code>.pke</code> を付け、「復号」はそれを取るか <code>.decrypted</code> を付けます。</p>
+</div>
+</section>
+<section id="examples">
+<h2>例</h2>
+<div class="example" id="example-rsa">
+<h3>RSA の鍵あてのメッセージを復号<a class="anchor" href="#example-rsa">#</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">0C 6F C6 E6 21 40 BF E4 30 B9 16 74 8C 5F 66 44 A3 06 80 94 61 CD 9A D0 05 E8 15 E0 2D EB E3 A6 14 B2 91 8A 51 C2 6A C3 F1 07 1A 5F 2D CD E0 D7 FF F5 84 B3 E7 DA 06 9B B5 EE 2A 85 AB 5A 71 4B 15 0D 30 5C A6 0A E5 59 A5 FC C8 8C 7C E1 B2 B2 32 8C 9C D7 BD 8B 88 A6 26 C5 07 CC 22 81 31 B1 51 22 1D BC 29 F1 C8 90 02 1D 23 FD 02 72 14 37 8E ED 2E FB 4D 51 CF EC 1F 65 38 F1 BC 4A 22 6C</span></dd><dt>選択範囲</dt><dd>すべて</dd><dt>モード</dt><dd><code>復号</code></dd><dt>鍵</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MIICdQIBADANBgkqhkiG9w0BAQEFAASCAl8wggJbAgEAAoGBAMv4bB4NohW2nd/T
+hZVXD5a+6/u74RXY/j0qLk/3eafgvDZHCmBA3koKApkkSVtt073voT9YU7eNoKmD
+Y7H0Tm4x18A9HW77TM4teyYNgN3bVkbHw8KfDTWKfGMOaOm/WIqloXXAn3peL4Ve
+M//3R8jv2RpE/pXMl1PkSqcsTl23AgMBAAECgYBkRAIh4+HBeruww3HvL5TiLYgj
+fv/ulXSk7I9HkAellrvuko1vM3QSQUl1rnjBEQP9YkaJtQmyOVS4/3WKjOXgNMYI
+FQr/oY1sfytgw/Z0jxu4arBtiI/G+W4kAmBp9mNbP+rG7BGK9oGLQ0ezI2ZZcWSo
+X6XKPHeAg69m77eBAQJBAOYIzVsHzOIqXPLYPMPtRwOTY+2nOBpB8Urxo2abq9T1
+THWOLldQqDljVXO7/97h5DqUDeOoXEGCTanCdLVlUEcCQQDi/nYRrLQ+SIlpvk+U
+BjQSsHRQmdZqHZg3PLQ1ZwyHz327kMbxmabJum/Ucx40Ch9CSPnIhue1qSsjVE1s
+8S8RAkBqYJmuxh2uXU7ckrkPFhRoB+oHRfRA2Evgj3w0ADtnYQS5vEWb5VXWLCSh
+P8hk5uunVz5REFORi9OkdKOKG08TAkBOG49XH51Z/S3DhCfv4H6Um8E6ZuUf2JUj
+FLFR2ua16NDz9KpwQhXhPlTyvrX65CzDa0cAGGOs38wnOP/3Z7pxAkBU96Z4TbMl
+hbGTDVwVCUbr6tRzgcP6VocNdN5e5H7wA2QQ3EZE4ppAhKJ5hKaV1oVp3gDUL8gu
+kCLP0i8vES0W
+-----END PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>上に示したバイトのファイルを開き、すべて選択します。</li>
+<li><b>PUBLIC KEY ENCRYPTION</b> を選び、<a class="ref" href="#row-pkemode">モード</a> を「復号」にします。</li>
+<li>上に示した鍵をファイルに保存し、<a class="ref" href="#row-pkekey">鍵</a> で選びます。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。結果が新しいタブで開きます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>OpenSSL で暗号化したものです：<code>openssl pkeyutl -encrypt -pubin -inkey pub.pem -in fox.txt -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out fox.pke</code>。例を短くするため鍵は 1024 ビットしかありません。実際には 2048 ビット以上にしてください。</p>
+</div>
+<div class="example" id="example-sealed">
+<h3>Sealed Box を開く<a class="anchor" href="#example-sealed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/#sealed" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono">65 56 D1 F5 E7 45 9E E8 53 A6 69 6E 73 20 25 9A 3A 84 01 B8 78 A2 F5 79 D7 CF CE BB 84 48 12 4E C7 6C B9 7C C8 78 38 2E AB C5 A7 0A 44 39 28 6A EC D8 19 B1 96 72 F8 27 01 21 1C 04 61 7D 8B 79 3F 8B 7B 43 44 12 2F FD 19 64 78 73 43 F9 31 3E 9C 6D 42 4D F4 DF 8F F2 29 D4 09</span></dd><dt>選択範囲</dt><dd>すべて</dd><dt>モード</dt><dd><code>復号</code></dd><dt>鍵</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VuBCIEIF2rCH5iSopLeeF/i4OADuZvO7EpJhi2/Rwviyf/iODr
+-----END PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>上に示したバイトのファイルを開き、すべて選択します。</li>
+<li><b>PUBLIC KEY ENCRYPTION</b> を選び、<a class="ref" href="#row-pkemode">モード</a> を「復号」にします。</li>
+<li>上に示した鍵をファイルに保存し、<a class="ref" href="#row-pkekey">鍵</a> で選びます。</li>
+<li><a class="ref" href="#row-run">実行</a> をタップします。結果が新しいタブで開きます。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>libsodium でも <code>crypto_box_seal_open</code> で同じバイトを開けます。ボックスはメッセージより 48 バイト長くなります。鍵は RFC 7748 のボブのもので、試すとき専用です。</p>
+</div>
+<div class="example" id="example-box">
+<h3>アリスからボブへの crypto_box<a class="anchor" href="#example-box">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/#box" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VuBCIEIHcHbQpzGKV9PBbBclGyZkXfTC+H68CZKrF3+6UduSwq
+-----END PRIVATE KEY-----
+</pre></dd><dt>種類</dt><dd><code>crypto_box</code></dd><dt>相手の鍵</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VuAyEA3p7bfXt9wbTTW2HC7OQ1Nz+DQ8hbeGdNrfx+FG+IK08=
+-----END PUBLIC KEY-----
+</pre></dd><dt>ナンス</dt><dd><span class="mono">69 69 6E E9 55 B6 2B 73 CD 62 BD A8 75 FC 73 D6 82 19 E0 03 6B 7A 0B 37</span></dd></dl>
+<ol>
+<li>テキスト <code>The quick brown fox jumps over the lazy dog</code> のファイルを開き、すべてのバイトを選択します。</li>
+<li><b>PUBLIC KEY ENCRYPTION</b> を選び、<a class="ref" href="#row-pkemode">モード</a> を「暗号化」にします。</li>
+<li>上に示した 2 つの鍵をそれぞれファイルに保存します。<a class="ref" href="#row-pkekey">鍵</a> で秘密鍵を選び、<a class="ref" href="#row-pkebox">種類</a> を crypto_box にして、<a class="ref" href="#row-pkepeer">相手の鍵</a> で公開鍵を選びます。</li>
+<li>上に示したバイトを <a class="ref" href="#row-pkenonce">ナンス</a> に入力し、<a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">4A 28 94 9B 16 4B 85 60 C9 71 91 7F 03 C3 52 B7 64 F6 01 7A 05 9C 89 C5 66 A2 21 DE B6 60 14 95 7C 74 93 AD 30 5A 30 00 7F 29 53 28 30 F7 77 E2 4D 56 5B BF CA 1B E4 41 33 0F BF</span></p>
+<p>16 バイトのタグの後に暗号化された文が続きます。libsodium の <code>crypto_box_easy</code> と同じ結果です。ボブは自分の秘密鍵、アリスの公開鍵、同じナンスで開きます。鍵は RFC 7748 の例です。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考資料</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8017.html">RFC 8017：RSA、OAEP、PKCS#1 v1.5</a></li>
+<li><a href="https://doc.libsodium.org/public-key_cryptography/sealed_boxes">libsodium のドキュメントの Sealed boxes（英語）</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/draft-shen-sm2-ecdsa-02">SM2：英語の説明の草案</a></li>
+<li><a href="https://ja.wikipedia.org/wiki/RSA%E6%9A%97%E5%8F%B7">ウィキペディアの RSA 暗号</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">すべてのアルゴリズム</a> · <a href="../../">Otok Hex サポート</a></footer>
+</body>
+</html>

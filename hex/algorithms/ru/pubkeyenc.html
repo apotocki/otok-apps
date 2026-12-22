@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ru" data-page="pubkeyenc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PUBLIC KEY ENCRYPTION · алгоритмы Otok Hex</title>
+<meta name="description" content="Шифрует короткое сообщение так, что прочесть его может только владелец закрытого ключа: RSA, X25519 (libsodium), SM2 и SM9.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru" selected>Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a> › <a href="publickey.html">Асимметричная криптография</a></div>
+  <h1>PUBLIC KEY ENCRYPTION</h1>
+  <p class="summary">Шифрует короткое сообщение так, что прочесть его может только владелец закрытого ключа: RSA, X25519 (libsodium), SM2 и SM9.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex — hex-редактор для iPhone, iPad и Android: он показывает и правит каждый байт файла и запускает на выделении контрольные суммы, хеши, шифры и компрессоры. Эти страницы описывают его алгоритмы, с примерами, которые можно повторить в приложении.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Описание</h2>
+<p>Обычному шифру нужен один и тот же секретный ключ у обеих сторон. Здесь ключей два: открытым шифрует кто угодно, а расшифровывает только закрытый. Поэтому можно отправить сообщение тому, с кем заранее ни о каком секрете не договаривались.</p>
+<p>В RSA помещается всего несколько байтов: 190 с ключом на 2048 бит и SHA-256. Поэтому программы шифруют сами данные шифром вроде <a class="ref" href="aes.html">AES 128/192/256</a>, а с помощью RSA — только его ключ. Остальные типы берут данные длиннее, до 256 МБ, и держат их в памяти. Если данных слишком много, в ошибке сказано, сколько помещается.</p>
+<p>При шифровании добавляются случайные байты, поэтому результат каждый раз другой, а расшифровка даёт те же данные. У crypto_box с заданным nonce он всегда одинаковый. Кроме crypto_box, получатель не узнает, от кого сообщение: для этого добавьте подпись (<a class="ref" href="signature.html">SIGNATURE</a>). Ключи EC, например P-256, не шифруют, для них есть <a class="ref" href="keyagreement.html">KEY AGREEMENT</a>. Файлы PGP и CMS (S/MIME) не читаются.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/">На C++: библиотека dataforge, примеры, которые являются её тестами</a></p>
+</section>
+<section id="rows">
+<h2>Строки формы</h2>
+<div class="row" id="row-pkemode">
+<h3>Режим<a class="anchor" href="#row-pkemode">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Зашифровать открытым ключом или расшифровать закрытым.</p>
+<p><b>Зашифровать</b> — нужен только открытый ключ получателя, <b>Расшифровать</b> — парный ему закрытый.</p>
+
+</div>
+<div class="row" id="row-pkekey">
+<h3>Ключ<a class="anchor" href="#row-pkekey">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Файл ключа, PEM или DER: открытый ключ получателя для шифрования, свой закрытый для расшифровки.</p>
+<p>Файл ключа, PEM или DER: ключ RSA, SM2, X25519 или SM9. Чтобы зашифровать, возьмите открытый ключ получателя, чтобы расшифровать — свой закрытый. Для crypto_box это всегда свой закрытый ключ. От его типа зависит, какие строки показаны. Приложение держит ключ только в памяти: после перезапуска выберите файл снова.</p>
+
+</div>
+<div class="row" id="row-keypass">
+<h3>Пароль<a class="anchor" href="#row-keypass">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Пароль зашифрованного закрытого ключа. Чтобы ввести его буквами, переключите строку на текст.</p>
+<p>Пароль зашифрованного закрытого ключа: в его первой строке написано <code>ENCRYPTED PRIVATE KEY</code>. Другим ключам пароль не нужен. Обычно пароль — это текст: переключите строку на текст её кнопкой, иначе она ждёт байты в hex.</p>
+
+</div>
+<div class="row" id="row-pkersa">
+<h3>Дополнение<a class="anchor" href="#row-pkersa">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Для RSA: OAEP или старый PKCS#1 v1.5 для программ, которым нужен он.</p>
+<p>Для ключей RSA: как данные дополняются до размера ключа. Берите OAEP. PKCS#1 v1.5 старше и слабее, он для программ, которые не знают другого. Для расшифровки нужно то же дополнение, с которым шифровали.</p>
+
+</div>
+<div class="row" id="row-pkehash">
+<h3>Тип хеша<a class="anchor" href="#row-pkehash">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Хеш OAEP, у обеих сторон один и тот же. OpenSSL без указания берёт SHA-1.</p>
+<p>Хеш внутри OAEP. У обеих сторон он должен быть один, а по зашифрованным данным его не узнать. OpenSSL берёт SHA-1, если не указать другой. Чем длиннее хеш, тем меньше байтов помещается: с SHA-256 в ключ на 2048 бит войдёт 190 байт.</p>
+
+</div>
+<div class="row" id="row-pkemgf">
+<h3>Хеш MGF1<a class="anchor" href="#row-pkemgf">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Второй хеш OAEP, почти всегда такой же, как первый. Java часто берёт здесь SHA-1.</p>
+<p>Второй хеш, которым OAEP перемешивает данные. Почти всегда он такой же, как первый. Известное исключение — Java: её <code>OAEPWithSHA-256AndMGF1Padding</code> без других указаний берёт здесь SHA-1.</p>
+
+</div>
+<div class="row" id="row-pkelabel">
+<h3>Метка<a class="anchor" href="#row-pkelabel">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Байты, связанные с данными в OAEP, у обеих сторон одинаковые. Обычно пусто.</p>
+<p>Байты, которые OAEP связывает с данными, но вместе с ними не передаёт, например назначение сообщения. Для расшифровки нужна та же метка. Почти все программы оставляют её пустой: делайте так же, если вам её не сообщили.</p>
+
+</div>
+<div class="row" id="row-pkesm2">
+<h3>Формат<a class="anchor" href="#row-pkesm2">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Для SM2: порядок частей. C1C3C2 — нынешний, C1C2C3 — старый, DER — как в OpenSSL.</p>
+<p>Для SM2: как записаны три части результата: C1 — точка кривой, C2 — зашифрованные данные, C3 — хеш. C1C3C2 — порядок нынешнего стандарта, C1C2C3 — старых программ, DER — вид, принятый в OpenSSL. Если расшифровать не удаётся, попробуйте другой формат.</p>
+
+</div>
+<div class="row" id="row-pkebox">
+<h3>Тип<a class="anchor" href="#row-pkebox">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Для X25519: Sealed Box без отправителя или crypto_box между двумя известными сторонами.</p>
+<p>Для ключей X25519: два вида «коробок» из NaCl и libsodium. Sealed Box требует только открытый ключ получателя и не говорит, кто отправитель. crypto_box берёт ваш закрытый ключ и открытый ключ другой стороны, поэтому получатель знает ещё и то, что данные от вас.</p>
+
+</div>
+<div class="row" id="row-pkepeer">
+<h3>Ключ другой стороны<a class="anchor" href="#row-pkepeer">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Для crypto_box: открытый ключ другой стороны, получателя или отправителя.</p>
+<p>Для crypto_box: открытый ключ X25519 другой стороны, PEM или DER. При шифровании это ключ получателя, при расшифровке — отправителя. <a class="ref" href="#row-pkekey">Ключ</a> в обоих случаях — ваш собственный закрытый ключ.</p>
+
+</div>
+<div class="row" id="row-pkenonce">
+<h3>Nonce<a class="anchor" href="#row-pkenonce">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Для crypto_box: 24 байта, новые для каждого сообщения. Пусто — случайные, перед коробкой.</p>
+<p>Для crypto_box: 24 байта, которые должны быть другими в каждом сообщении между теми же двумя ключами; секретными им быть не нужно. Если оставить пустым, «Зашифровать» создаст случайные и поставит их перед коробкой, а «Расшифровать» прочтёт их оттуда. Введите их, если другая программа передаёт nonce отдельно.</p>
+
+</div>
+<div class="row" id="row-sm9id">
+<h3>ID пользователя<a class="anchor" href="#row-sm9id">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>ID пользователя, например адрес почты; в SM9 он заменяет открытый ключ.</p>
+<p>ID пользователя, например адрес почты. В SM9 он заменяет открытый ключ, поэтому везде должен совпадать до байта. Чтобы ввести текст, переключите строку на текст её кнопкой.</p>
+<p>При шифровании это ID получателя, при расшифровке — ваш собственный.</p>
+</div>
+<div class="row" id="row-pkesm9fmt">
+<h3>Формат<a class="anchor" href="#row-pkesm9fmt">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Для SM9: просто части или структура DER, где назван и шифр.</p>
+<p>Для SM9: вид результата. C1C3C2 — просто части одна за другой, DER — те же части в структуре, где назван и шифр, как пишет GmSSL. Для расшифровки нужен тот вид, какой у данных.</p>
+
+</div>
+<div class="row" id="row-pkesm9mode">
+<h3>Шифр<a class="anchor" href="#row-pkesm9mode">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Для SM9: чем шифруются данные. В C1C3C2 этого не видно, расшифровывайте тем же.</p>
+<p>Для SM9: чем шифруются сами данные: SM3-KDF — поток, полученный из ключа, или блочный шифр SM4 в одном из режимов. По виду C1C3C2 выбор не узнать, поэтому для расшифровки он должен быть тем же; в DER он записан.</p>
+
+</div>
+<div class="row" id="row-pkesm9mac">
+<h3>MAC<a class="anchor" href="#row-pkesm9mac">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Для SM9: проверочное значение, SM3 по стандарту или HMAC-SM3 как в GmSSL.</p>
+<p>Для SM9: как считается проверочное значение C3. SM3 — способ стандарта, HMAC-SM3 — способ GmSSL. Важно только при шифровании: при расшифровке приложение принимает оба.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Выполнить<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Выполняет алгоритм для выделенных байтов. Без выделения входные данные пусты; в виде, отличном от «Байты», — весь файл.</p>
+<p>Кнопка называет свой вход: <i>Выполнить для 9 Bytes</i> для части файла, <i>Выполнить для всего файла, 9 Bytes</i>,
+        когда выделен весь файл или он показан как изображение, текст или в другом виде, кроме «Байты»,
+        <i>Выполнить для пустых данных</i> без выделения.
+        Контрольная сумма пустых данных — начальное значение алгоритма: быстрая проверка реализации.</p>
+
+</div>
+<div class="row" id="row-newdoc">
+<h3>Результат (новая вкладка)<a class="anchor" href="#row-newdoc">#</a></h3>
+<p>Результат — отдельный документ, он открывается в новой вкладке; входные данные не меняются. Он называется как входной файл, с добавленным расширением; для выделенной части файла перед расширением стоит её место: <code>notes.txt[7:9]</code> — это 9 байт со смещения 7.</p>
+<p>«Зашифровать» добавляет <code>.pke</code>, «Расшифровать» убирает его или добавляет <code>.decrypted</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Примеры</h2>
+<div class="example" id="example-rsa">
+<h3>Расшифровать сообщение для ключа RSA<a class="anchor" href="#example-rsa">#</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">0C 6F C6 E6 21 40 BF E4 30 B9 16 74 8C 5F 66 44 A3 06 80 94 61 CD 9A D0 05 E8 15 E0 2D EB E3 A6 14 B2 91 8A 51 C2 6A C3 F1 07 1A 5F 2D CD E0 D7 FF F5 84 B3 E7 DA 06 9B B5 EE 2A 85 AB 5A 71 4B 15 0D 30 5C A6 0A E5 59 A5 FC C8 8C 7C E1 B2 B2 32 8C 9C D7 BD 8B 88 A6 26 C5 07 CC 22 81 31 B1 51 22 1D BC 29 F1 C8 90 02 1D 23 FD 02 72 14 37 8E ED 2E FB 4D 51 CF EC 1F 65 38 F1 BC 4A 22 6C</span></dd><dt>Выделение</dt><dd>всё</dd><dt>Режим</dt><dd><code>Расшифровать</code></dd><dt>Ключ</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MIICdQIBADANBgkqhkiG9w0BAQEFAASCAl8wggJbAgEAAoGBAMv4bB4NohW2nd/T
+hZVXD5a+6/u74RXY/j0qLk/3eafgvDZHCmBA3koKApkkSVtt073voT9YU7eNoKmD
+Y7H0Tm4x18A9HW77TM4teyYNgN3bVkbHw8KfDTWKfGMOaOm/WIqloXXAn3peL4Ve
+M//3R8jv2RpE/pXMl1PkSqcsTl23AgMBAAECgYBkRAIh4+HBeruww3HvL5TiLYgj
+fv/ulXSk7I9HkAellrvuko1vM3QSQUl1rnjBEQP9YkaJtQmyOVS4/3WKjOXgNMYI
+FQr/oY1sfytgw/Z0jxu4arBtiI/G+W4kAmBp9mNbP+rG7BGK9oGLQ0ezI2ZZcWSo
+X6XKPHeAg69m77eBAQJBAOYIzVsHzOIqXPLYPMPtRwOTY+2nOBpB8Urxo2abq9T1
+THWOLldQqDljVXO7/97h5DqUDeOoXEGCTanCdLVlUEcCQQDi/nYRrLQ+SIlpvk+U
+BjQSsHRQmdZqHZg3PLQ1ZwyHz327kMbxmabJum/Ucx40Ch9CSPnIhue1qSsjVE1s
+8S8RAkBqYJmuxh2uXU7ckrkPFhRoB+oHRfRA2Evgj3w0ADtnYQS5vEWb5VXWLCSh
+P8hk5uunVz5REFORi9OkdKOKG08TAkBOG49XH51Z/S3DhCfv4H6Um8E6ZuUf2JUj
+FLFR2ua16NDz9KpwQhXhPlTyvrX65CzDa0cAGGOs38wnOP/3Z7pxAkBU96Z4TbMl
+hbGTDVwVCUbr6tRzgcP6VocNdN5e5H7wA2QQ3EZE4ppAhKJ5hKaV1oVp3gDUL8gu
+kCLP0i8vES0W
+-----END PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>Откройте файл с байтами, показанными выше, и выделите их все.</li>
+<li>Выберите <b>PUBLIC KEY ENCRYPTION</b>, в строке <a class="ref" href="#row-pkemode">Режим</a> — «Расшифровать».</li>
+<li>Сохраните ключ, показанный выше, в файл и выберите его в строке <a class="ref" href="#row-pkekey">Ключ</a>.</li>
+<li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: результат откроется в новой вкладке.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>Его зашифровал OpenSSL: <code>openssl pkeyutl -encrypt -pubin -inkey pub.pem -in fox.txt -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out fox.pke</code>. В ключе всего 1024 бита, чтобы пример был коротким: для дела берите не меньше 2048.</p>
+</div>
+<div class="example" id="example-sealed">
+<h3>Открыть Sealed Box<a class="anchor" href="#example-sealed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/#sealed" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">65 56 D1 F5 E7 45 9E E8 53 A6 69 6E 73 20 25 9A 3A 84 01 B8 78 A2 F5 79 D7 CF CE BB 84 48 12 4E C7 6C B9 7C C8 78 38 2E AB C5 A7 0A 44 39 28 6A EC D8 19 B1 96 72 F8 27 01 21 1C 04 61 7D 8B 79 3F 8B 7B 43 44 12 2F FD 19 64 78 73 43 F9 31 3E 9C 6D 42 4D F4 DF 8F F2 29 D4 09</span></dd><dt>Выделение</dt><dd>всё</dd><dt>Режим</dt><dd><code>Расшифровать</code></dd><dt>Ключ</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VuBCIEIF2rCH5iSopLeeF/i4OADuZvO7EpJhi2/Rwviyf/iODr
+-----END PRIVATE KEY-----
+</pre></dd></dl>
+<ol>
+<li>Откройте файл с байтами, показанными выше, и выделите их все.</li>
+<li>Выберите <b>PUBLIC KEY ENCRYPTION</b>, в строке <a class="ref" href="#row-pkemode">Режим</a> — «Расшифровать».</li>
+<li>Сохраните ключ, показанный выше, в файл и выберите его в строке <a class="ref" href="#row-pkekey">Ключ</a>.</li>
+<li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: результат откроется в новой вкладке.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p>libsodium открывает те же байты функцией <code>crypto_box_seal_open</code>. Коробка на 48 байт длиннее сообщения. Ключ — Боба из RFC 7748, только для проб.</p>
+</div>
+<div class="example" id="example-box">
+<h3>crypto_box от Алисы Бобу<a class="anchor" href="#example-box">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/#box" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Ключ</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+MC4CAQAwBQYDK2VuBCIEIHcHbQpzGKV9PBbBclGyZkXfTC+H68CZKrF3+6UduSwq
+-----END PRIVATE KEY-----
+</pre></dd><dt>Тип</dt><dd><code>crypto_box</code></dd><dt>Ключ другой стороны</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VuAyEA3p7bfXt9wbTTW2HC7OQ1Nz+DQ8hbeGdNrfx+FG+IK08=
+-----END PUBLIC KEY-----
+</pre></dd><dt>Nonce</dt><dd><span class="mono">69 69 6E E9 55 B6 2B 73 CD 62 BD A8 75 FC 73 D6 82 19 E0 03 6B 7A 0B 37</span></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>The quick brown fox jumps over the lazy dog</code> и выделите все его байты.</li>
+<li>Выберите <b>PUBLIC KEY ENCRYPTION</b>, в строке <a class="ref" href="#row-pkemode">Режим</a> — «Зашифровать».</li>
+<li>Сохраните оба ключа, показанных выше, в файлы. Закрытый выберите в строке <a class="ref" href="#row-pkekey">Ключ</a>, в строке <a class="ref" href="#row-pkebox">Тип</a> поставьте crypto_box, затем выберите открытый в строке <a class="ref" href="#row-pkepeer">Ключ другой стороны</a>.</li>
+<li>Введите байты, показанные выше, в строку <a class="ref" href="#row-pkenonce">Nonce</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">4A 28 94 9B 16 4B 85 60 C9 71 91 7F 03 C3 52 B7 64 F6 01 7A 05 9C 89 C5 66 A2 21 DE B6 60 14 95 7C 74 93 AD 30 5A 30 00 7F 29 53 28 30 F7 77 E2 4D 56 5B BF CA 1B E4 41 33 0F BF</span></p>
+<p>16 байт имитовставки, затем зашифрованное предложение — то же, что даёт <code>crypto_box_easy</code> из libsodium. Боб откроет коробку своим закрытым ключом, открытым ключом Алисы и тем же nonce. Ключи — из примера RFC 7748.</p>
+</div>
+</section>
+<section id="references">
+<h2>Ссылки</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8017.html">RFC 8017: RSA, OAEP и PKCS#1 v1.5</a></li>
+<li><a href="https://doc.libsodium.org/public-key_cryptography/sealed_boxes">Sealed boxes в документации libsodium (на английском)</a></li>
+<li><a href="https://datatracker.ietf.org/doc/html/draft-shen-sm2-ecdsa-02">SM2: черновик описания на английском</a></li>
+<li><a href="https://ru.wikipedia.org/wiki/RSA">RSA в Википедии</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Все алгоритмы</a> · <a href="../../">Поддержка Otok Hex</a></footer>
+</body>
+</html>

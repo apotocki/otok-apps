@@ -166,10 +166,14 @@
 </ul>
 </section>
 <section class="group">
-<h2>公钥密码</h2>
+<h2><a href="publickey.html">公钥密码</a></h2>
+<p class="group">由公钥和私钥组成的密钥对：签名、加密、协商共享密钥。该选哪种算法，各种密钥能做什么。 <a href="publickey.html">了解更多…</a></p>
 <ul class="algs">
 <li data-keywords="PEM, DER, PKCS#8, PKCS#1, SEC 1, SPKI, PBES2, OpenSSL, BEGIN PRIVATE KEY, BEGIN PUBLIC KEY, RSA, ECDSA, P-256, secp256k1, Ed25519, X25519, DSA, Diffie-Hellman, ML-KEM, ML-DSA, SLH-DSA, SM2, SM9, GOST R 34.10, private key, public key, key pair, key generation, key file, password PEM, DER, PKCS#8, PKCS#1, SEC 1, SPKI, PBES2, OpenSSL, BEGIN PRIVATE KEY, BEGIN PUBLIC KEY, RSA, ECDSA, P-256, secp256k1, Ed25519, X25519, DSA, Diffie-Hellman, ML-KEM, ML-DSA, SLH-DSA, SM2, SM9, GOST R 34.10, 私钥, 公钥, 密钥对, 生成密钥, 密钥文件, 密码"><a class="ref" href="keys.html">KEYS (PEM/DER)</a><br>查看密钥文件（PEM、DER）的内容，生成、转换、加密和解密密钥。查看免费。</li>
 <li data-keywords="RSA, RSA-PSS, PKCS#1 v1.5, ECDSA, P-256, secp256k1, DSA, EdDSA, Ed25519, Ed448, ML-DSA, Dilithium, SLH-DSA, SPHINCS+, GOST R 34.10, SM2, SM9, .sig, OpenSSL, dgst, digital signature, sign, verify, private key, public key RSA, RSA-PSS, PKCS#1 v1.5, ECDSA, P-256, secp256k1, DSA, EdDSA, Ed25519, Ed448, ML-DSA, Dilithium, SLH-DSA, SPHINCS+, GOST R 34.10, SM2, SM9, .sig, OpenSSL, dgst, 数字签名, 签名, 验证, 私钥, 公钥"><a class="ref" href="signature.html">SIGNATURE</a><br>用私钥对数据签名，用公钥验证签名：RSA、ECDSA、Ed25519、ML-DSA 等。</li>
+<li data-keywords="RSA, OAEP, RSAES-OAEP, PKCS#1 v1.5, MGF1, X25519, crypto_box, crypto_box_seal, sealed box, NaCl, libsodium, SM2, SM9, C1C3C2, OpenSSL, pkeyutl, .pke, asymmetric encryption, encrypt with a public key, decrypt with a private key RSA, OAEP, RSAES-OAEP, PKCS#1 v1.5, MGF1, X25519, crypto_box, crypto_box_seal, sealed box, NaCl, libsodium, SM2, SM9, C1C3C2, OpenSSL, pkeyutl, .pke, 非对称加密, 公钥加密, 私钥解密"><a class="ref" href="pubkeyenc.html">PUBLIC KEY ENCRYPTION</a><br>加密短消息，只有某个私钥的持有者才能读取：RSA、X25519（libsodium）、SM2 和 SM9。</li>
+<li data-keywords="ECDH, X25519, X448, Curve25519, P-256, secp256k1, Diffie-Hellman, DH, DHX, VKO, GOST R 34.10, UKM, SM2, SM9, GM/T 0003, GM/T 0044, OpenSSL, pkeyutl -derive, .shared-secret, key agreement, key exchange, shared secret, ephemeral key ECDH, X25519, X448, Curve25519, P-256, secp256k1, Diffie-Hellman, DH, DHX, VKO, GOST R 34.10, UKM, SM2, SM9, GM/T 0003, GM/T 0044, OpenSSL, pkeyutl -derive, .shared-secret, 密钥协商, 密钥交换, 共享密钥, 临时密钥"><a class="ref" href="keyagreement.html">KEY AGREEMENT</a><br>双方各用自己的私钥和对方的公钥算出同一个密钥：ECDH、X25519、DH、GOST、SM2、SM9。</li>
+<li data-keywords="KEM, ML-KEM, ML-KEM-512, ML-KEM-768, ML-KEM-1024, Kyber, CRYSTALS-Kyber, FIPS 203, X-Wing, RSA-KEM, KDF3, SM9, OpenSSL, pkeyutl -encap, .kem, .shared-secret, key encapsulation, post-quantum cryptography, quantum computer, shared secret KEM, ML-KEM, ML-KEM-512, ML-KEM-768, ML-KEM-1024, Kyber, CRYSTALS-Kyber, FIPS 203, X-Wing, RSA-KEM, KDF3, SM9, OpenSSL, pkeyutl -encap, .kem, .shared-secret, 密钥封装, 后量子密码, 量子计算机, 共享密钥"><a class="ref" href="kem.html">KEM</a><br>生成只有密钥持有者才能取回的共享密钥：抗量子计算机的 ML-KEM，以及 X-Wing、RSA-KEM、SM9。</li>
 </ul>
 </section>
 <p class="none hidden" id="none">未找到算法</p>

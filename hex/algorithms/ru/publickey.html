@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ru" data-page="publickey">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Асимметричная криптография · алгоритмы Otok Hex</title>
+<meta name="description" content="Пары ключей, открытый и закрытый: подпись, шифрование, общий секрет. Какой алгоритм взять и что умеет каждый ключ.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru" selected>Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a></div>
+  <h1>Асимметричная криптография</h1>
+  <p class="summary">Пары ключей, открытый и закрытый: подпись, шифрование, общий секрет. Какой алгоритм взять и что умеет каждый ключ.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex — hex-редактор для iPhone, iPad и Android: он показывает и правит каждый байт файла и запускает на выделении контрольные суммы, хеши, шифры и компрессоры. Эти страницы описывают его алгоритмы, с примерами, которые можно повторить в приложении.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="what">
+<h2>Два ключа вместо одного</h2>
+<p>Здесь каждый ключ — это пара. Закрытый остаётся у владельца, открытый вычисляется из него, и его можно дать кому угодно. Что делает один, другой отменяет или проверяет. Поэтому люди, у которых нет общего секрета, могут писать друг другу и знать, кто написал.</p>
+<p>Всё рушат две ошибки: отдать закрытый ключ и поверить открытому, не зная, чей он. Файл, в первой строке которого есть <code>PRIVATE KEY</code>, не отправляют никому.</p>
+</section>
+<section id="choose">
+<h2>Какой выбрать</h2>
+<div class="table"><table><tr><th>Для чего</th><th>Алгоритм</th></tr><tr><td>посмотреть файл ключа, создать ключ, сменить его формат или пароль</td><td><a class="ref" href="keys.html">KEYS (PEM/DER)</a></td></tr><tr><td>показать, от кого данные и что их не меняли</td><td><a class="ref" href="signature.html">SIGNATURE</a></td></tr><tr><td>короткое сообщение, которое прочтёт только один человек</td><td><a class="ref" href="pubkeyenc.html">PUBLIC KEY ENCRYPTION</a></td></tr><tr><td>общий секрет, когда ключ есть у обеих сторон</td><td><a class="ref" href="keyagreement.html">KEY AGREEMENT</a></td></tr><tr><td>секрет для владельца ключа, в том числе против квантовых компьютеров</td><td><a class="ref" href="kem.html">KEM</a></td></tr></table></div>
+<p>Эти алгоритмы медленные и обычно берут мало данных. Для большого файла получите секрет с помощью <a class="ref" href="keyagreement.html">KEY AGREEMENT</a> или <a class="ref" href="kem.html">KEM</a>, сделайте из него ключ (<a class="ref" href="hkdf.html">HKDF</a>) и зашифруйте файл с помощью <a class="ref" href="aes.html">AES 128/192/256</a> или <a class="ref" href="chacha20.html">CHACHA20/XCHACHA20</a>.</p>
+</section>
+<section id="types">
+<h2>Что умеет каждый ключ</h2>
+<div class="table"><table><tr><th>Ключ</th><th>Что умеет</th></tr><tr><td>RSA</td><td>подпись, шифрование, KEM</td></tr><tr><td>P-256, P-384, P-521, secp256k1, Brainpool</td><td>подпись, согласование ключа</td></tr><tr><td>Ed25519, Ed448, DSA</td><td>подпись</td></tr><tr><td>X25519</td><td>шифрование, согласование ключа</td></tr><tr><td>X448, DH</td><td>согласование ключа</td></tr><tr><td>ML-KEM, X-Wing</td><td>KEM</td></tr><tr><td>ML-DSA, SLH-DSA</td><td>подпись</td></tr><tr><td>SM2</td><td>подпись, шифрование, согласование ключа</td></tr><tr><td>SM9</td><td>подпись, шифрование, согласование ключа, KEM</td></tr><tr><td>ГОСТ Р 34.10</td><td>подпись, согласование ключа</td></tr></table></div>
+<p>Для нового ключа берите Ed25519, чтобы подписывать, и X25519, чтобы согласовать ключ, или P-256 там, где их не знают. В RSA нужно не меньше 2048 бит. Один ключ — для одного дела.</p>
+</section>
+<section id="quantum">
+<h2>Квантовые компьютеры</h2>
+<p>Большой квантовый компьютер, которого пока нет, взломал бы RSA, DH и все эллиптические кривые из таблицы. ML-KEM, ML-DSA и SLH-DSA созданы, чтобы ему противостоять. Зашифрованное сегодня можно сохранить и взломать позже, поэтому секреты, которые должны прожить много лет, лучше передавать с помощью <a class="ref" href="kem.html">KEM</a>, а ещё лучше — с X-Wing или составным ключом: они соединяют новый алгоритм со старым.</p>
+</section>
+<section id="algorithms">
+<h2>Алгоритмы</h2>
+<ul class="algs">
+<li><a class="ref" href="keys.html">KEYS (PEM/DER)</a><br>Показывает, что лежит в файлах ключей (PEM, DER), создаёт, преобразует, шифрует и расшифровывает ключи. Просмотр бесплатный.</li>
+<li><a class="ref" href="signature.html">SIGNATURE</a><br>Подписывает данные закрытым ключом и проверяет подписи открытым: RSA, ECDSA, Ed25519, ML-DSA и другие.</li>
+<li><a class="ref" href="pubkeyenc.html">PUBLIC KEY ENCRYPTION</a><br>Шифрует короткое сообщение так, что прочесть его может только владелец закрытого ключа: RSA, X25519 (libsodium), SM2 и SM9.</li>
+<li><a class="ref" href="keyagreement.html">KEY AGREEMENT</a><br>Две стороны вычисляют один и тот же секрет из своего закрытого ключа и чужого открытого: ECDH, X25519, DH, ГОСТ, SM2, SM9.</li>
+<li><a class="ref" href="kem.html">KEM</a><br>Создаёт секрет, который получит только владелец ключа: ML-KEM против квантовых компьютеров, X-Wing, RSA-KEM, SM9.</li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Все алгоритмы</a> · <a href="../../">Поддержка Otok Hex</a></footer>
+</body>
+</html>
