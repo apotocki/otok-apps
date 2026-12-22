@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="de" data-page="base32">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base32 · Algorithmen von Otok Hex</title>
+<meta name="description" content="Bytes als Buchstaben und Ziffern ohne gemischte Schreibung, 5 Bytes als 8 Zeichen: Geheimnisse von Authenticator-Apps, Codes zum Vorlesen oder Eintippen.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=bea2c79228">
+<script src="../help.js?v=bea2c79228" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Sprache <select id="lang"><option value="en">English</option><option value="de" selected>Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thema <select id="theme"><option value="auto">System</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmen</a> › Kodierer</div>
+  <h1>Base32</h1>
+  <p class="summary">Bytes als Buchstaben und Ziffern ohne gemischte Schreibung, 5 Bytes als 8 Zeichen: Geheimnisse von Authenticator-Apps, Codes zum Vorlesen oder Eintippen.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex ist ein Hex-Editor für iPhone, iPad und Android: Er zeigt und bearbeitet jedes Byte einer Datei und wendet Prüfsummen, Hashes, Chiffren und Kompressoren auf eine Auswahl an. Diese Seiten beschreiben seine Algorithmen, mit Beispielen zum Ausprobieren in der App.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Beschreibung</h2>
+<p>Base32 schreibt Bytes mit 32 Zeichen, Buchstaben und Ziffern: je 5 Bytes als 8 Zeichen. Der Text ist also 60 % länger als die Daten, aber kürzer als bei <a class="ref" href="base16.html">Base16</a>. Groß- und Kleinbuchstaben kommen nie gemischt vor, deshalb übersteht der Text das Vorlesen, das Eintippen und die Verwendung als Dateiname oder in einem DNS-Namen. Es ist eine Schreibweise, keine Verschlüsselung.</p>
+<div class="table"><table><tr><th>Typ</th><th>Zeichen</th><th>Auffüllung</th><th>Verwendet von</th></tr><tr><td>RFC 4648</td><td><code>A-Z 2-7</code></td><td><code>=</code></td><td>die Geheimnisse der Authenticator-Apps (TOTP), .onion-Adressen</td></tr><tr><td>HEX</td><td><code>0-9 A-V</code></td><td><code>=</code></td><td>DNSSEC (NSEC3); sortiert sich wie die Daten</td></tr><tr><td>Crockford&#x27;s</td><td><code>0-9 A-Z</code> ohne I, L, O, U</td><td>nein</td><td>Codes, die Menschen eintippen</td></tr><tr><td>z-base-32</td><td><code>ybndrfg8ejkmcpqxot1uwisza345h769</code></td><td>nein</td><td>ZRTP, Tahoe-LAFS</td></tr></table></div>
+<p>Das Dekodieren ist streng. RFC 4648 und HEX nehmen nur Großbuchstaben und verlangen die <code>=</code> bis zu einem Vielfachen von 8 Zeichen; z-base-32 nimmt nur Kleinbuchstaben. Crockford’s nimmt beide, liest I und L als 1 und O als 0 und überspringt Bindestriche. Ein Leerzeichen oder ein Zeilenumbruch ist bei jedem Typ ein Fehler.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/base32/">In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind</a></p>
+</section>
+<section id="rows">
+<h2>Die Zeilen</h2>
+<div class="row" id="row-operation_type">
+<h3>Modus<a class="anchor" href="#row-operation_type">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Die Richtung: vorwärts (Kodieren, Verschlüsseln, Komprimieren) oder zurück (Dekodieren, Entschlüsseln, Entpacken).</p>
+<p>Die Richtung der Ausführung. Die erste Auswahl, voreingestellt, geht vorwärts: „Kodieren“, „Verschlüsseln“, „Komprimieren“. Die zweite macht es rückgängig: „Dekodieren“, „Entschlüsseln“, „Entpacken“. Wird die Datei als Text, Bild oder in einer anderen Darstellung als den Bytes gezeigt, fehlt die Zeile: Die ganze Datei geht nur vorwärts.</p>
+
+</div>
+<div class="row" id="row-b32_type">
+<h3>Typ<a class="anchor" href="#row-b32_type">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Das Alphabet. Dekodieren Sie mit dem Typ, mit dem der Text kodiert wurde; üblich ist RFC 4648.</p>
+<p>Das Alphabet, die 32 Zeichen. <b>RFC 4648</b>, voreingestellt, ist gemeint, wenn nur von Base32 die Rede ist; <b>HEX</b> ist das andere Alphabet desselben Standards. <b>Crockford&#x27;s</b> und <b>z-base-32</b> sind dafür gemacht, dass Menschen sie lesen und eintippen. Ein Text lässt sich nur mit dem Typ dekodieren, mit dem er kodiert wurde: Ein anderer ergibt einen Fehler oder andere Bytes.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Ausführen<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In der App (ⓘ)</span>Führt den Algorithmus auf den ausgewählten Bytes aus. Ohne Auswahl ist die Eingabe leer; in einer anderen Ansicht als „Bytes“ ist es die ganze Datei.</p>
+<p>Die Schaltfläche nennt ihre Eingabe: <i>Auf 9 Bytes ausführen</i> für einen Teil der Datei, <i>Auf ganze Datei ausführen, 9 Bytes</i>,
+        wenn alles ausgewählt ist oder die Datei als Bild, als Text oder in einer anderen Ansicht als „Bytes“ gezeigt wird,
+        <i>Auf leere Eingabe ausführen</i> ohne Auswahl.
+        Die Prüfsumme der leeren Eingabe ist der Startwert des Algorithmus: ein schneller Test einer Implementierung.</p>
+
+</div>
+<div class="row" id="row-coded">
+<h3>Ergebnis (neuer Tab)<a class="anchor" href="#row-coded">#</a></h3>
+<p>Das Ergebnis ist ein eigenes Dokument und öffnet sich in einem neuen Tab. Beim Kodieren wird die Endung der Kodierung an den Namen der Eingabe gehängt: Aus <code>notes.txt</code> wird <code>notes.txt.base64</code>. Beim Dekodieren wird sie wieder entfernt; an einen Namen ohne sie wird <code>.decoded</code> gehängt. Das kodierte Dokument ist Text in einer Zeile, ohne Zeilenumbruch am Ende.</p>
+<p>Base32: Die Endung nennt den Typ: <code>.base32</code>, <code>.base32hex</code>, <code>.base32cf</code> oder <code>.z-base32</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Beispiele</h2>
+<div class="example" id="example-text">
+<h3>Einen Text kodieren<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#text" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>foobar</code> (6 Bytes) und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie im Abschnitt „Algorithmus“ <b>Base32</b> (Gruppe „Kodierer“); <a class="ref" href="#row-operation_type">Modus</a> ist „Kodieren“, <a class="ref" href="#row-b32_type">Typ</a> ist RFC 4648.</li>
+<li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Der Text öffnet sich in einem neuen Tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">MZXW6YTBOI======</code></p>
+<p>Ein Testvektor aus RFC 4648: 10 Zeichen und 6 <code>=</code> bis 16.</p>
+</div>
+<div class="example" id="example-hex">
+<h3>Das HEX-Alphabet<a class="anchor" href="#example-hex">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#hex" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Typ</dt><dd><code>HEX</code></dd></dl>
+<ol>
+<li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
+<li>Wählen Sie <b>Base32</b> und in <a class="ref" href="#row-b32_type">Typ</a> HEX und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">CPNMUOJ1E8======</code></p>
+<p>Der Vektor des RFC für base32hex. Trotz des Namens ist es nicht hexadezimal: Die Zeichen reichen bis V.</p>
+</div>
+<div class="example" id="example-crockford">
+<h3>Ein Code zum Eintippen<a class="anchor" href="#example-crockford">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#crockford" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Typ</dt><dd><code>Crockford&#x27;s</code></dd></dl>
+<ol>
+<li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
+<li>Wählen Sie <b>Base32</b> und in <a class="ref" href="#row-b32_type">Typ</a> Crockford&#x27;s und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">CSQPYRK1E8</code></p>
+<p>Keine <code>=</code> und keine Buchstaben, die man leicht für eine Ziffer hält.</p>
+</div>
+<div class="example" id="example-typed">
+<h3>Einen eingetippten Code dekodieren<a class="anchor" href="#example-typed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#typed" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>csqp-yrkl</code> · <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Modus</dt><dd><code>Dekodieren</code></dd><dt>Typ</dt><dd><code>Crockford&#x27;s</code></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>csqp-yrkl</code> und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie <b>Base32</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Dekodieren“, wählen Sie in <a class="ref" href="#row-b32_type">Typ</a> Crockford&#x27;s und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">fooba</code></p>
+<p>Kleinbuchstaben, ein Bindestrich und ein <code>l</code> statt <code>1</code>: gelesen als <code>CSQPYRK1</code>.</p>
+</div>
+<div class="example" id="example-zbase32">
+<h3>z-base-32<a class="anchor" href="#example-zbase32">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#zbase32" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Typ</dt><dd><code>z-base-32</code></dd></dl>
+<ol>
+<li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
+<li>Wählen Sie <b>Base32</b> und in <a class="ref" href="#row-b32_type">Typ</a> z-base-32 und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">c3zs6aubqe</code></p>
+<p>Kleinbuchstaben, keine <code>=</code>: Die am leichtesten lesbaren Zeichen kommen am häufigsten vor.</p>
+</div>
+<div class="example" id="example-decode">
+<h3>Dekodieren<a class="anchor" href="#example-decode">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#decode" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>MZXW6YTBOI======</code> · <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Modus</dt><dd><code>Dekodieren</code></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>MZXW6YTBOI======</code> und wählen Sie alle ihre Bytes aus.</li>
+<li>Wählen Sie <b>Base32</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Dekodieren“ und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">foobar</code></p>
+<p>Das erste Beispiel rückgängig gemacht. Ohne die <code>=</code> endete der Lauf mit einem Fehler.</p>
+</div>
+<div class="example" id="example-secret">
+<h3>Das Geheimnis einer Authenticator-App<a class="anchor" href="#example-secret">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#secret" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
+<dl class="io"><dt>Datei</dt><dd><code>secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> · <span class="mono">73 65 63 72 65 74 3D 4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50 26 69 73 73 75 65 72 3D 6D 65</span></dd><dt>Auswahl</dt><dd>Offset 7, Größe 16: <span class="mono">4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50</span></dd><dt>Modus</dt><dd><code>Dekodieren</code></dd></dl>
+<ol>
+<li>Öffnen Sie eine Datei mit dem Text <code>secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code>, einem Teil der Adresse im QR-Code, den solche Apps scannen.</li>
+<li>Wählen Sie die 16 Zeichen <code>JBSWY3DPEHPK3PXP</code> aus: ab Offset 7.</li>
+<li>Wählen Sie <b>Base32</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Dekodieren“ und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">48 65 6C 6C 6F 21 DE AD BE EF</span></p>
+<p>Der Schlüssel, mit dem die Codes berechnet werden, 10 Bytes. Manche Dienste zeigen das Geheimnis in Kleinbuchstaben mit Leerzeichen: Schreiben Sie es zuerst in Großbuchstaben ohne sie.</p>
+</div>
+</section>
+<section id="references">
+<h2>Quellen</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4648.html">RFC 4648: Base16, Base32 und Base64 (auf Englisch)</a></li>
+<li><a href="https://www.crockford.com/base32.html">Base 32 von Douglas Crockford (auf Englisch)</a></li>
+<li><a href="https://philzimmermann.com/docs/human-oriented-base-32-encoding.txt">z-base-32: eine Base-32-Kodierung für Menschen (auf Englisch)</a></li>
+<li><a href="https://de.wikipedia.org/wiki/Base32">Base32 in der Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Alle Algorithmen</a> · <a href="../../">Support für Otok Hex</a></footer>
+</body>
+</html>
