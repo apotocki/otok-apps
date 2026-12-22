@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="en" data-page="cmac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMAC · Otok Hex algorithms</title>
+<meta name="description" content="A MAC from a block cipher (RFC 4493, NIST SP 800-38B): AES-CMAC of LTE and 5G, Bluetooth, IPsec; with Kuznyechik, the MAC of GOST R 34.13-2015.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithms</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>CMAC</h1>
+  <p class="summary">A MAC from a block cipher (RFC 4493, NIST SP 800-38B): AES-CMAC of LTE and 5G, Bluetooth, IPsec; with Kuznyechik, the MAC of GOST R 34.13-2015.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex is a hex editor for iPhone, iPad and Android: it shows and edits every byte of a file and runs checksums, hashes, ciphers and compressors on a selection. These pages describe its algorithms, with examples to try in the app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>About</h2>
+<p>CMAC (OMAC1 of Iwata and Kurosawa, 2003; NIST SP 800-38B, RFC 4493) turns a block cipher into a MAC: a tag
+            of the data that only a holder of the secret key can compute. It is CBC-MAC made safe: the data is encrypted
+            in CBC mode from a zero IV and the last encrypted block is the tag, but the last block is first mixed with a
+            subkey derived from the key - one when the block is full, another when it was padded with <code>80 00 …</code>.
+            Plain CBC-MAC is safe only for messages of one fixed length; the subkeys make CMAC safe for any length.</p>
+<p>CMAC needs no hash, only the cipher a device already has, so hardware with AES likes it: AES-CMAC checks the
+            integrity of LTE and 5G (128-EIA2), Bluetooth LE pairing, IPsec (RFC 4494) and MIFARE DESFire cards. The MAC
+            of GOST R 34.13-2015 is the same algorithm over Kuznyechik or Magma. Unlike <a class="ref" href="hmac.html">HMAC</a>, the tag is at
+            most one block, 16 bytes. Compare tags in constant time, not byte by byte with an early exit.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/cmac/">In C++: the dataforge library, examples that are its tests</a></p>
+</section>
+<section id="rows">
+<h2>The rows</h2>
+<div class="row" id="row-cmaccipher">
+<h3>Cipher<a class="anchor" href="#row-cmaccipher">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The block cipher CMAC is built on; the tag is at most its block. AES-128 is the usual one.</p>
+<p>The block cipher CMAC is built on, in two groups by its block: 128 bits (AES, ARIA, Camellia, SM4, Kuznyechik
+        and others) or 64 bits (3DES, Blowfish, Magma and others). The tag is at most one block. AES-128 is chosen first,
+        the AES-CMAC of RFC 4493; take the cipher the other side uses. KUZNYECHIK and MAGMA give the MAC of GOST R
+        34.13-2015.</p>
+
+</div>
+<div class="row" id="row-cmackey">
+<h3>Key<a class="anchor" href="#row-cmackey">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The secret key, as long as the cipher&#x27;s key; a shorter one is padded with zeros.</p>
+<p>The secret key, as many bytes as the cipher takes: 16, 24 or 32 for AES-128, -192 and -256, 24 for 3DES, 32 for
+        Kuznyechik and Magma. A shorter key is padded with zero bytes and a longer one cut, as the cipher&#x27;s own algorithm
+        in the app does; Twofish, Serpent, Blowfish and CAST5 take the key as typed, in the lengths they allow. The key is
+        typed as hex bytes, or as text with the button in the row.</p>
+
+</div>
+<div class="row" id="row-cmactagsz">
+<h3>Tag Size (bytes)<a class="anchor" href="#row-cmactagsz">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>The tag&#x27;s size in bytes, its first bytes; empty is the whole block.</p>
+<p>The tag&#x27;s size in bytes; empty is the whole block, 16 bytes for a 128-bit cipher and 8 for a 64-bit one. A
+        shorter tag is the first bytes of the whole one. NIST SP 800-38B advises at least 8 bytes; the MAC of GOST R
+        34.13-2015 takes 8 with Kuznyechik and 4 with Magma. A size larger than the block is an error.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Run<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>Runs the algorithm on the selected bytes. Without a selection the input is empty; outside the bytes view it is the whole file.</p>
+<p>The button names its input: <i>Run on 9 Bytes</i> for a part of the file, <i>Run on Whole File, 9 Bytes</i>
+        when all of it is selected or the file is shown as a picture, a text or another presentation than the bytes,
+        <i>Run on Empty Input</i> without a selection.
+        A checksum of the empty input is the algorithm&#x27;s start value: a quick check of an implementation.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Result (a new tab)<a class="anchor" href="#row-document">#</a></h3>
+<p>The result is a document of its own: it opens in a new tab, named after the input with the algorithm&#x27;s
+        extension - <code>notes.txt.sha256</code>, or <code>notes.txt[7:9].sha256</code> for the 9 bytes from offset 7.
+        Its bytes are the value; other programs print them as one line of hex digits, usually in lower case.</p>
+<p>The tag has the block&#x27;s size, 16 bytes for AES, unless <a class="ref" href="#row-cmactagsz">Tag Size (bytes)</a> is set. OpenSSL gives the
+            first example&#x27;s with <code>openssl mac -cipher AES-128-CBC -macopt hexkey:2B7E151628AED2A6ABF7158809CF4F3C -in file
+            CMAC</code>. The extension names the cipher: <code>.cmac.aes-128</code>, <code>.cmac.kuznyechik</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<div class="example" id="example-rfc4493">
+<h3>The example of RFC 4493<a class="anchor" href="#example-rfc4493">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#rfc4493" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Selection</dt><dd>all: <span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Key</dt><dd><span class="mono">2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C</span></dd></dl>
+<ol>
+<li>Open a file with the 16 bytes <code>6B C1 BE E2 … 17 2A</code> and select all of them.</li>
+<li>In the Algorithm section choose <b>CMAC</b> (group Hashes); <a class="ref" href="#row-cmaccipher">Cipher</a> is AES-128.</li>
+<li>Type the 16 bytes <code>2B 7E 15 16 … 4F 3C</code> into <a class="ref" href="#row-cmackey">Key</a>.</li>
+<li>Tap <a class="ref" href="#row-run">Run</a>: the tag opens in a new tab.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">07 0A 16 B4 6B 4D 41 44 F7 9B DD 9D D0 4A 28 7C</span></p>
+<p>Example 2 of RFC 4493 and of NIST SP 800-38B: a full block, mixed with the first subkey.</p>
+</div>
+<div class="example" id="example-part">
+<h3>The tag of a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A AE 2D 8A 57 1E 03 AC 9C 9E B7 6F AC 45 AF 8E 51 30 C8 1C 46 A3 5C E4 11 E5 FB C1 19 1A 0A 52 EF F6 9F 24 45 DF 4F 9B 17 AD 2B 41 7B E6 6C 37 10</span></dd><dt>Selection</dt><dd>offset 0, size 40: <span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A AE 2D 8A 57 1E 03 AC 9C 9E B7 6F AC 45 AF 8E 51 30 C8 1C 46 A3 5C E4 11</span></dd><dt>Key</dt><dd><span class="mono">2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C</span></dd></dl>
+<ol>
+<li>Open a file with the 64 bytes <code>6B C1 BE E2 … 37 10</code> of RFC 4493&#x27;s example 4.</li>
+<li>Select its first 40 bytes: from offset 0.</li>
+<li>Choose <b>CMAC</b>, type the key of the first example into <a class="ref" href="#row-cmackey">Key</a> and tap
+            <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">DF A6 67 47 DE 9A E6 30 30 CA 32 61 14 97 C8 27</span></p>
+<p>Example 3 of RFC 4493: the last block has 8 bytes, so it is padded and mixed with the second
+            subkey.</p>
+</div>
+<div class="example" id="example-aes256">
+<h3>AES-256<a class="anchor" href="#example-aes256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#aes256" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Selection</dt><dd>all: <span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Cipher</dt><dd><code>AES-256</code></dd><dt>Key</dt><dd><span class="mono">60 3D EB 10 15 CA 71 BE 2B 73 AE F0 85 7D 77 81 1F 35 2C 07 3B 61 08 D7 2D 98 10 A3 09 14 DF F4</span></dd></dl>
+<ol>
+<li>Open the file of the first example and select all of its bytes.</li>
+<li>Choose <b>CMAC</b>, pick AES-256 in <a class="ref" href="#row-cmaccipher">Cipher</a>, type the 32 bytes
+            <code>60 3D EB 10 … DF F4</code> into <a class="ref" href="#row-cmackey">Key</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">28 A7 02 3F 45 2E 8F 82 BD 4B F2 8D 8C 37 C3 5C</span></p>
+<p>The example of NIST SP 800-38B with a 256-bit key: the tag is still 16 bytes, AES&#x27;s block.</p>
+</div>
+<div class="example" id="example-tdea">
+<h3>3DES, a 64-bit block<a class="anchor" href="#example-tdea">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#tdea" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96</span></dd><dt>Selection</dt><dd>all: <span class="mono">6B C1 BE E2 2E 40 9F 96</span></dd><dt>Cipher</dt><dd><code>3DES</code></dd><dt>Key</dt><dd><span class="mono">8A A8 3B F8 CB DA 10 62 0B C1 BF 19 FB B6 CD 58 BC 31 3D 4A 37 1C A8 B5</span></dd></dl>
+<ol>
+<li>Open a file with the 8 bytes <code>6B C1 BE E2 2E 40 9F 96</code> and select all of them.</li>
+<li>Choose <b>CMAC</b>, pick 3DES in <a class="ref" href="#row-cmaccipher">Cipher</a>, type the 24 bytes <code>8A A8 3B F8 … A8 B5</code>
+            into <a class="ref" href="#row-cmackey">Key</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">8E 8F 29 31 36 28 37 97</span></p>
+<p>The example of NIST SP 800-38B for TDEA with three keys: an 8-byte tag, the 64-bit block&#x27;s.</p>
+</div>
+<div class="example" id="example-gost">
+<h3>The MAC of GOST R 34.13-2015<a class="anchor" href="#example-gost">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#gost" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><span class="mono">11 22 33 44 55 66 77 00 FF EE DD CC BB AA 99 88 00 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 11</span></dd><dt>Selection</dt><dd>all: <span class="mono">11 22 33 44 55 66 77 00 FF EE DD CC BB AA 99 88 00 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 11</span></dd><dt>Cipher</dt><dd><code>KUZNYECHIK</code></dd><dt>Key</dt><dd><span class="mono">88 99 AA BB CC DD EE FF 00 11 22 33 44 55 66 77 FE DC BA 98 76 54 32 10 01 23 45 67 89 AB CD EF</span></dd><dt>Tag Size (bytes)</dt><dd><code>8</code></dd></dl>
+<ol>
+<li>Open a file with the 64 bytes <code>11 22 33 44 … 00 11</code> and select all of them.</li>
+<li>Choose <b>CMAC</b> and pick KUZNYECHIK in <a class="ref" href="#row-cmaccipher">Cipher</a>.</li>
+<li>Type the 32 bytes <code>88 99 AA BB … CD EF</code> into <a class="ref" href="#row-cmackey">Key</a> and 8 into
+            <a class="ref" href="#row-cmactagsz">Tag Size (bytes)</a>.</li>
+<li>Tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">33 6F 4D 29 60 59 FB E3</span></p>
+<p>Example A.1.6 of the standard: Kuznyechik with an 8-byte tag, the first half of the block.</p>
+</div>
+<div class="example" id="example-shortkey">
+<h3>A short key, typed as text<a class="anchor" href="#example-shortkey">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#shortkey" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Key</dt><dd><code>secret</code> · <span class="mono">73 65 63 72 65 74</span></dd></dl>
+<ol>
+<li>Open a file with the text <code>abc</code> and select all of its bytes.</li>
+<li>Choose <b>CMAC</b>, switch <a class="ref" href="#row-cmackey">Key</a> to text with its button, type <code>secret</code> and
+            tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">BB 6C 9A 1F 74 DE 9A 78 09 5C A0 84 5F 31 69 87</span></p>
+<p>The 6 bytes of <code>secret</code> are padded with 10 zero bytes to AES-128&#x27;s 16: OpenSSL gives this
+            tag for the key <code>73 65 63 72 65 74 00 … 00</code>. A password is no key, though: a real key is random
+            or derived from the password.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Selection</dt><dd>none (the empty input)</dd><dt>Key</dt><dd><span class="mono">2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C</span></dd></dl>
+<ol>
+<li>Clear the selection.</li>
+<li>Choose <b>CMAC</b>, type the key of the first example into <a class="ref" href="#row-cmackey">Key</a> and tap
+            <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Empty Input</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">BB 1D 69 29 E9 59 37 28 7F A3 7D 12 9B 75 67 46</span></p>
+<p>Example 1 of RFC 4493: the empty message is one padded block, <code>80 00 … 00</code>.</p>
+</div>
+</section>
+<section id="references">
+<h2>References</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4493">RFC 4493: the AES-CMAC algorithm</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/38/b/upd1/final">NIST SP 800-38B: the CMAC mode for authentication</a></li>
+<li><a href="https://en.wikipedia.org/wiki/One-key_MAC">CMAC (One-key MAC) on Wikipedia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>

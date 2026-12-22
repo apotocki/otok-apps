@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="zh" data-page="cmac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMAC · Otok Hex 算法</title>
+<meta name="description" content="由分组密码构成的 MAC（RFC 4493、NIST SP 800-38B）：LTE 与 5G、蓝牙、IPsec 的 AES-CMAC；配合 Kuznyechik 即 GOST R 34.13-2015 的 MAC。">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>语言 <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh" selected>中文</option></select></label><label>主题 <select id="theme"><option value="auto">系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">算法</a> › <a href="hashes.html">哈希</a></div>
+  <h1>CMAC</h1>
+  <p class="summary">由分组密码构成的 MAC（RFC 4493、NIST SP 800-38B）：LTE 与 5G、蓝牙、IPsec 的 AES-CMAC；配合 Kuznyechik 即 GOST R 34.13-2015 的 MAC。</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex 是一款适用于 iPhone、iPad 和 Android 的十六进制编辑器：它可以查看和编辑文件的每个字节，并对所选内容运行校验和、哈希、加密和压缩算法。这些页面介绍其算法，并附有可在应用中尝试的示例。</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>简介</h2>
+<p>CMAC（Iwata 与 Kurosawa 的 OMAC1，2003 年；NIST SP 800-38B、RFC 4493）把分组密码变成 MAC：只有持有密钥者才能算出的数据标签。它是改造得安全的 CBC-MAC：数据以零 IV 按 CBC 模式加密，最后一个密文分组就是标签，但最后一个分组先要与由密钥派生的子密钥混合——分组完整时用一个，用 <code>80 00 …</code> 填充过时用另一个。普通 CBC-MAC 只对固定长度的消息安全；子密钥让 CMAC 对任意长度都安全。</p>
+<p>CMAC 不需要哈希，只需设备已有的密码算法，因此带 AES 的硬件偏爱它：AES-CMAC 用于 LTE 与 5G 的完整性保护（128-EIA2）、蓝牙 LE 配对、IPsec（RFC 4494）和 MIFARE DESFire 卡。GOST R 34.13-2015 的 MAC 就是基于 Kuznyechik 或 Magma 的同一算法。与 <a class="ref" href="hmac.html">HMAC</a> 不同，标签最长为一个分组，即 16 字节。请以恒定时间比较标签，不要逐字节比较并提前退出。</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/cmac/">C++ 版：dataforge 库，示例即其测试</a></p>
+</section>
+<section id="rows">
+<h2>表单行</h2>
+<div class="row" id="row-cmaccipher">
+<h3>密码算法<a class="anchor" href="#row-cmaccipher">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>CMAC 所基于的分组密码；标签最长为它的一个分组。常用的是 AES-128。</p>
+<p>CMAC 所基于的分组密码，按分组长度分为两组：128 位（AES、ARIA、Camellia、SM4、Kuznyechik 等）和 64 位（3DES、Blowfish、Magma 等）。标签最长为一个分组。默认选 AES-128，即 RFC 4493 的 AES-CMAC；请选对方所用的密码算法。KUZNYECHIK 和 MAGMA 给出 GOST R 34.13-2015 的 MAC。</p>
+
+</div>
+<div class="row" id="row-cmackey">
+<h3>密钥<a class="anchor" href="#row-cmackey">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>密钥，与密码算法的密钥等长；较短的密钥用零补齐。</p>
+<p>密钥，字节数与密码算法所需相同：AES-128、-192、-256 为 16、24 或 32 字节，3DES 为 24 字节，Kuznyechik 和 Magma 为 32 字节。较短的密钥用零字节补齐，较长的被截断，与应用中该密码算法本身的做法一致；Twofish、Serpent、Blowfish 和 CAST5 按输入原样使用密钥，长度须为它们允许的值。密钥以十六进制字节输入，或用该行的按钮以文本输入。</p>
+
+</div>
+<div class="row" id="row-cmactagsz">
+<h3>标签长度（字节）<a class="anchor" href="#row-cmactagsz">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>标签的字节数，取其前若干字节；留空即整个分组。</p>
+<p>标签的字节数；留空即整个分组，128 位密码为 16 字节，64 位密码为 8 字节。较短的标签是完整标签的前若干字节。NIST SP 800-38B 建议至少 8 字节；GOST R 34.13-2015 的 MAC 配 Kuznyechik 取 8 字节，配 Magma 取 4 字节。大于分组的长度会报错。</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>运行<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>对选中的字节运行算法。没有选区时输入为空；在“字节”以外的视图中，输入为整个文件。</p>
+<p>按钮会写明它的输入：选中文件的一部分时为 <i>对 9 Bytes 运行</i>；全部选中，或文件以图像、文本等“字节”以外的视图显示时为
+        <i>对整个文件运行，9 Bytes</i>；没有选区时为 <i>对空输入运行</i>。
+        空输入的校验和就是算法的初始值，可用来快速检查一个实现。</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>结果（新标签页）<a class="anchor" href="#row-document">#</a></h3>
+<p>结果是一个单独的文档：它在新标签页中打开，名称为输入的名称加上算法的扩展名——<code>notes.txt.sha256</code>，从偏移 7 开始的 9 个字节则为 <code>notes.txt[7:9].sha256</code>。它的字节就是结果值；其他程序把它们打印成一行十六进制数字，通常为小写。</p>
+<p>标签与分组等长，AES 为 16 字节，除非设置了 <a class="ref" href="#row-cmactagsz">标签长度（字节）</a>。OpenSSL 用 <code>openssl mac -cipher AES-128-CBC -macopt hexkey:2B7E151628AED2A6ABF7158809CF4F3C -in file CMAC</code> 给出第一个示例的标签。扩展名标出密码算法：<code>.cmac.aes-128</code>, <code>.cmac.kuznyechik</code>。</p>
+</div>
+</section>
+<section id="examples">
+<h2>示例</h2>
+<div class="example" id="example-rfc4493">
+<h3>RFC 4493 中的示例<a class="anchor" href="#example-rfc4493">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#rfc4493" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>选区</dt><dd>全部: <span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>密钥</dt><dd><span class="mono">2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C</span></dd></dl>
+<ol>
+<li>打开一个含有这 16 个字节 <code>6B C1 BE E2 … 17 2A</code> 的文件，并全部选中。</li>
+<li>在“算法”部分选择 <b>CMAC</b>（“哈希”组）；<a class="ref" href="#row-cmaccipher">密码算法</a> 为 AES-128。</li>
+<li>在 <a class="ref" href="#row-cmackey">密钥</a> 中输入这 16 个字节 <code>2B 7E 15 16 … 4F 3C</code>。</li>
+<li>点按 <a class="ref" href="#row-run">运行</a>：标签在新标签页中打开。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">07 0A 16 B4 6B 4D 41 44 F7 9B DD 9D D0 4A 28 7C</span></p>
+<p>RFC 4493 与 NIST SP 800-38B 的示例 2：一个完整分组，与第一个子密钥混合。</p>
+</div>
+<div class="example" id="example-part">
+<h3>文件一部分的标签<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A AE 2D 8A 57 1E 03 AC 9C 9E B7 6F AC 45 AF 8E 51 30 C8 1C 46 A3 5C E4 11 E5 FB C1 19 1A 0A 52 EF F6 9F 24 45 DF 4F 9B 17 AD 2B 41 7B E6 6C 37 10</span></dd><dt>选区</dt><dd>偏移 0，大小 40: <span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A AE 2D 8A 57 1E 03 AC 9C 9E B7 6F AC 45 AF 8E 51 30 C8 1C 46 A3 5C E4 11</span></dd><dt>密钥</dt><dd><span class="mono">2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C</span></dd></dl>
+<ol>
+<li>打开一个含有 RFC 4493 示例 4 的 64 个字节 <code>6B C1 BE E2 … 37 10</code> 的文件。</li>
+<li>选中它的前 40 个字节：从偏移 0 开始。</li>
+<li>选择 <b>CMAC</b>，在 <a class="ref" href="#row-cmackey">密钥</a> 中输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">DF A6 67 47 DE 9A E6 30 30 CA 32 61 14 97 C8 27</span></p>
+<p>RFC 4493 的示例 3：最后一个分组只有 8 个字节，因此先填充，再与第二个子密钥混合。</p>
+</div>
+<div class="example" id="example-aes256">
+<h3>AES-256<a class="anchor" href="#example-aes256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#aes256" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>选区</dt><dd>全部: <span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>密码算法</dt><dd><code>AES-256</code></dd><dt>密钥</dt><dd><span class="mono">60 3D EB 10 15 CA 71 BE 2B 73 AE F0 85 7D 77 81 1F 35 2C 07 3B 61 08 D7 2D 98 10 A3 09 14 DF F4</span></dd></dl>
+<ol>
+<li>打开第一个示例的文件，并选中它的全部字节。</li>
+<li>选择 <b>CMAC</b>，在 <a class="ref" href="#row-cmaccipher">密码算法</a> 中选 AES-256，在 <a class="ref" href="#row-cmackey">密钥</a> 中输入这 32 个字节 <code>60 3D EB 10 … DF F4</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">28 A7 02 3F 45 2E 8F 82 BD 4B F2 8D 8C 37 C3 5C</span></p>
+<p>NIST SP 800-38B 中使用 256 位密钥的示例：标签仍是 16 字节，即 AES 的分组。</p>
+</div>
+<div class="example" id="example-tdea">
+<h3>3DES，64 位分组<a class="anchor" href="#example-tdea">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#tdea" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96</span></dd><dt>选区</dt><dd>全部: <span class="mono">6B C1 BE E2 2E 40 9F 96</span></dd><dt>密码算法</dt><dd><code>3DES</code></dd><dt>密钥</dt><dd><span class="mono">8A A8 3B F8 CB DA 10 62 0B C1 BF 19 FB B6 CD 58 BC 31 3D 4A 37 1C A8 B5</span></dd></dl>
+<ol>
+<li>打开一个含有这 8 个字节 <code>6B C1 BE E2 2E 40 9F 96</code> 的文件，并全部选中。</li>
+<li>选择 <b>CMAC</b>，在 <a class="ref" href="#row-cmaccipher">密码算法</a> 中选 3DES，在 <a class="ref" href="#row-cmackey">密钥</a> 中输入这 24 个字节 <code>8A A8 3B F8 … A8 B5</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">8E 8F 29 31 36 28 37 97</span></p>
+<p>NIST SP 800-38B 中三密钥 TDEA 的示例：8 字节的标签，即 64 位分组的长度。</p>
+</div>
+<div class="example" id="example-gost">
+<h3>GOST R 34.13-2015 的 MAC<a class="anchor" href="#example-gost">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#gost" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">11 22 33 44 55 66 77 00 FF EE DD CC BB AA 99 88 00 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 11</span></dd><dt>选区</dt><dd>全部: <span class="mono">11 22 33 44 55 66 77 00 FF EE DD CC BB AA 99 88 00 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 11</span></dd><dt>密码算法</dt><dd><code>KUZNYECHIK</code></dd><dt>密钥</dt><dd><span class="mono">88 99 AA BB CC DD EE FF 00 11 22 33 44 55 66 77 FE DC BA 98 76 54 32 10 01 23 45 67 89 AB CD EF</span></dd><dt>标签长度（字节）</dt><dd><code>8</code></dd></dl>
+<ol>
+<li>打开一个含有这 64 个字节 <code>11 22 33 44 … 00 11</code> 的文件，并全部选中。</li>
+<li>选择 <b>CMAC</b>，并在 <a class="ref" href="#row-cmaccipher">密码算法</a> 中选 KUZNYECHIK。</li>
+<li>在 <a class="ref" href="#row-cmackey">密钥</a> 中输入这 32 个字节 <code>88 99 AA BB … CD EF</code>，在 <a class="ref" href="#row-cmactagsz">标签长度（字节）</a> 中输入 8。</li>
+<li>点击 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">33 6F 4D 29 60 59 FB E3</span></p>
+<p>该标准的示例 A.1.6：Kuznyechik 配 8 字节标签，即分组的前一半。</p>
+</div>
+<div class="example" id="example-shortkey">
+<h3>以文本输入的短密钥<a class="anchor" href="#example-shortkey">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#shortkey" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd><dt>密钥</dt><dd><code>secret</code> · <span class="mono">73 65 63 72 65 74</span></dd></dl>
+<ol>
+<li>打开内容为 <code>abc</code> 的文件并选中它的全部字节。</li>
+<li>选择 <b>CMAC</b>，用 <a class="ref" href="#row-cmackey">密钥</a> 的按钮切换为文本，输入 <code>secret</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">BB 6C 9A 1F 74 DE 9A 78 09 5C A0 84 5F 31 69 87</span></p>
+<p><code>secret</code> 的 6 个字节用 10 个零字节补齐到 AES-128 的 16 字节：OpenSSL 对密钥 <code>73 65 63 72 65 74 00 … 00</code> 给出这个标签。不过密码不是密钥：真正的密钥是随机的，或由密码派生而来。</p>
+</div>
+<div class="example" id="example-empty">
+<h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>密钥</dt><dd><span class="mono">2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C</span></dd></dl>
+<ol>
+<li>取消选择。</li>
+<li>选择 <b>CMAC</b>，在 <a class="ref" href="#row-cmackey">密钥</a> 中输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">BB 1D 69 29 E9 59 37 28 7F A3 7D 12 9B 75 67 46</span></p>
+<p>RFC 4493 的示例 1：空消息就是一个填充后的分组 <code>80 00 … 00</code>。</p>
+</div>
+</section>
+<section id="references">
+<h2>参考资料</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4493">RFC 4493：AES-CMAC 算法（英文）</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/38/b/upd1/final">NIST SP 800-38B：用于认证的 CMAC 模式（英文）</a></li>
+<li><a href="https://en.wikipedia.org/wiki/One-key_MAC">维基百科上的 CMAC（One-key MAC，英文）</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">所有算法</a> · <a href="../../">Otok Hex 支持</a></footer>
+</body>
+</html>
