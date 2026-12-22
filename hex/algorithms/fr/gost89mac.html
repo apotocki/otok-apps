@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="fr" data-page="gost89mac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOST 28147-89 MAC · Algorithmes de Otok Hex</title>
+<meta name="description" content="Le MAC de GOST 28147-89 (имитовставка), comme le gost-mac de gost-engine : une étiquette de 4 octets par défaut, la S-box de CryptoPro.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Langue <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr" selected>Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Thème <select id="theme"><option value="auto">Système</option><option value="light">Clair</option><option value="dark">Sombre</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algorithmes</a> › <a href="hashes.html">Hachages</a></div>
+  <h1>GOST 28147-89 MAC</h1>
+  <p class="summary">Le MAC de GOST 28147-89 (имитовставка), comme le gost-mac de gost-engine : une étiquette de 4 octets par défaut, la S-box de CryptoPro.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex est un éditeur hexadécimal pour iPhone, iPad et Android : il affiche et modifie chaque octet d’un fichier et applique sommes de contrôle, hachages, chiffrements et compresseurs à une sélection. Ces pages décrivent ses algorithmes, avec des exemples à essayer dans l’app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Description</h2>
+<p>Le MAC de GOST 28147-89 (имитовставка, section 5 de la norme) authentifie des données avec le chiffrement par blocs soviétique, puis russe : les données par blocs de 8 octets, chacun combiné par XOR à l’état et chiffré avec 16 des 32 tours du chiffrement (les clés de tour K1 à K8 deux fois), le dernier bloc complété par des octets nuls ; l’étiquette est faite des premiers octets de l’état, 4 par défaut, jusqu’à 8. Comme le chiffrement, il lui faut une S-box, que la norme ne fixe pas : celles de CryptoPro de la RFC 4357 sont les habituelles.</p>
+<p>Il a protégé des données bancaires et administratives russes et les suites GOST de TLS jusqu’à 1.2 (28147_CNT_IMIT). GOST R 34.13-2015 l’a remplacé par le CMAC de Magma et de Kouznietchik (<a class="ref" href="cmac.html">CMAC</a>), un autre algorithme aux autres étiquettes. Ici il fonctionne comme le gost-mac de gost-engine : la même clé, la même S-box et les mêmes données donnent la même étiquette. Une étiquette de 4 octets est courte ; comparez les étiquettes en temps constant, pas octet par octet avec une sortie anticipée.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/gost89mac/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
+</section>
+<section id="rows">
+<h2>Les lignes</h2>
+<div class="row" id="row-gost89key">
+<h3>Clé<a class="anchor" href="#row-gost89key">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La clé secrète, 32 octets : les clés de tour K1 à K8 ; une plus courte est complétée par des zéros.</p>
+<p>La clé secrète, 32 octets : les huit clés de tour de 32 bits K1 à K8 du chiffrement, chacune lue en petit-boutiste, comme gost-engine les lit. Une clé plus courte est complétée par des octets nuls. La clé se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne.</p>
+
+</div>
+<div class="row" id="row-magmasbox">
+<h3>S-box<a class="anchor" href="#row-magmasbox">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La S-box de GOST 28147-89, que la norme laisse ouverte ; CryptoPro A est l’habituelle.</p>
+<p>La S-box de GOST 28147-89 : huit substitutions de 4 bits, que la norme laisse à son utilisateur. CryptoPro A est choisie d’abord, le jeu de gost-engine et de la plupart des logiciels (RFC 4357) ; CryptoPro B, C et D sont les autres de CryptoPro, TC26 Z est la S-box que GOST R 34.12-2015 a fixée pour Magma, GOST 28147-89 Test est le jeu de test de la RFC 4357, et les jeux GOST R 34.11-94 sont ceux de ce hachage. Depuis un fichier en prend une à vous.</p>
+
+</div>
+<div class="row" id="row-magmasboxfile">
+<h3>Fichier de S-box<a class="anchor" href="#row-magmasboxfile">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Une S-box à vous : 128 valeurs de 0 à 15, en octets ou en texte, la ligne de K1 d’abord.</p>
+<p>La S-box de « Depuis un fichier » : 128 valeurs de 0 à 15, huit lignes de 16 ; la première ligne substitue les 4 bits de poids faible du mot du tour (K1 – les sources de gost-engine listent K8 d’abord). Le fichier a 128 octets, ou c’est un texte de 128 nombres (<code>0x0F</code>, <code>15</code>) ou chiffres hexadécimaux ; un tableau C est lu à partir de sa première <code>{</code>.</p>
+
+</div>
+<div class="row" id="row-magmamesh">
+<h3>Changement de clé (key meshing)<a class="anchor" href="#row-magmamesh">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le changement de clé de CryptoPro : une nouvelle clé tous les 1024 octets, comme gost-engine.</p>
+<p>Le changement de clé de CryptoPro (RFC 4357) : tous les 1024 octets, la clé est remplacée par une constante fixe déchiffrée avec elle, pour qu’aucune clé ne traite beaucoup de données. Oui est choisi d’abord : gost-engine change la clé avec toute S-box. Cela ne change que le résultat de plus de 1024 octets.</p>
+
+</div>
+<div class="row" id="row-iv">
+<h3>IV<a class="anchor" href="#row-iv">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Le vecteur d’initialisation : pas secret, mais jamais répété sous une même clé.</p>
+<p>Le vecteur d’initialisation : des octets qui font démarrer l’algorithme dans un autre état pour chaque message. Il n’a pas à être secret, mais ne doit pas se répéter sous une même clé ; sa taille et son rôle sont ceux de l’algorithme. L’IV se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne.</p>
+<p>Le MAC de GOST 28147-89 prend 8 octets au plus, un IV plus court est complété par des octets nuls ; vide, ce sont des zéros, comme le gost-mac de gost-engine, qui n’en prend pas. L’IV est l’état avant le premier bloc.</p>
+</div>
+<div class="row" id="row-gost89tagsz">
+<h3>Taille du tag (octets)<a class="anchor" href="#row-gost89tagsz">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>La taille de l’étiquette en octets, de 1 à 8 ; 4 est celle de gost-engine.</p>
+<p>La taille de l’étiquette en octets, de 1 à 8 ; 4 est choisi d’abord, la valeur par défaut de gost-engine. Une étiquette plus courte est faite des premiers octets des 8.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Exécuter<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>Exécute l’algorithme sur les octets sélectionnés. Sans sélection, l’entrée est vide ; dans une vue autre que « Octets », c’est tout le fichier.</p>
+<p>Le bouton nomme son entrée : <i>Exécuter sur 9 Bytes</i> pour une partie du fichier, <i>Exécuter sur tout le fichier, 9 Bytes</i>
+        quand tout est sélectionné ou que le fichier est affiché comme image, comme texte ou dans une autre vue que « Octets »,
+        <i>Exécuter sur une entrée vide</i> sans sélection.
+        La somme de contrôle de l’entrée vide est la valeur initiale de l’algorithme : un test rapide d’une implémentation.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Résultat (nouvel onglet)<a class="anchor" href="#row-document">#</a></h3>
+<p>Le résultat est un document à part : il s’ouvre dans un nouvel onglet, nommé d’après l’entrée avec l’extension de l’algorithme – <code>notes.txt.sha256</code>, ou <code>notes.txt[7:9].sha256</code> pour les 9 octets à partir du décalage 7. Ses octets sont la valeur ; d’autres programmes les affichent sur une ligne de chiffres hexadécimaux, généralement en minuscules.</p>
+<p>L’étiquette a la taille de <a class="ref" href="#row-gost89tagsz">Taille du tag (octets)</a>. gost-engine donne celle du premier exemple avec <code>openssl dgst -engine gost -mac gost-mac -macopt hexkey:202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F file</code>. L’extension est <code>.gost89-mac</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Exemples</h2>
+<div class="example" id="example-engine">
+<h3>L’étiquette de gost-engine<a class="anchor" href="#example-engine">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost89mac/#engine" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Clé</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant les 23 octets <code>03 0A 11 18 … 96 9D</code> et sélectionnez-les tous.</li>
+<li>Dans la section Algorithme, choisissez <b>GOST 28147-89 MAC</b> (groupe Hachages) ; <a class="ref" href="#row-magmasbox">S-box</a> vaut CryptoPro A.</li>
+<li>Saisissez les 32 octets <code>20 21 22 23 … 3E 3F</code> dans <a class="ref" href="#row-gost89key">Clé</a>.</li>
+<li>Touchez <a class="ref" href="#row-run">Exécuter</a> : l’étiquette s’ouvre dans un nouvel onglet.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">9B 3F D0 3B</span></p>
+<p>Les octets <code>7i + 3</code> et la clé des octets 0x20 à 0x3F : le gost-mac de gost-engine donne la même étiquette.</p>
+</div>
+<div class="example" id="example-part">
+<h3>L’étiquette d’une partie d’un fichier<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost89mac/#part" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">FF 03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D FF</span></dd><dt>Sélection</dt><dd>décalage 1, taille 23: <span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Clé</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant les 25 octets <code>FF 03 0A 11 … 9F FF</code>.</li>
+<li>Sélectionnez les 23 octets <code>03 0A 11 18 … 96 9D</code> : à partir du décalage 1.</li>
+<li>Choisissez <b>GOST 28147-89 MAC</b>, saisissez la clé du premier exemple dans <a class="ref" href="#row-gost89key">Clé</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">9B 3F D0 3B</span></p>
+<p>Seuls les octets sélectionnés comptent : le résultat est celui du premier exemple.</p>
+</div>
+<div class="example" id="example-tag8">
+<h3>Une étiquette de 8 octets<a class="anchor" href="#example-tag8">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost89mac/#tag8" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Clé</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>Taille du tag (octets)</dt><dd><code>8</code></dd></dl>
+<ol>
+<li>Ouvrez le fichier du premier exemple et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>GOST 28147-89 MAC</b>, saisissez la clé du premier exemple et 8 dans <a class="ref" href="#row-gost89tagsz">Taille du tag (octets)</a>, puis touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">9B 3F D0 3B C2 50 32 F8</span></p>
+<p>L’état entier : ses 4 premiers octets sont l’étiquette du premier exemple.</p>
+</div>
+<div class="example" id="example-tc26z">
+<h3>La S-box TC26 Z<a class="anchor" href="#example-tc26z">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost89mac/#tc26z" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">03 0A 11 18 1F 26 2D 34</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">03 0A 11 18 1F 26 2D 34</span></dd><dt>Clé</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>S-box</dt><dd><code>tc26-z</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant les 8 octets <code>03 0A 11 18 1F 26 2D 34</code> et sélectionnez-les tous.</li>
+<li>Choisissez <b>GOST 28147-89 MAC</b>, prenez TC26 Z dans <a class="ref" href="#row-magmasbox">S-box</a>, saisissez la clé du premier exemple et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">AE 38 E3 0E</span></p>
+<p>Le gost-mac-12 de gost-engine, qui prend cette S-box. Un message d’un bloc est suivi d’un bloc nul, comme là-bas.</p>
+</div>
+<div class="example" id="example-iv">
+<h3>Un IV<a class="anchor" href="#example-iv">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost89mac/#iv" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Clé</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>IV</dt><dd><span class="mono">00 01 02 03 04 05 06 07</span></dd></dl>
+<ol>
+<li>Ouvrez le fichier du premier exemple et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>GOST 28147-89 MAC</b>, saisissez la clé du premier exemple et les 8 octets <code>00 01 02 03 04 05 06 07</code> dans <a class="ref" href="#row-iv">IV</a>, puis touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">F2 23 5A F3</span></p>
+<p>Une autre étiquette : l’IV est l’état avant le premier bloc, et l’autre partie en a besoin aussi.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>L’entrée vide<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost89mac/#empty" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Sélection</dt><dd>aucune (entrée vide)</dd><dt>Clé</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd></dl>
+<ol>
+<li>Désélectionnez tout.</li>
+<li>Choisissez <b>GOST 28147-89 MAC</b>, saisissez la clé du premier exemple dans <a class="ref" href="#row-gost89key">Clé</a> et touchez <a class="ref" href="#row-run">Exécuter</a> : le bouton indique <i>Exécuter sur une entrée vide</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">00 00 00 00</span></p>
+<p>Aucun bloc, rien de chiffré : l’étiquette est l’IV, ici des zéros, quelle que soit la clé – gost-engine donne la même. Ce MAC ne peut pas authentifier un message vide.</p>
+</div>
+</section>
+<section id="references">
+<h2>Références</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc5830">RFC 5830 : GOST 28147-89, le chiffrement et son MAC (en anglais)</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4357">RFC 4357 : les S-box et le changement de clé de CryptoPro (en anglais)</a></li>
+<li><a href="https://fr.wikipedia.org/wiki/GOST_28147-89">GOST 28147-89 sur Wikipédia</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tous les algorithmes</a> · <a href="../../">Assistance Otok Hex</a></footer>
+</body>
+</html>
