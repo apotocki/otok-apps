@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="ru" data-page="scrypt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCRYPT · алгоритмы Otok Hex</title>
+<meta name="description" content="Ключ из пароля, требующий не только времени, но и памяти (RFC 7914): видеокарты подбирают медленно.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=ff13e5c044">
+<script src="../help.js?v=ff13e5c044" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr">Türkçe</option><option value="ru" selected>Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Алгоритмы</a> › <a href="hashes.html">Хеши</a></div>
+  <h1>SCRYPT</h1>
+  <p class="summary">Ключ из пароля, требующий не только времени, но и памяти (RFC 7914): видеокарты подбирают медленно.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex — hex-редактор для iPhone, iPad и Android: он показывает и правит каждый байт файла и запускает на выделении контрольные суммы, хеши, шифры и компрессоры. Эти страницы описывают его алгоритмы, с примерами, которые можно повторить в приложении.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Описание</h2>
+<p>scrypt (Персиваль, 2009; RFC 7914) делает ключ из пароля и, как и <a class="ref" href="pbkdf2.html">PBKDF2</a>, медленный намеренно, но ему нужна ещё и память: он заполняет большую таблицу и читает её в порядке, зависящем от данных. У видеокарты или специального чипа много ядер и мало памяти на каждое, поэтому подбор на них даёт куда меньший выигрыш. Выделенные байты — пароль, результат — ключ.</p>
+<p>Он создан для сервиса резервного копирования Tarsnap и защищает файлы ключей кошельков Ethereum; Litecoin и Dogecoin используют его, с небольшой памятью, как доказательство работы. Для хранимых паролей OWASP ставит на первое место ARGON2, а за ним scrypt. Все числа — стоимость, размер блока, параллельность, длина — часть рецепта: измените одно, и ключ будет другим.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/scrypt/">На C++: библиотека dataforge, примеры, которые являются её тестами</a></p>
+</section>
+<section id="rows">
+<h2>Строки формы</h2>
+<div class="row" id="row-kdfsalt">
+<h3>Соль<a class="anchor" href="#row-kdfsalt">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Байты, с которыми те же данные дают другой ключ: не секретны, лучше случайные.</p>
+<p>Соль: байты, которые подмешиваются при получении ключа, так что с другой солью те же данные дают другой ключ. Она не секретна и хранится или передаётся рядом с результатом; лучше всего случайные байты. Соль вводится байтами в hex или текстом — кнопкой в строке.</p>
+<p>SCRYPT: до 1024 байт; берите 16 случайных, новых для каждого пароля. Может быть пустой.</p>
+</div>
+<div class="row" id="row-scryptlogn">
+<h3>Стоимость (log₂ N)<a class="anchor" href="#row-scryptlogn">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Стоимость N как степень двойки; на единицу больше — вдвое больше времени и памяти.</p>
+<p>Стоимость N в scrypt как степень двойки: 14, выбрано сначала, значит N = 2^14 = 16384. На единицу больше — вдвое больше и времени, и памяти. При размере блока 8 это 16 МиБ для 14, 128 МиБ для 17 (совет OWASP для хранимых паролей) и 1 ГиБ для 20 — больше запуск здесь занять не может.</p>
+
+</div>
+<div class="row" id="row-scryptr">
+<h3>Размер блока<a class="anchor" href="#row-scryptr">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Параметр r в scrypt, в единицах по 128 байт; обычно 8.</p>
+<p>Параметр r в scrypt: размер перемешиваемого блока в единицах по 128 байт. 8, выбрано сначала, — общепринятое значение. Памяти нужно 128 · r · N байт.</p>
+
+</div>
+<div class="row" id="row-scryptp">
+<h3>Параллельность<a class="anchor" href="#row-scryptp">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Параметр p в scrypt: сколько дорожек считается, одна за другой; умножает время.</p>
+<p>Параметр p в scrypt: сколько независимых дорожек считается, от 1 до 16. Здесь они идут одна за другой, поэтому p умножает время, а не память. По умолчанию 1.</p>
+
+</div>
+<div class="row" id="row-kdfsize">
+<h3>Длина ключа (байт)<a class="anchor" href="#row-kdfsize">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Сколько байт получить; 32 — это ключ AES-256.</p>
+<p>Сколько байт получить. По умолчанию 32 — размер ключа AES-256.</p>
+<p>SCRYPT: от 1 до 1024 байт. Короткий ключ — начало более длинного; на время длина почти не влияет.</p>
+</div>
+<div class="row" id="row-run">
+<h3>Выполнить<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Выполняет алгоритм для выделенных байтов. Без выделения входные данные пусты; в виде, отличном от «Байты», — весь файл.</p>
+<p>Кнопка называет свой вход: <i>Выполнить для 9 Bytes</i> для части файла, <i>Выполнить для всего файла, 9 Bytes</i>,
+        когда выделен весь файл или он показан как изображение, текст или в другом виде, кроме «Байты»,
+        <i>Выполнить для пустых данных</i> без выделения.
+        Контрольная сумма пустых данных — начальное значение алгоритма: быстрая проверка реализации.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Результат (новая вкладка)<a class="anchor" href="#row-document">#</a></h3>
+<p>Результат — отдельный документ: он открывается в новой вкладке, названной по входным данным с расширением алгоритма, — <code>notes.txt.sha256</code> или <code>notes.txt[7:9].sha256</code> для 9 байтов со смещения 7. Его байты и есть значение; другие программы печатают их одной строкой шестнадцатеричных цифр, обычно строчными.</p>
+<p>Полученные байты. В Python байты первого примера даёт <code>hashlib.scrypt(b&quot;pleaseletmein&quot;, salt=b&quot;SodiumChloride&quot;, n=16384, r=8, p=1, dklen=64).hex()</code>. Расширение — <code>.scrypt</code>.</p>
+</div>
+</section>
+<section id="examples">
+<h2>Примеры</h2>
+<div class="example" id="example-rfc7914">
+<h3>Ключ из пароля<a class="anchor" href="#example-rfc7914">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#rfc7914" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>pleaseletmein</code> · <span class="mono">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>Соль</dt><dd><code>SodiumChloride</code> · <span class="mono">53 6F 64 69 75 6D 43 68 6C 6F 72 69 64 65</span></dd><dt>Длина ключа (байт)</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>pleaseletmein</code> и выделите все его байты.</li>
+<li>В разделе «Алгоритм» выберите <b>SCRYPT</b> (группа «Хеши»); <a class="ref" href="#row-scryptlogn">Стоимость (log₂ N)</a> — 14, <a class="ref" href="#row-scryptr">Размер блока</a> — 8, <a class="ref" href="#row-scryptp">Параллельность</a> — 1.</li>
+<li>Переключите <a class="ref" href="#row-kdfsalt">Соль</a> на текст кнопкой в строке и введите <code>SodiumChloride</code>; введите 64 в <a class="ref" href="#row-kdfsize">Длина ключа (байт)</a>.</li>
+<li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: ключ откроется в новой вкладке.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">70 23 BD CB 3A FD 73 48 46 1C 06 CD 81 FD 38 EB FD A8 FB BA 90 4F 8E 3E A9 B5 43 F6 54 5D A1 F2 D5 43 29 55 61 3F 0F CF 62 D4 97 05 24 2A 9A F9 E6 1E 85 DC 0D 65 1E 40 DF CF 01 7B 45 57 58 87</span></p>
+<p>Третий вектор RFC 7914: N = 16384, 16 МиБ памяти.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Пароль — часть файла<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#part" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>password=pleaseletmein;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 6C 65 61 73 65 6C 65 74 6D 65 69 6E 3B</span></dd><dt>Выделение</dt><dd>смещение 9, размер 13: <span class="mono">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>Соль</dt><dd><code>SodiumChloride</code> · <span class="mono">53 6F 64 69 75 6D 43 68 6C 6F 72 69 64 65</span></dd><dt>Длина ключа (байт)</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>password=pleaseletmein;</code>.</li>
+<li>Выделите 13 байт <code>pleaseletmein</code>: со смещения 9.</li>
+<li>Выберите <b>SCRYPT</b>, заполните строки как в первом примере и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">70 23 BD CB 3A FD 73 48 46 1C 06 CD 81 FD 38 EB FD A8 FB BA 90 4F 8E 3E A9 B5 43 F6 54 5D A1 F2 D5 43 29 55 61 3F 0F CF 62 D4 97 05 24 2A 9A F9 E6 1E 85 DC 0D 65 1E 40 DF CF 01 7B 45 57 58 87</span></p>
+<p>Учитываются только выделенные байты: результат тот же, что в первом примере.</p>
+</div>
+<div class="example" id="example-lanes">
+<h3>16 дорожек<a class="anchor" href="#example-lanes">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#lanes" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Соль</dt><dd><code>NaCl</code> · <span class="mono">4E 61 43 6C</span></dd><dt>Стоимость (log₂ N)</dt><dd><code>10</code></dd><dt>Параллельность</dt><dd><code>16</code></dd><dt>Длина ключа (байт)</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>password</code> и выделите все его байты.</li>
+<li>Выберите <b>SCRYPT</b>, введите <code>NaCl</code> текстом в <a class="ref" href="#row-kdfsalt">Соль</a>, 10 в <a class="ref" href="#row-scryptlogn">Стоимость (log₂ N)</a>, 16 в <a class="ref" href="#row-scryptp">Параллельность</a> и 64 в <a class="ref" href="#row-kdfsize">Длина ключа (байт)</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">FD BA BE 1C 9D 34 72 00 78 56 E7 19 0D 01 E9 FE 7C 6A D7 CB C8 23 78 30 E7 73 76 63 4B 37 31 62 2E AF 30 D9 2E 22 A3 88 6F F1 09 27 9D 98 30 DA C7 27 AF B9 4A 83 EE 6D 83 60 CB DF A2 CC 06 40</span></p>
+<p>Второй вектор RFC 7914: N = 1024, 1 МиБ памяти, 16 раз подряд.</p>
+</div>
+<div class="example" id="example-litecoin">
+<h3>Доказательство работы первого блока Litecoin<a class="anchor" href="#example-litecoin">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#litecoin" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><span class="mono">01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97 B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97 B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</span></dd><dt>Соль</dt><dd><span class="mono">01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97 B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</span></dd><dt>Стоимость (log₂ N)</dt><dd><code>10</code></dd><dt>Размер блока</dt><dd><code>1</code></dd></dl>
+<ol>
+<li>Откройте файл с заголовком блока, 80 байт: <code>01 00 00 00</code>, 32 нулевых байта, <code>D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97</code>, <code>B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</code>. Выделите их все.</li>
+<li>Выберите <b>SCRYPT</b> и введите те же 80 байт в <a class="ref" href="#row-kdfsalt">Соль</a>.</li>
+<li>Введите 10 в <a class="ref" href="#row-scryptlogn">Стоимость (log₂ N)</a> и 1 в <a class="ref" href="#row-scryptr">Размер блока</a>; в <a class="ref" href="#row-scryptp">Параллельность</a> остаётся 1, в <a class="ref" href="#row-kdfsize">Длина ключа (байт)</a> — 32. Нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">00 1E 67 B0 13 72 6F D7 38 2E 9A CB 69 16 5B 4B 63 16 22 7F B3 15 6B 5B 41 4B A6 34 0C 05 00 00</span></p>
+<p>Если читать с последнего байта, число начинается с нулей: оно меньше цели блока, и это делает блок действительным. Заголовок служит и паролем, и солью.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>Пустые данные<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#empty" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>нет (пустые данные)</dd><dt>Стоимость (log₂ N)</dt><dd><code>4</code></dd><dt>Размер блока</dt><dd><code>1</code></dd><dt>Длина ключа (байт)</dt><dd><code>64</code></dd></dl>
+<ol>
+<li>Снимите выделение.</li>
+<li>Выберите <b>SCRYPT</b>, оставьте <a class="ref" href="#row-kdfsalt">Соль</a> пустой, введите 4 в <a class="ref" href="#row-scryptlogn">Стоимость (log₂ N)</a>, 1 в <a class="ref" href="#row-scryptr">Размер блока</a> и 64 в <a class="ref" href="#row-kdfsize">Длина ключа (байт)</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>: на кнопке написано <i>Выполнить для пустых данных</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">77 D6 57 62 38 65 7B 20 3B 19 CA 42 C1 8A 04 97 F1 6B 48 44 E3 07 4A E8 DF DF FA 3F ED E2 14 42 FC D0 06 9D ED 09 48 F8 32 6A 75 3A 0F C8 1F 17 E8 D3 E0 FB 2E 0D 36 28 CF 35 E2 0C 38 D1 89 06</span></p>
+<p>Первый вектор RFC 7914: пустой пароль, пустая соль, N = 16.</p>
+</div>
+</section>
+<section id="references">
+<h2>Ссылки</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7914.html">RFC 7914, scrypt (на английском)</a></li>
+<li><a href="https://www.tarsnap.com/scrypt.html">scrypt на сайте Tarsnap: статья и код автора (на английском)</a></li>
+<li><a href="https://ru.wikipedia.org/wiki/Scrypt">scrypt в Википедии</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Все алгоритмы</a> · <a href="../../">Поддержка Otok Hex</a></footer>
+</body>
+</html>
