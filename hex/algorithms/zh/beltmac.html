@@ -7,8 +7,8 @@
 <title>BELT-MAC (СТБ 34.101.31-2020) · Otok Hex 算法</title>
 <meta name="description" content="白俄罗斯分组密码 belt 的 MAC（STB 34.101.31-2020）：类似 CMAC 的 8 字节标签。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -64,59 +64,59 @@
 <p>标签为 8 字节。扩展名为 <code>.belt-mac</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-stb">
 <h3>标准中的示例<a class="anchor" href="#example-stb">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltmac/#stb" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>选区</dt><dd>全部: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>密钥</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>选区</dt><dd>全部: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>密钥</dt><dd><span class="mono cp">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
 <ol>
 <li>打开一个含有这 13 个字节 <code>B1 94 BA C8 … 8E 58</code> 的文件，并全部选中。</li>
 <li>在“算法”部分选择 <b>BELT-MAC (СТБ 34.101.31-2020)</b>（“哈希”组）；<a class="ref" href="#row-beltkeysz">密钥长度</a> 为 256。</li>
 <li>在 <a class="ref" href="#row-beltkey">密钥</a> 中输入这 32 个字节 <code>E9 DE E7 2C … 8B F6</code>。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：标签在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">72 60 DA 60 13 8F 96 C9</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">72 60 DA 60 13 8F 96 C9</span></p>
 <p>STB 34.101.31-2020 的示例 A.17：它的数据和密钥都是该密码表 H 中的字节。最后一个分组不完整，因此要填充。</p>
 </div>
 <div class="example" id="example-full">
 <h3>完整的最后一个分组<a class="anchor" href="#example-full">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltmac/#full" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4 85 04 FA 9D 1B B6 C7 AC 25 2E 72 C2 02 FD CE 0D 5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd><dt>选区</dt><dd>全部: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4 85 04 FA 9D 1B B6 C7 AC 25 2E 72 C2 02 FD CE 0D 5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd><dt>密钥</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4 85 04 FA 9D 1B B6 C7 AC 25 2E 72 C2 02 FD CE 0D 5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd><dt>选区</dt><dd>全部: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4 85 04 FA 9D 1B B6 C7 AC 25 2E 72 C2 02 FD CE 0D 5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd><dt>密钥</dt><dd><span class="mono cp">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
 <ol>
 <li>打开一个含有这 48 个字节 <code>B1 94 BA C8 … 89 0B</code> 的文件，并全部选中。</li>
 <li>选择 <b>BELT-MAC (СТБ 34.101.31-2020)</b>，在 <a class="ref" href="#row-beltkey">密钥</a> 中输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">2D AB 59 77 1B 4B 16 D0</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">2D AB 59 77 1B 4B 16 D0</span></p>
 <p>示例 A.17 的第二个 MAC：三个完整分组，最后一个与另一个值混合。</p>
 </div>
 <div class="example" id="example-part">
 <h3>文件一部分的标签<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltmac/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">FF B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 FF</span></dd><dt>选区</dt><dd>偏移 1，大小 13: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>密钥</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">FF B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 FF</span></dd><dt>选区</dt><dd>偏移 1，大小 13: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>密钥</dt><dd><span class="mono cp">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
 <ol>
 <li>打开一个含有这 15 个字节 <code>FF B1 94 BA … 58 FF</code> 的文件。</li>
 <li>选中这 13 个字节 <code>B1 94 BA C8 … 8E 58</code>：从偏移 1 开始。</li>
 <li>选择 <b>BELT-MAC (СТБ 34.101.31-2020)</b>，在 <a class="ref" href="#row-beltkey">密钥</a> 中输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">72 60 DA 60 13 8F 96 C9</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">72 60 DA 60 13 8F 96 C9</span></p>
 <p>只计算选中的字节：结果与第一个示例相同。</p>
 </div>
 <div class="example" id="example-key128">
 <h3>128 位密钥<a class="anchor" href="#example-key128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltmac/#key128" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>选区</dt><dd>全部: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>密钥长度</dt><dd><code>128</code></dd><dt>密钥</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>选区</dt><dd>全部: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>密钥长度</dt><dd><code>128</code></dd><dt>密钥</dt><dd><span class="mono cp">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47</span></dd></dl>
 <ol>
 <li>打开第一个示例的文件，并选中它的全部字节。</li>
 <li>选择 <b>BELT-MAC (СТБ 34.101.31-2020)</b>，在 <a class="ref" href="#row-beltkeysz">密钥长度</a> 中选 128，在 <a class="ref" href="#row-beltkey">密钥</a> 中输入这 16 个字节 <code>E9 DE E7 2C … 96 47</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">9F B9 9B 13 94 08 9E E7</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">9F B9 9B 13 94 08 9E E7</span></p>
 <p>这 16 个字节用两遍，与由这些字节重复两次构成的 256 位密钥给出相同的标签。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltmac/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>密钥</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>密钥</dt><dd><span class="mono cp">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
 <ol>
 <li>取消选择。</li>
 <li>选择 <b>BELT-MAC (СТБ 34.101.31-2020)</b>，在 <a class="ref" href="#row-beltkey">密钥</a> 中输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">A9 43 32 E9 71 FE 5B 82</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">A9 43 32 E9 71 FE 5B 82</span></p>
 <p>空消息就是一个填充后的分组 <code>80 00 … 00</code>：它有自己的标签。</p>
 </div>
 </section>

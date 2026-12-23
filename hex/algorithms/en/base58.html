@@ -7,8 +7,8 @@
 <title>Base58 · Otok Hex algorithms</title>
 <meta name="description" content="Bytes as one number in letters and digits without look-alikes: Bitcoin and XRP addresses, IPFS, with or without a checksum.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -86,85 +86,85 @@
 <p>Base58: the extension is <code>.base58</code> with every alphabet.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-text">
 <h3>Encoding a text<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#text" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Selection</dt><dd>all: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Hello World!</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Selection</dt><dd>all: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>Hello World!</code> (12 bytes) and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>Base58</b> (group Encoders); <a class="ref" href="#row-operation_type">Mode</a> is Encode,
             <a class="ref" href="#row-b58type">Alphabet</a> is BITCOIN, <a class="ref" href="#row-b58check">Checksum</a> is No.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the text opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">2NEpo7TZRRrLZSi2U</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">2NEpo7TZRRrLZSi2U</code></p>
 <p>A test vector of the Base58 Internet-Draft.</p>
 </div>
 <div class="example" id="example-zeros">
 <h3>Zero bytes at the start<a class="anchor" href="#example-zeros">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#zeros" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">00 00 28 7F B4 CD</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 00 28 7F B4 CD</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">00 00 28 7F B4 CD</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 00 28 7F B4 CD</span></dd></dl>
 <ol>
 <li>Open a file with the 6 bytes <code>00 00 28 7F B4 CD</code> and select all of them.</li>
 <li>Choose <b>Base58</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">11233QC4</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">11233QC4</code></p>
 <p>A vector of the same draft. A number has no zeros at its start, so each of the two zero bytes is written as a
             <code>1</code>.</p>
 </div>
 <div class="example" id="example-flickr">
 <h3>Another alphabet<a class="anchor" href="#example-flickr">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#flickr" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Selection</dt><dd>all: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Alphabet</dt><dd><code>FLICKR</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Hello World!</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Selection</dt><dd>all: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Alphabet</dt><dd><code>FLICKR</code></dd></dl>
 <ol>
 <li>Open the file of the first example and select all of its bytes.</li>
 <li>Choose <b>Base58</b>, pick FLICKR in <a class="ref" href="#row-b58type">Alphabet</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">2nePN7syqqRkyrH2t</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">2nePN7syqqRkyrH2t</code></p>
 <p>The same number as in the first example: its digits <code>2</code> and <code>7</code> stay, every letter is another one.</p>
 </div>
 <div class="example" id="example-address">
 <h3>A Bitcoin address verified<a class="anchor" href="#example-address">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#address" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>bitcoin:16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe?amount=0.1</code> · <span class="mono">62 69 74 63 6F 69 6E 3A 31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65 3F 61 6D 6F 75 6E 74 3D 30 2E 31</span></dd><dt>Selection</dt><dd>offset 8, size 34: <span class="mono">31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65</span></dd><dt>Mode</dt><dd><code>Decode</code></dd><dt>Checksum</dt><dd><code>Yes</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">bitcoin:16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe?amount=0.1</code> · <span class="mono cp">62 69 74 63 6F 69 6E 3A 31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65 3F 61 6D 6F 75 6E 74 3D 30 2E 31</span></dd><dt>Selection</dt><dd>offset 8, size 34: <span class="mono">31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65</span></dd><dt>Mode</dt><dd><code>Decode</code></dd><dt>Checksum</dt><dd><code>Yes</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>bitcoin:16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe?amount=0.1</code>, as in the QR code of a payment.</li>
 <li>Select the 34 digits of the address, <code>16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe</code>: from offset 8.</li>
 <li>Choose <b>Base58</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decode and <a class="ref" href="#row-b58check">Checksum</a> to Yes and tap
             <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></p>
 <p>21 bytes: the version <code>00</code> and the 20-byte hash of the public key. The checksum was right, or there
             would be an error; it doesn&#x27;t tell whether anyone has the key.</p>
 </div>
 <div class="example" id="example-check">
 <h3>An address made from its hash<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#check" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Checksum</dt><dd><code>Yes</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Checksum</dt><dd><code>Yes</code></dd></dl>
 <ol>
 <li>Open a file with the 21 bytes of the previous result, <code>00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</code>, and select all of them.</li>
 <li>Choose <b>Base58</b>, set <a class="ref" href="#row-b58check">Checksum</a> to Yes and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe</code></p>
 <p>The first digit is <code>1</code> because the version is a zero byte.</p>
 </div>
 <div class="example" id="example-ripple">
 <h3>An XRP Ledger account<a class="anchor" href="#example-ripple">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#ripple" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> · <span class="mono">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Selection</dt><dd>all: <span class="mono">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Mode</dt><dd><code>Decode</code></dd><dt>Alphabet</dt><dd><code>RIPPLE</code></dd><dt>Checksum</dt><dd><code>Yes</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> · <span class="mono cp">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Selection</dt><dd>all: <span class="mono">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Mode</dt><dd><code>Decode</code></dd><dt>Alphabet</dt><dd><code>RIPPLE</code></dd><dt>Checksum</dt><dd><code>Yes</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> and select all of its bytes.</li>
 <li>Choose <b>Base58</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decode, pick RIPPLE in <a class="ref" href="#row-b58type">Alphabet</a>, set
             <a class="ref" href="#row-b58check">Checksum</a> to Yes and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">00 B5 F7 62 79 8A 53 D5 43 A0 14 CA F8 B2 97 CF F8 F2 F9 37 E8</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">00 B5 F7 62 79 8A 53 D5 43 A0 14 CA F8 B2 97 CF F8 F2 F9 37 E8</span></p>
 <p>The ledger&#x27;s first account: the version <code>00</code> and the account&#x27;s 20 bytes. With the alphabet BITCOIN it
             is an error.</p>
 </div>
 <div class="example" id="example-ipfs">
 <h3>The hash in an IPFS address<a class="anchor" href="#example-ipfs">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#ipfs" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn</code> · <span class="mono">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Selection</dt><dd>all: <span class="mono">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn</code> · <span class="mono cp">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Selection</dt><dd>all: <span class="mono">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn</code> and select all of its bytes.</li>
 <li>Choose <b>Base58</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decode and tap <a class="ref" href="#row-run">Run</a>;
             <a class="ref" href="#row-b58check">Checksum</a> stays No.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">12 20 59 94 84 39 06 5F 29 61 9E F4 12 80 CB B9 32 BE 52 C5 6D 99 C5 96 6B 65 E0 11 12 39 F0 98 BB EF</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">12 20 59 94 84 39 06 5F 29 61 9E F4 12 80 CB B9 32 BE 52 C5 6D 99 C5 96 6B 65 E0 11 12 39 F0 98 BB EF</span></p>
 <p>The address of the empty folder: <code>12</code> means SHA-256, <code>20</code> is its size, 32 bytes, then comes
             the hash. These addresses have no checksum.</p>
 </div>

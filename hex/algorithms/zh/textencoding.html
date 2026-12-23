@@ -7,8 +7,8 @@
 <title>Text Encoding Converter · Otok Hex 算法</title>
 <meta name="description" content="同样的文本，不同的字节：从文件的编码（“显示”部分）转换为 UTF-8、UTF-16、Windows、DOS 等编码。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -61,47 +61,47 @@
 <p>Text Encoding Converter：扩展名是小写的编码名称，如 <code>notes.txt.windows-1251</code>。新标签页按该编码显示文本。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-utf16">
 <h3>从 UTF-8 到 UTF-16<a class="anchor" href="#example-utf16">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#utf16" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Привет</code> · <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>选区</dt><dd>全部: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>结果编码</dt><dd><code>UTF-16LE</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Привет</code> · <span class="mono cp">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>选区</dt><dd>全部: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>结果编码</dt><dd><code>UTF-16LE</code></dd></dl>
 <ol>
 <li>打开内容为 <code>Привет</code>（12 个字节）的 UTF-8 文件，并选中全部字节。</li>
 <li>在“算法”部分选择 <b>Text Encoding Converter</b>（“转换器”组）。</li>
 <li>将 <a class="ref" href="#row-cvt_enc">结果编码</a> 设为 UTF-16LE，然后点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">1F 04 40 04 38 04 32 04 35 04 42 04</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">1F 04 40 04 38 04 32 04 35 04 42 04</span></p>
 <p>每个字母两个字节，低位字节在前：<code>1F 04</code> 是 U+041F，即 <code>П</code>。</p>
 </div>
 <div class="example" id="example-legacy">
 <h3>给旧程序用的文本<a class="anchor" href="#example-legacy">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#legacy" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Привет</code> · <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>选区</dt><dd>全部: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>结果编码</dt><dd><code>windows-1251</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Привет</code> · <span class="mono cp">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>选区</dt><dd>全部: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>结果编码</dt><dd><code>windows-1251</code></dd></dl>
 <ol>
 <li>打开同一个文件，并选中全部字节。</li>
 <li>选择 <b>Text Encoding Converter</b>，将 <a class="ref" href="#row-cvt_enc">结果编码</a> 设为 windows-1251（“西里尔文”组），然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">CF F0 E8 E2 E5 F2</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">CF F0 E8 E2 E5 F2</span></p>
 <p>每个字母一个字节。若要转换回去，请把该结果的“编码”设为 windows-1251，再转换为 UTF-8。</p>
 </div>
 <div class="example" id="example-missing">
 <h3>编码中没有的字符<a class="anchor" href="#example-missing">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#missing" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Café, 5 €</code> · <span class="mono">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>选区</dt><dd>全部: <span class="mono">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>结果编码</dt><dd><code>ISO-8859-1</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Café, 5 €</code> · <span class="mono cp">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>选区</dt><dd>全部: <span class="mono">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>结果编码</dt><dd><code>ISO-8859-1</code></dd></dl>
 <ol>
 <li>打开内容为 <code>Café, 5 €</code> 的 UTF-8 文件，并选中全部字节。</li>
 <li>选择 <b>Text Encoding Converter</b>，将 <a class="ref" href="#row-cvt_enc">结果编码</a> 设为 ISO-8859-1，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">43 61 66 E9 2C 20 35 20 5C 75 32 30 61 63</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">43 61 66 E9 2C 20 35 20 5C 75 32 30 61 63</span></p>
 <p><code>é</code> 是字节 <code>E9</code>；欧元符号比 ISO-8859-1 出现得晚，因此变成 6 个字符 <code>\u20ac</code>。windows-1252 和 ISO-8859-15 中有它。</p>
 </div>
 <div class="example" id="example-wrong">
 <h3>文件的编码设错了<a class="anchor" href="#example-wrong">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#wrong" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">43 61 66 E9 2E</span></dd><dt>选区</dt><dd>全部: <span class="mono">43 61 66 E9 2E</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">43 61 66 E9 2E</span></dd><dt>选区</dt><dd>全部: <span class="mono">43 61 66 E9 2E</span></dd></dl>
 <ol>
 <li>打开包含字节 <code>43 61 66 E9 2E</code> 的文件（windows-1252 编码的 <code>Café.</code>），并全部选中。“显示”部分中的“编码”保持为 UTF-8。</li>
 <li>选择 <b>Text Encoding Converter</b>，<a class="ref" href="#row-cvt_enc">结果编码</a> 为 UTF-8，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Caf\xe9.</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">Caf\xe9.</code></p>
 <p>结果中出现 <code>\x</code>，说明文件并不是所设的编码。把“编码”设为 windows-1252 再运行一次，结果就是 <code>Café.</code>。</p>
 </div>
 </section>

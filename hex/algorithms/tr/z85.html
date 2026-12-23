@@ -7,8 +7,8 @@
 <title>Z85 · Otok Hex algoritmaları</title>
 <meta name="description" content="ZeroMQ&#x27;nun Base85 biçimi, 4 bayt tırnak ve ters eğik çizgi içermeyen 5 karakter olur: program kodunda ve ayar dosyalarında anahtarlar.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -61,48 +61,48 @@
 <p>Z85: uzantı <code>.z85</code> olur.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-bytes">
 <h3>Baytların kodlanması<a class="anchor" href="#example-bytes">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#bytes" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">86 4F D2 6F B5 59 F7 5B</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">86 4F D2 6F B5 59 F7 5B</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">86 4F D2 6F B5 59 F7 5B</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">86 4F D2 6F B5 59 F7 5B</span></dd></dl>
 <ol>
 <li>8 baytlık <code>86 4F D2 6F B5 59 F7 5B</code> dosyasını açın ve hepsini seçin.</li>
 <li>Algoritma bölümünde <b>Z85</b> algoritmasını seçin (“Kodlayıcılar” grubu); <a class="ref" href="#row-operation_type">Mod</a> “Kodla” durumundadır.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: metin yeni bir sekmede açılır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">HelloWorld</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">HelloWorld</code></p>
 <p>Belirtimdeki test: baytlar bu sözcükleri verecek biçimde seçilmiştir.</p>
 </div>
 <div class="example" id="example-text">
 <h3>Bir metni kodlama<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#text" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Hello World!</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
 <ol>
 <li><code>Hello World!</code> metnini (12 bayt) içeren bir dosya açın ve tüm baytlarını seçin.</li>
 <li><b>Z85</b> algoritmasını seçin ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">nm=QNzY&amp;b1A+]nf</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">nm=QNzY&amp;b1A+]nf</code></p>
 <p>15 karakter, Ascii85&#x27;teki kadar, ama başka karakterler: bir metnin kodu yalnızca onu kodlayan algoritmayla çözülür.</p>
 </div>
 <div class="example" id="example-tail">
 <h3>4&#x27;ün katı olmayan bir uzunluk<a class="anchor" href="#example-tail">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#tail" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
 <ol>
 <li><code>foobar</code> metnini içeren bir dosya açın (6 bayt) ve tüm baytlarını seçin.</li>
 <li><b>Z85</b> algoritmasını seçin ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">w]zP%vr8</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">w]zP%vr8</code></p>
 <p><code>foob</code> için 5, son iki bayt için 3 karakter. ZeroMQ için önce veriyi 4&#x27;ün katına tamamlayın.</p>
 </div>
 <div class="example" id="example-key">
 <h3>Bir ayar dosyasındaki anahtar<a class="anchor" href="#example-key">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#key" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>public-key = &quot;rq:rM&gt;}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7&quot;</code> · <span class="mono">70 75 62 6C 69 63 2D 6B 65 79 20 3D 20 22 72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37 22</span></dd><dt>Seçim</dt><dd>ofset 14, boyut 40: <span class="mono">72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">public-key = &quot;rq:rM&gt;}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7&quot;</code> · <span class="mono cp">70 75 62 6C 69 63 2D 6B 65 79 20 3D 20 22 72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37 22</span></dd><dt>Seçim</dt><dd>ofset 14, boyut 40: <span class="mono">72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
 <ol>
 <li><code>public-key = &quot;rq:rM&gt;}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7&quot;</code> metnini içeren bir dosya açın; bu, bir CurveZMQ sertifikasının satırıdır.</li>
 <li>Tırnakların arasındaki 40 karakteri seçin: ofset 14&#x27;ten başlayarak.</li>
 <li><b>Z85</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Kodu Çöz” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">54 FC BA 24 E9 32 49 96 93 16 FB 61 7C 87 2B B0 C1 D1 FF 14 80 04 27 C5 94 CB FA CF 1B C2 D6 52</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">54 FC BA 24 E9 32 49 96 93 16 FB 61 7C 87 2B B0 C1 D1 FF 14 80 04 27 C5 94 CB FA CF 1B C2 D6 52</span></p>
 <p>Bir Curve25519 açık anahtarının 32 baytı; ZeroMQ belgelerindeki örnek.</p>
 </div>
 </section>

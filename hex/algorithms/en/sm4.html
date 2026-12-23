@@ -7,8 +7,8 @@
 <title>SM4 (GB/T 32907-2016) · Otok Hex algorithms</title>
 <meta name="description" content="China’s standard cipher, formerly SMS4, with a 128-bit key. Wireless networks, TLS 1.3.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -149,49 +149,49 @@
             data and the tag: the key and the IV aren&#x27;t in it, so keep the IV too.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-encrypt">
 <h3>A sentence encrypted<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sm4/#encrypt" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>The quick brown fox jumps over the lazy dog</code> and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>SM4 (GB/T 32907-2016)</b> (group Encryption); <a class="ref" href="#row-operation_type">Mode</a> is Encrypt, <a class="ref" href="#row-cmode">Cipher Mode</a> is CBC, <a class="ref" href="#row-padding">Padding</a> is PKCS.</li>
 <li>Type the 16 bytes <code>00 01 02 … 0E 0F</code> into <a class="ref" href="#row-sm4key">Key</a> and the 16 bytes <code>F0 F1 F2 … FE FF</code> into <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the result opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">14 2F 95 A4 1A 89 7E BE B9 D8 31 FC 36 B8 CA 6C 14 8E 3E E8 C8 DA C5 DA 86 96 20 10 DB 95 01 5C CD 81 5D 2D BE 82 40 95 06 3B 39 BA 2F 79 04 FA</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">14 2F 95 A4 1A 89 7E BE B9 D8 31 FC 36 B8 CA 6C 14 8E 3E E8 C8 DA C5 DA 86 96 20 10 DB 95 01 5C CD 81 5D 2D BE 82 40 95 06 3B 39 BA 2F 79 04 FA</span></p>
 <p>43 bytes and 5 of padding make 3 blocks. OpenSSL gives the same with <code>openssl enc -sm4-cbc -K 000102030405060708090a0b0c0d0e0f -iv f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff -in file</code>. A key like this one is for trying only.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>And back<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sm4/#decrypt" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">14 2F 95 A4 1A 89 7E BE B9 D8 31 FC 36 B8 CA 6C 14 8E 3E E8 C8 DA C5 DA 86 96 20 10 DB 95 01 5C CD 81 5D 2D BE 82 40 95 06 3B 39 BA 2F 79 04 FA</span></dd><dt>Selection</dt><dd>all: <span class="mono">14 2F 95 A4 1A 89 7E BE B9 D8 31 FC 36 B8 CA 6C 14 8E 3E E8 C8 DA C5 DA 86 96 20 10 DB 95 01 5C CD 81 5D 2D BE 82 40 95 06 3B 39 BA 2F 79 04 FA</span></dd><dt>Mode</dt><dd><code>Decrypt</code></dd><dt>Key</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">14 2F 95 A4 1A 89 7E BE B9 D8 31 FC 36 B8 CA 6C 14 8E 3E E8 C8 DA C5 DA 86 96 20 10 DB 95 01 5C CD 81 5D 2D BE 82 40 95 06 3B 39 BA 2F 79 04 FA</span></dd><dt>Selection</dt><dd>all: <span class="mono">14 2F 95 A4 1A 89 7E BE B9 D8 31 FC 36 B8 CA 6C 14 8E 3E E8 C8 DA C5 DA 86 96 20 10 DB 95 01 5C CD 81 5D 2D BE 82 40 95 06 3B 39 BA 2F 79 04 FA</span></dd><dt>Mode</dt><dd><code>Decrypt</code></dd><dt>Key</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Open the result of the first example and select all of its bytes.</li>
 <li>Choose <b>SM4 (GB/T 32907-2016)</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decrypt, type the key and the IV of the first example and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>With another key the run ends, nearly always, with an error of the padding. With another IV only the first 16 bytes are wrong.</p>
 </div>
 <div class="example" id="example-block">
 <h3>One block, the example of the standard<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sm4/#block" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">01 23 45 67 89 AB CD EF FE DC BA 98 76 54 32 10</span></dd><dt>Selection</dt><dd>all: <span class="mono">01 23 45 67 89 AB CD EF FE DC BA 98 76 54 32 10</span></dd><dt>Key</dt><dd><span class="mono">01 23 45 67 89 AB CD EF FE DC BA 98 76 54 32 10</span></dd><dt>Cipher Mode</dt><dd><code>ECB</code></dd><dt>Padding</dt><dd><code>Zeros</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">01 23 45 67 89 AB CD EF FE DC BA 98 76 54 32 10</span></dd><dt>Selection</dt><dd>all: <span class="mono">01 23 45 67 89 AB CD EF FE DC BA 98 76 54 32 10</span></dd><dt>Key</dt><dd><span class="mono cp">01 23 45 67 89 AB CD EF FE DC BA 98 76 54 32 10</span></dd><dt>Cipher Mode</dt><dd><code>ECB</code></dd><dt>Padding</dt><dd><code>Zeros</code></dd></dl>
 <ol>
 <li>Open a file with the bytes <code>01 23 45 67 89 AB CD EF FE DC BA 98 76 54 32 10</code> and select all of them.</li>
 <li>Choose <b>SM4 (GB/T 32907-2016)</b>, set <a class="ref" href="#row-cmode">Cipher Mode</a> to ECB and <a class="ref" href="#row-padding">Padding</a> to Zeros, type the 16 bytes <code>01 23 45 67 89 AB CD EF FE DC BA 98 76 54 32 10</code> into <a class="ref" href="#row-sm4key">Key</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">68 1E DF 34 D2 06 96 5E 86 B3 E9 4F 53 6E 42 46</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">68 1E DF 34 D2 06 96 5E 86 B3 E9 4F 53 6E 42 46</span></p>
 <p>The example A.1 of GB/T 32907-2016: a quick check of any SM4 program. With PKCS a second block would follow, the padding.</p>
 </div>
 <div class="example" id="example-gcm">
 <h3>GCM with associated data<a class="anchor" href="#example-gcm">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sm4/#gcm" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Cipher Mode</dt><dd><code>GCM</code></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd><dt>Associated Data</dt><dd><code>Invoice 42</code> · <span class="mono">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Cipher Mode</dt><dd><code>GCM</code></dd><dt>IV</dt><dd><span class="mono cp">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd><dt>Associated Data</dt><dd><code class="cp">Invoice 42</code> · <span class="mono cp">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
 <ol>
 <li>Open the file of the first example and select all of its bytes.</li>
 <li>Choose <b>SM4 (GB/T 32907-2016)</b>, set <a class="ref" href="#row-cmode">Cipher Mode</a> to GCM, type the key of the first example and the 12 bytes <code>CA FE BA BE FA CE DB AD DE CA F8 88</code> into <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Enter the text <code>Invoice 42</code> in <a class="ref" href="#row-aad">Associated Data</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">03 F7 2A A6 DE 7A A7 72 12 F3 96 21 77 B9 77 C6 52 CB 70 E0 D0 AB B9 36 8B A4 76 46 E0 A9 02 84 B7 B9 24 BD 83 93 94 DD 8C DB 76 B4 B3 E6 AB C5 2F EA F9 EE 6C 11 53 CB F5 87 BB</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">03 F7 2A A6 DE 7A A7 72 12 F3 96 21 77 B9 77 C6 52 CB 70 E0 D0 AB B9 36 8B A4 76 46 E0 A9 02 84 B7 B9 24 BD 83 93 94 DD 8C DB 76 B4 B3 E6 AB C5 2F EA F9 EE 6C 11 53 CB F5 87 BB</span></p>
 <p>The first 43 bytes are the sentence, the last 16 are the tag. Decrypt with another key, IV or associated data, or with one bit of the file changed, ends with an error.</p>
 </div>
 </section>

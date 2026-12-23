@@ -7,8 +7,8 @@
 <title>Base32 · Otok Hex 算法</title>
 <meta name="description" content="用字母和数字表示字节，不混用大小写，5 个字节写成 8 个字符：身份验证器的密钥，以及要念出或手动输入的代码。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -65,78 +65,78 @@
 <p>Base32：扩展名标明类型：<code>.base32</code>、<code>.base32hex</code>、<code>.base32cf</code> 或 <code>.z-base32</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-text">
 <h3>编码一段文本<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#text" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>全部: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>全部: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
 <ol>
 <li>打开内容为 <code>foobar</code> 的文件（6 个字节），并选中它的全部字节。</li>
 <li>在“算法”部分选择 <b>Base32</b>（“编码器”组）；<a class="ref" href="#row-operation_type">模式</a> 为“编码”，<a class="ref" href="#row-b32_type">类型</a> 为 RFC 4648。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：文本会在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">MZXW6YTBOI======</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">MZXW6YTBOI======</code></p>
 <p>RFC 4648 的测试向量：10 个字符，再加 6 个 <code>=</code> 补到 16。</p>
 </div>
 <div class="example" id="example-hex">
 <h3>HEX 字母表<a class="anchor" href="#example-hex">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#hex" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>全部: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>类型</dt><dd><code>HEX</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>全部: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>类型</dt><dd><code>HEX</code></dd></dl>
 <ol>
 <li>打开第一个示例的文件，并选中它的全部字节。</li>
 <li>选择 <b>Base32</b>，在 <a class="ref" href="#row-b32_type">类型</a> 中选 HEX，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">CPNMUOJ1E8======</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">CPNMUOJ1E8======</code></p>
 <p>RFC 中 base32hex 的向量。尽管名字如此，它并不是十六进制：字符一直用到 V。</p>
 </div>
 <div class="example" id="example-crockford">
 <h3>供人输入的代码<a class="anchor" href="#example-crockford">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#crockford" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>全部: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>类型</dt><dd><code>Crockford&#x27;s</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>全部: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>类型</dt><dd><code>Crockford&#x27;s</code></dd></dl>
 <ol>
 <li>打开第一个示例的文件，并选中它的全部字节。</li>
 <li>选择 <b>Base32</b>，在 <a class="ref" href="#row-b32_type">类型</a> 中选 Crockford&#x27;s，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">CSQPYRK1E8</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">CSQPYRK1E8</code></p>
 <p>没有 <code>=</code>，也没有容易与数字混淆的字母。</p>
 </div>
 <div class="example" id="example-typed">
 <h3>解码人工输入的代码<a class="anchor" href="#example-typed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#typed" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>csqp-yrkl</code> · <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>选区</dt><dd>全部: <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>模式</dt><dd><code>解码</code></dd><dt>类型</dt><dd><code>Crockford&#x27;s</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">csqp-yrkl</code> · <span class="mono cp">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>选区</dt><dd>全部: <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>模式</dt><dd><code>解码</code></dd><dt>类型</dt><dd><code>Crockford&#x27;s</code></dd></dl>
 <ol>
 <li>打开内容为 <code>csqp-yrkl</code> 的文件并选中它的全部字节。</li>
 <li>选择 <b>Base32</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解码”，在 <a class="ref" href="#row-b32_type">类型</a> 中选 Crockford&#x27;s，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">fooba</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">fooba</code></p>
 <p>小写字母、一个连字符，还把 <code>1</code> 输成了 <code>l</code>：读作 <code>CSQPYRK1</code>。</p>
 </div>
 <div class="example" id="example-zbase32">
 <h3>z-base-32<a class="anchor" href="#example-zbase32">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#zbase32" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>全部: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>类型</dt><dd><code>z-base-32</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>全部: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>类型</dt><dd><code>z-base-32</code></dd></dl>
 <ol>
 <li>打开第一个示例的文件，并选中它的全部字节。</li>
 <li>选择 <b>Base32</b>，在 <a class="ref" href="#row-b32_type">类型</a> 中选 z-base-32，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">c3zs6aubqe</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">c3zs6aubqe</code></p>
 <p>小写字母，没有 <code>=</code>：最容易辨认的字符出现得最多。</p>
 </div>
 <div class="example" id="example-decode">
 <h3>解码<a class="anchor" href="#example-decode">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#decode" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>MZXW6YTBOI======</code> · <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>选区</dt><dd>全部: <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">MZXW6YTBOI======</code> · <span class="mono cp">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>选区</dt><dd>全部: <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
 <ol>
 <li>打开内容为 <code>MZXW6YTBOI======</code> 的文件并选中它的全部字节。</li>
 <li>选择 <b>Base32</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解码”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">foobar</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">foobar</code></p>
 <p>第一个示例的逆过程。没有这些 <code>=</code>，运行会以错误结束。</p>
 </div>
 <div class="example" id="example-secret">
 <h3>身份验证器应用的密钥<a class="anchor" href="#example-secret">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#secret" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> · <span class="mono">73 65 63 72 65 74 3D 4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50 26 69 73 73 75 65 72 3D 6D 65</span></dd><dt>选区</dt><dd>偏移 7，大小 16: <span class="mono">4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> · <span class="mono cp">73 65 63 72 65 74 3D 4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50 26 69 73 73 75 65 72 3D 6D 65</span></dd><dt>选区</dt><dd>偏移 7，大小 16: <span class="mono">4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
 <ol>
 <li>打开内容为 <code>secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> 的文件，这是此类应用所扫描的二维码中地址的一部分。</li>
 <li>选中 16 个字符 <code>JBSWY3DPEHPK3PXP</code>：从偏移 7 开始。</li>
 <li>选择 <b>Base32</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解码”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">48 65 6C 6C 6F 21 DE AD BE EF</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">48 65 6C 6C 6F 21 DE AD BE EF</span></p>
 <p>用来计算验证码的密钥，10 个字节。有些服务以带空格的小写字母显示密钥：请先改成大写并去掉空格。</p>
 </div>
 </section>

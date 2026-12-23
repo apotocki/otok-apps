@@ -7,8 +7,8 @@
 <title>ASCON · Otok Hex algorithms</title>
 <meta name="description" content="NIST&#x27;s hash for small devices (SP 800-232): sensors, smart cards, microcontrollers; 32 bytes or an output of any size.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -87,85 +87,85 @@
             <code>.ascon-hash256</code>, <code>.ascon-xof128</code> or <code>.ascon-cxof128</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-abc">
 <h3>The hash of a text<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#abc" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>abc</code> (3 bytes).</li>
 <li>Select all of its bytes.</li>
 <li>In the Algorithm section choose <b>ASCON</b> (group Hashes); <a class="ref" href="#row-ascontype">Type</a> is Ascon-Hash256.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the hash opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">45 AA 03 43 1C 3C 82 9B 3B 06 6F 33 E8 44 B0 CC 4D 20 A4 5A F9 2D 3D CF DF 34 F4 0F C2 09 35 CF</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">45 AA 03 43 1C 3C 82 9B 3B 06 6F 33 E8 44 B0 CC 4D 20 A4 5A F9 2D 3D CF DF 34 F4 0F C2 09 35 CF</span></p>
 <p>32 bytes, as the reference implementation ascon-c gives them.</p>
 </div>
 <div class="example" id="example-part">
 <h3>The hash of a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selection</dt><dd>offset 7, size 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selection</dt><dd>offset 7, size 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>Hello, abc!</code>.</li>
 <li>Select the 3 bytes of <code>abc</code>: from offset 7.</li>
 <li>Choose <b>ASCON</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">45 AA 03 43 1C 3C 82 9B 3B 06 6F 33 E8 44 B0 CC 4D 20 A4 5A F9 2D 3D CF DF 34 F4 0F C2 09 35 CF</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">45 AA 03 43 1C 3C 82 9B 3B 06 6F 33 E8 44 B0 CC 4D 20 A4 5A F9 2D 3D CF DF 34 F4 0F C2 09 35 CF</span></p>
 <p>Only the selected bytes count: the result is the first example&#x27;s.</p>
 </div>
 <div class="example" id="example-xof">
 <h3>An output of 32 bytes<a class="anchor" href="#example-xof">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#xof" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Type</dt><dd><code>Ascon-XOF128</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Type</dt><dd><code>Ascon-XOF128</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>abc</code> and select all of its bytes.</li>
 <li>Choose <b>ASCON</b> and pick Ascon-XOF128 in <a class="ref" href="#row-ascontype">Type</a>; <a class="ref" href="#row-asconbits">Hash Length (bits)</a> is 256. Tap
             <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">B8 71 98 61 3D 72 42 32 50 5B AA 68 18 7F 92 57 08 C0 09 FE 6E C1 3D 19 CE 3C 7A A6 B2 0B 2F 0B</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">B8 71 98 61 3D 72 42 32 50 5B AA 68 18 7F 92 57 08 C0 09 FE 6E C1 3D 19 CE 3C 7A A6 B2 0B 2F 0B</span></p>
 <p>As long as the hash of the first example, but another function: nothing in common.</p>
 </div>
 <div class="example" id="example-longer">
 <h3>A longer output<a class="anchor" href="#example-longer">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#longer" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Type</dt><dd><code>Ascon-XOF128</code></dd><dt>Hash Length (bits)</dt><dd><code>512</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Type</dt><dd><code>Ascon-XOF128</code></dd><dt>Hash Length (bits)</dt><dd><code>512</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>abc</code> and select all of its bytes.</li>
 <li>Choose <b>ASCON</b>, pick Ascon-XOF128 in <a class="ref" href="#row-ascontype">Type</a>, type 512 into <a class="ref" href="#row-asconbits">Hash Length (bits)</a> and tap
             <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">B8 71 98 61 3D 72 42 32 50 5B AA 68 18 7F 92 57 08 C0 09 FE 6E C1 3D 19 CE 3C 7A A6 B2 0B 2F 0B 23 B7 AA 1A 12 D7 D7 B2 F5 B4 AB 65 4B 14 27 11 BA 3A CF DD C0 2B C9 F5 D4 67 C6 C5 A7 74 54 62</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">B8 71 98 61 3D 72 42 32 50 5B AA 68 18 7F 92 57 08 C0 09 FE 6E C1 3D 19 CE 3C 7A A6 B2 0B 2F 0B 23 B7 AA 1A 12 D7 D7 B2 F5 B4 AB 65 4B 14 27 11 BA 3A CF DD C0 2B C9 F5 D4 67 C6 C5 A7 74 54 62</span></p>
 <p>The first 32 bytes are the previous example&#x27;s: a shorter output is the beginning of a longer one.</p>
 </div>
 <div class="example" id="example-custom">
 <h3>A customization string<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#custom" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Type</dt><dd><code>Ascon-CXOF128</code></dd><dt>Customization</dt><dd><code>app</code> · <span class="mono">61 70 70</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Type</dt><dd><code>Ascon-CXOF128</code></dd><dt>Customization</dt><dd><code class="cp">app</code> · <span class="mono cp">61 70 70</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>abc</code> and select all of its bytes.</li>
 <li>Choose <b>ASCON</b> and pick Ascon-CXOF128 in <a class="ref" href="#row-ascontype">Type</a>.</li>
 <li>Switch <a class="ref" href="#row-asconcustom">Customization</a> to text with its button, type <code>app</code> and tap
             <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">48 12 2E C7 70 07 7B 0E E9 DB 40 22 10 30 C5 E1 3A 1D B3 36 9B 7F 86 BC 63 29 FA 31 DE 53 35 36</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">48 12 2E C7 70 07 7B 0E E9 DB 40 22 10 30 C5 E1 3A 1D B3 36 9B 7F 86 BC 63 29 FA 31 DE 53 35 36</span></p>
 <p>With the string <code>backup</code> the output is <code>A2 B4 E5 06 … 89 0B</code>: each use has its own.</p>
 </div>
 <div class="example" id="example-vector">
 <h3>A test vector of the authors<a class="anchor" href="#example-vector">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#vector" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">00 01 02 03</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 01 02 03</span></dd><dt>Type</dt><dd><code>Ascon-CXOF128</code></dd><dt>Hash Length (bits)</dt><dd><code>512</code></dd><dt>Customization</dt><dd><span class="mono">10 11 12 13</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">00 01 02 03</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 01 02 03</span></dd><dt>Type</dt><dd><code>Ascon-CXOF128</code></dd><dt>Hash Length (bits)</dt><dd><code>512</code></dd><dt>Customization</dt><dd><span class="mono cp">10 11 12 13</span></dd></dl>
 <ol>
 <li>Open a file with the 4 bytes <code>00 01 02 03</code> and select all of them.</li>
 <li>Choose <b>ASCON</b>, pick Ascon-CXOF128 in <a class="ref" href="#row-ascontype">Type</a> and type 512 into
             <a class="ref" href="#row-asconbits">Hash Length (bits)</a>.</li>
 <li>Type <code>10 11 12 13</code> into <a class="ref" href="#row-asconcustom">Customization</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">03 9E 4A 77 79 7D 5A E8 6D 7E 3F F5 F7 3E 06 42 85 A1 AD 01 D4 9B 2E 82 CC FF 8D 1E A2 75 D8 43 4D 2B 29 DC E1 05 83 05 48 FE 61 9E 35 92 7D 67 40 1C 57 7E A9 8A 4F 94 F6 71 BF 06 99 70 AE C5</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">03 9E 4A 77 79 7D 5A E8 6D 7E 3F F5 F7 3E 06 42 85 A1 AD 01 D4 9B 2E 82 CC FF 8D 1E A2 75 D8 43 4D 2B 29 DC E1 05 83 05 48 FE 61 9E 35 92 7D 67 40 1C 57 7E A9 8A 4F 94 F6 71 BF 06 99 70 AE C5</span></p>
 <p>One of the known answers in the ascon-c repository, for checking an implementation.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd></dl>
 <ol>
 <li>Clear the selection.</li>
 <li>Choose <b>ASCON</b> and tap <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Empty Input</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">0B 3B E5 85 0F 2F 6B 98 CA F2 9F 8F DE A8 9B 64 A1 FA 70 AA 24 9B 8F 83 9B D5 3B AA 30 4D 92 B2</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">0B 3B E5 85 0F 2F 6B 98 CA F2 9F 8F DE A8 9B 64 A1 FA 70 AA 24 9B 8F 83 9B D5 3B AA 30 4D 92 B2</span></p>
 <p>The Ascon-Hash256 of an empty file: <code>0b3be585…304d92b2</code> means the file was empty.</p>
 </div>
 </section>

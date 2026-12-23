@@ -7,8 +7,8 @@
 <title>SCRYPT · Algoritmos de Otok Hex</title>
 <meta name="description" content="Una clave a partir de una contraseña que cuesta memoria además de tiempo (RFC 7914): las tarjetas gráficas adivinan despacio.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -83,60 +83,60 @@
 <p>Los bytes derivados. En Python, <code>hashlib.scrypt(b&quot;pleaseletmein&quot;, salt=b&quot;SodiumChloride&quot;, n=16384, r=8, p=1, dklen=64).hex()</code> da los del primer ejemplo. La extensión es <code>.scrypt</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-rfc7914">
 <h3>Una clave a partir de una contraseña<a class="anchor" href="#example-rfc7914">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#rfc7914" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>pleaseletmein</code> · <span class="mono">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>Selección</dt><dd>todo: <span class="mono">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>Sal</dt><dd><code>SodiumChloride</code> · <span class="mono">53 6F 64 69 75 6D 43 68 6C 6F 72 69 64 65</span></dd><dt>Longitud de la clave (bytes)</dt><dd><code>64</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">pleaseletmein</code> · <span class="mono cp">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>Selección</dt><dd>todo: <span class="mono">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>Sal</dt><dd><code class="cp">SodiumChloride</code> · <span class="mono cp">53 6F 64 69 75 6D 43 68 6C 6F 72 69 64 65</span></dd><dt>Longitud de la clave (bytes)</dt><dd><code>64</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>pleaseletmein</code> y seleccione todos sus bytes.</li>
 <li>En la sección Algoritmo elija <b>SCRYPT</b> (grupo Hashes); <a class="ref" href="#row-scryptlogn">Coste (log₂ N)</a> es 14, <a class="ref" href="#row-scryptr">Tamaño de bloque</a> 8 y <a class="ref" href="#row-scryptp">Paralelismo</a> 1.</li>
 <li>Cambie <a class="ref" href="#row-kdfsalt">Sal</a> a texto con su botón y escriba <code>SodiumChloride</code>; escriba 64 en <a class="ref" href="#row-kdfsize">Longitud de la clave (bytes)</a>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: la clave se abre en una pestaña nueva.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">70 23 BD CB 3A FD 73 48 46 1C 06 CD 81 FD 38 EB FD A8 FB BA 90 4F 8E 3E A9 B5 43 F6 54 5D A1 F2 D5 43 29 55 61 3F 0F CF 62 D4 97 05 24 2A 9A F9 E6 1E 85 DC 0D 65 1E 40 DF CF 01 7B 45 57 58 87</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">70 23 BD CB 3A FD 73 48 46 1C 06 CD 81 FD 38 EB FD A8 FB BA 90 4F 8E 3E A9 B5 43 F6 54 5D A1 F2 D5 43 29 55 61 3F 0F CF 62 D4 97 05 24 2A 9A F9 E6 1E 85 DC 0D 65 1E 40 DF CF 01 7B 45 57 58 87</span></p>
 <p>El tercer vector del RFC 7914: N = 16384, 16 MiB de memoria.</p>
 </div>
 <div class="example" id="example-part">
 <h3>La contraseña como parte de un archivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#part" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>password=pleaseletmein;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 6C 65 61 73 65 6C 65 74 6D 65 69 6E 3B</span></dd><dt>Selección</dt><dd>desplazamiento 9, tamaño 13: <span class="mono">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>Sal</dt><dd><code>SodiumChloride</code> · <span class="mono">53 6F 64 69 75 6D 43 68 6C 6F 72 69 64 65</span></dd><dt>Longitud de la clave (bytes)</dt><dd><code>64</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">password=pleaseletmein;</code> · <span class="mono cp">70 61 73 73 77 6F 72 64 3D 70 6C 65 61 73 65 6C 65 74 6D 65 69 6E 3B</span></dd><dt>Selección</dt><dd>desplazamiento 9, tamaño 13: <span class="mono">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>Sal</dt><dd><code class="cp">SodiumChloride</code> · <span class="mono cp">53 6F 64 69 75 6D 43 68 6C 6F 72 69 64 65</span></dd><dt>Longitud de la clave (bytes)</dt><dd><code>64</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>password=pleaseletmein;</code>.</li>
 <li>Seleccione los 13 bytes <code>pleaseletmein</code>: desde el desplazamiento 9.</li>
 <li>Elija <b>SCRYPT</b>, rellene las filas como en el primer ejemplo y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">70 23 BD CB 3A FD 73 48 46 1C 06 CD 81 FD 38 EB FD A8 FB BA 90 4F 8E 3E A9 B5 43 F6 54 5D A1 F2 D5 43 29 55 61 3F 0F CF 62 D4 97 05 24 2A 9A F9 E6 1E 85 DC 0D 65 1E 40 DF CF 01 7B 45 57 58 87</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">70 23 BD CB 3A FD 73 48 46 1C 06 CD 81 FD 38 EB FD A8 FB BA 90 4F 8E 3E A9 B5 43 F6 54 5D A1 F2 D5 43 29 55 61 3F 0F CF 62 D4 97 05 24 2A 9A F9 E6 1E 85 DC 0D 65 1E 40 DF CF 01 7B 45 57 58 87</span></p>
 <p>Solo cuentan los bytes seleccionados: el resultado es el del primer ejemplo.</p>
 </div>
 <div class="example" id="example-lanes">
 <h3>16 carriles<a class="anchor" href="#example-lanes">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#lanes" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Selección</dt><dd>todo: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sal</dt><dd><code>NaCl</code> · <span class="mono">4E 61 43 6C</span></dd><dt>Coste (log₂ N)</dt><dd><code>10</code></dd><dt>Paralelismo</dt><dd><code>16</code></dd><dt>Longitud de la clave (bytes)</dt><dd><code>64</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>Selección</dt><dd>todo: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sal</dt><dd><code class="cp">NaCl</code> · <span class="mono cp">4E 61 43 6C</span></dd><dt>Coste (log₂ N)</dt><dd><code>10</code></dd><dt>Paralelismo</dt><dd><code>16</code></dd><dt>Longitud de la clave (bytes)</dt><dd><code>64</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>password</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>SCRYPT</b>, escriba <code>NaCl</code> como texto en <a class="ref" href="#row-kdfsalt">Sal</a>, 10 en <a class="ref" href="#row-scryptlogn">Coste (log₂ N)</a>, 16 en <a class="ref" href="#row-scryptp">Paralelismo</a> y 64 en <a class="ref" href="#row-kdfsize">Longitud de la clave (bytes)</a>, y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">FD BA BE 1C 9D 34 72 00 78 56 E7 19 0D 01 E9 FE 7C 6A D7 CB C8 23 78 30 E7 73 76 63 4B 37 31 62 2E AF 30 D9 2E 22 A3 88 6F F1 09 27 9D 98 30 DA C7 27 AF B9 4A 83 EE 6D 83 60 CB DF A2 CC 06 40</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">FD BA BE 1C 9D 34 72 00 78 56 E7 19 0D 01 E9 FE 7C 6A D7 CB C8 23 78 30 E7 73 76 63 4B 37 31 62 2E AF 30 D9 2E 22 A3 88 6F F1 09 27 9D 98 30 DA C7 27 AF B9 4A 83 EE 6D 83 60 CB DF A2 CC 06 40</span></p>
 <p>El segundo vector del RFC 7914: N = 1024, 1 MiB de memoria, 16 veces seguidas.</p>
 </div>
 <div class="example" id="example-litecoin">
 <h3>La prueba de trabajo del primer bloque de Litecoin<a class="anchor" href="#example-litecoin">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#litecoin" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97 B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</span></dd><dt>Selección</dt><dd>todo</dd><dt>Sal</dt><dd><span class="mono">01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97 B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</span></dd><dt>Coste (log₂ N)</dt><dd><code>10</code></dd><dt>Tamaño de bloque</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97 B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</span></dd><dt>Selección</dt><dd>todo</dd><dt>Sal</dt><dd><span class="mono cp">01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97 B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</span></dd><dt>Coste (log₂ N)</dt><dd><code>10</code></dd><dt>Tamaño de bloque</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>Abra un archivo con la cabecera del bloque, 80 bytes: <code>01 00 00 00</code>, 32 bytes cero, <code>D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97</code>, <code>B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</code>. Selecciónelos todos.</li>
 <li>Elija <b>SCRYPT</b> y escriba los mismos 80 bytes en <a class="ref" href="#row-kdfsalt">Sal</a>.</li>
 <li>Escriba 10 en <a class="ref" href="#row-scryptlogn">Coste (log₂ N)</a> y 1 en <a class="ref" href="#row-scryptr">Tamaño de bloque</a>; <a class="ref" href="#row-scryptp">Paralelismo</a> se queda en 1 y <a class="ref" href="#row-kdfsize">Longitud de la clave (bytes)</a> en 32. Toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">00 1E 67 B0 13 72 6F D7 38 2E 9A CB 69 16 5B 4B 63 16 22 7F B3 15 6B 5B 41 4B A6 34 0C 05 00 00</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">00 1E 67 B0 13 72 6F D7 38 2E 9A CB 69 16 5B 4B 63 16 22 7F B3 15 6B 5B 41 4B A6 34 0C 05 00 00</span></p>
 <p>Leído desde el último byte, el número empieza por ceros: está por debajo del objetivo del bloque, y eso lo hace válido. La cabecera es a la vez la contraseña y la sal.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>La entrada vacía<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#empty" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd><dt>Coste (log₂ N)</dt><dd><code>4</code></dd><dt>Tamaño de bloque</dt><dd><code>1</code></dd><dt>Longitud de la clave (bytes)</dt><dd><code>64</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd><dt>Coste (log₂ N)</dt><dd><code>4</code></dd><dt>Tamaño de bloque</dt><dd><code>1</code></dd><dt>Longitud de la clave (bytes)</dt><dd><code>64</code></dd></dl>
 <ol>
 <li>Quite la selección.</li>
 <li>Elija <b>SCRYPT</b>, deje <a class="ref" href="#row-kdfsalt">Sal</a> vacía, escriba 4 en <a class="ref" href="#row-scryptlogn">Coste (log₂ N)</a>, 1 en <a class="ref" href="#row-scryptr">Tamaño de bloque</a> y 64 en <a class="ref" href="#row-kdfsize">Longitud de la clave (bytes)</a>, y toque <a class="ref" href="#row-run">Ejecutar</a>: el botón dice <i>Ejecutar con entrada vacía</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">77 D6 57 62 38 65 7B 20 3B 19 CA 42 C1 8A 04 97 F1 6B 48 44 E3 07 4A E8 DF DF FA 3F ED E2 14 42 FC D0 06 9D ED 09 48 F8 32 6A 75 3A 0F C8 1F 17 E8 D3 E0 FB 2E 0D 36 28 CF 35 E2 0C 38 D1 89 06</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">77 D6 57 62 38 65 7B 20 3B 19 CA 42 C1 8A 04 97 F1 6B 48 44 E3 07 4A E8 DF DF FA 3F ED E2 14 42 FC D0 06 9D ED 09 48 F8 32 6A 75 3A 0F C8 1F 17 E8 D3 E0 FB 2E 0D 36 28 CF 35 E2 0C 38 D1 89 06</span></p>
 <p>El primer vector del RFC 7914: una contraseña vacía, una sal vacía, N = 16.</p>
 </div>
 </section>

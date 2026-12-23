@@ -7,8 +7,8 @@
 <title>PUBLIC KEY ENCRYPTION · Algoritmos de Otok Hex</title>
 <meta name="description" content="Cifra un mensaje corto que solo puede leer el dueño de una clave privada: RSA, X25519 (libsodium), SM2 y SM9.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -144,11 +144,11 @@
 <p>«Cifrar» añade <code>.pke</code>, «Descifrar» lo quita o añade <code>.decrypted</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-rsa">
 <h3>Descifrar un mensaje para una clave RSA<a class="anchor" href="#example-rsa">#</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">0C 6F C6 E6 21 40 BF E4 30 B9 16 74 8C 5F 66 44 A3 06 80 94 61 CD 9A D0 05 E8 15 E0 2D EB E3 A6 14 B2 91 8A 51 C2 6A C3 F1 07 1A 5F 2D CD E0 D7 FF F5 84 B3 E7 DA 06 9B B5 EE 2A 85 AB 5A 71 4B 15 0D 30 5C A6 0A E5 59 A5 FC C8 8C 7C E1 B2 B2 32 8C 9C D7 BD 8B 88 A6 26 C5 07 CC 22 81 31 B1 51 22 1D BC 29 F1 C8 90 02 1D 23 FD 02 72 14 37 8E ED 2E FB 4D 51 CF EC 1F 65 38 F1 BC 4A 22 6C</span></dd><dt>Selección</dt><dd>todo</dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">0C 6F C6 E6 21 40 BF E4 30 B9 16 74 8C 5F 66 44 A3 06 80 94 61 CD 9A D0 05 E8 15 E0 2D EB E3 A6 14 B2 91 8A 51 C2 6A C3 F1 07 1A 5F 2D CD E0 D7 FF F5 84 B3 E7 DA 06 9B B5 EE 2A 85 AB 5A 71 4B 15 0D 30 5C A6 0A E5 59 A5 FC C8 8C 7C E1 B2 B2 32 8C 9C D7 BD 8B 88 A6 26 C5 07 CC 22 81 31 B1 51 22 1D BC 29 F1 C8 90 02 1D 23 FD 02 72 14 37 8E ED 2E FB 4D 51 CF EC 1F 65 38 F1 BC 4A 22 6C</span></dd><dt>Selección</dt><dd>todo</dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><pre class="mono result-text cp">-----BEGIN PRIVATE KEY-----
 MIICdQIBADANBgkqhkiG9w0BAQEFAASCAl8wggJbAgEAAoGBAMv4bB4NohW2nd/T
 hZVXD5a+6/u74RXY/j0qLk/3eafgvDZHCmBA3koKApkkSVtt073voT9YU7eNoKmD
 Y7H0Tm4x18A9HW77TM4teyYNgN3bVkbHw8KfDTWKfGMOaOm/WIqloXXAn3peL4Ve
@@ -171,12 +171,12 @@ kCLP0i8vES0W
 <li>Guarde la clave mostrada arriba en un archivo y elíjalo en <a class="ref" href="#row-pkekey">Clave</a>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Lo cifró OpenSSL: <code>openssl pkeyutl -encrypt -pubin -inkey pub.pem -in fox.txt -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -out fox.pke</code>. La clave tiene solo 1024 bits para que el ejemplo sea corto: en la práctica use al menos 2048.</p>
 </div>
 <div class="example" id="example-sealed">
 <h3>Abrir una caja sellada<a class="anchor" href="#example-sealed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/#sealed" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">65 56 D1 F5 E7 45 9E E8 53 A6 69 6E 73 20 25 9A 3A 84 01 B8 78 A2 F5 79 D7 CF CE BB 84 48 12 4E C7 6C B9 7C C8 78 38 2E AB C5 A7 0A 44 39 28 6A EC D8 19 B1 96 72 F8 27 01 21 1C 04 61 7D 8B 79 3F 8B 7B 43 44 12 2F FD 19 64 78 73 43 F9 31 3E 9C 6D 42 4D F4 DF 8F F2 29 D4 09</span></dd><dt>Selección</dt><dd>todo</dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">65 56 D1 F5 E7 45 9E E8 53 A6 69 6E 73 20 25 9A 3A 84 01 B8 78 A2 F5 79 D7 CF CE BB 84 48 12 4E C7 6C B9 7C C8 78 38 2E AB C5 A7 0A 44 39 28 6A EC D8 19 B1 96 72 F8 27 01 21 1C 04 61 7D 8B 79 3F 8B 7B 43 44 12 2F FD 19 64 78 73 43 F9 31 3E 9C 6D 42 4D F4 DF 8F F2 29 D4 09</span></dd><dt>Selección</dt><dd>todo</dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><pre class="mono result-text cp">-----BEGIN PRIVATE KEY-----
 MC4CAQAwBQYDK2VuBCIEIF2rCH5iSopLeeF/i4OADuZvO7EpJhi2/Rwviyf/iODr
 -----END PRIVATE KEY-----
 </pre></dd></dl>
@@ -186,25 +186,25 @@ MC4CAQAwBQYDK2VuBCIEIF2rCH5iSopLeeF/i4OADuZvO7EpJhi2/Rwviyf/iODr
 <li>Guarde la clave mostrada arriba en un archivo y elíjalo en <a class="ref" href="#row-pkekey">Clave</a>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>libsodium abre los mismos bytes con <code>crypto_box_seal_open</code>. La caja ocupa 48 bytes más que el mensaje. La clave es la de Bob de la RFC 7748, solo para probar.</p>
 </div>
 <div class="example" id="example-box">
 <h3>crypto_box de Alice a Bob<a class="anchor" href="#example-box">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pubkeyenc/#box" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><pre class="mono result-text cp">-----BEGIN PRIVATE KEY-----
 MC4CAQAwBQYDK2VuBCIEIHcHbQpzGKV9PBbBclGyZkXfTC+H68CZKrF3+6UduSwq
 -----END PRIVATE KEY-----
-</pre></dd><dt>Tipo</dt><dd><code>crypto_box</code></dd><dt>Clave del otro extremo</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+</pre></dd><dt>Tipo</dt><dd><code>crypto_box</code></dd><dt>Clave del otro extremo</dt><dd><pre class="mono result-text cp">-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VuAyEA3p7bfXt9wbTTW2HC7OQ1Nz+DQ8hbeGdNrfx+FG+IK08=
 -----END PUBLIC KEY-----
-</pre></dd><dt>Nonce</dt><dd><span class="mono">69 69 6E E9 55 B6 2B 73 CD 62 BD A8 75 FC 73 D6 82 19 E0 03 6B 7A 0B 37</span></dd></dl>
+</pre></dd><dt>Nonce</dt><dd><span class="mono cp">69 69 6E E9 55 B6 2B 73 CD 62 BD A8 75 FC 73 D6 82 19 E0 03 6B 7A 0B 37</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>The quick brown fox jumps over the lazy dog</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>PUBLIC KEY ENCRYPTION</b> y ponga <a class="ref" href="#row-pkemode">Modo</a> en «Cifrar».</li>
 <li>Guarde las dos claves mostradas arriba en archivos. Elija la privada en <a class="ref" href="#row-pkekey">Clave</a>, ponga <a class="ref" href="#row-pkebox">Tipo</a> en crypto_box y elija después la pública en <a class="ref" href="#row-pkepeer">Clave del otro extremo</a>.</li>
 <li>Escriba los bytes mostrados arriba en <a class="ref" href="#row-pkenonce">Nonce</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">4A 28 94 9B 16 4B 85 60 C9 71 91 7F 03 C3 52 B7 64 F6 01 7A 05 9C 89 C5 66 A2 21 DE B6 60 14 95 7C 74 93 AD 30 5A 30 00 7F 29 53 28 30 F7 77 E2 4D 56 5B BF CA 1B E4 41 33 0F BF</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">4A 28 94 9B 16 4B 85 60 C9 71 91 7F 03 C3 52 B7 64 F6 01 7A 05 9C 89 C5 66 A2 21 DE B6 60 14 95 7C 74 93 AD 30 5A 30 00 7F 29 53 28 30 F7 77 E2 4D 56 5B BF CA 1B E4 41 33 0F BF</span></p>
 <p>16 bytes de etiqueta y luego la frase cifrada: lo mismo que <code>crypto_box_easy</code> de libsodium. Bob la abre con su clave privada, la pública de Alice y el mismo nonce. Las claves son el ejemplo de la RFC 7748.</p>
 </div>
 </section>

@@ -7,8 +7,8 @@
 <title>Z85 · Otok Hex 算法</title>
 <meta name="description" content="ZeroMQ 的 Base85，4 个字节写成 5 个字符，不含引号和反斜杠：用于程序代码和配置文件中的密钥。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -60,48 +60,48 @@
 <p>Z85：扩展名是 <code>.z85</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-bytes">
 <h3>编码字节<a class="anchor" href="#example-bytes">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#bytes" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">86 4F D2 6F B5 59 F7 5B</span></dd><dt>选区</dt><dd>全部: <span class="mono">86 4F D2 6F B5 59 F7 5B</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">86 4F D2 6F B5 59 F7 5B</span></dd><dt>选区</dt><dd>全部: <span class="mono">86 4F D2 6F B5 59 F7 5B</span></dd></dl>
 <ol>
 <li>打开包含 8 个字节 <code>86 4F D2 6F B5 59 F7 5B</code> 的文件并全部选中。</li>
 <li>在“算法”部分选择 <b>Z85</b>（“编码器”组）；<a class="ref" href="#row-operation_type">模式</a> 为“编码”。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：文本会在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">HelloWorld</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">HelloWorld</code></p>
 <p>规范中的测试：这些字节是特意选来得出这两个词的。</p>
 </div>
 <div class="example" id="example-text">
 <h3>编码一段文本<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#text" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Hello World!</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
 <ol>
 <li>打开内容为 <code>Hello World!</code>（12 个字节）的文件并选中它的全部字节。</li>
 <li>选择 <b>Z85</b>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">nm=QNzY&amp;b1A+]nf</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">nm=QNzY&amp;b1A+]nf</code></p>
 <p>15 个字符，与 Ascii85 一样多，但字符不同：文本只能用编码它的算法解码。</p>
 </div>
 <div class="example" id="example-tail">
 <h3>长度不是 4 的倍数<a class="anchor" href="#example-tail">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#tail" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>全部: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>全部: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
 <ol>
 <li>打开内容为 <code>foobar</code> 的文件（6 个字节），并选中它的全部字节。</li>
 <li>选择 <b>Z85</b>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">w]zP%vr8</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">w]zP%vr8</code></p>
 <p><code>foob</code> 用 5 个字符，最后两个字节用 3 个。若用于 ZeroMQ，请先把数据补足到 4 的倍数。</p>
 </div>
 <div class="example" id="example-key">
 <h3>配置文件中的密钥<a class="anchor" href="#example-key">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#key" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>public-key = &quot;rq:rM&gt;}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7&quot;</code> · <span class="mono">70 75 62 6C 69 63 2D 6B 65 79 20 3D 20 22 72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37 22</span></dd><dt>选区</dt><dd>偏移 14，大小 40: <span class="mono">72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">public-key = &quot;rq:rM&gt;}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7&quot;</code> · <span class="mono cp">70 75 62 6C 69 63 2D 6B 65 79 20 3D 20 22 72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37 22</span></dd><dt>选区</dt><dd>偏移 14，大小 40: <span class="mono">72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
 <ol>
 <li>打开内容为 <code>public-key = &quot;rq:rM&gt;}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7&quot;</code> 的文件，这是 CurveZMQ 证书中的一行。</li>
 <li>选中引号之间的 40 个字符：从偏移 14 开始。</li>
 <li>选择 <b>Z85</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解码”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">54 FC BA 24 E9 32 49 96 93 16 FB 61 7C 87 2B B0 C1 D1 FF 14 80 04 27 C5 94 CB FA CF 1B C2 D6 52</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">54 FC BA 24 E9 32 49 96 93 16 FB 61 7C 87 2B B0 C1 D1 FF 14 80 04 27 C5 94 CB FA CF 1B C2 D6 52</span></p>
 <p>Curve25519 公钥的 32 个字节，取自 ZeroMQ 文档中的示例。</p>
 </div>
 </section>

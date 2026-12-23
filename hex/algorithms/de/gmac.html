@@ -7,8 +7,8 @@
 <title>GMAC · Algorithmen von Otok Hex</title>
 <meta name="description" content="Das Tag von GCM über Daten, die nicht verschlüsselt werden (NIST SP 800-38D): schnell, mit einem eigenen IV je Nachricht; IPsec, MACsec.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -77,79 +77,79 @@
 <p>Das Tag hat 16 Bytes, sofern <a class="ref" href="#row-gmactagsz">Taglänge (Bytes)</a> nicht kleiner ist. OpenSSL ergibt das des ersten Beispiels mit <code>openssl mac -cipher AES-128-GCM -macopt hexkey:000102030405060708090A0B0C0D0E0F -macopt hexiv:CAFEBABEFACEDBADDECAF888 -in file GMAC</code>. Die Endung nennt die Chiffre: <code>.gmac.aes-128</code>, <code>.gmac.sm4</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-fox">
 <h3>Ein Satz<a class="anchor" href="#example-fox">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#fox" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>The quick brown fox jumps over the lazy dog</code> und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>GMAC</b> (Gruppe „Hashes“); <a class="ref" href="#row-gmaccipher">Chiffre</a> ist AES-128.</li>
 <li>Geben Sie die 16 Bytes <code>00 01 02 03 … 0E 0F</code> in <a class="ref" href="#row-gmackey">Schlüssel</a> und die 12 Bytes <code>CA FE BA BE FA CE DB AD DE CA F8 88</code> in <a class="ref" href="#row-iv">IV</a> ein.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Das Tag öffnet sich in einem neuen Tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">04 DE 82 C1 0D 34 BD E2 DD 39 11 31 AE FF B0 B7</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">04 DE 82 C1 0D 34 BD E2 DD 39 11 31 AE FF B0 B7</span></p>
 <p>Der Schlüssel aus den Bytes 0 bis 15 und der IV der Beispiele der GCM-Spezifikation; OpenSSL ergibt dasselbe Tag.</p>
 </div>
 <div class="example" id="example-part">
 <h3>Das Tag eines Teils einer Datei<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#part" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>Message: The quick brown fox jumps over the lazy dog.</code> · <span class="mono">4D 65 73 73 61 67 65 3A 20 54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67 2E</span></dd><dt>Auswahl</dt><dd>Offset 9, Größe 43: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">Message: The quick brown fox jumps over the lazy dog.</code> · <span class="mono cp">4D 65 73 73 61 67 65 3A 20 54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67 2E</span></dd><dt>Auswahl</dt><dd>Offset 9, Größe 43: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>Message: The quick brown fox jumps over the lazy dog.</code>.</li>
 <li>Markieren Sie die 43 Bytes des Satzes: ab Offset 9.</li>
 <li>Wählen Sie <b>GMAC</b>, geben Sie den Schlüssel und den IV des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">04 DE 82 C1 0D 34 BD E2 DD 39 11 31 AE FF B0 B7</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">04 DE 82 C1 0D 34 BD E2 DD 39 11 31 AE FF B0 B7</span></p>
 <p>Nur die markierten Bytes zählen: Das Ergebnis ist das des vorigen Beispiels.</p>
 </div>
 <div class="example" id="example-otheriv">
 <h3>Ein anderer IV<a class="anchor" href="#example-otheriv">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#otheriv" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 89</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">CA FE BA BE FA CE DB AD DE CA F8 89</span></dd></dl>
 <ol>
 <li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>GMAC</b>, geben Sie den Schlüssel des ersten Beispiels und den IV <code>CA FE BA BE FA CE DB AD DE CA F8 89</code> ein, dessen letztes Bit geändert ist, und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">BD 07 E5 B4 0D 2C B0 1E 6C 6F B4 8A 4F F3 4D B6</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">BD 07 E5 B4 0D 2C B0 1E 6C 6F B4 8A 4F F3 4D B6</span></p>
 <p>Dieselben Daten und derselbe Schlüssel ergeben ein anderes Tag: Jede Nachricht bekommt ihren eigenen IV, und die andere Seite braucht ihn auch – er wird mit der Nachricht gesendet.</p>
 </div>
 <div class="example" id="example-aes256">
 <h3>AES-256<a class="anchor" href="#example-aes256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#aes256" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chiffre</dt><dd><code>AES-256</code></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chiffre</dt><dd><code>AES-256</code></dd><dt>Schlüssel</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
 <ol>
 <li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>GMAC</b>, wählen Sie AES-256 in <a class="ref" href="#row-gmaccipher">Chiffre</a>, geben Sie die 32 Bytes <code>00 01 02 03 … 1E 1F</code> in <a class="ref" href="#row-gmackey">Schlüssel</a> und den IV des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">9F A3 3B F9 A1 3F 30 09 19 59 8A 61 8C 96 A7 CC</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">9F A3 3B F9 A1 3F 30 09 19 59 8A 61 8C 96 A7 CC</span></p>
 <p>Ein 256-Bit-Schlüssel, dasselbe 16-Byte-Tag: der Block von AES.</p>
 </div>
 <div class="example" id="example-tag12">
 <h3>Ein 12-Byte-Tag<a class="anchor" href="#example-tag12">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#tag12" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd><dt>Taglänge (Bytes)</dt><dd><code>12</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd><dt>Taglänge (Bytes)</dt><dd><code>12</code></dd></dl>
 <ol>
 <li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>GMAC</b>, geben Sie den Schlüssel und den IV des ersten Beispiels ein, wählen Sie 12 in <a class="ref" href="#row-gmactagsz">Taglänge (Bytes)</a> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">04 DE 82 C1 0D 34 BD E2 DD 39 11 31</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">04 DE 82 C1 0D 34 BD E2 DD 39 11 31</span></p>
 <p>Die ersten 12 Bytes des Tags aus dem ersten Beispiel.</p>
 </div>
 <div class="example" id="example-sm4">
 <h3>SM4<a class="anchor" href="#example-sm4">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#sm4" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chiffre</dt><dd><code>SM4</code></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chiffre</dt><dd><code>SM4</code></dd><dt>Schlüssel</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">CA FE BA BE FA CE DB AD DE CA F8 88</span></dd></dl>
 <ol>
 <li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>GMAC</b>, wählen Sie SM4 in <a class="ref" href="#row-gmaccipher">Chiffre</a>, geben Sie den Schlüssel und den IV des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">47 A2 AD CD 84 BB D8 83 5D E6 72 EA 8E 93 FB 1C</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">47 A2 AD CD 84 BB D8 83 5D E6 72 EA 8E 93 FB 1C</span></p>
 <p>Chinas Blockchiffre, ebenfalls mit 128 Bit: Das GCM von SM4 gehört zu TLS 1.3 (RFC 8998). OpenSSL ergibt dasselbe Tag.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Die leere Eingabe<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gmac/#empty" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd><dt>Schlüssel</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd><dt>Schlüssel</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
 <ol>
 <li>Heben Sie die Auswahl auf.</li>
 <li>Wählen Sie <b>GMAC</b>, geben Sie 16 Nullbytes in <a class="ref" href="#row-gmackey">Schlüssel</a> und 12 Nullbytes in <a class="ref" href="#row-iv">IV</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Die Schaltfläche zeigt <i>Auf leere Eingabe ausführen</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">58 E2 FC CE FA 7E 30 61 36 7F 1D 57 A4 E7 45 5A</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">58 E2 FC CE FA 7E 30 61 36 7F 1D 57 A4 E7 45 5A</span></p>
 <p>Testfall 1 der GCM-Spezifikation: Ohne Daten ist das Tag <code>E(K, IV ‖ 00 00 00 01)</code>, allein der verschlüsselte Zählerblock.</p>
 </div>
 </section>

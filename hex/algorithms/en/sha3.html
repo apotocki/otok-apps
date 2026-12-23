@@ -7,8 +7,8 @@
 <title>SHA-3 · Otok Hex algorithms</title>
 <meta name="description" content="The Keccak hash family of FIPS 202: SHA3-224, SHA3-256, SHA3-384 and SHA3-512. Built unlike SHA-2, the reserve in case it falls.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -74,49 +74,49 @@
             example&#x27;s as <code>3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-abc">
 <h3>The hash of a text<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#abc" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>Algorithm</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Algorithm</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>File</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>abc</code> (3 bytes).</li>
 <li>Select all of its bytes.</li>
 <li>In the Algorithm section choose <b>SHA3-224/256/384/512</b> (group Hashes); <a class="ref" href="#row-sha3bits">Bits</a> is 256.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the hash opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
 <p>The example of NIST&#x27;s test vectors: a quick check of an implementation.</p>
 </div>
 <div class="example" id="example-part">
 <h3>The hash of a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>Algorithm</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>File</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selection</dt><dd>offset 7, size 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Algorithm</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>File</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selection</dt><dd>offset 7, size 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>Hello, abc!</code>.</li>
 <li>Select the 3 bytes of <code>abc</code>: from offset 7.</li>
 <li>Choose <b>SHA3-224/256/384/512</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
 <p>Only the selected bytes count: the result is the first example&#x27;s.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>Algorithm</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd></dl>
+<dl class="io"><dt>Algorithm</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>File</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd></dl>
 <ol>
 <li>Clear the selection.</li>
 <li>Choose <b>SHA3-224/256/384/512</b> and tap <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Empty Input</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">A7 FF C6 F8 BF 1E D7 66 51 C1 47 56 A0 61 D6 62 F5 80 FF 4D E4 3B 49 FA 82 D8 0A 4B 80 F8 43 4A</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">A7 FF C6 F8 BF 1E D7 66 51 C1 47 56 A0 61 D6 62 F5 80 FF 4D E4 3B 49 FA 82 D8 0A 4B 80 F8 43 4A</span></p>
 <p>The hash of an empty file: <code>a7ffc6f8…80f8434a</code> in a checksum file means the file was empty.</p>
 </div>
 <div class="example" id="example-sha3512">
 <h3>Another member: SHA3-512<a class="anchor" href="#example-sha3512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#sha3512" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>Algorithm</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Bits</dt><dd><code>512</code></dd></dl>
+<dl class="io"><dt>Algorithm</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>File</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Bits</dt><dd><code>512</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>abc</code> and select all of its bytes.</li>
 <li>Choose <b>SHA3-224/256/384/512</b>, set <a class="ref" href="#row-sha3bits">Bits</a> to 512 and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">B7 51 85 0B 1A 57 16 8A 56 93 CD 92 4B 6B 09 6E 08 F6 21 82 74 44 F7 0D 88 4F 5D 02 40 D2 71 2E 10 E1 16 E9 19 2A F3 C9 1A 7E C5 76 47 E3 93 40 57 34 0B 4C F4 08 D5 A5 65 92 F8 27 4E EC 53 F0</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">B7 51 85 0B 1A 57 16 8A 56 93 CD 92 4B 6B 09 6E 08 F6 21 82 74 44 F7 0D 88 4F 5D 02 40 D2 71 2E 10 E1 16 E9 19 2A F3 C9 1A 7E C5 76 47 E3 93 40 57 34 0B 4C F4 08 D5 A5 65 92 F8 27 4E EC 53 F0</span></p>
 <p>64 bytes, and nothing in common with the SHA3-256 of the same text, nor with its SHA-512.</p>
 </div>
 </section>

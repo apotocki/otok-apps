@@ -7,8 +7,8 @@
 <title>Base64 · Otok Hex algorithms</title>
 <meta name="description" content="The usual way to put bytes into text, 3 bytes as 4 digits: mail attachments, web pages, JSON, keys, certificates.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -71,70 +71,70 @@
 <p>Base64: the extension is <code>.base64</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-text">
 <h3>Encoding a text<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base64/#text" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Selection</dt><dd>all: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Selection</dt><dd>all: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>foobar</code> (6 bytes) and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>Base64</b> (group Encoders); <a class="ref" href="#row-operation_type">Mode</a> is Encode.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the text opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">Zm9vYmFy</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">Zm9vYmFy</code></p>
 <p>A test vector of RFC 4648: 6 bytes, 8 digits, nothing to fill up.</p>
 </div>
 <div class="example" id="example-padding">
 <h3>The = at the end<a class="anchor" href="#example-padding">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base64/#padding" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Selection</dt><dd>offset 0, size 4: <span class="mono">66 6F 6F 62</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Selection</dt><dd>offset 0, size 4: <span class="mono">66 6F 6F 62</span></dd></dl>
 <ol>
 <li>In the file of the first example select the first 4 bytes, <code>foob</code>.</li>
 <li>Choose <b>Base64</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">Zm9vYg==</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">Zm9vYg==</code></p>
 <p>One byte is left after the first three: 2 digits and <code>==</code>.</p>
 </div>
 <div class="example" id="example-decode">
 <h3>Decoding<a class="anchor" href="#example-decode">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base64/#decode" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Zm9vYg==</code> · <span class="mono">5A 6D 39 76 59 67 3D 3D</span></dd><dt>Selection</dt><dd>all: <span class="mono">5A 6D 39 76 59 67 3D 3D</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Zm9vYg==</code> · <span class="mono cp">5A 6D 39 76 59 67 3D 3D</span></dd><dt>Selection</dt><dd>all: <span class="mono">5A 6D 39 76 59 67 3D 3D</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>Zm9vYg==</code> and select all of its bytes.</li>
 <li>Choose <b>Base64</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decode and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">foob</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">foob</code></p>
 <p>The previous example taken back. The <code>==</code> may be left out.</p>
 </div>
 <div class="example" id="example-auth">
 <h3>A password in an HTTP header<a class="anchor" href="#example-auth">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base64/#auth" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Authorization: Basic dXNlcjpwYXNzd29yZA==</code> · <span class="mono">41 75 74 68 6F 72 69 7A 61 74 69 6F 6E 3A 20 42 61 73 69 63 20 64 58 4E 6C 63 6A 70 77 59 58 4E 7A 64 32 39 79 5A 41 3D 3D</span></dd><dt>Selection</dt><dd>offset 21, size 20: <span class="mono">64 58 4E 6C 63 6A 70 77 59 58 4E 7A 64 32 39 79 5A 41 3D 3D</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Authorization: Basic dXNlcjpwYXNzd29yZA==</code> · <span class="mono cp">41 75 74 68 6F 72 69 7A 61 74 69 6F 6E 3A 20 42 61 73 69 63 20 64 58 4E 6C 63 6A 70 77 59 58 4E 7A 64 32 39 79 5A 41 3D 3D</span></dd><dt>Selection</dt><dd>offset 21, size 20: <span class="mono">64 58 4E 6C 63 6A 70 77 59 58 4E 7A 64 32 39 79 5A 41 3D 3D</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>Authorization: Basic dXNlcjpwYXNzd29yZA==</code>, a line of a recorded web request.</li>
 <li>Select the 20 digits after <code>Basic</code>: from offset 21.</li>
 <li>Choose <b>Base64</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decode and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">user:password</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">user:password</code></p>
 <p>The name and the password, readable by anyone who sees the request: only HTTPS protects them.</p>
 </div>
 <div class="example" id="example-dataurl">
 <h3>A picture inside a web page<a class="anchor" href="#example-dataurl">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base64/#dataurl" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==</code> · <span class="mono">64 61 74 61 3A 69 6D 61 67 65 2F 67 69 66 3B 62 61 73 65 36 34 2C 52 30 6C 47 4F 44 6C 68 41 51 41 42 41 49 41 41 41 41 41 41 41 50 2F 2F 2F 79 48 35 42 41 45 41 41 41 41 41 4C 41 41 41 41 41 41 42 41 41 45 41 41 41 49 43 52 41 45 41 4F 77 3D 3D</span></dd><dt>Selection</dt><dd>offset 22, size 60: <span class="mono">52 30 6C 47 4F 44 6C 68 41 51 41 42 41 49 41 41 41 41 41 41 41 50 2F 2F 2F 79 48 35 42 41 45 41 41 41 41 41 4C 41 41 41 41 41 41 42 41 41 45 41 41 41 49 43 52 41 45 41 4F 77 3D 3D</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==</code> · <span class="mono cp">64 61 74 61 3A 69 6D 61 67 65 2F 67 69 66 3B 62 61 73 65 36 34 2C 52 30 6C 47 4F 44 6C 68 41 51 41 42 41 49 41 41 41 41 41 41 41 50 2F 2F 2F 79 48 35 42 41 45 41 41 41 41 41 4C 41 41 41 41 41 41 42 41 41 45 41 41 41 49 43 52 41 45 41 4F 77 3D 3D</span></dd><dt>Selection</dt><dd>offset 22, size 60: <span class="mono">52 30 6C 47 4F 44 6C 68 41 51 41 42 41 49 41 41 41 41 41 41 41 50 2F 2F 2F 79 48 35 42 41 45 41 41 41 41 41 4C 41 41 41 41 41 41 42 41 41 45 41 41 41 49 43 52 41 45 41 4F 77 3D 3D</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==</code>, an address that holds the picture itself.</li>
 <li>Select everything after the comma, 60 characters: from offset 22.</li>
 <li>Choose <b>Base64</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decode and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">47 49 46 38 39 61 01 00 01 00 80 00 00 00 00 00 FF FF FF 21 F9 04 01 00 00 00 00 2C 00 00 00 00 01 00 01 00 00 02 02 44 01 00 3B</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">47 49 46 38 39 61 01 00 01 00 80 00 00 00 00 00 FF FF FF 21 F9 04 01 00 00 00 00 2C 00 00 00 00 01 00 01 00 00 02 02 44 01 00 3B</span></p>
 <p>A whole GIF file of one pixel, 43 bytes: it begins with <code>GIF89a</code>.</p>
 </div>
 <div class="example" id="example-jwt">
 <h3>The header of a JSON Web Token<a class="anchor" href="#example-jwt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base64/#jwt" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0</code> · <span class="mono">65 79 4A 68 62 47 63 69 4F 69 4A 49 55 7A 49 31 4E 69 49 73 49 6E 52 35 63 43 49 36 49 6B 70 58 56 43 4A 39 2E 65 79 4A 7A 64 57 49 69 4F 69 49 78 4D 6A 4D 30 4E 54 59 33 4F 44 6B 77 49 6E 30</span></dd><dt>Selection</dt><dd>offset 0, size 36: <span class="mono">65 79 4A 68 62 47 63 69 4F 69 4A 49 55 7A 49 31 4E 69 49 73 49 6E 52 35 63 43 49 36 49 6B 70 58 56 43 4A 39</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0</code> · <span class="mono cp">65 79 4A 68 62 47 63 69 4F 69 4A 49 55 7A 49 31 4E 69 49 73 49 6E 52 35 63 43 49 36 49 6B 70 58 56 43 4A 39 2E 65 79 4A 7A 64 57 49 69 4F 69 49 78 4D 6A 4D 30 4E 54 59 33 4F 44 6B 77 49 6E 30</span></dd><dt>Selection</dt><dd>offset 0, size 36: <span class="mono">65 79 4A 68 62 47 63 69 4F 69 4A 49 55 7A 49 31 4E 69 49 73 49 6E 52 35 63 43 49 36 49 6B 70 58 56 43 4A 39</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0</code>, the first two parts of a token.</li>
 <li>Select the 36 digits before the dot.</li>
 <li>Choose <b>Base64</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decode and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">{&quot;alg&quot;:&quot;HS256&quot;,&quot;typ&quot;:&quot;JWT&quot;}</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">{&quot;alg&quot;:&quot;HS256&quot;,&quot;typ&quot;:&quot;JWT&quot;}</code></p>
 <p>The token is in base64url, which Decode reads as well. The part after the dot decodes in the same way.</p>
 </div>
 </section>

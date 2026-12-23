@@ -7,8 +7,8 @@
 <title>Tiger/Tiger2 · Otok Hex 算法</title>
 <meta name="description" content="Anderson 与 Biham 于 1995 年为 64 位处理器设计的 24 字节哈希，Tiger Tree Hash（magnet 链接、DC++）所用；Tiger2 的填充与 SHA 相同。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -71,79 +71,79 @@
 <p>Tiger/192 为 24 字节：<code>rhash --tiger</code> 把第一个示例的哈希打印为 <code>2aab1484e8c158f2bfb8c5ff41b57a525129131c957b5f93</code>。文档的扩展名标出类型、长度和遍数：<code>.tiger-192.3</code>、<code>.tiger2-192.3</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-abc">
 <h3>文本的哈希<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#abc" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>打开内容为 <code>abc</code> 的文件（3 个字节）。</li>
 <li>选中它的全部字节。</li>
 <li>在“算法”部分选择 <b>Tiger/Tiger2</b>（“哈希”组）；<a class="ref" href="#row-tigtype">哈希类型</a> 为 Tiger，<a class="ref" href="#row-tigbits">位数</a> 为 192，<a class="ref" href="#row-tigpasses">遍数</a> 为 3。</li>
 <li>点击 <a class="ref" href="#row-run">运行</a>：哈希在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
 <p>NESSIE 测试向量中的一个示例：快速检查实现是否正确。</p>
 </div>
 <div class="example" id="example-part">
 <h3>文件一部分的哈希<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>选区</dt><dd>偏移 7，大小 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>选区</dt><dd>偏移 7，大小 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>打开内容为 <code>Hello, abc!</code> 的文件。</li>
 <li>选中 <code>abc</code> 的 3 个字节：从偏移 7 开始。</li>
 <li>选择 <b>Tiger/Tiger2</b> 并点击 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
 <p>只计算选中的字节：结果与第一个示例相同。</p>
 </div>
 <div class="example" id="example-fox">
 <h3>一个句子<a class="anchor" href="#example-fox">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#fox" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
 <ol>
 <li>打开一个含有文本 <code>The quick brown fox jumps over the lazy dog</code>（43 字节）的文件，并选中它的全部字节。</li>
 <li>选择 <b>Tiger/Tiger2</b> 并点击 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62 85 F0 6D D5 D2 C5 B0 75</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62 85 F0 6D D5 D2 C5 B0 75</span></p>
 <p>大多数资料给出的示例；后面的示例对它使用其他行的设置。</p>
 </div>
 <div class="example" id="example-tiger128">
 <h3>更短的长度<a class="anchor" href="#example-tiger128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#tiger128" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>位数</dt><dd><code>128</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>位数</dt><dd><code>128</code></dd></dl>
 <ol>
 <li>打开含有该句子的文件，并选中它的全部字节。</li>
 <li>选择 <b>Tiger/Tiger2</b>，把 <a class="ref" href="#row-tigbits">位数</a> 设为 128，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62</span></p>
 <p>该句子 Tiger/192 的前 16 个字节：Tiger/128 和 Tiger/160 就是它的开头。</p>
 </div>
 <div class="example" id="example-tiger2">
 <h3>Tiger2<a class="anchor" href="#example-tiger2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#tiger2" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>哈希类型</dt><dd><code>Tiger2</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>哈希类型</dt><dd><code>Tiger2</code></dd></dl>
 <ol>
 <li>打开含有该句子的文件，并选中它的全部字节。</li>
 <li>选择 <b>Tiger/Tiger2</b>，把 <a class="ref" href="#row-tigtype">哈希类型</a> 设为 Tiger2，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">97 6A BF F8 06 2A 2E 9D CE A3 A1 AC E9 66 ED 9C 19 CB 85 55 8B 49 76 D8</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">97 6A BF F8 06 2A 2E 9D CE A3 A1 AC E9 66 ED 9C 19 CB 85 55 8B 49 76 D8</span></p>
 <p>只有填充不同，哈希的每个字节却都不同。</p>
 </div>
 <div class="example" id="example-passes4">
 <h3>四遍<a class="anchor" href="#example-passes4">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#passes4" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>遍数</dt><dd><code>4</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>遍数</dt><dd><code>4</code></dd></dl>
 <ol>
 <li>打开含有该句子的文件，并选中它的全部字节。</li>
 <li>选择 <b>Tiger/Tiger2</b>，把 <a class="ref" href="#row-tigpasses">遍数</a> 设为 4，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">C1 F3 A7 04 E9 F6 26 7E 9F 75 FA 47 19 1F 83 C3 54 10 0A 04 C4 F1 DC 6F</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">C1 F3 A7 04 E9 F6 26 7E 9F 75 FA 47 19 1F 83 C3 54 10 0A 04 C4 F1 DC 6F</span></p>
 <p>更强的变体：同一句子的另一个哈希。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd></dl>
 <ol>
 <li>取消选择。</li>
 <li>选择 <b>Tiger/Tiger2</b> 并点击 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">32 93 AC 63 0C 13 F0 24 5F 92 BB B1 76 6E 16 16 7A 4E 58 49 2D DE 73 F3</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">32 93 AC 63 0C 13 F0 24 5F 92 BB B1 76 6E 16 16 7A 4E 58 49 2D DE 73 F3</span></p>
 <p>空文件的 Tiger/192：<code>3293ac63…2dde73f3</code> 表示该文件是空的。</p>
 </div>
 </section>

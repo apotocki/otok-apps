@@ -7,8 +7,8 @@
 <title>Text Encoding Converter · Algorithmen von Otok Hex</title>
 <meta name="description" content="Derselbe Text in anderen Bytes: aus der Kodierung der Datei (Abschnitt „Anzeige“) in UTF-8, UTF-16, Windows-, DOS- und andere Kodierungen.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -62,47 +62,47 @@
 <p>Text Encoding Converter: Die Endung ist der Name der Kodierung in Kleinbuchstaben, <code>notes.txt.windows-1251</code>. Der neue Tab zeigt den Text in dieser Kodierung.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-utf16">
 <h3>Von UTF-8 nach UTF-16<a class="anchor" href="#example-utf16">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#utf16" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>Привет</code> · <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Zielkodierung</dt><dd><code>UTF-16LE</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">Привет</code> · <span class="mono cp">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Zielkodierung</dt><dd><code>UTF-16LE</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine UTF-8-Datei mit dem Text <code>Привет</code> (12 Bytes) und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>Text Encoding Converter</b> (Gruppe „Konverter“).</li>
 <li>Stellen Sie <a class="ref" href="#row-cvt_enc">Zielkodierung</a> auf UTF-16LE und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Das Ergebnis öffnet sich in einem neuen Tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">1F 04 40 04 38 04 32 04 35 04 42 04</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">1F 04 40 04 38 04 32 04 35 04 42 04</span></p>
 <p>Zwei Bytes pro Buchstabe, das niedrige zuerst: <code>1F 04</code> ist U+041F, <code>П</code>.</p>
 </div>
 <div class="example" id="example-legacy">
 <h3>Ein Text für ein altes Programm<a class="anchor" href="#example-legacy">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#legacy" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>Привет</code> · <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Zielkodierung</dt><dd><code>windows-1251</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">Привет</code> · <span class="mono cp">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Zielkodierung</dt><dd><code>windows-1251</code></dd></dl>
 <ol>
 <li>Öffnen Sie dieselbe Datei und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie <b>Text Encoding Converter</b>, stellen Sie <a class="ref" href="#row-cvt_enc">Zielkodierung</a> auf windows-1251 (Gruppe „Kyrillisch“) und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">CF F0 E8 E2 E5 F2</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">CF F0 E8 E2 E5 F2</span></p>
 <p>Ein Byte pro Buchstabe. Für den Rückweg stellen Sie die Kodierung dieses Ergebnisses auf windows-1251 und konvertieren es nach UTF-8.</p>
 </div>
 <div class="example" id="example-missing">
 <h3>Ein Zeichen, das der Kodierung fehlt<a class="anchor" href="#example-missing">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#missing" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>Café, 5 €</code> · <span class="mono">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>Zielkodierung</dt><dd><code>ISO-8859-1</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">Café, 5 €</code> · <span class="mono cp">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>Zielkodierung</dt><dd><code>ISO-8859-1</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine UTF-8-Datei mit dem Text <code>Café, 5 €</code> und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie <b>Text Encoding Converter</b>, stellen Sie <a class="ref" href="#row-cvt_enc">Zielkodierung</a> auf ISO-8859-1 und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">43 61 66 E9 2C 20 35 20 5C 75 32 30 61 63</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">43 61 66 E9 2C 20 35 20 5C 75 32 30 61 63</span></p>
 <p><code>é</code> ist das Byte <code>E9</code>; das Eurozeichen ist jünger als ISO-8859-1 und wird zu den 6 Zeichen <code>\u20ac</code>. In windows-1252 und ISO-8859-15 gibt es das Zeichen.</p>
 </div>
 <div class="example" id="example-wrong">
 <h3>Die falsche Kodierung der Datei<a class="anchor" href="#example-wrong">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#wrong" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">43 61 66 E9 2E</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">43 61 66 E9 2E</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">43 61 66 E9 2E</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">43 61 66 E9 2E</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit den Bytes <code>43 61 66 E9 2E</code>, dem Wort <code>Café.</code> in windows-1252, und wählen Sie alle aus. Lassen Sie „Kodierung“ im Abschnitt „Anzeige“ auf UTF-8.</li>
 <li>Wählen Sie <b>Text Encoding Converter</b> mit <a class="ref" href="#row-cvt_enc">Zielkodierung</a> UTF-8 und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">Caf\xe9.</code></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text cp">Caf\xe9.</code></p>
 <p>Ein <code>\x</code> im Ergebnis zeigt, dass die Datei nicht die eingestellte Kodierung hat. Stellen Sie „Kodierung“ auf windows-1252 und führen Sie den Algorithmus noch einmal aus: Das Ergebnis ist <code>Café.</code>.</p>
 </div>
 </section>

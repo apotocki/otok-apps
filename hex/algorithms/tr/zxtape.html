@@ -7,8 +7,8 @@
 <title>ZX Spectrum Tape · Otok Hex algoritmaları</title>
 <meta name="description" content="Baytları ZX Spectrum kasetine, ses (WAV) ya da TAP dosyası olarak dönüştürür ve geri okur.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -89,37 +89,37 @@
 <p>Kodlama <code>.wav</code> ya da <code>.tap</code> ekler, kodu çözme onu çıkarır.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-tap">
 <h3>TAP dosyası olarak bir metin<a class="anchor" href="#example-tap">#</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Çıktı</dt><dd><code>TAP</code></dd><dt>Başlangıç Adresi</dt><dd><code>32768</code></dd><dt>Kaset Adı</dt><dd><code>hello</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Hello World!</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Çıktı</dt><dd><code>TAP</code></dd><dt>Başlangıç Adresi</dt><dd><code>32768</code></dd><dt>Kaset Adı</dt><dd><code>hello</code></dd></dl>
 <ol>
 <li><code>Hello World!</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
 <li>Algoritma bölümünde <b>ZX Spectrum Tape</b> seçin (Dışa Aktarma grubu); <a class="ref" href="#row-zxout">Çıktı</a> için TAP, <a class="ref" href="#row-zxaddr">Başlangıç Adresi</a> için 32768, <a class="ref" href="#row-zxname">Kaset Adı</a> için <code>hello</code> girin.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun: kaset oynatıcıda açılır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></p>
 <p>Her bloğun önünde uzunluğu durur, düşük bayt önce. <code>13 00</code>: <code>hello</code> adını, <code>0C 00</code> uzunluğunu ve <code>00 80</code> adresini içeren 19 baytlık başlık. <code>0E 00</code>: 14 bayt; veri için <code>FF</code>, metnin 12 baytı ve denetim baytı <code>FE</code>.</p>
 </div>
 <div class="example" id="example-back">
 <h3>Ve geri<a class="anchor" href="#example-back">#</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>hello.txt.tap</code> · <span class="mono">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code>hello.txt.tap</code> · <span class="mono cp">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
 <ol>
 <li>Kaseti, yani yukarıdaki baytları içeren dosyayı açın ya da ilk örnekten sonra oynatıcıda kalın. Bir şey seçmek gerekmez.</li>
 <li><b>ZX Spectrum Tape</b> seçin, <a class="ref" href="#row-operation_type">Mod</a> için “Kodu Çöz” seçin ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">Hello World!</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">Hello World!</code></p>
 <p>Kasetteki metnin bir baytını değiştirin: denetim baytı artık tutmaz ve kod çözme hatayla biter.</p>
 </div>
 <div class="example" id="example-second">
 <h3>Kasetin ikinci bloğu<a class="anchor" href="#example-second">#</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>two.tap</code> · <span class="mono">13 00 00 03 6F 6E 65 20 20 20 20 20 20 20 05 00 00 80 00 80 42 07 00 FF 46 69 72 73 74 A5 13 00 00 03 74 77 6F 20 20 20 20 20 20 20 06 00 00 80 00 80 49 08 00 FF 53 65 63 6F 6E 64 CF</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd><dt>Blok Numarası</dt><dd><code>2</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code>two.tap</code> · <span class="mono cp">13 00 00 03 6F 6E 65 20 20 20 20 20 20 20 05 00 00 80 00 80 42 07 00 FF 46 69 72 73 74 A5 13 00 00 03 74 77 6F 20 20 20 20 20 20 20 06 00 00 80 00 80 49 08 00 FF 53 65 63 6F 6E 64 CF</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd><dt>Blok Numarası</dt><dd><code>2</code></dd></dl>
 <ol>
 <li>Kaseti, yani yukarıdaki baytları içeren dosyayı açın.</li>
 <li><b>ZX Spectrum Tape</b> seçin, <a class="ref" href="#row-operation_type">Mod</a> için Kodu Çöz, <a class="ref" href="#row-zxblock">Blok Numarası</a> için 2 girin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">Second</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">Second</code></p>
 <p>TAP dosyaları uç uca eklenip tek kaset yapılabilir. Bu kaset, First ve Second metinlerini taşıyan iki dosyadan oluşur.</p>
 </div>
 </section>

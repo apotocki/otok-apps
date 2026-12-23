@@ -7,8 +7,8 @@
 <title>ARIA 128/192/256 · Algoritmos do Otok Hex</title>
 <meta name="description" content="A cifra padrão da Coreia do Sul (RFC 5794), construída quase como o AES. Chaves de 128, 192 ou 256 bits.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -129,38 +129,38 @@
 <p>Cifrar acrescenta <code>.aria</code>, Decifrar o retira, ou acrescenta <code>.decrypted</code>. O resultado só tem os dados cifrados e a tag: nem a chave nem o IV estão nele, por isso guarde também o IV.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Exemplos</h2>
 <div class="example" id="example-encrypt">
 <h3>Uma frase cifrada<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aria/#encrypt" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>The quick brown fox jumps over the lazy dog</code> e selecione todos os seus bytes.</li>
 <li>Na seção Algoritmo escolha <b>ARIA 128/192/256</b> (grupo Criptografia); <a class="ref" href="#row-operation_type">Modo</a> é “Cifrar”, <a class="ref" href="#row-ariakeysz">Tamanho da chave</a> é 256, <a class="ref" href="#row-cmode">Modo de cifra</a> é CBC, <a class="ref" href="#row-padding">Preenchimento</a> é PKCS.</li>
 <li>Digite os 32 bytes <code>00 01 02 … 1E 1F</code> em <a class="ref" href="#row-ariakey">Chave</a> e os 16 bytes <code>F0 F1 F2 … FE FF</code> em <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Toque em <a class="ref" href="#row-run">Executar</a>: o resultado abre-se numa nova aba.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">95 6C CD 40 5D 59 D4 9C 4D A2 42 E0 5C 8A 1A B3 1C E6 A7 A0 EF BD BC 58 8D E8 4C 83 16 EE 66 08 5D 9E AA 41 5D 7D B9 39 B8 AA 8C 8B D8 6A 1E 4F</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">95 6C CD 40 5D 59 D4 9C 4D A2 42 E0 5C 8A 1A B3 1C E6 A7 A0 EF BD BC 58 8D E8 4C 83 16 EE 66 08 5D 9E AA 41 5D 7D B9 39 B8 AA 8C 8B D8 6A 1E 4F</span></p>
 <p>43 bytes e 5 de preenchimento formam 3 blocos. O OpenSSL dá o mesmo com <code>openssl enc -aria-256-cbc -K 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f -iv f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff -in file</code>. Uma chave como esta é só para testar.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>E de volta<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aria/#decrypt" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><span class="mono">95 6C CD 40 5D 59 D4 9C 4D A2 42 E0 5C 8A 1A B3 1C E6 A7 A0 EF BD BC 58 8D E8 4C 83 16 EE 66 08 5D 9E AA 41 5D 7D B9 39 B8 AA 8C 8B D8 6A 1E 4F</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">95 6C CD 40 5D 59 D4 9C 4D A2 42 E0 5C 8A 1A B3 1C E6 A7 A0 EF BD BC 58 8D E8 4C 83 16 EE 66 08 5D 9E AA 41 5D 7D B9 39 B8 AA 8C 8B D8 6A 1E 4F</span></dd><dt>Modo</dt><dd><code>Decifrar</code></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono cp">95 6C CD 40 5D 59 D4 9C 4D A2 42 E0 5C 8A 1A B3 1C E6 A7 A0 EF BD BC 58 8D E8 4C 83 16 EE 66 08 5D 9E AA 41 5D 7D B9 39 B8 AA 8C 8B D8 6A 1E 4F</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">95 6C CD 40 5D 59 D4 9C 4D A2 42 E0 5C 8A 1A B3 1C E6 A7 A0 EF BD BC 58 8D E8 4C 83 16 EE 66 08 5D 9E AA 41 5D 7D B9 39 B8 AA 8C 8B D8 6A 1E 4F</span></dd><dt>Modo</dt><dd><code>Decifrar</code></dd><dt>Chave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Abra o resultado do primeiro exemplo e selecione todos os seus bytes.</li>
 <li>Escolha <b>ARIA 128/192/256</b>, coloque <a class="ref" href="#row-operation_type">Modo</a> em “Decifrar”, digite a chave e o IV do primeiro exemplo e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Com outra chave a execução termina quase sempre com um erro de preenchimento. Com outro IV só os primeiros 16 bytes ficam errados.</p>
 </div>
 <div class="example" id="example-block">
 <h3>Um bloco, o exemplo da norma<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aria/#block" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><span class="mono">00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</span></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Modo de cifra</dt><dd><code>ECB</code></dd><dt>Preenchimento</dt><dd><code>Zeros</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono cp">00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</span></dd><dt>Chave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Modo de cifra</dt><dd><code>ECB</code></dd><dt>Preenchimento</dt><dd><code>Zeros</code></dd></dl>
 <ol>
 <li>Abra um arquivo com os bytes <code>00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF</code> e selecione todos.</li>
 <li>Escolha <b>ARIA 128/192/256</b>, coloque <a class="ref" href="#row-cmode">Modo de cifra</a> em ECB e <a class="ref" href="#row-padding">Preenchimento</a> em “Zeros”, digite a chave do primeiro exemplo e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">F9 2B D7 C7 9F B7 2E 2F 2B 8F 80 C1 97 2D 24 FC</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">F9 2B D7 C7 9F B7 2E 2F 2B 8F 80 C1 97 2D 24 FC</span></p>
 <p>O exemplo A.3 da RFC 5794: uma verificação rápida de qualquer programa ARIA. Com PKCS viria um segundo bloco, o preenchimento.</p>
 </div>
 </section>

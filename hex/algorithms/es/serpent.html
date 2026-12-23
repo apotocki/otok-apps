@@ -7,8 +7,8 @@
 <title>SERPENT · Algoritmos de Otok Hex</title>
 <meta name="description" content="Segundo en el concurso AES: más lento que AES, con mayor margen de seguridad. Claves de hasta 256 bits; VeraCrypt.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -123,38 +123,38 @@
 <p>Cifrar añade <code>.serpent</code>, Descifrar lo quita, o añade <code>.decrypted</code>. El resultado solo tiene los datos cifrados y la etiqueta: ni la clave ni el IV están en él, así que guarde también el IV.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-encrypt">
 <h3>Una frase cifrada<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/serpent/#encrypt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>The quick brown fox jumps over the lazy dog</code> y seleccione todos sus bytes.</li>
 <li>En la sección Algoritmo elija <b>SERPENT</b> (grupo Cifrado); <a class="ref" href="#row-operation_type">Modo</a> es «Cifrar», <a class="ref" href="#row-cmode">Modo de cifrado</a> es CBC, <a class="ref" href="#row-padding">Relleno</a> es PKCS.</li>
 <li>Escriba los 32 bytes <code>00 01 02 … 1E 1F</code> en <a class="ref" href="#row-serpentkey">Clave</a> y los 16 bytes <code>F0 F1 F2 … FE FF</code> en <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">51 9F 9D 4F EC FA 60 71 51 E5 0C 08 91 71 42 AB D2 68 23 AB 47 D1 6C DD 1B 4B C1 60 34 F5 53 76 5E B2 35 8A E1 6F B1 CB 91 CF 21 09 0C 7B A3 E6</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">51 9F 9D 4F EC FA 60 71 51 E5 0C 08 91 71 42 AB D2 68 23 AB 47 D1 6C DD 1B 4B C1 60 34 F5 53 76 5E B2 35 8A E1 6F B1 CB 91 CF 21 09 0C 7B A3 E6</span></p>
 <p>43 bytes y 5 de relleno forman 3 bloques. OpenSSL no tiene este cifrado; libgcrypt, la biblioteca de GnuPG, da los mismos bytes. Una clave como esta es solo para probar.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>Y de vuelta<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/serpent/#decrypt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">51 9F 9D 4F EC FA 60 71 51 E5 0C 08 91 71 42 AB D2 68 23 AB 47 D1 6C DD 1B 4B C1 60 34 F5 53 76 5E B2 35 8A E1 6F B1 CB 91 CF 21 09 0C 7B A3 E6</span></dd><dt>Selección</dt><dd>todo: <span class="mono">51 9F 9D 4F EC FA 60 71 51 E5 0C 08 91 71 42 AB D2 68 23 AB 47 D1 6C DD 1B 4B C1 60 34 F5 53 76 5E B2 35 8A E1 6F B1 CB 91 CF 21 09 0C 7B A3 E6</span></dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">51 9F 9D 4F EC FA 60 71 51 E5 0C 08 91 71 42 AB D2 68 23 AB 47 D1 6C DD 1B 4B C1 60 34 F5 53 76 5E B2 35 8A E1 6F B1 CB 91 CF 21 09 0C 7B A3 E6</span></dd><dt>Selección</dt><dd>todo: <span class="mono">51 9F 9D 4F EC FA 60 71 51 E5 0C 08 91 71 42 AB D2 68 23 AB 47 D1 6C DD 1B 4B C1 60 34 F5 53 76 5E B2 35 8A E1 6F B1 CB 91 CF 21 09 0C 7B A3 E6</span></dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Abra el resultado del primer ejemplo y seleccione todos sus bytes.</li>
 <li>Elija <b>SERPENT</b>, ponga <a class="ref" href="#row-operation_type">Modo</a> en «Descifrar», escriba la clave y el IV del primer ejemplo y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Con otra clave la ejecución termina casi siempre con un error del relleno. Con otro IV solo son incorrectos los primeros 16 bytes.</p>
 </div>
 <div class="example" id="example-block">
 <h3>Un bloque, un ejemplo publicado<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/serpent/#block" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Clave</dt><dd><span class="mono">80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Modo de cifrado</dt><dd><code>ECB</code></dd><dt>Relleno</dt><dd><code>Ceros</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Clave</dt><dd><span class="mono cp">80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Modo de cifrado</dt><dd><code>ECB</code></dd><dt>Relleno</dt><dd><code>Ceros</code></dd></dl>
 <ol>
 <li>Abra un archivo con los bytes <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> y selecciónelos todos.</li>
 <li>Elija <b>SERPENT</b>, ponga <a class="ref" href="#row-cmode">Modo de cifrado</a> en ECB y <a class="ref" href="#row-padding">Relleno</a> en «Ceros», escriba los 32 bytes <code>80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> en <a class="ref" href="#row-serpentkey">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">A2 23 AA 12 88 46 3C 0E 2B E3 8E BD 82 56 16 C0</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">A2 23 AA 12 88 46 3C 0E 2B E3 8E BD 82 56 16 C0</span></p>
 <p>El primer ejemplo del proyecto NESSIE para claves de 256 bits: un programa que da otros bytes los toma en el orden antiguo. Con PKCS seguiría un segundo bloque, el relleno.</p>
 </div>
 </section>

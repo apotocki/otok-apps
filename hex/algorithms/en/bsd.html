@@ -7,8 +7,8 @@
 <title>BSD checksum · Otok Hex algorithms</title>
 <meta name="description" content="The 16-bit checksum of the Unix sum command: the sum is rotated right by one bit before each byte is added.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -64,50 +64,50 @@
             it.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-text">
 <h3>The checksum of a text<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#text" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Wikipedia</code> · <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd><dt>Selection</dt><dd>all: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Wikipedia</code> · <span class="mono cp">57 69 6B 69 70 65 64 69 61</span></dd><dt>Selection</dt><dd>all: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>Wikipedia</code> (9 bytes).</li>
 <li>Select all of its bytes.</li>
 <li>In the Algorithm section choose <b>BSD checksum</b> (group Checksums).</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Whole File, 9 Bytes</i>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Result</a>: <code class="result">0x3DC8</code></p>
+<p><a class="ref" href="#row-result">Result</a>: <code class="result cp">0x3DC8</code></p>
 <p><code>sum</code> prints 15816 for this file: the same number in decimal.</p>
 </div>
 <div class="example" id="example-part">
 <h3>The checksum of a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Hello, Wikipedia!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 57 69 6B 69 70 65 64 69 61 21</span></dd><dt>Selection</dt><dd>offset 7, size 9: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Hello, Wikipedia!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 57 69 6B 69 70 65 64 69 61 21</span></dd><dt>Selection</dt><dd>offset 7, size 9: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>Hello, Wikipedia!</code>.</li>
 <li>Select the 9 bytes of <code>Wikipedia</code>: from offset 7.</li>
 <li>Choose <b>BSD checksum</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Result</a>: <code class="result">0x3DC8</code></p>
+<p><a class="ref" href="#row-result">Result</a>: <code class="result cp">0x3DC8</code></p>
 <p>Only the selected bytes count: the result is the first example&#x27;s.</p>
 </div>
 <div class="example" id="example-order">
 <h3>The order of the bytes<a class="anchor" href="#example-order">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#order" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>ab</code> · <span class="mono">61 62</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">ab</code> · <span class="mono cp">61 62</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>ab</code> (2 bytes) and select both bytes.</li>
 <li>Choose <b>BSD checksum</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Result</a>: <code class="result">0x8092</code></p>
+<p><a class="ref" href="#row-result">Result</a>: <code class="result cp">0x8092</code></p>
 <p>The text <code>ba</code> gives <code>0x0092</code>: <code>a</code> (0x61) is rotated before
             <code>b</code> (0x62) is added, its lowest bit goes to the top. A plain sum gives 0x00C3 for both.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Wikipedia</code> · <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd><dt>Selection</dt><dd>none (the empty input)</dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Wikipedia</code> · <span class="mono cp">57 69 6B 69 70 65 64 69 61</span></dd><dt>Selection</dt><dd>none (the empty input)</dd></dl>
 <ol>
 <li>Clear the selection.</li>
 <li>Choose <b>BSD checksum</b> and tap <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Empty Input</i>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Result</a>: <code class="result">0x0000</code></p>
+<p><a class="ref" href="#row-result">Result</a>: <code class="result cp">0x0000</code></p>
 <p>The start value of the sum.</p>
 </div>
 </section>

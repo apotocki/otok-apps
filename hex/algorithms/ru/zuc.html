@@ -7,8 +7,8 @@
 <title>ZUC · алгоритмы Otok Hex</title>
 <meta name="description" content="Потоковый шифр Китая (GM/T 0001-2012), которым шифруют и радиообмен LTE и 5G.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -96,50 +96,50 @@
 <p>«Зашифровать» добавляет <code>.zuc-128</code> (по типу), «Расшифровать» снимает его или добавляет <code>.decrypted</code>. В результате только зашифрованные данные, той же длины, что и исходные. Ни ключа, ни IV в нём нет, поэтому сохраните и IV.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Копировать" data-copied="Скопировано">
 <h2>Примеры</h2>
 <div class="example" id="example-encrypt">
 <h3>Зашифрованное предложение<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zuc/#encrypt" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Ключ</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Ключ</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>The quick brown fox jumps over the lazy dog</code> и выделите все его байты.</li>
 <li>В разделе «Алгоритм» выберите <b>ZUC</b> (группа «Шифрование»); <a class="ref" href="#row-operation_type">Режим</a> — «Зашифровать», <a class="ref" href="#row-zuctype">Тип</a> — ZUC-128.</li>
 <li>Введите 16 байт <code>00 01 02 … 0E 0F</code> в <a class="ref" href="#row-zuckey">Ключ</a> и 16 байт <code>F0 F1 F2 … FE FF</code> в <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: результат откроется в новой вкладке.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">9B 3C E4 0A FE 16 75 FE C9 7E 9F 99 AF B0 B9 BB 10 1E B3 04 33 E0 84 14 CF 83 56 B5 A5 3B FC E3 87 9D 6A D6 4D E3 A4 F2 CF 3A EA</span></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">9B 3C E4 0A FE 16 75 FE C9 7E 9F 99 AF B0 B9 BB 10 1E B3 04 33 E0 84 14 CF 83 56 B5 A5 3B FC E3 87 9D 6A D6 4D E3 A4 F2 CF 3A EA</span></p>
 <p>В OpenSSL этого шифра нет. Такой ключ годится только для пробы.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>И обратно<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zuc/#decrypt" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><span class="mono">9B 3C E4 0A FE 16 75 FE C9 7E 9F 99 AF B0 B9 BB 10 1E B3 04 33 E0 84 14 CF 83 56 B5 A5 3B FC E3 87 9D 6A D6 4D E3 A4 F2 CF 3A EA</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">9B 3C E4 0A FE 16 75 FE C9 7E 9F 99 AF B0 B9 BB 10 1E B3 04 33 E0 84 14 CF 83 56 B5 A5 3B FC E3 87 9D 6A D6 4D E3 A4 F2 CF 3A EA</span></dd><dt>Режим</dt><dd><code>Расшифровать</code></dd><dt>Ключ</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><span class="mono cp">9B 3C E4 0A FE 16 75 FE C9 7E 9F 99 AF B0 B9 BB 10 1E B3 04 33 E0 84 14 CF 83 56 B5 A5 3B FC E3 87 9D 6A D6 4D E3 A4 F2 CF 3A EA</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">9B 3C E4 0A FE 16 75 FE C9 7E 9F 99 AF B0 B9 BB 10 1E B3 04 33 E0 84 14 CF 83 56 B5 A5 3B FC E3 87 9D 6A D6 4D E3 A4 F2 CF 3A EA</span></dd><dt>Режим</dt><dd><code>Расшифровать</code></dd><dt>Ключ</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Откройте результат первого примера и выделите все его байты.</li>
 <li>Выберите <b>ZUC</b>, в строке <a class="ref" href="#row-operation_type">Режим</a> — «Расшифровать», введите ключ и IV первого примера и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>«Зашифровать» делает здесь то же самое. С другим ключом ошибки не будет, только бессмысленные байты.</p>
 </div>
 <div class="example" id="example-known">
 <h3>Опубликованный пример<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zuc/#known" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><span class="mono">00 00 00 00 00 00 00 00</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">00 00 00 00 00 00 00 00</span></dd><dt>Ключ</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">00 00 00 00 00 00 00 00</span></dd><dt>Ключ</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
 <ol>
 <li>Откройте файл с байтами <code>00 00 00 00 00 00 00 00</code> и выделите их все.</li>
 <li>Выберите <b>ZUC</b>, в строке <a class="ref" href="#row-operation_type">Режим</a> — «Зашифровать», введите 16 байт <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> в <a class="ref" href="#row-zuckey">Ключ</a>.</li>
 <li>Оставьте <a class="ref" href="#row-iv">IV</a> пустым и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">27 BE DE 74 01 80 82 DA</span></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">27 BE DE 74 01 80 82 DA</span></p>
 <p>Первый пример спецификации, начало потока — быстрая проверка любой программы с ZUC. Пустой IV — это 16 нулей.</p>
 </div>
 <div class="example" id="example-eea3">
 <h3>128-EEA3<a class="anchor" href="#example-eea3">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zuc/#eea3" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Тип</dt><dd><code>128-EEA3</code></dd><dt>Ключ</dt><dd><span class="mono">E5 BD 3E A0 EB 55 AD E8 66 C6 AC 58 BD 54 30 2A</span></dd><dt>Счётчик</dt><dd><code>354339</code></dd><dt>Bearer</dt><dd><code>24</code></dd><dt>Направление</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Тип</dt><dd><code>128-EEA3</code></dd><dt>Ключ</dt><dd><span class="mono cp">E5 BD 3E A0 EB 55 AD E8 66 C6 AC 58 BD 54 30 2A</span></dd><dt>Счётчик</dt><dd><code class="cp">354339</code></dd><dt>Bearer</dt><dd><code>24</code></dd><dt>Направление</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>Откройте файл первого примера и выделите все его байты.</li>
 <li>Выберите <b>ZUC</b>, в строке <a class="ref" href="#row-zuctype">Тип</a> — 128-EEA3, введите 16 байт <code>E5 BD 3E A0 EB 55 AD E8 66 C6 AC 58 BD 54 30 2A</code> в <a class="ref" href="#row-zuckey">Ключ</a>.</li>
 <li>Введите 354339 (0x56823) в <a class="ref" href="#row-zuccount">Счётчик</a> и 24 в <a class="ref" href="#row-zucbearer">Bearer</a>, выберите 1 в <a class="ref" href="#row-zucdirection">Направление</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">53 DD C9 A9 92 B3 52 38 8A DC B8 EF 0D 95 BD CF 11 81 51 34 A5 E4 96 FD 85 CD A0 DE 63 E5 9C DD 7C 5D 70 A8 47 55 A3 BE 4B 68 E2</span></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">53 DD C9 A9 92 B3 52 38 8A DC B8 EF 0D 95 BD CF 11 81 51 34 A5 E4 96 FD 85 CD A0 DE 63 E5 9C DD 7C 5D 70 A8 47 55 A3 BE 4B 68 E2</span></p>
 <p>Ключ, COUNT, BEARER и DIRECTION из второго тестового набора 3GPP, а данные — наше предложение.</p>
 </div>
 </section>

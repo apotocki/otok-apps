@@ -7,8 +7,8 @@
 <title>BITWISE · Otok Hex のアルゴリズム</title>
 <meta name="description" content="各バイトに対する簡単な演算です。鍵との AND、OR、ADD、SUB、そして NOT、ビットのシフトとローテートがあります。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -77,69 +77,69 @@
 <p>BITWISE：拡張子は演算名を小文字にしたもので、シフトとローテートではビット数が付きます。<code>.and</code>、<code>.rol3</code>、データ全体なら <code>.rol3-data</code> です。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-parity">
 <h3>AND：パリティビットを消す<a class="anchor" href="#example-parity">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#parity" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">C8 E5 EC EC EF</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">C8 E5 EC EC EF</span></dd><dt>鍵</dt><dd><span class="mono">7F</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">C8 E5 EC EC EF</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">C8 E5 EC EC EF</span></dd><dt>鍵</dt><dd><span class="mono cp">7F</span></dd></dl>
 <ol>
 <li>バイト <code>C8 E5 EC EC EF</code> のファイルを開き、すべてを選択します。</li>
 <li>「アルゴリズム」セクションで <b>BITWISE</b>（「ビット演算」グループ）を選びます。<a class="ref" href="#row-bitop">演算</a> は AND です。</li>
 <li><a class="ref" href="#row-bitkey">鍵</a> に <code>7F</code> と入力して <a class="ref" href="#row-run">実行</a> をタップします。結果が新しいタブで開きます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">Hello</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">Hello</code></p>
 <p>古いコンピューターやシリアル回線のテキストで、各バイトの最上位ビットが 1 になっています。<code>7F</code> はそこだけが 0 です。</p>
 </div>
 <div class="example" id="example-lower">
 <h3>OR：大文字を小文字に<a class="anchor" href="#example-lower">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#lower" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Hello World</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64</span></dd><dt>演算</dt><dd><code>OR</code></dd><dt>鍵</dt><dd><span class="mono">20</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Hello World</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64</span></dd><dt>演算</dt><dd><code>OR</code></dd><dt>鍵</dt><dd><span class="mono cp">20</span></dd></dl>
 <ol>
 <li>テキスト <code>Hello World</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>BITWISE</b> を選び、<a class="ref" href="#row-bitop">演算</a> を OR にし、<a class="ref" href="#row-bitkey">鍵</a> に <code>20</code> と入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">hello world</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">hello world</code></p>
 <p>ASCII の小文字は、大文字の <code>20</code> のビットを 1 にしたものです。<code>DF</code> との AND は逆の働きをしますが、空白も <code>00</code> になります。</p>
 </div>
 <div class="example" id="example-sub">
 <h3>SUB：複数バイトの鍵<a class="anchor" href="#example-sub">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#sub" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Igomq</code> · <span class="mono">49 67 6F 6D 71</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">49 67 6F 6D 71</span></dd><dt>演算</dt><dd><code>SUB</code></dd><dt>鍵</dt><dd><span class="mono">01 02 03</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Igomq</code> · <span class="mono cp">49 67 6F 6D 71</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">49 67 6F 6D 71</span></dd><dt>演算</dt><dd><code>SUB</code></dd><dt>鍵</dt><dd><span class="mono cp">01 02 03</span></dd></dl>
 <ol>
 <li>テキスト <code>Igomq</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>BITWISE</b> を選び、<a class="ref" href="#row-bitop">演算</a> を SUB にし、<a class="ref" href="#row-bitkey">鍵</a> に <code>01 02 03</code> と入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">Hello</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">Hello</code></p>
 <p>1、2、3 を引き、続けてまた 1、2 を引きます。同じ鍵で ADD を行うと <code>Igomq</code> に戻ります。</p>
 </div>
 <div class="example" id="example-invert">
 <h3>NOT：反転したバイト<a class="anchor" href="#example-invert">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#invert" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">B7 9A 93 93 90</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">B7 9A 93 93 90</span></dd><dt>演算</dt><dd><code>NOT</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">B7 9A 93 93 90</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">B7 9A 93 93 90</span></dd><dt>演算</dt><dd><code>NOT</code></dd></dl>
 <ol>
 <li>バイト <code>B7 9A 93 93 90</code> のファイルを開き、すべてを選択します。</li>
 <li><b>BITWISE</b> を選び、<a class="ref" href="#row-bitop">演算</a> を NOT にして <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">Hello</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">Hello</code></p>
 <p>結果に対してもう一度実行すると、元のバイトに戻ります。</p>
 </div>
 <div class="example" id="example-rotate">
 <h3>ROR：各バイトのビットをローテートする<a class="anchor" href="#example-rotate">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#rotate" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>B+cc{</code> · <span class="mono">42 2B 63 63 7B</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">42 2B 63 63 7B</span></dd><dt>演算</dt><dd><code>ROR</code></dd><dt>ビット数</dt><dd><code>3</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">B+cc{</code> · <span class="mono cp">42 2B 63 63 7B</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">42 2B 63 63 7B</span></dd><dt>演算</dt><dd><code>ROR</code></dd><dt>ビット数</dt><dd><code>3</code></dd></dl>
 <ol>
 <li>テキスト <code>B+cc{</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>BITWISE</b> を選び、<a class="ref" href="#row-bitop">演算</a> を ROR、<a class="ref" href="#row-bitn">ビット数</a> を 3 にします。<a class="ref" href="#row-bitscope">範囲</a> は「各バイト」です。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">Hello</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">Hello</code></p>
 <p>バイトは ROL 3 でローテートされていました。数がわからないときは 1～7 を試してください。5 ビットの ROR は 3 ビットの ROL と同じです。</p>
 </div>
 <div class="example" id="example-stream">
 <h3>SHL：1 ビット遅れて始まるデータ列<a class="anchor" href="#example-stream">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#stream" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">A4 32 B6 36 37 80</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">A4 32 B6 36 37 80</span></dd><dt>演算</dt><dd><code>SHL</code></dd><dt>範囲</dt><dd><code>データ全体</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">A4 32 B6 36 37 80</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">A4 32 B6 36 37 80</span></dd><dt>演算</dt><dd><code>SHL</code></dd><dt>範囲</dt><dd><code>データ全体</code></dd></dl>
 <ol>
 <li>バイト <code>A4 32 B6 36 37 80</code> のファイルを開き、すべてを選択します。</li>
 <li><b>BITWISE</b> を選び、<a class="ref" href="#row-bitop">演算</a> を SHL、<a class="ref" href="#row-bitn">ビット数</a> を 1、<a class="ref" href="#row-bitscope">範囲</a> を「データ全体」にします。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">48 65 6C 6C 6F 00</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">48 65 6C 6C 6F 00</span></p>
 <p>余分な 1 ビットの後にテキスト <code>Hello</code> が続いています。無線受信機やロジックアナライザーの記録ではこうなることがあります。「各バイト」では結果は <code>48 64 6C 6C 6E 00</code> になり、各バイトの最上位ビットが失われます。</p>
 </div>
 </section>

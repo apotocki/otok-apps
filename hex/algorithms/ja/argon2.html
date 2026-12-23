@@ -7,8 +7,8 @@
 <title>ARGON2 · Otok Hex のアルゴリズム</title>
 <meta name="description" content="パスワードから鍵を作る、現在の第一候補です（RFC 9106）。時間とメモリを別々に設定できます。Argon2id、Argon2i、Argon2d。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -101,73 +101,73 @@
 <p>導出されたバイトです。リファレンス実装のコマンド <code>echo -n password | argon2 somesalt -id -t 3 -m 16 -p 4 -r</code> で最初の例の結果が表示されます。拡張子は種類と同じで、<code>.argon2id</code>、<code>.argon2i</code>、<code>.argon2d</code> のいずれかです。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-argon2id">
 <h3>パスワードから作る鍵<a class="anchor" href="#example-argon2id">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#argon2id" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>ソルト</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>ソルト</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd></dl>
 <ol>
 <li>テキスト <code>password</code> のファイルを開き、そのバイトをすべて選択します。</li>
 <li>「アルゴリズム」セクションで <b>ARGON2</b>（「ハッシュ」グループ）を選びます。<a class="ref" href="#row-argon2type">種類</a> は Argon2id、<a class="ref" href="#row-argon2t">パス数</a> は 3、<a class="ref" href="#row-argon2m">メモリ（KiB）</a> は 65536、<a class="ref" href="#row-argon2p">並列度</a> は 4 です。</li>
 <li><a class="ref" href="#row-kdfsalt">ソルト</a> をボタンでテキストに切り替えて <code>somesalt</code> と入力します。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップすると、鍵が新しいタブで開きます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
 <p>2 GiB のメモリが多すぎる場合に RFC 9106 が勧める値です。</p>
 </div>
 <div class="example" id="example-part">
 <h3>ファイルの一部がパスワードの場合<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>password=password;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>選択範囲</dt><dd>オフセット 9、サイズ 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>ソルト</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">password=password;</code> · <span class="mono cp">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>選択範囲</dt><dd>オフセット 9、サイズ 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>ソルト</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd></dl>
 <ol>
 <li>テキスト <code>password=password;</code> のファイルを開きます。</li>
 <li>2 つ目の <code>password</code>、8 バイトを選択します。オフセット 9 からです。</li>
 <li><b>ARGON2</b> を選び、<a class="ref" href="#row-kdfsalt">ソルト</a> にテキストで <code>somesalt</code> と入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
 <p>選択したバイトだけが対象です。結果は最初の例と同じです。</p>
 </div>
 <div class="example" id="example-command">
 <h3>argon2 コマンドの出力<a class="anchor" href="#example-command">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#command" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>種類</dt><dd><code>Argon2i</code></dd><dt>ソルト</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd><dt>パス数</dt><dd><code>2</code></dd><dt>鍵長（バイト）</dt><dd><code>24</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>種類</dt><dd><code>Argon2i</code></dd><dt>ソルト</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd><dt>パス数</dt><dd><code>2</code></dd><dt>鍵長（バイト）</dt><dd><code>24</code></dd></dl>
 <ol>
 <li>テキスト <code>password</code> のファイルを開き、そのバイトをすべて選択します。</li>
 <li><b>ARGON2</b> を選び、<a class="ref" href="#row-argon2type">種類</a> を Argon2i にして、<a class="ref" href="#row-kdfsalt">ソルト</a> にテキストで <code>somesalt</code> と入力します。</li>
 <li><a class="ref" href="#row-argon2t">パス数</a> に 2、<a class="ref" href="#row-kdfsize">鍵長（バイト）</a> に 24 を入力します。<a class="ref" href="#row-argon2m">メモリ（KiB）</a> は 65536、<a class="ref" href="#row-argon2p">並列度</a> は 4 のままです。<a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">45 D7 AC 72 E7 6F 24 2B 20 B7 7B 9B F9 BF 9D 59 15 89 4E 66 9A 24 E6 C6</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">45 D7 AC 72 E7 6F 24 2B 20 B7 7B 9B F9 BF 9D 59 15 89 4E 66 9A 24 E6 C6</span></p>
 <p>リファレンス実装の例です：<code>echo -n password | argon2 somesalt -t 2 -m 16 -p 4 -l 24</code>。<code>-id</code> を付けないと Argon2i になります。</p>
 </div>
 <div class="example" id="example-stored">
 <h3>保存された文字列でパスワードを確かめる<a class="anchor" href="#example-stored">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#stored" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>ソルト</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd><dt>パス数</dt><dd><code>2</code></dd><dt>メモリ（KiB）</dt><dd><code>19456</code></dd><dt>並列度</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>ソルト</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd><dt>パス数</dt><dd><code>2</code></dd><dt>メモリ（KiB）</dt><dd><code>19456</code></dd><dt>並列度</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>保存された文字列は <code>$argon2id$v=19$m=19456,t=2,p=1$c29tZXNhbHQ$PL01amPyeUuxG7H0vIr5X+qHkZvWnHmGBGXFYvh8z2E</code> です。種類、バージョン、メモリ、パス数、レーン数、続いて Base64 のソルトと鍵が並びます。</li>
 <li>テキスト <code>password</code> のファイルを開き、そのバイトをすべて選択します。</li>
 <li><b>ARGON2</b> を選びます。<code>c29tZXNhbHQ</code> は <code>somesalt</code> の Base64 なので、<a class="ref" href="#row-kdfsalt">ソルト</a> にテキストで <code>somesalt</code> と入力します。</li>
 <li><a class="ref" href="#row-argon2t">パス数</a> に 2、<a class="ref" href="#row-argon2m">メモリ（KiB）</a> に 19456、<a class="ref" href="#row-argon2p">並列度</a> に 1 を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">3C BD 35 6A 63 F2 79 4B B1 1B B1 F4 BC 8A F9 5F EA 87 91 9B D6 9C 79 86 04 65 C5 62 F8 7C CF 61</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">3C BD 35 6A 63 F2 79 4B B1 1B B1 F4 BC 8A F9 5F EA 87 91 9B D6 9C 79 86 04 65 C5 62 F8 7C CF 61</span></p>
 <p>文字列の最後の部分はこのバイト列の Base64 なので、パスワードは正しいとわかります。数値は OWASP がサイトに求める最低限です。</p>
 </div>
 <div class="example" id="example-rfc9106">
 <h3>シークレットと関連データを使う<a class="anchor" href="#example-rfc9106">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#rfc9106" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>ソルト</dt><dd><span class="mono">02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02</span></dd><dt>メモリ（KiB）</dt><dd><code>32</code></dd><dt>シークレット</dt><dd><span class="mono">03 03 03 03 03 03 03 03</span></dd><dt>関連データ</dt><dd><span class="mono">04 04 04 04 04 04 04 04 04 04 04 04</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>ソルト</dt><dd><span class="mono cp">02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02</span></dd><dt>メモリ（KiB）</dt><dd><code>32</code></dd><dt>シークレット</dt><dd><span class="mono cp">03 03 03 03 03 03 03 03</span></dd><dt>関連データ</dt><dd><span class="mono cp">04 04 04 04 04 04 04 04 04 04 04 04</span></dd></dl>
 <ol>
 <li>32 バイトの <code>01</code> からなるファイルを開き、すべて選択します。</li>
 <li><b>ARGON2</b> を選び、<a class="ref" href="#row-kdfsalt">ソルト</a> に 16 バイトの <code>02</code>、<a class="ref" href="#row-argon2m">メモリ（KiB）</a> に 32 を入力します。</li>
 <li><a class="ref" href="#row-argon2k">シークレット</a> に 8 バイトの <code>03</code>、<a class="ref" href="#row-argon2x">関連データ</a> に 12 バイトの <code>04</code> を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">0D 64 0D F5 8D 78 76 6C 08 C0 37 A3 4A 8B 53 C9 D0 1E F0 45 2D 75 B6 5E B5 25 20 E9 6B 01 E6 59</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">0D 64 0D F5 8D 78 76 6C 08 C0 37 A3 4A 8B 53 C9 D0 1E F0 45 2D 75 B6 5E B5 25 20 E9 6B 01 E6 59</span></p>
 <p>RFC 9106 の Argon2id のベクトルです。32 KiB は 4 レーンでの最小値です。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空の入力<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#empty" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd><dt>ソルト</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd><dt>ソルト</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd></dl>
 <ol>
 <li>選択を解除します。</li>
 <li><b>ARGON2</b> を選び、<a class="ref" href="#row-kdfsalt">ソルト</a> にテキストで <code>somesalt</code> と入力して <a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>空の入力で実行</i> と表示されます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">5D F1 C6 36 D7 25 DA 11 66 7A 10 EE F7 EF C4 AF 28 7A DF 51 FF 24 34 D1 B3 23 42 00 36 6E 07 CC</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">5D F1 C6 36 D7 25 DA 11 66 7A 10 EE F7 EF C4 AF 28 7A DF 51 FF 24 34 D1 B3 23 42 00 36 6E 07 CC</span></p>
 <p>空のパスワードの鍵です。ソルトは空にできません。ARGON2 には 8 バイト以上が必要です。</p>
 </div>
 </section>

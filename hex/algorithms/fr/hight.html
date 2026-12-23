@@ -7,8 +7,8 @@
 <title>HIGHT · Algorithmes de Otok Hex</title>
 <meta name="description" content="Un chiffrement coréen de 2006 pour les plus petits appareils, à clé de 128 bits (ISO/IEC 18033-3).">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -87,38 +87,38 @@
 <p>Chiffrer ajoute <code>.hight</code>, Déchiffrer l’enlève, ou ajoute <code>.decrypted</code>. Le résultat ne contient que les données chiffrées : ni la clé ni l’IV n’y sont, conservez donc aussi l’IV.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copier" data-copied="Copié">
 <h2>Exemples</h2>
 <div class="example" id="example-encrypt">
 <h3>Une phrase chiffrée<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hight/#encrypt" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
-<dl class="io"><dt>Fichier</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Fichier</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clé</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Ouvrez un fichier contenant le texte <code>The quick brown fox jumps over the lazy dog</code> et sélectionnez tous ses octets.</li>
 <li>Dans la section Algorithme, choisissez <b>HIGHT</b> (groupe Chiffrement) ; <a class="ref" href="#row-operation_type">Mode</a> vaut « Chiffrer », <a class="ref" href="#row-cmode">Mode de chiffrement</a> vaut CBC, <a class="ref" href="#row-padding">Remplissage</a> vaut PKCS.</li>
 <li>Saisissez les 16 octets <code>00 01 02 … 0E 0F</code> dans <a class="ref" href="#row-hightkey">Clé</a> et les 8 octets <code>F0 F1 F2 … F6 F7</code> dans <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Touchez <a class="ref" href="#row-run">Exécuter</a> : le résultat s’ouvre dans un nouvel onglet.</li>
 </ol>
-<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">94 8E 2D 78 F2 5A ED 75 B8 17 AB 17 9A 1B 19 4B 6A BC 42 21 0E DB CC 95 1C 89 09 1A 3D 99 27 20 BA 85 CE C9 1B 56 E8 10 D4 33 88 90 0E 09 12 4C</span></p>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono cp">94 8E 2D 78 F2 5A ED 75 B8 17 AB 17 9A 1B 19 4B 6A BC 42 21 0E DB CC 95 1C 89 09 1A 3D 99 27 20 BA 85 CE C9 1B 56 E8 10 D4 33 88 90 0E 09 12 4C</span></p>
 <p>43 octets et 5 de remplissage font 6 blocs. OpenSSL n’a pas ce chiffrement ; la bibliothèque C++ Crypto++ l’a. Une clé comme celle-ci ne sert qu’aux essais.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>Et retour<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hight/#decrypt" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
-<dl class="io"><dt>Fichier</dt><dd><span class="mono">94 8E 2D 78 F2 5A ED 75 B8 17 AB 17 9A 1B 19 4B 6A BC 42 21 0E DB CC 95 1C 89 09 1A 3D 99 27 20 BA 85 CE C9 1B 56 E8 10 D4 33 88 90 0E 09 12 4C</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">94 8E 2D 78 F2 5A ED 75 B8 17 AB 17 9A 1B 19 4B 6A BC 42 21 0E DB CC 95 1C 89 09 1A 3D 99 27 20 BA 85 CE C9 1B 56 E8 10 D4 33 88 90 0E 09 12 4C</span></dd><dt>Mode</dt><dd><code>Déchiffrer</code></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono cp">94 8E 2D 78 F2 5A ED 75 B8 17 AB 17 9A 1B 19 4B 6A BC 42 21 0E DB CC 95 1C 89 09 1A 3D 99 27 20 BA 85 CE C9 1B 56 E8 10 D4 33 88 90 0E 09 12 4C</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">94 8E 2D 78 F2 5A ED 75 B8 17 AB 17 9A 1B 19 4B 6A BC 42 21 0E DB CC 95 1C 89 09 1A 3D 99 27 20 BA 85 CE C9 1B 56 E8 10 D4 33 88 90 0E 09 12 4C</span></dd><dt>Mode</dt><dd><code>Déchiffrer</code></dd><dt>Clé</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Ouvrez le résultat du premier exemple et sélectionnez tous ses octets.</li>
 <li>Choisissez <b>HIGHT</b>, mettez <a class="ref" href="#row-operation_type">Mode</a> sur « Déchiffrer », saisissez la clé et l’IV du premier exemple et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Avec une autre clé, l’exécution se termine presque toujours par une erreur de remplissage. Avec un autre IV, seuls les 8 premiers octets sont faux.</p>
 </div>
 <div class="example" id="example-block">
 <h3>Un bloc, un exemple publié<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hight/#block" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
-<dl class="io"><dt>Fichier</dt><dd><span class="mono">D7 6D 0D 18 32 7E C5 62</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">D7 6D 0D 18 32 7E C5 62</span></dd><dt>Clé</dt><dd><span class="mono">88 E3 4F 8F 08 17 79 F1 E9 F3 94 37 0A D4 05 89</span></dd><dt>Mode de chiffrement</dt><dd><code>ECB</code></dd><dt>Remplissage</dt><dd><code>Zéros</code></dd></dl>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono cp">D7 6D 0D 18 32 7E C5 62</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">D7 6D 0D 18 32 7E C5 62</span></dd><dt>Clé</dt><dd><span class="mono cp">88 E3 4F 8F 08 17 79 F1 E9 F3 94 37 0A D4 05 89</span></dd><dt>Mode de chiffrement</dt><dd><code>ECB</code></dd><dt>Remplissage</dt><dd><code>Zéros</code></dd></dl>
 <ol>
 <li>Ouvrez un fichier contenant les octets <code>D7 6D 0D 18 32 7E C5 62</code> et sélectionnez-les tous.</li>
 <li>Choisissez <b>HIGHT</b>, mettez <a class="ref" href="#row-cmode">Mode de chiffrement</a> sur ECB et <a class="ref" href="#row-padding">Remplissage</a> sur « Zéros », saisissez les 16 octets <code>88 E3 4F 8F 08 17 79 F1 E9 F3 94 37 0A D4 05 89</code> dans <a class="ref" href="#row-hightkey">Clé</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">E4 BC 2E 31 22 77 E4 DD</span></p>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono cp">E4 BC 2E 31 22 77 E4 DD</span></p>
 <p>Un exemple de la KISA, l’agence coréenne qui tient la norme : un contrôle rapide de tout programme HIGHT. S’il donne d’autres octets, c’est qu’il les prend dans l’ordre inverse. C’est ce que fait le projet pour l’IETF. Avec PKCS, un second bloc suivrait, le remplissage.</p>
 </div>
 </section>

@@ -7,8 +7,8 @@
 <title>STREEBOG (Стрибог, ГОСТ 34.11-2018) · Algoritmos de Otok Hex</title>
 <meta name="description" content="El hash de la norma rusa GOST R 34.11-2012 (RFC 6986), 32 o 64 bytes: el de las firmas y certificados GOST.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -59,59 +59,59 @@
 <p>La extensión del documento nombra el tamaño: <code>.streebog256</code>, <code>.streebog512</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-m1">
 <h3>El ejemplo de la norma<a class="anchor" href="#example-m1">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#m1" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>012345678901234567890123456789012345678901234567890123456789012</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Selección</dt><dd>todo: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">012345678901234567890123456789012345678901234567890123456789012</code> · <span class="mono cp">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Selección</dt><dd>todo: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd></dl>
 <ol>
 <li>Abra un archivo con los 63 dígitos <code>0123456789012…9012</code>: el texto <code>01234567890</code> y así sucesivamente, como en la norma.</li>
 <li>Seleccione todos sus bytes.</li>
 <li>En la sección Algoritmo elija <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b> (grupo Hashes); <a class="ref" href="#row-streebog_bits">Bits</a> es 256.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el hash se abre en una pestaña nueva.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">9D 15 1E EF D8 59 0B 89 DA A6 BA 6C B7 4A F9 27 5D D0 51 02 6B B1 49 A4 52 FD 84 E5 E5 7B 55 00</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">9D 15 1E EF D8 59 0B 89 DA A6 BA 6C B7 4A F9 27 5D D0 51 02 6B B1 49 A4 52 FD 84 E5 E5 7B 55 00</span></p>
 <p>El primer ejemplo de GOST R 34.11-2012, su hash en el orden de los bytes (la norma lo imprime desde el final).</p>
 </div>
 <div class="example" id="example-part">
 <h3>El hash de una parte de un archivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#part" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>M1 = 012345678901234567890123456789012345678901234567890123456789012;</code> · <span class="mono">4D 31 20 3D 20 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 3B</span></dd><dt>Selección</dt><dd>desplazamiento 5, tamaño 63: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">M1 = 012345678901234567890123456789012345678901234567890123456789012;</code> · <span class="mono cp">4D 31 20 3D 20 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 3B</span></dd><dt>Selección</dt><dd>desplazamiento 5, tamaño 63: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>M1 = 0123…9012;</code>.</li>
 <li>Seleccione los 63 dígitos: desde el desplazamiento 5.</li>
 <li>Elija <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">9D 15 1E EF D8 59 0B 89 DA A6 BA 6C B7 4A F9 27 5D D0 51 02 6B B1 49 A4 52 FD 84 E5 E5 7B 55 00</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">9D 15 1E EF D8 59 0B 89 DA A6 BA 6C B7 4A F9 27 5D D0 51 02 6B B1 49 A4 52 FD 84 E5 E5 7B 55 00</span></p>
 <p>Solo cuentan los bytes seleccionados: el resultado es el del primer ejemplo.</p>
 </div>
 <div class="example" id="example-m1bits512">
 <h3>Streebog-512<a class="anchor" href="#example-m1bits512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#m1bits512" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>012345678901234567890123456789012345678901234567890123456789012</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Selección</dt><dd>todo: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Bits</dt><dd><code>512</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">012345678901234567890123456789012345678901234567890123456789012</code> · <span class="mono cp">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Selección</dt><dd>todo: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Bits</dt><dd><code>512</code></dd></dl>
 <ol>
 <li>Abra el archivo de los 63 dígitos y seleccione todos sus bytes.</li>
 <li>Elija <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b>, ponga <a class="ref" href="#row-streebog_bits">Bits</a> en 512 y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">1B 54 D0 1A 4A F5 B9 D5 CC 3D 86 D6 8D 28 54 62 B1 9A BC 24 75 22 2F 35 C0 85 12 2B E4 BA 1F FA 00 AD 30 F8 76 7B 3A 82 38 4C 65 74 F0 24 C3 11 E2 A4 81 33 2B 08 EF 7F 41 79 78 91 C1 64 6F 48</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">1B 54 D0 1A 4A F5 B9 D5 CC 3D 86 D6 8D 28 54 62 B1 9A BC 24 75 22 2F 35 C0 85 12 2B E4 BA 1F FA 00 AD 30 F8 76 7B 3A 82 38 4C 65 74 F0 24 C3 11 E2 A4 81 33 2B 08 EF 7F 41 79 78 91 C1 64 6F 48</span></p>
 <p>El mismo ejemplo de la norma con 512 bits: un hash propio, no un Streebog-256 más largo.</p>
 </div>
 <div class="example" id="example-m2">
 <h3>El segundo ejemplo: el Cantar de las huestes de Ígor<a class="anchor" href="#example-m2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#m2" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">D1 E5 20 E2 E5 F2 F0 E8 2C 20 D1 F2 F0 E8 E1 EE E6 E8 20 E2 ED F3 F6 E8 2C 20 E2 E5 FE F2 FA 20 F1 20 EC EE F0 FF 20 F1 F2 F0 E5 EB E0 EC E8 20 ED E0 20 F5 F0 E0 E1 F0 FB FF 20 EF EB FA EA FB 20 C8 E3 EE F0 E5 E2 FB</span></dd><dt>Selección</dt><dd>todo</dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">D1 E5 20 E2 E5 F2 F0 E8 2C 20 D1 F2 F0 E8 E1 EE E6 E8 20 E2 ED F3 F6 E8 2C 20 E2 E5 FE F2 FA 20 F1 20 EC EE F0 FF 20 F1 F2 F0 E5 EB E0 EC E8 20 ED E0 20 F5 F0 E0 E1 F0 FB FF 20 EF EB FA EA FB 20 C8 E3 EE F0 E5 E2 FB</span></dd><dt>Selección</dt><dd>todo</dd></dl>
 <ol>
 <li>Abra un archivo con los 72 bytes mostrados bajo el archivo: una línea del Cantar de las huestes de Ígor en la codificación Windows-1251, <i>Се ветри, Стрибожи внуци, веютъ с моря стрелами…</i> (aquí los vientos son los nietos de Stribog).</li>
 <li>Seleccione todos sus bytes, elija <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">9D D2 FE 4E 90 40 9E 5D A8 7F 53 97 6D 74 05 B0 C0 CA C6 28 FC 66 9A 74 1D 50 06 3C 55 7E 8F 50</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">9D D2 FE 4E 90 40 9E 5D A8 7F 53 97 6D 74 05 B0 C0 CA C6 28 FC 66 9A 74 1D 50 06 3C 55 7E 8F 50</span></p>
 <p>El segundo ejemplo de la norma: 72 bytes, más de un bloque.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>La entrada vacía<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#empty" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd></dl>
 <ol>
 <li>Quite la selección.</li>
 <li>Elija <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b> y toque <a class="ref" href="#row-run">Ejecutar</a>: el botón dice <i>Ejecutar con entrada vacía</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">3F 53 9A 21 3E 97 C8 02 CC 22 9D 47 4C 6A A3 2A 82 5A 36 0B 2A 93 3A 94 9F D9 25 20 8D 9C E1 BB</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">3F 53 9A 21 3E 97 C8 02 CC 22 9D 47 4C 6A A3 2A 82 5A 36 0B 2A 93 3A 94 9F D9 25 20 8D 9C E1 BB</span></p>
 <p>El Streebog-256 de un archivo vacío: <code>3f539a21…8d9ce1bb</code> significa que el archivo estaba vacío.</p>
 </div>
 </section>

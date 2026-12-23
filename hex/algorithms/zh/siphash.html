@@ -7,8 +7,8 @@
 <title>SIPHASH · Otok Hex 算法</title>
 <meta name="description" content="针对短输入的快速带密钥哈希，用于抵御哈希洪水攻击：Python、Rust、Ruby 的哈希表；8 或 16 字节的标签。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -70,69 +70,69 @@
 <p>标签为 8 或 16 字节，即按小端序排列的 64 位字，与参考代码的输出一致：需要数值的程序就这样读取这些字节。扩展名标出变体：<code>.siphash-2-4</code>, <code>.siphash128-1-3</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-paper">
 <h3>论文中的示例<a class="anchor" href="#example-paper">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#paper" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>密钥</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>打开一个含有这 15 个字节 <code>00 01 02 03 … 0D 0E</code> 的文件，并全部选中。</li>
 <li>在“算法”部分选择 <b>SIPHASH</b>（“哈希”组）；<a class="ref" href="#row-sipbits">位数</a> 为 64，<a class="ref" href="#row-siprounds">轮数</a> 为 2-4。</li>
 <li>在 <a class="ref" href="#row-sipkey">密钥</a> 中输入这 16 个字节 <code>00 01 02 03 … 0E 0F</code>。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：标签在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">E5 45 BE 49 61 CA 29 A1</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">E5 45 BE 49 61 CA 29 A1</span></p>
 <p>SipHash 论文中的示例，论文把标签印成数值 <code>A129CA6149BE45E5</code>：即顺序相反的同一组字节。</p>
 </div>
 <div class="example" id="example-part">
 <h3>文件一部分的标签<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E FF</span></dd><dt>选区</dt><dd>偏移 1，大小 15: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E FF</span></dd><dt>选区</dt><dd>偏移 1，大小 15: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>密钥</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>打开一个含有这 17 个字节 <code>FF 00 01 … 0E FF</code> 的文件。</li>
 <li>选中这 15 个字节 <code>00 01 02 03 … 0D 0E</code>：从偏移 1 开始。</li>
 <li>选择 <b>SIPHASH</b>，在 <a class="ref" href="#row-sipkey">密钥</a> 中输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">E5 45 BE 49 61 CA 29 A1</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">E5 45 BE 49 61 CA 29 A1</span></p>
 <p>只计算选中的字节：结果与第一个示例相同。</p>
 </div>
 <div class="example" id="example-sip128">
 <h3>SipHash128<a class="anchor" href="#example-sip128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#sip128" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>位数</dt><dd><code>128</code></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>位数</dt><dd><code>128</code></dd><dt>密钥</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>打开第一个示例的文件，并选中它的全部字节。</li>
 <li>选择 <b>SIPHASH</b>，在 <a class="ref" href="#row-sipbits">位数</a> 中选 128，输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">54 93 E9 99 33 B0 A8 11 7E 08 EC 0F 97 CF C3 D9</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">54 93 E9 99 33 B0 A8 11 7E 08 EC 0F 97 CF C3 D9</span></p>
 <p>16 字节变体：参考代码的一个测试向量。</p>
 </div>
 <div class="example" id="example-sip13">
 <h3>SipHash-1-3<a class="anchor" href="#example-sip13">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#sip13" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>轮数</dt><dd><code>1-3</code></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>轮数</dt><dd><code>1-3</code></dd><dt>密钥</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>打开第一个示例的文件，并选中它的全部字节。</li>
 <li>选择 <b>SIPHASH</b>，在 <a class="ref" href="#row-siprounds">轮数</a> 中选 1-3，输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">56 99 51 2A 6D D8 20 D3</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">56 99 51 2A 6D D8 20 D3</span></p>
 <p>轮数更少，标签不同：Python 和 Rust 哈希表所用的变体。</p>
 </div>
 <div class="example" id="example-text">
 <h3>文本与文本密钥<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#text" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>hello</code> · <span class="mono">68 65 6C 6C 6F</span></dd><dt>选区</dt><dd>全部: <span class="mono">68 65 6C 6C 6F</span></dd><dt>密钥</dt><dd><code>0123456789ABCDEF</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 41 42 43 44 45 46</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">hello</code> · <span class="mono cp">68 65 6C 6C 6F</span></dd><dt>选区</dt><dd>全部: <span class="mono">68 65 6C 6C 6F</span></dd><dt>密钥</dt><dd><code class="cp">0123456789ABCDEF</code> · <span class="mono cp">30 31 32 33 34 35 36 37 38 39 41 42 43 44 45 46</span></dd></dl>
 <ol>
 <li>打开一个文本为 <code>hello</code> 的文件，并选中它的全部字节。</li>
 <li>选择 <b>SIPHASH</b>，用 <a class="ref" href="#row-sipkey">密钥</a> 的按钮切换为文本，输入 16 个字符 <code>0123456789ABCDEF</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">E2 8C 74 48 E9 74 19 3D</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">E2 8C 74 48 E9 74 19 3D</span></p>
 <p>密钥就是文本的 16 个字节；哈希表则会改用随机字节。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>密钥</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>取消选择。</li>
 <li>选择 <b>SIPHASH</b>，在 <a class="ref" href="#row-sipkey">密钥</a> 中输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">31 0E 0E DD 47 DB 6F 72</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">31 0E 0E DD 47 DB 6F 72</span></p>
 <p>参考代码的第一个测试向量：以字节 0 到 15 为密钥的空消息。</p>
 </div>
 </section>

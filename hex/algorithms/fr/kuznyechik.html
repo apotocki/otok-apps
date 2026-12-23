@@ -7,8 +7,8 @@
 <title>KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018) · Algorithmes de Otok Hex</title>
 <meta name="description" content="Le nouveau chiffrement par blocs russe (GOST 34.12-2018), à clé de 256 bits, avec les modes MGM et ACPKM.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -136,50 +136,50 @@
 <p>Chiffrer ajoute <code>.kuznyechik</code>, Déchiffrer l’enlève, ou ajoute <code>.decrypted</code>. Le résultat ne contient que les données chiffrées et le tag : ni la clé ni l’IV n’y sont, conservez donc aussi l’IV. Une clé exportée reçoit <code>.kexp15</code>, une clé importée <code>.key</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copier" data-copied="Copié">
 <h2>Exemples</h2>
 <div class="example" id="example-encrypt">
 <h3>Une phrase chiffrée<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kuznyechik/#encrypt" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
-<dl class="io"><dt>Fichier</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Fichier</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clé</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Ouvrez un fichier contenant le texte <code>The quick brown fox jumps over the lazy dog</code> et sélectionnez tous ses octets.</li>
 <li>Dans la section Algorithme, choisissez <b>KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018)</b> (groupe Chiffrement) ; <a class="ref" href="#row-operation_type">Mode</a> vaut « Chiffrer », <a class="ref" href="#row-cmode">Mode de chiffrement</a> vaut CBC, <a class="ref" href="#row-padding">Remplissage</a> vaut PKCS.</li>
 <li>Saisissez les 32 octets <code>00 01 02 … 1E 1F</code> dans <a class="ref" href="#row-kuznyechikkey">Clé</a> et les 16 octets <code>F0 F1 F2 … FE FF</code> dans <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Touchez <a class="ref" href="#row-run">Exécuter</a> : le résultat s’ouvre dans un nouvel onglet.</li>
 </ol>
-<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">EE 58 B4 EB C2 8C 88 C7 22 DA F8 34 99 0B 24 63 82 91 68 56 D3 18 0A E5 0D D6 13 FD F4 A1 B4 E6 02 BA 7F BE 60 8A EE C1 EE DC 31 61 69 45 67 C1</span></p>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono cp">EE 58 B4 EB C2 8C 88 C7 22 DA F8 34 99 0B 24 63 82 91 68 56 D3 18 0A E5 0D D6 13 FD F4 A1 B4 E6 02 BA 7F BE 60 8A EE C1 EE DC 31 61 69 45 67 C1</span></p>
 <p>43 octets et 5 de remplissage font 3 blocs. OpenSSL n’a ce chiffrement qu’avec l’ajout gost-engine. Une clé comme celle-ci ne sert qu’aux essais.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>Et retour<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kuznyechik/#decrypt" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
-<dl class="io"><dt>Fichier</dt><dd><span class="mono">EE 58 B4 EB C2 8C 88 C7 22 DA F8 34 99 0B 24 63 82 91 68 56 D3 18 0A E5 0D D6 13 FD F4 A1 B4 E6 02 BA 7F BE 60 8A EE C1 EE DC 31 61 69 45 67 C1</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">EE 58 B4 EB C2 8C 88 C7 22 DA F8 34 99 0B 24 63 82 91 68 56 D3 18 0A E5 0D D6 13 FD F4 A1 B4 E6 02 BA 7F BE 60 8A EE C1 EE DC 31 61 69 45 67 C1</span></dd><dt>Mode</dt><dd><code>Déchiffrer</code></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono cp">EE 58 B4 EB C2 8C 88 C7 22 DA F8 34 99 0B 24 63 82 91 68 56 D3 18 0A E5 0D D6 13 FD F4 A1 B4 E6 02 BA 7F BE 60 8A EE C1 EE DC 31 61 69 45 67 C1</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">EE 58 B4 EB C2 8C 88 C7 22 DA F8 34 99 0B 24 63 82 91 68 56 D3 18 0A E5 0D D6 13 FD F4 A1 B4 E6 02 BA 7F BE 60 8A EE C1 EE DC 31 61 69 45 67 C1</span></dd><dt>Mode</dt><dd><code>Déchiffrer</code></dd><dt>Clé</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Ouvrez le résultat du premier exemple et sélectionnez tous ses octets.</li>
 <li>Choisissez <b>KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018)</b>, mettez <a class="ref" href="#row-operation_type">Mode</a> sur « Déchiffrer », saisissez la clé et l’IV du premier exemple et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Avec une autre clé, l’exécution se termine presque toujours par une erreur de remplissage. Avec un autre IV, seuls les 16 premiers octets sont faux.</p>
 </div>
 <div class="example" id="example-block">
 <h3>Un bloc, un exemple publié<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kuznyechik/#block" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
-<dl class="io"><dt>Fichier</dt><dd><span class="mono">11 22 33 44 55 66 77 00 FF EE DD CC BB AA 99 88</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">11 22 33 44 55 66 77 00 FF EE DD CC BB AA 99 88</span></dd><dt>Clé</dt><dd><span class="mono">88 99 AA BB CC DD EE FF 00 11 22 33 44 55 66 77 FE DC BA 98 76 54 32 10 01 23 45 67 89 AB CD EF</span></dd><dt>Mode de chiffrement</dt><dd><code>ECB</code></dd><dt>Remplissage</dt><dd><code>Zéros</code></dd></dl>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono cp">11 22 33 44 55 66 77 00 FF EE DD CC BB AA 99 88</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">11 22 33 44 55 66 77 00 FF EE DD CC BB AA 99 88</span></dd><dt>Clé</dt><dd><span class="mono cp">88 99 AA BB CC DD EE FF 00 11 22 33 44 55 66 77 FE DC BA 98 76 54 32 10 01 23 45 67 89 AB CD EF</span></dd><dt>Mode de chiffrement</dt><dd><code>ECB</code></dd><dt>Remplissage</dt><dd><code>Zéros</code></dd></dl>
 <ol>
 <li>Ouvrez un fichier contenant les octets <code>11 22 33 44 55 66 77 00 FF EE DD CC BB AA 99 88</code> et sélectionnez-les tous.</li>
 <li>Choisissez <b>KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018)</b> et mettez <a class="ref" href="#row-cmode">Mode de chiffrement</a> sur ECB et <a class="ref" href="#row-padding">Remplissage</a> sur « Zéros ».</li>
 <li>Saisissez les 32 octets <code>88 99 AA BB CC DD EE FF 00 11 22 33 44 55 66 77 FE DC BA 98 76 54 32 10 01 23 45 67 89 AB CD EF</code> dans <a class="ref" href="#row-kuznyechikkey">Clé</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">7F 67 9D 90 BE BC 24 30 5A 46 8D 42 B9 D4 ED CD</span></p>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono cp">7F 67 9D 90 BE BC 24 30 5A 46 8D 42 B9 D4 ED CD</span></p>
 <p>L’exemple de la norme et de la RFC 7801 : un contrôle rapide de tout programme Kuznyechik. Avec PKCS, un second bloc suivrait, le remplissage.</p>
 </div>
 <div class="example" id="example-mgm">
 <h3>MGM avec des données associées<a class="anchor" href="#example-mgm">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/kuznyechik/#mgm" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
-<dl class="io"><dt>Fichier</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Mode de chiffrement</dt><dd><code>MGM</code></dd><dt>IV</dt><dd><span class="mono">10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Données associées</dt><dd><code>Invoice 42</code> · <span class="mono">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
+<dl class="io"><dt>Fichier</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clé</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Mode de chiffrement</dt><dd><code>MGM</code></dd><dt>IV</dt><dd><span class="mono cp">10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Données associées</dt><dd><code class="cp">Invoice 42</code> · <span class="mono cp">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
 <ol>
 <li>Ouvrez le fichier du premier exemple et sélectionnez tous ses octets.</li>
 <li>Choisissez <b>KUZNYECHIK (Кузнечик, ГОСТ 34.12-2018)</b>, mettez <a class="ref" href="#row-cmode">Mode de chiffrement</a> sur MGM et saisissez la clé du premier exemple et les 16 octets <code>10 11 12 … 1E 1F</code> dans <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Saisissez le texte <code>Invoice 42</code> dans <a class="ref" href="#row-aad">Données associées</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">A4 39 6F 85 69 9B 08 39 6D AD 50 72 73 77 49 AE ED C3 C3 E9 64 3B 32 6C 4C 9C 91 B7 D7 A3 7B F6 59 C1 CC 89 4A 22 74 82 D9 4C 15 90 BD C1 14 01 E6 4A 71 70 86 91 9B C2 52 AB D0</span></p>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono cp">A4 39 6F 85 69 9B 08 39 6D AD 50 72 73 77 49 AE ED C3 C3 E9 64 3B 32 6C 4C 9C 91 B7 D7 A3 7B F6 59 C1 CC 89 4A 22 74 82 D9 4C 15 90 BD C1 14 01 E6 4A 71 70 86 91 9B C2 52 AB D0</span></p>
 <p>Les 43 premiers octets sont la phrase, les 16 derniers le tag. Les données associées ne sont pas dans le résultat : pour déchiffrer, il faut saisir de nouveau le même texte.</p>
 </div>
 </section>

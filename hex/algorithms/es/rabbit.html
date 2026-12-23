@@ -7,8 +7,8 @@
 <title>RABBIT · Algoritmos de Otok Hex</title>
 <meta name="description" content="Un cifrado de flujo rápido de Dinamarca (RFC 4503), con clave de 128 bits. Pocos programas lo tienen.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -72,39 +72,39 @@
 <p>Cifrar añade <code>.rabbit</code>, Descifrar lo quita, o añade <code>.decrypted</code>. El resultado contiene solo los datos cifrados, tan largos como la entrada. Ni la clave ni el IV están en él, así que guarde también el IV.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-encrypt">
 <h3>Una frase cifrada<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rabbit/#encrypt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>The quick brown fox jumps over the lazy dog</code> y seleccione todos sus bytes.</li>
 <li>En la sección Algoritmo elija <b>RABBIT</b> (grupo Cifrado); <a class="ref" href="#row-operation_type">Modo</a> es «Cifrar».</li>
 <li>Escriba los 16 bytes <code>00 01 02 … 0E 0F</code> en <a class="ref" href="#row-rabbitkey">Clave</a> y los 8 bytes <code>F0 F1 F2 F3 F4 F5 F6 F7</code> en <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></p>
 <p>OpenSSL no tiene este cifrado; la biblioteca de C++ Crypto++ sí. Una clave como esta es solo para probar.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>Y de vuelta<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rabbit/#decrypt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></dd><dt>Selección</dt><dd>todo: <span class="mono">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></dd><dt>Selección</dt><dd>todo: <span class="mono">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Abra el resultado del primer ejemplo y seleccione todos sus bytes.</li>
 <li>Elija <b>RABBIT</b>, ponga <a class="ref" href="#row-operation_type">Modo</a> en «Descifrar», escriba la clave y el IV del primer ejemplo y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Cifrar hace aquí lo mismo. Con otra clave no hay error, solo bytes sin sentido.</p>
 </div>
 <div class="example" id="example-known">
 <h3>Un ejemplo publicado<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rabbit/#known" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Clave</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Clave</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
 <ol>
 <li>Abra un archivo con los bytes <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> y selecciónelos todos.</li>
 <li>Elija <b>RABBIT</b>, ponga <a class="ref" href="#row-operation_type">Modo</a> en «Cifrar» y escriba los 16 bytes <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> en <a class="ref" href="#row-rabbitkey">Clave</a>.</li>
 <li>Deje <a class="ref" href="#row-iv">IV</a> vacío y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">02 F7 4A 1C 26 45 6B F5 EC D6 A5 36 F0 54 57 B1</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">02 F7 4A 1C 26 45 6B F5 EC D6 A5 36 F0 54 57 B1</span></p>
 <p>El primer ejemplo de la RFC 4503, sin IV: una comprobación rápida de cualquier programa de Rabbit. La RFC escribe la clave, el IV y cada 16 bytes del flujo en orden inverso.</p>
 </div>
 </section>

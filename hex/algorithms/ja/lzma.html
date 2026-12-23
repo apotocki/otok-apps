@@ -7,8 +7,8 @@
 <title>LZMA/LZMA2 · Otok Hex のアルゴリズム</title>
 <meta name="description" content="7-Zip や .xz の圧縮です。結果はとても小さく、圧縮は遅く、展開はそれより速く終わります。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -71,37 +71,37 @@
 <p>「圧縮」は LZMA2 なら <code>.xz</code>、LZMA なら <code>.lzma</code> を付けます。「展開」はどちらでも取り除くか、<code>.extracted</code> を付けます。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-compress">
 <h3>テキストを圧縮する<a class="anchor" href="#example-compress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lzma/#compress" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
 <ol>
 <li>テキスト <code>Hello Hello Hello Hello!</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li>「アルゴリズム」セクションで <b>LZMA/LZMA2</b>（「圧縮」グループ）を選びます。<a class="ref" href="#row-operation_type">モード</a> は「圧縮」です。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。結果が新しいタブで開きます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></p>
 <p>24 バイトのテキストが 72 バイトになります。大部分は <code>.xz</code> のヘッダーとチェックサムです。ファイル向けの形式です。</p>
 </div>
 <div class="example" id="example-xz">
 <h3>.xz ファイル<a class="anchor" href="#example-xz">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lzma/#xz" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></dd><dt>選択範囲</dt><dd>すべて</dd><dt>モード</dt><dd><code>展開</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></dd><dt>選択範囲</dt><dd>すべて</dd><dt>モード</dt><dd><code>展開</code></dd></dl>
 <ol>
 <li>バイト <code>FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</code> のファイルを開き、すべてを選択します。</li>
 <li><b>LZMA/LZMA2</b> を選び、<a class="ref" href="#row-operation_type">モード</a> を「展開」にします。<a class="ref" href="#row-lzmatype">形式</a> は LZMA2 です。<a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>プリセットの指定は不要です。必要なことはすべてデータに含まれています。<code>.xz</code> が壊れていると実行はエラーで終わります。</p>
 </div>
 <div class="example" id="example-lzma">
 <h3>.lzma ファイル<a class="anchor" href="#example-lzma">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lzma/#lzma" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>モード</dt><dd><code>展開</code></dd><dt>形式</dt><dd><code>LZMA</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>モード</dt><dd><code>展開</code></dd><dt>形式</dt><dd><code>LZMA</code></dd></dl>
 <ol>
 <li>バイト <code>5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</code> のファイルを開き、すべてを選択します。</li>
 <li><b>LZMA/LZMA2</b> を選び、<a class="ref" href="#row-operation_type">モード</a> を「展開」、<a class="ref" href="#row-lzmatype">形式</a> を LZMA にします。<a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>ヘッダーは 13 バイトで、パラメータ、辞書のサイズ、データの長さからなります。ここでは長さが <code>FF</code> 8 個、つまり不明で、データの終わりに終了マークがあります。</p>
 </div>
 </section>

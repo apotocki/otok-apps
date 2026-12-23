@@ -7,8 +7,8 @@
 <title>SPECK · Otok Hex algoritmaları</title>
 <meta name="description" content="NSA’nın 2013 tarihli hafif şifresi, AES komutları olmadan da çok hızlı. Simon, yongalar için olan kardeşidir.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -130,38 +130,38 @@
 <p>Şifrele <code>.speck</code> ekler, Şifreyi Çöz onu yeniden çıkarır ya da <code>.decrypted</code> ekler. Sonuçta yalnızca şifreli veri ve etiket vardır: anahtar da IV de içinde değildir, bu yüzden IV’yi de saklayın.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-encrypt">
 <h3>Şifrelenmiş bir cümle<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/speck/#encrypt" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Anahtar</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li><code>The quick brown fox jumps over the lazy dog</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
 <li>Algoritma bölümünde <b>SPECK</b> algoritmasını seçin (“Şifreleme” grubu); <a class="ref" href="#row-operation_type">Mod</a> “Şifrele”, <a class="ref" href="#row-specktype">Tür</a> 128/256, <a class="ref" href="#row-cmode">Şifreleme Modu</a> CBC, <a class="ref" href="#row-padding">Dolgu</a> PKCS durumundadır.</li>
 <li><a class="ref" href="#row-speckkey">Anahtar</a> satırına 32 bayt <code>00 01 02 … 1E 1F</code>, <a class="ref" href="#row-iv">IV</a> satırına 16 bayt <code>F0 F1 F2 … FE FF</code> yazın.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: sonuç yeni bir sekmede açılır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">22 1D 89 B1 4F DC E6 00 A1 64 6E D0 73 C5 A8 A2 CA AF 14 83 70 D4 EF 88 E6 00 32 29 D5 A2 14 0B 87 DF A0 25 01 1F 68 F4 F5 38 32 B3 D3 45 CB 02</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">22 1D 89 B1 4F DC E6 00 A1 64 6E D0 73 C5 A8 A2 CA AF 14 83 70 D4 EF 88 E6 00 32 29 D5 A2 14 0B 87 DF A0 25 01 1F 68 F4 F5 38 32 B3 D3 45 CB 02</span></p>
 <p>43 bayt ve 5 bayt dolgu 3 blok eder. OpenSSL’de bu şifre yoktur; C++ kitaplığı Crypto++’ta vardır. Böyle bir anahtar yalnızca denemek içindir.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>Ve geri<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/speck/#decrypt" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">22 1D 89 B1 4F DC E6 00 A1 64 6E D0 73 C5 A8 A2 CA AF 14 83 70 D4 EF 88 E6 00 32 29 D5 A2 14 0B 87 DF A0 25 01 1F 68 F4 F5 38 32 B3 D3 45 CB 02</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">22 1D 89 B1 4F DC E6 00 A1 64 6E D0 73 C5 A8 A2 CA AF 14 83 70 D4 EF 88 E6 00 32 29 D5 A2 14 0B 87 DF A0 25 01 1F 68 F4 F5 38 32 B3 D3 45 CB 02</span></dd><dt>Mod</dt><dd><code>Şifreyi Çöz</code></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">22 1D 89 B1 4F DC E6 00 A1 64 6E D0 73 C5 A8 A2 CA AF 14 83 70 D4 EF 88 E6 00 32 29 D5 A2 14 0B 87 DF A0 25 01 1F 68 F4 F5 38 32 B3 D3 45 CB 02</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">22 1D 89 B1 4F DC E6 00 A1 64 6E D0 73 C5 A8 A2 CA AF 14 83 70 D4 EF 88 E6 00 32 29 D5 A2 14 0B 87 DF A0 25 01 1F 68 F4 F5 38 32 B3 D3 45 CB 02</span></dd><dt>Mod</dt><dd><code>Şifreyi Çöz</code></dd><dt>Anahtar</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>İlk örneğin sonucunu açın ve bütün baytlarını seçin.</li>
 <li><b>SPECK</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Şifreyi Çöz” yapın, ilk örneğin anahtarını ve IV’sini yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Başka bir anahtarla çalıştırma neredeyse her zaman dolgu hatasıyla biter. Başka bir IV ile yalnızca ilk 16 bayt yanlış olur.</p>
 </div>
 <div class="example" id="example-block">
 <h3>Tek blok, yayımlanmış bir örnek<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/speck/#block" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>pooner. In those</code> · <span class="mono">70 6F 6F 6E 65 72 2E 20 49 6E 20 74 68 6F 73 65</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">70 6F 6F 6E 65 72 2E 20 49 6E 20 74 68 6F 73 65</span></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Şifreleme Modu</dt><dd><code>ECB</code></dd><dt>Dolgu</dt><dd><code>Sıfırlar</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">pooner. In those</code> · <span class="mono cp">70 6F 6F 6E 65 72 2E 20 49 6E 20 74 68 6F 73 65</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">70 6F 6F 6E 65 72 2E 20 49 6E 20 74 68 6F 73 65</span></dd><dt>Anahtar</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Şifreleme Modu</dt><dd><code>ECB</code></dd><dt>Dolgu</dt><dd><code>Sıfırlar</code></dd></dl>
 <ol>
 <li><code>pooner. In those</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
 <li><b>SPECK</b> algoritmasını seçin, <a class="ref" href="#row-cmode">Şifreleme Modu</a> satırını ECB, <a class="ref" href="#row-padding">Dolgu</a> satırını “Sıfırlar” yapın, ilk örneğin anahtarını yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">43 8F 18 9C 8D B4 EE 4E 3E F5 C0 05 04 01 09 41</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">43 8F 18 9C 8D B4 EE 4E 3E F5 C0 05 04 01 09 41</span></p>
 <p>Yazarların 128/256 için örneği: herhangi bir Speck programının hızlı denetimi. Yazarların makalesi baytları ters sırada yazar. PKCS ile ardından ikinci bir blok, yani dolgu gelirdi.</p>
 </div>
 </section>

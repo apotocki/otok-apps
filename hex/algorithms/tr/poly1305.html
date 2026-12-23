@@ -7,8 +7,8 @@
 <title>POLY1305 · Otok Hex algoritmaları</title>
 <meta name="description" content="Tek kullanımlık bir doğrulayıcı (RFC 8439): yalnızca bir ileti için bir anahtarla 16 baytlık bir etiket; ChaCha20-Poly1305&#x27;in MAC&#x27;i.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -59,59 +59,59 @@
 <p>Etiket 16 bayttır. Uzantı <code>.poly1305</code> olur.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-rfc8439">
 <h3>RFC 8439&#x27;un örneği<a class="anchor" href="#example-rfc8439">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#rfc8439" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>Cryptographic Forum Research Group</code> · <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Anahtar</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Cryptographic Forum Research Group</code> · <span class="mono cp">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Anahtar</dt><dd><span class="mono cp">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
 <ol>
 <li><code>Cryptographic Forum Research Group</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
 <li>Algoritma bölümünde <b>POLY1305</b>&#x27;i seçin (“Hash Fonksiyonları” grubu).</li>
 <li><a class="ref" href="#row-poly1305key">Anahtar</a> satırına 32 bayt <code>85 D6 BE 78 … F5 1B</code> yazın.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: etiket yeni bir sekmede açılır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
 <p>RFC 8439&#x27;un 2.5.2. bölümündeki örnek.</p>
 </div>
 <div class="example" id="example-part">
 <h3>Bir dosyanın bir parçasının etiketi<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#part" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>Message: Cryptographic Forum Research Group.</code> · <span class="mono">4D 65 73 73 61 67 65 3A 20 43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70 2E</span></dd><dt>Seçim</dt><dd>ofset 9, boyut 34: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Anahtar</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Message: Cryptographic Forum Research Group.</code> · <span class="mono cp">4D 65 73 73 61 67 65 3A 20 43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70 2E</span></dd><dt>Seçim</dt><dd>ofset 9, boyut 34: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Anahtar</dt><dd><span class="mono cp">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
 <ol>
 <li><code>Message: Cryptographic Forum Research Group.</code> metnini içeren bir dosya açın.</li>
 <li><code>Cryptographic Forum Research Group</code> metninin 34 baytını seçin: 9 konumundan başlayarak.</li>
 <li><b>POLY1305</b>&#x27;i seçin, <a class="ref" href="#row-poly1305key">Anahtar</a> satırına ilk örneğin anahtarını yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
 <p>Yalnızca seçili baytlar sayılır: sonuç önceki örneğinkidir.</p>
 </div>
 <div class="example" id="example-clamp">
 <h3>r&#x27;nin kenetlenen bitleri<a class="anchor" href="#example-clamp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#clamp" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Anahtar</dt><dd><span class="mono">FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Anahtar</dt><dd><span class="mono cp">FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
 <ol>
 <li><code>abc</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
 <li><b>POLY1305</b>&#x27;i seçin, <a class="ref" href="#row-poly1305key">Anahtar</a> satırına 16 bayt <code>FF</code> ve 16 bayt <code>00</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">4C 61 B8 0E A2 AC 88 0A A2 AC 88 0A A2 AC 88 0A</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">4C 61 B8 0E A2 AC 88 0A A2 AC 88 0A A2 AC 88 0A</span></p>
 <p><code>FF FF FF 0F FC FF FF 0F FC FF FF 0F FC FF FF 0F</code> anahtarı ve ardından 16 sıfır bayt aynı etiketi verir: bu kenetlemeden sonraki <code>r</code> değeridir, sıfırlanan bitleri sayılmaz.</p>
 </div>
 <div class="example" id="example-rzero">
 <h3>Sıfır bir r<a class="anchor" href="#example-rzero">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#rzero" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Anahtar</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Anahtar</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></dd></dl>
 <ol>
 <li>Önceki örneğin dosyasını açın ve bütün baytlarını seçin.</li>
 <li><b>POLY1305</b>&#x27;i seçin, <a class="ref" href="#row-poly1305key">Anahtar</a> satırına 16 sıfır bayt ve ardından <code>36 E5 F6 B5 … 86 3E</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></p>
 <p><code>r</code> sıfırken veri ne olursa olsun etiket <code>s</code> olur, RFC 8439&#x27;un A.3 ekindeki 2. test vektöründe olduğu gibi: anahtarın rastgele olması gerekmesinin bir nedeni.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Boş girdi<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#empty" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd><dt>Anahtar</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd><dt>Anahtar</dt><dd><span class="mono cp">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
 <ol>
 <li>Seçimi kaldırın.</li>
 <li><b>POLY1305</b>&#x27;i seçin, <a class="ref" href="#row-poly1305key">Anahtar</a> satırına ilk örneğin anahtarını yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: düğmede <i>Boş girdiyle çalıştır</i> yazar.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></p>
 <p>Blok yokken toplayıcı sıfır kalır: etiket <code>s</code>, anahtarın son 16 baytıdır.</p>
 </div>
 </section>

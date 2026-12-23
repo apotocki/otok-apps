@@ -7,8 +7,8 @@
 <title>PBKDF2 · Algoritmos do Otok Hex</title>
 <meta name="description" content="Uma chave a partir de uma senha (RFC 8018): HMAC repetido muitos milhares de vezes, para que adivinhar seja lento.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -77,71 +77,71 @@
 <p>Os bytes derivados. Em Python, <code>hashlib.pbkdf2_hmac(&quot;sha256&quot;, b&quot;passwd&quot;, b&quot;salt&quot;, 1, 64).hex()</code> dá os do primeiro exemplo. A extensão nomeia o hash: <code>.pbkdf2.sha256</code>, <code>.pbkdf2.sha1</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Exemplos</h2>
 <div class="example" id="example-rfc7914">
 <h3>Uma chave a partir de uma senha<a class="anchor" href="#example-rfc7914">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#rfc7914" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>passwd</code> · <span class="mono">70 61 73 73 77 64</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">70 61 73 73 77 64</span></dd><dt>Sal</dt><dd><code>salt</code> · <span class="mono">73 61 6C 74</span></dd><dt>Iterações</dt><dd><code>1</code></dd><dt>Comprimento da chave (bytes)</dt><dd><code>64</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">passwd</code> · <span class="mono cp">70 61 73 73 77 64</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">70 61 73 73 77 64</span></dd><dt>Sal</dt><dd><code class="cp">salt</code> · <span class="mono cp">73 61 6C 74</span></dd><dt>Iterações</dt><dd><code>1</code></dd><dt>Comprimento da chave (bytes)</dt><dd><code>64</code></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>passwd</code> e selecione todos os seus bytes.</li>
 <li>Na seção Algoritmo escolha <b>PBKDF2</b> (grupo Hashes); <a class="ref" href="#row-kdfhash">Tipo de hash</a> é SHA-256.</li>
 <li>Mude <a class="ref" href="#row-kdfsalt">Sal</a> para texto com o seu botão e digite <code>salt</code>; digite 1 em <a class="ref" href="#row-kdfiter">Iterações</a> e 64 em <a class="ref" href="#row-kdfsize">Comprimento da chave (bytes)</a>.</li>
 <li>Toque em <a class="ref" href="#row-run">Executar</a>: a chave abre em uma nova aba.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">55 AC 04 6E 56 E3 08 9F EC 16 91 C2 25 44 B6 05 F9 41 85 21 6D DE 04 65 E6 8B 9D 57 C2 0D AC BC 49 CA 9C CC F1 79 B6 45 99 16 64 B3 9D 77 EF 31 7C 71 B8 45 B1 E3 0B D5 09 11 20 41 D3 A1 97 83</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">55 AC 04 6E 56 E3 08 9F EC 16 91 C2 25 44 B6 05 F9 41 85 21 6D DE 04 65 E6 8B 9D 57 C2 0D AC BC 49 CA 9C CC F1 79 B6 45 99 16 64 B3 9D 77 EF 31 7C 71 B8 45 B1 E3 0B D5 09 11 20 41 D3 A1 97 83</span></p>
 <p>O primeiro vetor de PBKDF2 da RFC 7914. Uma só iteração serve apenas para teste: não protege nada.</p>
 </div>
 <div class="example" id="example-part">
 <h3>A senha como parte de um arquivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#part" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>password=passwd;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 64 3B</span></dd><dt>Seleção</dt><dd>deslocamento 9, tamanho 6: <span class="mono">70 61 73 73 77 64</span></dd><dt>Sal</dt><dd><code>salt</code> · <span class="mono">73 61 6C 74</span></dd><dt>Iterações</dt><dd><code>1</code></dd><dt>Comprimento da chave (bytes)</dt><dd><code>64</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">password=passwd;</code> · <span class="mono cp">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 64 3B</span></dd><dt>Seleção</dt><dd>deslocamento 9, tamanho 6: <span class="mono">70 61 73 73 77 64</span></dd><dt>Sal</dt><dd><code class="cp">salt</code> · <span class="mono cp">73 61 6C 74</span></dd><dt>Iterações</dt><dd><code>1</code></dd><dt>Comprimento da chave (bytes)</dt><dd><code>64</code></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>password=passwd;</code>.</li>
 <li>Selecione os 6 bytes <code>passwd</code>: a partir do deslocamento 9.</li>
 <li>Escolha <b>PBKDF2</b>, preencha as linhas como no primeiro exemplo e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">55 AC 04 6E 56 E3 08 9F EC 16 91 C2 25 44 B6 05 F9 41 85 21 6D DE 04 65 E6 8B 9D 57 C2 0D AC BC 49 CA 9C CC F1 79 B6 45 99 16 64 B3 9D 77 EF 31 7C 71 B8 45 B1 E3 0B D5 09 11 20 41 D3 A1 97 83</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">55 AC 04 6E 56 E3 08 9F EC 16 91 C2 25 44 B6 05 F9 41 85 21 6D DE 04 65 E6 8B 9D 57 C2 0D AC BC 49 CA 9C CC F1 79 B6 45 99 16 64 B3 9D 77 EF 31 7C 71 B8 45 B1 E3 0B D5 09 11 20 41 D3 A1 97 83</span></p>
 <p>Só contam os bytes selecionados: o resultado é o do primeiro exemplo. Uma quebra de linha no fim do arquivo também faria parte da senha, se estivesse selecionada.</p>
 </div>
 <div class="example" id="example-iterations">
 <h3>80000 iterações<a class="anchor" href="#example-iterations">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#iterations" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>Password</code> · <span class="mono">50 61 73 73 77 6F 72 64</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">50 61 73 73 77 6F 72 64</span></dd><dt>Sal</dt><dd><code>NaCl</code> · <span class="mono">4E 61 43 6C</span></dd><dt>Iterações</dt><dd><code>80000</code></dd><dt>Comprimento da chave (bytes)</dt><dd><code>64</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">Password</code> · <span class="mono cp">50 61 73 73 77 6F 72 64</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">50 61 73 73 77 6F 72 64</span></dd><dt>Sal</dt><dd><code class="cp">NaCl</code> · <span class="mono cp">4E 61 43 6C</span></dd><dt>Iterações</dt><dd><code>80000</code></dd><dt>Comprimento da chave (bytes)</dt><dd><code>64</code></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>Password</code> e selecione todos os seus bytes.</li>
 <li>Escolha <b>PBKDF2</b>, digite <code>NaCl</code> como texto em <a class="ref" href="#row-kdfsalt">Sal</a>, 80000 em <a class="ref" href="#row-kdfiter">Iterações</a> e 64 em <a class="ref" href="#row-kdfsize">Comprimento da chave (bytes)</a>, e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">4D DC D8 F6 0B 98 BE 21 83 0C EE 5E F2 27 01 F9 64 1A 44 18 D0 4C 04 14 AE FF 08 87 6B 34 AB 56 A1 D4 25 A1 22 58 33 54 9A DB 84 1B 51 C9 B3 17 6A 27 2B DE BB A1 D0 78 47 8F 62 B3 97 F3 3C 8D</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">4D DC D8 F6 0B 98 BE 21 83 0C EE 5E F2 27 01 F9 64 1A 44 18 D0 4C 04 14 AE FF 08 87 6B 34 AB 56 A1 D4 25 A1 22 58 33 54 9A DB 84 1B 51 C9 B3 17 6A 27 2B DE BB A1 D0 78 47 8F 62 B3 97 F3 3C 8D</span></p>
 <p>O segundo vetor de PBKDF2 da RFC 7914.</p>
 </div>
 <div class="example" id="example-wpa2">
 <h3>A chave de uma rede WPA2<a class="anchor" href="#example-wpa2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#wpa2" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tipo de hash</dt><dd><code>SHA1</code></dd><dt>Sal</dt><dd><code>IEEE</code> · <span class="mono">49 45 45 45</span></dd><dt>Iterações</dt><dd><code>4096</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tipo de hash</dt><dd><code>SHA1</code></dd><dt>Sal</dt><dd><code class="cp">IEEE</code> · <span class="mono cp">49 45 45 45</span></dd><dt>Iterações</dt><dd><code>4096</code></dd></dl>
 <ol>
 <li>Abra um arquivo com a senha do Wi-Fi, <code>password</code>, e selecione todos os seus bytes.</li>
 <li>Escolha <b>PBKDF2</b> e selecione SHA1 em <a class="ref" href="#row-kdfhash">Tipo de hash</a>.</li>
 <li>Digite o nome da rede, <code>IEEE</code>, como texto em <a class="ref" href="#row-kdfsalt">Sal</a> e 4096 em <a class="ref" href="#row-kdfiter">Iterações</a>; <a class="ref" href="#row-kdfsize">Comprimento da chave (bytes)</a> continua em 32. Toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">F4 2C 6F C5 2D F0 EB EF 9E BB 4B 90 B3 8A 5F 90 2E 83 FE 1B 13 5A 70 E2 3A ED 76 2E 97 10 A1 2E</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">F4 2C 6F C5 2D F0 EB EF 9E BB 4B 90 B3 8A 5F 90 2E 83 FE 1B 13 5A 70 E2 3A ED 76 2E 97 10 A1 2E</span></p>
 <p>Um vetor de teste do IEEE 802.11i. O nome é o sal, por isso a mesma senha dá outra chave em outra rede.</p>
 </div>
 <div class="example" id="example-bip39">
 <h3>A semente de uma carteira BIP-39<a class="anchor" href="#example-bip39">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#bip39" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about</code> · <span class="mono">61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 6F 75 74</span></dd><dt>Seleção</dt><dd>tudo</dd><dt>Tipo de hash</dt><dd><code>SHA-512</code></dd><dt>Sal</dt><dd><code>mnemonicTREZOR</code> · <span class="mono">6D 6E 65 6D 6F 6E 69 63 54 52 45 5A 4F 52</span></dd><dt>Iterações</dt><dd><code>2048</code></dd><dt>Comprimento da chave (bytes)</dt><dd><code>64</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about</code> · <span class="mono cp">61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 61 6E 64 6F 6E 20 61 62 6F 75 74</span></dd><dt>Seleção</dt><dd>tudo</dd><dt>Tipo de hash</dt><dd><code>SHA-512</code></dd><dt>Sal</dt><dd><code class="cp">mnemonicTREZOR</code> · <span class="mono cp">6D 6E 65 6D 6F 6E 69 63 54 52 45 5A 4F 52</span></dd><dt>Iterações</dt><dd><code>2048</code></dd><dt>Comprimento da chave (bytes)</dt><dd><code>64</code></dd></dl>
 <ol>
 <li>Abra um arquivo com as 12 palavras <code>abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about</code>, com um espaço entre elas, e selecione todos os seus bytes.</li>
 <li>Escolha <b>PBKDF2</b> e selecione SHA-512 em <a class="ref" href="#row-kdfhash">Tipo de hash</a>.</li>
 <li>Digite <code>mnemonicTREZOR</code> como texto em <a class="ref" href="#row-kdfsalt">Sal</a>, 2048 em <a class="ref" href="#row-kdfiter">Iterações</a> e 64 em <a class="ref" href="#row-kdfsize">Comprimento da chave (bytes)</a>, e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">C5 52 57 C3 60 C0 7C 72 02 9A EB C1 B5 3C 05 ED 03 62 AD A3 8E AD 3E 3E 9E FA 37 08 E5 34 95 53 1F 09 A6 98 75 99 D1 82 64 C1 E1 C9 2F 2C F1 41 63 0C 7A 3C 4A B7 C8 1B 2F 00 16 98 E7 46 3B 04</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">C5 52 57 C3 60 C0 7C 72 02 9A EB C1 B5 3C 05 ED 03 62 AD A3 8E AD 3E 3E 9E FA 37 08 E5 34 95 53 1F 09 A6 98 75 99 D1 82 64 C1 E1 C9 2F 2C F1 41 63 0C 7A 3C 4A B7 C8 1B 2F 00 16 98 E7 46 3B 04</span></p>
 <p>O primeiro vetor de teste do BIP-39: o sal é a palavra <code>mnemonic</code> e a frase secreta, aqui <code>TREZOR</code>. Nunca digite as palavras de uma carteira real em arquivos ou páginas da web.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>A entrada vazia<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/pbkdf2/#empty" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>nenhuma (entrada vazia)</dd><dt>Sal</dt><dd><code>salt</code> · <span class="mono">73 61 6C 74</span></dd><dt>Iterações</dt><dd><code>1</code></dd><dt>Comprimento da chave (bytes)</dt><dd><code>64</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seleção</dt><dd>nenhuma (entrada vazia)</dd><dt>Sal</dt><dd><code class="cp">salt</code> · <span class="mono cp">73 61 6C 74</span></dd><dt>Iterações</dt><dd><code>1</code></dd><dt>Comprimento da chave (bytes)</dt><dd><code>64</code></dd></dl>
 <ol>
 <li>Desfaça a seleção.</li>
 <li>Escolha <b>PBKDF2</b>, preencha as linhas como no primeiro exemplo e toque em <a class="ref" href="#row-run">Executar</a>: o botão diz <i>Executar com entrada vazia</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">F1 35 C2 79 93 BA F9 87 73 C5 CD B4 0A 57 06 CE 6A 34 5C DE 61 B0 00 A6 78 58 65 0C D6 A3 24 D7 50 BD 42 08 53 1A 69 F9 DE 12 72 8C F5 B1 EC 54 B4 79 FD C6 C8 21 1C 2E 24 E1 9D 52 19 17 1E 09</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">F1 35 C2 79 93 BA F9 87 73 C5 CD B4 0A 57 06 CE 6A 34 5C DE 61 B0 00 A6 78 58 65 0C D6 A3 24 D7 50 BD 42 08 53 1A 69 F9 DE 12 72 8C F5 B1 EC 54 B4 79 FD C6 C8 21 1C 2E 24 E1 9D 52 19 17 1E 09</span></p>
 <p>A chave de uma senha vazia.</p>
 </div>
 </section>

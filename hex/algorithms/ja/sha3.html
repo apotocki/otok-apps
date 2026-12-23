@@ -7,8 +7,8 @@
 <title>SHA-3 · Otok Hex のアルゴリズム</title>
 <meta name="description" content="FIPS 202 の Keccak ハッシュファミリー：SHA3-224、SHA3-256、SHA3-384、SHA3-512。SHA-2 とはまったく違う構造で、SHA-2 が破られたときの予備です。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -59,49 +59,49 @@
 <p>SHA3-256 は 32 バイトです。<code>sha3sum -a 256</code> や <code>openssl dgst -sha3-256</code> は最初の例のハッシュを <code>3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532</code> と表示します。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-abc">
 <h3>テキストのハッシュ<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#abc" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>アルゴリズム</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>アルゴリズム</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>テキスト <code>abc</code>（3 バイト）のファイルを開きます。</li>
 <li>そのバイトをすべて選択します。</li>
 <li>「アルゴリズム」セクションで <b>SHA3-224/256/384/512</b>（「ハッシュ」グループ）を選びます。<a class="ref" href="#row-sha3bits">ビット数</a> は 256 です。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。ハッシュが新しいタブで開きます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
 <p>NIST のテストベクターの例で、実装の簡単な確認になります。</p>
 </div>
 <div class="example" id="example-part">
 <h3>ファイルの一部のハッシュ<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>アルゴリズム</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>ファイル</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>アルゴリズム</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>ファイル</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>テキスト <code>Hello, abc!</code> のファイルを開きます。</li>
 <li><code>abc</code> の 3 バイトを選択します（オフセット 7 から）。</li>
 <li><b>SHA3-224/256/384/512</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">3A 98 5D A7 4F E2 25 B2 04 5C 17 2D 6B D3 90 BD 85 5F 08 6E 3E 9D 52 5B 46 BF E2 45 11 43 15 32</span></p>
 <p>選択したバイトだけが対象です。結果は最初の例と同じです。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空の入力<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#empty" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>アルゴリズム</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
+<dl class="io"><dt>アルゴリズム</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
 <ol>
 <li>選択を解除します。</li>
 <li><b>SHA3-224/256/384/512</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>空の入力で実行</i> と表示されます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">A7 FF C6 F8 BF 1E D7 66 51 C1 47 56 A0 61 D6 62 F5 80 FF 4D E4 3B 49 FA 82 D8 0A 4B 80 F8 43 4A</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">A7 FF C6 F8 BF 1E D7 66 51 C1 47 56 A0 61 D6 62 F5 80 FF 4D E4 3B 49 FA 82 D8 0A 4B 80 F8 43 4A</span></p>
 <p>空のファイルのハッシュです。チェックサムファイルに <code>a7ffc6f8…80f8434a</code> があれば、そのファイルは空でした。</p>
 </div>
 <div class="example" id="example-sha3512">
 <h3>別のメンバー：SHA3-512<a class="anchor" href="#example-sha3512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha3/#sha3512" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>アルゴリズム</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>ビット数</dt><dd><code>512</code></dd></dl>
+<dl class="io"><dt>アルゴリズム</dt><dd><code>SHA3-224/256/384/512</code></dd><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>ビット数</dt><dd><code>512</code></dd></dl>
 <ol>
 <li>テキスト <code>abc</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>SHA3-224/256/384/512</b> を選び、<a class="ref" href="#row-sha3bits">ビット数</a> を 512 にして <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">B7 51 85 0B 1A 57 16 8A 56 93 CD 92 4B 6B 09 6E 08 F6 21 82 74 44 F7 0D 88 4F 5D 02 40 D2 71 2E 10 E1 16 E9 19 2A F3 C9 1A 7E C5 76 47 E3 93 40 57 34 0B 4C F4 08 D5 A5 65 92 F8 27 4E EC 53 F0</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">B7 51 85 0B 1A 57 16 8A 56 93 CD 92 4B 6B 09 6E 08 F6 21 82 74 44 F7 0D 88 4F 5D 02 40 D2 71 2E 10 E1 16 E9 19 2A F3 C9 1A 7E C5 76 47 E3 93 40 57 34 0B 4C F4 08 D5 A5 65 92 F8 27 4E EC 53 F0</span></p>
 <p>64 バイトで、同じテキストの SHA3-256 とも SHA-512 とも何の共通点もありません。</p>
 </div>
 </section>

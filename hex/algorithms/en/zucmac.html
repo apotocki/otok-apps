@@ -7,8 +7,8 @@
 <title>ZUC MAC · Otok Hex algorithms</title>
 <meta name="description" content="The MAC of ZUC, China&#x27;s stream cipher: 128-EIA3 of LTE and 5G (a 4-byte tag), ZUC-256&#x27;s tags of 4, 8, 16 bytes.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -113,11 +113,11 @@
             <code>.128-eia3</code>, <code>.zuc-128-mac</code>, <code>.zuc-256-mac</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-eia3">
 <h3>128-EIA3<a class="anchor" href="#example-eia3">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#eia3" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>Counter</dt><dd><code>2839566810</code></dd><dt>Bearer</dt><dd><code>10</code></dd><dt>Direction</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono cp">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>Counter</dt><dd><code class="cp">2839566810</code></dd><dt>Bearer</dt><dd><code>10</code></dd><dt>Direction</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>The quick brown fox jumps over the lazy dog</code> and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>ZUC MAC</b> (group Hashes); <a class="ref" href="#row-zucmactype">Type</a> is
@@ -127,65 +127,65 @@
             <a class="ref" href="#row-zucdirection">Direction</a>.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the tag opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">7D B0 48 C7</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">7D B0 48 C7</span></p>
 <p>The key, COUNT, BEARER and DIRECTION of 3GPP&#x27;s second test set over a sentence of whole bytes.</p>
 </div>
 <div class="example" id="example-part">
 <h3>The tag of a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Message: The quick brown fox jumps over the lazy dog.</code> · <span class="mono">4D 65 73 73 61 67 65 3A 20 54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67 2E</span></dd><dt>Selection</dt><dd>offset 9, size 43: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>Counter</dt><dd><code>2839566810</code></dd><dt>Bearer</dt><dd><code>10</code></dd><dt>Direction</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Message: The quick brown fox jumps over the lazy dog.</code> · <span class="mono cp">4D 65 73 73 61 67 65 3A 20 54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67 2E</span></dd><dt>Selection</dt><dd>offset 9, size 43: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono cp">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>Counter</dt><dd><code class="cp">2839566810</code></dd><dt>Bearer</dt><dd><code>10</code></dd><dt>Direction</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>Message: The quick brown fox jumps over the lazy dog.</code>.</li>
 <li>Select the 43 bytes of the sentence: from offset 9.</li>
 <li>Choose <b>ZUC MAC</b>, type the key, COUNT, BEARER and DIRECTION of the first example and tap
             <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">7D B0 48 C7</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">7D B0 48 C7</span></p>
 <p>Only the selected bytes count: the result is the first example&#x27;s.</p>
 </div>
 <div class="example" id="example-rawiv">
 <h3>ZUC-128 with the IV of EIA3<a class="anchor" href="#example-rawiv">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#rawiv" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Type</dt><dd><code>ZUC-128</code></dd><dt>Key</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>IV</dt><dd><span class="mono">A9 40 59 DA 50 00 00 00 29 40 59 DA 50 00 80 00</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Type</dt><dd><code>ZUC-128</code></dd><dt>Key</dt><dd><span class="mono cp">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>IV</dt><dd><span class="mono cp">A9 40 59 DA 50 00 00 00 29 40 59 DA 50 00 80 00</span></dd></dl>
 <ol>
 <li>Open the file of the first example and select all of its bytes.</li>
 <li>Choose <b>ZUC MAC</b>, pick ZUC-128 in <a class="ref" href="#row-zucmactype">Type</a> and type the key of the first
             example.</li>
 <li>Type the 16 bytes <code>A9 40 59 DA 50 00 00 00 29 40 59 DA 50 00 80 00</code> into <a class="ref" href="#row-iv">IV</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">7D B0 48 C7</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">7D B0 48 C7</span></p>
 <p>The first example&#x27;s tag: EIA3 is ZUC-128&#x27;s MAC with this IV - COUNT, BEARER (shifted by 3 bits)
             and zeros, twice, the top bit of the bytes 8 and 14 flipped by DIRECTION.</p>
 </div>
 <div class="example" id="example-zuc256">
 <h3>ZUC-256<a class="anchor" href="#example-zuc256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#zuc256" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Type</dt><dd><code>ZUC-256</code></dd><dt>Key</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Type</dt><dd><code>ZUC-256</code></dd><dt>Key</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
 <ol>
 <li>Open a file of 50 zero bytes and select all of them.</li>
 <li>Choose <b>ZUC MAC</b>, pick ZUC-256 in <a class="ref" href="#row-zucmactype">Type</a>, type 32 zero bytes into
             <a class="ref" href="#row-zuckey">Key</a> and 25 zero bytes into <a class="ref" href="#row-iv">IV</a>, and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">9B 97 2A 74</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">9B 97 2A 74</span></p>
 <p>The first MAC example of the ZUC-256 paper: 400 zero bits, the zero key and IV, a 4-byte tag.</p>
 </div>
 <div class="example" id="example-zuc256tag16">
 <h3>A 16-byte tag of ZUC-256<a class="anchor" href="#example-zuc256tag16">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#zuc256tag16" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Type</dt><dd><code>ZUC-256</code></dd><dt>Key</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Tag Size (bytes)</dt><dd><code>16</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Type</dt><dd><code>ZUC-256</code></dd><dt>Key</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Tag Size (bytes)</dt><dd><code>16</code></dd></dl>
 <ol>
 <li>Do as in the previous example, and pick 16 in <a class="ref" href="#row-zuctagsz">Tag Size (bytes)</a> before tapping
             <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">D8 5E 54 BB CB 96 00 96 70 84 C9 52 A1 65 4B 26</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">D8 5E 54 BB CB 96 00 96 70 84 C9 52 A1 65 4B 26</span></p>
 <p>The same paper&#x27;s 128-bit tag: it doesn&#x27;t start with the 4-byte one, each size has constants of its
             own.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd><dt>Key</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>Counter</dt><dd><code>2839566810</code></dd><dt>Bearer</dt><dd><code>10</code></dd><dt>Direction</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd><dt>Key</dt><dd><span class="mono cp">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>Counter</dt><dd><code class="cp">2839566810</code></dd><dt>Bearer</dt><dd><code>10</code></dd><dt>Direction</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>Clear the selection.</li>
 <li>Choose <b>ZUC MAC</b>, type the key, COUNT, BEARER and DIRECTION of the first example and tap
             <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Empty Input</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">73 7B 3D 84</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">73 7B 3D 84</span></p>
 <p>No bits, only the two windows: the tag of nothing still depends on the key and the packet&#x27;s numbers.</p>
 </div>
 </section>

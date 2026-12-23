@@ -7,8 +7,8 @@
 <title>MAGMA (Магма, ГОСТ 34.12-2018) · Otok Hex algoritmaları</title>
 <meta name="description" content="Bugün Magma denen Sovyet şifresi GOST 28147-89; 8 baytlık bloklar, 256 bitlik anahtar. İki biçimi de vardır.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -137,49 +137,49 @@
 <p>Şifrele <code>.magma</code> ekler, Şifreyi Çöz onu yeniden çıkarır ya da <code>.decrypted</code> ekler. Sonuçta yalnızca şifreli veri ve etiket vardır: anahtar da IV de içinde değildir, bu yüzden IV’yi de saklayın. Dışa aktarılan anahtar <code>.kexp15</code>, içe aktarılan <code>.key</code> alır.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-encrypt">
 <h3>Şifrelenmiş bir cümle<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/magma/#encrypt" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Anahtar</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li><code>The quick brown fox jumps over the lazy dog</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
 <li>Algoritma bölümünde <b>MAGMA (Магма, ГОСТ 34.12-2018)</b> algoritmasını seçin (“Şifreleme” grubu); <a class="ref" href="#row-operation_type">Mod</a> “Şifrele”, <a class="ref" href="#row-magmastd">Standart</a> GOST R 34.12-2015, <a class="ref" href="#row-cmode">Şifreleme Modu</a> CBC, <a class="ref" href="#row-padding">Dolgu</a> PKCS durumundadır.</li>
 <li><a class="ref" href="#row-magmakey">Anahtar</a> satırına 32 bayt <code>00 01 02 … 1E 1F</code>, <a class="ref" href="#row-iv">IV</a> satırına 8 bayt <code>F0 F1 F2 F3 F4 F5 F6 F7</code> yazın.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: sonuç yeni bir sekmede açılır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></p>
 <p>43 bayt ve 5 bayt dolgu 6 blok eder. OpenSSL’de bu şifre yalnızca gost-engine eklenince vardır. Böyle bir anahtar yalnızca denemek içindir.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>Ve geri<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/magma/#decrypt" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></dd><dt>Mod</dt><dd><code>Şifreyi Çöz</code></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></dd><dt>Mod</dt><dd><code>Şifreyi Çöz</code></dd><dt>Anahtar</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>İlk örneğin sonucunu açın ve bütün baytlarını seçin.</li>
 <li><b>MAGMA (Магма, ГОСТ 34.12-2018)</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Şifreyi Çöz” yapın, ilk örneğin anahtarını ve IV’sini yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Başka bir anahtarla çalıştırma neredeyse her zaman dolgu hatasıyla biter. Başka bir IV ile yalnızca ilk 8 bayt yanlış olur.</p>
 </div>
 <div class="example" id="example-block">
 <h3>Tek blok, yayımlanmış bir örnek<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/magma/#block" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">FE DC BA 98 76 54 32 10</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">FE DC BA 98 76 54 32 10</span></dd><dt>Anahtar</dt><dd><span class="mono">FF EE DD CC BB AA 99 88 77 66 55 44 33 22 11 00 F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd><dt>Şifreleme Modu</dt><dd><code>ECB</code></dd><dt>Dolgu</dt><dd><code>Sıfırlar</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">FE DC BA 98 76 54 32 10</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">FE DC BA 98 76 54 32 10</span></dd><dt>Anahtar</dt><dd><span class="mono cp">FF EE DD CC BB AA 99 88 77 66 55 44 33 22 11 00 F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd><dt>Şifreleme Modu</dt><dd><code>ECB</code></dd><dt>Dolgu</dt><dd><code>Sıfırlar</code></dd></dl>
 <ol>
 <li><code>FE DC BA 98 76 54 32 10</code> baytlarını içeren bir dosya açın ve hepsini seçin.</li>
 <li><b>MAGMA (Магма, ГОСТ 34.12-2018)</b> algoritmasını seçin, <a class="ref" href="#row-cmode">Şifreleme Modu</a> satırını ECB, <a class="ref" href="#row-padding">Dolgu</a> satırını “Sıfırlar” yapın.</li>
 <li><a class="ref" href="#row-magmakey">Anahtar</a> satırına 32 bayt <code>FF EE DD CC BB AA 99 88 77 66 55 44 33 22 11 00 F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">4E E9 01 E5 C2 D8 CA 3D</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">4E E9 01 E5 C2 D8 CA 3D</span></p>
 <p>Standardın ve RFC 8891’in örneği: herhangi bir Magma programının hızlı denetimi. PKCS ile ardından ikinci bir blok, yani dolgu gelirdi.</p>
 </div>
 <div class="example" id="example-gost89">
 <h3>Eski GOST 28147-89<a class="anchor" href="#example-gost89">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/magma/#gost89" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Standart</dt><dd><code>GOST 28147-89</code></dd><dt>Anahtar</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Şifreleme Modu</dt><dd><code>CNT</code></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Standart</dt><dd><code>GOST 28147-89</code></dd><dt>Anahtar</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Şifreleme Modu</dt><dd><code>CNT</code></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>İlk örneğin dosyasını açın ve bütün baytlarını seçin.</li>
 <li><b>MAGMA (Магма, ГОСТ 34.12-2018)</b> algoritmasını seçin, <a class="ref" href="#row-magmastd">Standart</a> satırını GOST 28147-89, <a class="ref" href="#row-cmode">Şifreleme Modu</a> satırını CNT yapın, ilk örneğin anahtarını ve IV’sini yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">0C 2E 37 60 06 41 AE 1B 85 C0 85 9E D2 2D 56 B1 8D 0C 05 02 00 E8 5B 0E 7C 4D 49 94 0E 7C A0 6C DA DC 0F D7 23 15 95 4B B5 E8 5C</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">0C 2E 37 60 06 41 AE 1B 85 C0 85 9E D2 2D 56 B1 8D 0C 05 02 00 E8 5B 0E 7C 4D 49 94 0E 7C A0 6C DA DC 0F D7 23 15 95 4B B5 E8 5C</span></p>
 <p>Bu, gost-engine’in <code>gost89-cnt</code>’sidir; <a class="ref" href="#row-magmasbox">S-kutusu</a> satırında başta seçili olan CryptoPro A S kutusunu kullanır. Başka bir S kutusuyla hata olmaz, yalnızca anlamsız baytlar çıkar.</p>
 </div>
 </section>

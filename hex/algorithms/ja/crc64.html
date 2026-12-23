@@ -7,8 +7,8 @@
 <title>CRC-64 · Otok Hex のアルゴリズム</title>
 <meta name="description" content="64 ビット巡回冗長検査：ECMA-182 と XZ ファイルの CRC-64。「バリアント」行でパラメーターを選びます。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -100,42 +100,42 @@
 <p>CRC-64 は 8 バイトで、最上位バイトから表示されます。.xz ファイルは最下位バイトから保存します。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-check">
 <h3>チェック値<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#check" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>バリアント</dt><dd><code>CRC-64 (ECMA-182)</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>バリアント</dt><dd><code>CRC-64 (ECMA-182)</code></dd></dl>
 <ol>
 <li>テキスト <code>123456789</code>（9 バイト）のファイルを開き、そのバイトをすべて選択します。</li>
 <li>「アルゴリズム」セクションで <b>CRC-64</b> を選びます。</li>
 <li><a class="ref" href="#row-crcvariant">バリアント</a> で <b>CRC-64 (ECMA-182)</b> を選びます。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x6C40 DF5F 0B49 7347</code></p>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result cp">0x6C40 DF5F 0B49 7347</code></p>
 <p>上の表にあるそのバリアントのチェック値です。</p>
 </div>
 <div class="example" id="example-xz">
 <h3>別のバリアント：CRC-64/XZ<a class="anchor" href="#example-xz">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#xz" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>バリアント</dt><dd><code>CRC-64/XZ</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>バリアント</dt><dd><code>CRC-64/XZ</code></dd></dl>
 <ol>
 <li>テキスト <code>123456789</code>（9 バイト）のファイルを開き、そのバイトをすべて選択します。</li>
 <li>「アルゴリズム」セクションで <b>CRC-64</b> を選びます。</li>
 <li><a class="ref" href="#row-crcvariant">バリアント</a> で <b>CRC-64/XZ</b> を選びます。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x995D C9BB DF19 39FA</code></p>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result cp">0x995D C9BB DF19 39FA</code></p>
 <p>同じバイトでも、バリアントが違えば CRC も違います。このテキストの .xz ファイルが保存するチェック値です。</p>
 </div>
 <div class="example" id="example-custom">
 <h3>リストにない CRC<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#custom" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>バリアント</dt><dd><code>カスタム</code></dd><dt>多項式</dt><dd><code>0x1B</code></dd><dt>初期値</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>最終 XOR</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>入力を反転</dt><dd><code>はい</code></dd><dt>出力を反転</dt><dd><code>はい</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>バリアント</dt><dd><code>カスタム</code></dd><dt>多項式</dt><dd><code>0x1B</code></dd><dt>初期値</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>最終 XOR</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>入力を反転</dt><dd><code>はい</code></dd><dt>出力を反転</dt><dd><code>はい</code></dd></dl>
 <ol>
 <li>テキスト <code>123456789</code>（9 バイト）のファイルを開き、そのバイトをすべて選択します。</li>
 <li>「アルゴリズム」セクションで <b>CRC-64</b> を選びます。</li>
 <li><a class="ref" href="#row-crcvariant">バリアント</a> で <b>カスタム</b> を選び、<a class="ref" href="#row-crcpoly">多項式</a> を <code>1B</code>、<a class="ref" href="#row-crcinit">初期値</a> と <a class="ref" href="#row-crcxor">最終 XOR</a> を <code>FFFFFFFFFFFFFFFF</code>、<a class="ref" href="#row-crcir">入力を反転</a> と <a class="ref" href="#row-crcrr">出力を反転</a> を <b>はい</b> にします。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-result">結果</a>: <code class="result">0xB909 56C7 75A4 1001</code></p>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result cp">0xB909 56C7 75A4 1001</code></p>
 <p>CRC カタログの CRC-64/GO-ISO のチェック値です。これはバリアントにありませんが、この幅の CRC ならどれでもこうして設定できます。</p>
 </div>
 </section>

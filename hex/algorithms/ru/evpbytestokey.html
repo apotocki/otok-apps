@@ -7,8 +7,8 @@
 <title>EVP_BYTESTOKEY · алгоритмы Otok Hex</title>
 <meta name="description" content="Ключ и IV, которые openssl enc получает из пароля без -pbkdf2: для файлов, начинающихся с Salted__.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -84,11 +84,11 @@
 <p>EVP_BYTESTOKEY: текст, по строке на соль, ключ и IV, в hex. Если соли или IV нет, нет и её строки. Расширение — <code>.evp-key.txt</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Копировать" data-copied="Скопировано">
 <h2>Примеры</h2>
 <div class="example" id="example-openssl">
 <h3>Ключ и IV команды openssl enc<a class="anchor" href="#example-openssl">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#openssl" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Соль</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Соль</dt><dd><span class="mono cp">01 02 03 04 05 06 07 08</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>password</code> и выделите все его байты.</li>
 <li>В разделе «Алгоритм» выберите <b>EVP_BYTESTOKEY</b> (группа «Хеши»); <a class="ref" href="#row-kdfhash">Тип хеша</a> — SHA-256, <a class="ref" href="#row-kdfiter">Итерации</a> — 1, <a class="ref" href="#row-kdfsize">Длина ключа (байт)</a> — 32, <a class="ref" href="#row-evpivsize">Длина IV (байт)</a> — 16.</li>
@@ -96,7 +96,7 @@
 <li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: текст откроется в новой вкладке.</li>
 </ol>
 <p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: </p>
-<pre class="mono result-text">salt=0102030405060708
+<pre class="mono result-text cp">salt=0102030405060708
 key=2435177F1410536BAAD2ACC155C0F94783D58384573CB0F72157443606285D3F
 iv =F96EFC044E0F1613BF324245C95E7411
 </pre>
@@ -104,14 +104,14 @@ iv =F96EFC044E0F1613BF324245C95E7411
 </div>
 <div class="example" id="example-part">
 <h3>Пароль — часть файла<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#part" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>password=password;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Выделение</dt><dd>смещение 9, размер 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Соль</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">password=password;</code> · <span class="mono cp">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Выделение</dt><dd>смещение 9, размер 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Соль</dt><dd><span class="mono cp">01 02 03 04 05 06 07 08</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>password=password;</code>.</li>
 <li>Выделите второе <code>password</code>, 8 байт: со смещения 9.</li>
 <li>Выберите <b>EVP_BYTESTOKEY</b>, введите <code>01 02 03 04 05 06 07 08</code> в <a class="ref" href="#row-kdfsalt">Соль</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: </p>
-<pre class="mono result-text">salt=0102030405060708
+<pre class="mono result-text cp">salt=0102030405060708
 key=2435177F1410536BAAD2ACC155C0F94783D58384573CB0F72157443606285D3F
 iv =F96EFC044E0F1613BF324245C95E7411
 </pre>
@@ -119,14 +119,14 @@ iv =F96EFC044E0F1613BF324245C95E7411
 </div>
 <div class="example" id="example-file">
 <h3>Ключ зашифрованного файла<a class="anchor" href="#example-file">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#file" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>pass phrase</code> · <span class="mono">70 61 73 73 20 70 68 72 61 73 65</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">70 61 73 73 20 70 68 72 61 73 65</span></dd><dt>Соль</dt><dd><span class="mono">3C 99 2C B0 52 80 9C DC</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">pass phrase</code> · <span class="mono cp">70 61 73 73 20 70 68 72 61 73 65</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">70 61 73 73 20 70 68 72 61 73 65</span></dd><dt>Соль</dt><dd><span class="mono cp">3C 99 2C B0 52 80 9C DC</span></dd></dl>
 <ol>
 <li>Посмотрите на начало зашифрованного файла: <code>53 61 6C 74 65 64 5F 5F</code> — это <code>Salted__</code>, следующие 8 байт — соль, здесь <code>3C 99 2C B0 52 80 9C DC</code>. Скопируйте их.</li>
 <li>Откройте файл с текстом <code>pass phrase</code> и выделите все его байты.</li>
 <li>Выберите <b>EVP_BYTESTOKEY</b>, вставьте соль в <a class="ref" href="#row-kdfsalt">Соль</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: </p>
-<pre class="mono result-text">salt=3C992CB052809CDC
+<pre class="mono result-text cp">salt=3C992CB052809CDC
 key=BA88C9D34ECF08D15B21FC898E53E26BAEAB57397CF41814FA08892E1436DE17
 iv =83926728888B003E5AA10103BDEFDED6
 </pre>
@@ -134,14 +134,14 @@ iv =83926728888B003E5AA10103BDEFDED6
 </div>
 <div class="example" id="example-md5">
 <h3>Файл, созданный до OpenSSL 1.1.0<a class="anchor" href="#example-md5">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#md5" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Тип хеша</dt><dd><code>MD5</code></dd><dt>Соль</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Тип хеша</dt><dd><code>MD5</code></dd><dt>Соль</dt><dd><span class="mono cp">01 02 03 04 05 06 07 08</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>password</code> и выделите все его байты.</li>
 <li>Выберите <b>EVP_BYTESTOKEY</b>, а в <a class="ref" href="#row-kdfhash">Тип хеша</a> — MD5.</li>
 <li>Введите <code>01 02 03 04 05 06 07 08</code> в <a class="ref" href="#row-kdfsalt">Соль</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: </p>
-<pre class="mono result-text">salt=0102030405060708
+<pre class="mono result-text cp">salt=0102030405060708
 key=E7B0971E52CA5CC8D0539FB3412F6316F7BA2E6EE293D9F3457B99436B51CE02
 iv =8D450E2ED75A84A923D4EAC9FE49226B
 </pre>
@@ -149,14 +149,14 @@ iv =8D450E2ED75A84A923D4EAC9FE49226B
 </div>
 <div class="example" id="example-des3">
 <h3>Ключ для 3DES<a class="anchor" href="#example-des3">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#des3" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>test</code> · <span class="mono">74 65 73 74</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">74 65 73 74</span></dd><dt>Тип хеша</dt><dd><code>MD5</code></dd><dt>Соль</dt><dd><span class="mono">A1 B2 C3 D4 E5 F6 07 18</span></dd><dt>Длина ключа (байт)</dt><dd><code>24</code></dd><dt>Длина IV (байт)</dt><dd><code>8</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">test</code> · <span class="mono cp">74 65 73 74</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">74 65 73 74</span></dd><dt>Тип хеша</dt><dd><code>MD5</code></dd><dt>Соль</dt><dd><span class="mono cp">A1 B2 C3 D4 E5 F6 07 18</span></dd><dt>Длина ключа (байт)</dt><dd><code>24</code></dd><dt>Длина IV (байт)</dt><dd><code>8</code></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>test</code> и выделите все его байты.</li>
 <li>Выберите <b>EVP_BYTESTOKEY</b>, в <a class="ref" href="#row-kdfhash">Тип хеша</a> — MD5, и введите <code>A1 B2 C3 D4 E5 F6 07 18</code> в <a class="ref" href="#row-kdfsalt">Соль</a>.</li>
 <li>Введите 24 в <a class="ref" href="#row-kdfsize">Длина ключа (байт)</a> и 8 в <a class="ref" href="#row-evpivsize">Длина IV (байт)</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: </p>
-<pre class="mono result-text">salt=A1B2C3D4E5F60718
+<pre class="mono result-text cp">salt=A1B2C3D4E5F60718
 key=721D3B137EA12943732AC5B8B3A1E3EB996A724CB0AC45DA
 iv =F34DE0637BE813CE
 </pre>
@@ -164,27 +164,27 @@ iv =F34DE0637BE813CE
 </div>
 <div class="example" id="example-nosalt">
 <h3>Без соли<a class="anchor" href="#example-nosalt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#nosalt" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Тип хеша</dt><dd><code>MD5</code></dd><dt>Длина ключа (байт)</dt><dd><code>16</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Тип хеша</dt><dd><code>MD5</code></dd><dt>Длина ключа (байт)</dt><dd><code>16</code></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>password</code> и выделите все его байты.</li>
 <li>Выберите <b>EVP_BYTESTOKEY</b>, в <a class="ref" href="#row-kdfhash">Тип хеша</a> — MD5, а <a class="ref" href="#row-kdfsalt">Соль</a> оставьте пустой.</li>
 <li>Введите 16 в <a class="ref" href="#row-kdfsize">Длина ключа (байт)</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: </p>
-<pre class="mono result-text">key=5F4DCC3B5AA765D61D8327DEB882CF99
+<pre class="mono result-text cp">key=5F4DCC3B5AA765D61D8327DEB882CF99
 iv =2B95990A9151374ABD8FF8C5A7A0FE08
 </pre>
 <p>Параметр <code>-nosalt</code> и AES-128. Ключ — просто MD5 пароля: вот зачем нужна соль.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Пустые данные<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#empty" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>нет (пустые данные)</dd><dt>Соль</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Выделение</dt><dd>нет (пустые данные)</dd><dt>Соль</dt><dd><span class="mono cp">01 02 03 04 05 06 07 08</span></dd></dl>
 <ol>
 <li>Снимите выделение.</li>
 <li>Выберите <b>EVP_BYTESTOKEY</b>, введите <code>01 02 03 04 05 06 07 08</code> в <a class="ref" href="#row-kdfsalt">Соль</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>: на кнопке написано <i>Выполнить для пустых данных</i>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: </p>
-<pre class="mono result-text">salt=0102030405060708
+<pre class="mono result-text cp">salt=0102030405060708
 key=66840DDA154E8A113C31DD0AD32F7F3A366A80E8136979D8F5A101D3D29D6F72
 iv =1392772D65AAA92EA1D222E7F8B47618
 </pre>

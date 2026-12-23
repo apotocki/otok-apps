@@ -7,8 +7,8 @@
 <title>BZIP2 · Otok Hex のアルゴリズム</title>
 <meta name="description" content="Unix や Linux の .bz2 ファイルです。テキストは Deflate より小さくなりますが、処理は遅めです。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -70,37 +70,37 @@
 <p>「圧縮」は <code>.bz2</code> を付け、「展開」はそれを取り除くか、<code>.extracted</code> を付けます。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-compress">
 <h3>テキストを圧縮する<a class="anchor" href="#example-compress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bzip2/#compress" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
 <ol>
 <li>テキスト <code>Hello Hello Hello Hello!</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li>「アルゴリズム」セクションで <b>BZIP2</b>（「圧縮」グループ）を選びます。<a class="ref" href="#row-operation_type">モード</a> は「圧縮」です。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。結果が新しいタブで開きます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
 <p>47 バイトで、テキストの 24 バイトより長くなります。ヘッダーとチェックサムだけで 20 バイト以上あるためです。BZIP2 は数百バイト以上のデータで効果があります。</p>
 </div>
 <div class="example" id="example-decompress">
 <h3>元に戻す<a class="anchor" href="#example-decompress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bzip2/#decompress" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>モード</dt><dd><code>展開</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>モード</dt><dd><code>展開</code></dd></dl>
 <ol>
 <li>バイト <code>42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</code> のファイルを開き、すべてを選択します。</li>
 <li><b>BZIP2</b> を選び、<a class="ref" href="#row-operation_type">モード</a> を「展開」にして <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>圧縮データだけを正確に選択してください。終わりの後に余分なバイトがあるとエラーになります。</p>
 </div>
 <div class="example" id="example-block">
 <h3>より小さいブロック<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bzip2/#block" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>ブロックサイズ (×100k)</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>ブロックサイズ (×100k)</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>テキスト <code>Hello Hello Hello Hello!</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>BZIP2</b> を選び、<a class="ref" href="#row-bzbsz">ブロックサイズ (×100k)</a> を 1 にして <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">42 5A 68 31 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">42 5A 68 31 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
 <p>最初の例と違うのは 4 バイト目だけで、<code>39</code> ではなく <code>31</code> です。<code>BZh</code> の後の数字がブロックサイズを表します。</p>
 </div>
 </section>

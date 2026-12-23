@@ -7,8 +7,8 @@
 <title>SIPHASH · Algorithmen von Otok Hex</title>
 <meta name="description" content="Ein schneller Hash mit Schlüssel für kurze Eingaben, gegen Hash-Flooding: die Hashtabellen von Python, Rust, Ruby; ein 8- oder 16-Byte-Tag.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -71,69 +71,69 @@
 <p>Das Tag hat 8 oder 16 Bytes, die 64-Bit-Wörter in Little-Endian-Reihenfolge, wie der Referenzcode sie ausgibt: Ein Programm, das die Zahl will, liest die Bytes so. Die Endung nennt die Variante: <code>.siphash-2-4</code>, <code>.siphash128-1-3</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-paper">
 <h3>Das Beispiel der Veröffentlichung<a class="anchor" href="#example-paper">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#paper" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Schlüssel</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit den 15 Bytes <code>00 01 02 03 … 0D 0E</code> und markieren Sie alle.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>SIPHASH</b> (Gruppe „Hashes“); <a class="ref" href="#row-sipbits">Bits</a> ist 64 und <a class="ref" href="#row-siprounds">Runden</a> 2-4.</li>
 <li>Geben Sie die 16 Bytes <code>00 01 02 03 … 0E 0F</code> in <a class="ref" href="#row-sipkey">Schlüssel</a> ein.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Das Tag öffnet sich in einem neuen Tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">E5 45 BE 49 61 CA 29 A1</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">E5 45 BE 49 61 CA 29 A1</span></p>
 <p>Das Beispiel der SipHash-Veröffentlichung, die das Tag als die Zahl <code>A129CA6149BE45E5</code> druckt: dieselben Bytes in umgekehrter Reihenfolge.</p>
 </div>
 <div class="example" id="example-part">
 <h3>Das Tag eines Teils einer Datei<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#part" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E FF</span></dd><dt>Auswahl</dt><dd>Offset 1, Größe 15: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E FF</span></dd><dt>Auswahl</dt><dd>Offset 1, Größe 15: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Schlüssel</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit den 17 Bytes <code>FF 00 01 … 0E FF</code>.</li>
 <li>Markieren Sie die 15 Bytes <code>00 01 02 03 … 0D 0E</code>: ab Offset 1.</li>
 <li>Wählen Sie <b>SIPHASH</b>, geben Sie den Schlüssel des ersten Beispiels in <a class="ref" href="#row-sipkey">Schlüssel</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">E5 45 BE 49 61 CA 29 A1</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">E5 45 BE 49 61 CA 29 A1</span></p>
 <p>Nur die ausgewählten Bytes zählen: Das Ergebnis ist das des ersten Beispiels.</p>
 </div>
 <div class="example" id="example-sip128">
 <h3>SipHash128<a class="anchor" href="#example-sip128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#sip128" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Bits</dt><dd><code>128</code></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Bits</dt><dd><code>128</code></dd><dt>Schlüssel</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>SIPHASH</b>, wählen Sie 128 in <a class="ref" href="#row-sipbits">Bits</a>, geben Sie den Schlüssel des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">54 93 E9 99 33 B0 A8 11 7E 08 EC 0F 97 CF C3 D9</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">54 93 E9 99 33 B0 A8 11 7E 08 EC 0F 97 CF C3 D9</span></p>
 <p>Die 16-Byte-Variante: ein Testvektor des Referenzcodes.</p>
 </div>
 <div class="example" id="example-sip13">
 <h3>SipHash-1-3<a class="anchor" href="#example-sip13">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#sip13" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Runden</dt><dd><code>1-3</code></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Runden</dt><dd><code>1-3</code></dd><dt>Schlüssel</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>SIPHASH</b>, wählen Sie 1-3 in <a class="ref" href="#row-siprounds">Runden</a>, geben Sie den Schlüssel des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">56 99 51 2A 6D D8 20 D3</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">56 99 51 2A 6D D8 20 D3</span></p>
 <p>Weniger Runden, ein anderes Tag: die Variante der Hashtabellen von Python und Rust.</p>
 </div>
 <div class="example" id="example-text">
 <h3>Ein Text und ein Textschlüssel<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#text" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>hello</code> · <span class="mono">68 65 6C 6C 6F</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">68 65 6C 6C 6F</span></dd><dt>Schlüssel</dt><dd><code>0123456789ABCDEF</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 41 42 43 44 45 46</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">hello</code> · <span class="mono cp">68 65 6C 6C 6F</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">68 65 6C 6C 6F</span></dd><dt>Schlüssel</dt><dd><code class="cp">0123456789ABCDEF</code> · <span class="mono cp">30 31 32 33 34 35 36 37 38 39 41 42 43 44 45 46</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>hello</code> und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>SIPHASH</b>, schalten Sie <a class="ref" href="#row-sipkey">Schlüssel</a> mit seiner Schaltfläche auf Text um, geben Sie die 16 Zeichen <code>0123456789ABCDEF</code> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">E2 8C 74 48 E9 74 19 3D</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">E2 8C 74 48 E9 74 19 3D</span></p>
 <p>Der Schlüssel sind die 16 Bytes des Textes; eine Hashtabelle nähme stattdessen zufällige Bytes.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Die leere Eingabe<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#empty" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd><dt>Schlüssel</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>Heben Sie die Auswahl auf.</li>
 <li>Wählen Sie <b>SIPHASH</b>, geben Sie den Schlüssel des ersten Beispiels in <a class="ref" href="#row-sipkey">Schlüssel</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Die Schaltfläche zeigt <i>Auf leere Eingabe ausführen</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">31 0E 0E DD 47 DB 6F 72</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">31 0E 0E DD 47 DB 6F 72</span></p>
 <p>Der erste Testvektor des Referenzcodes: die leere Nachricht unter dem Schlüssel aus den Bytes 0 bis 15.</p>
 </div>
 </section>

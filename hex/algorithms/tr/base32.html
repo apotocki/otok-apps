@@ -7,8 +7,8 @@
 <title>Base32 · Otok Hex algoritmaları</title>
 <meta name="description" content="Baytlar, büyük-küçük harf karışmadan harf ve rakamlarla yazılır, 5 bayt 8 karakter olur: kimlik doğrulama uygulamalarının gizli anahtarları, okunacak ya da elle yazılacak kodlar.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -66,78 +66,78 @@
 <p>Base32: uzantı türü belirtir: <code>.base32</code>, <code>.base32hex</code>, <code>.base32cf</code> ya da <code>.z-base32</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-text">
 <h3>Bir metni kodlama<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#text" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
 <ol>
 <li><code>foobar</code> metnini içeren bir dosya açın (6 bayt) ve tüm baytlarını seçin.</li>
 <li>Algoritma bölümünde <b>Base32</b> algoritmasını seçin (“Kodlayıcılar” grubu); <a class="ref" href="#row-operation_type">Mod</a> “Kodla”, <a class="ref" href="#row-b32_type">Tür</a> RFC 4648 durumundadır.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: metin yeni bir sekmede açılır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">MZXW6YTBOI======</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">MZXW6YTBOI======</code></p>
 <p>RFC 4648&#x27;in bir test vektörü: 10 karakter ve 16&#x27;ya tamamlayan 6 <code>=</code>.</p>
 </div>
 <div class="example" id="example-hex">
 <h3>HEX alfabesi<a class="anchor" href="#example-hex">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#hex" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Tür</dt><dd><code>HEX</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Tür</dt><dd><code>HEX</code></dd></dl>
 <ol>
 <li>İlk örneğin dosyasını açın ve bütün baytlarını seçin.</li>
 <li><b>Base32</b> algoritmasını, <a class="ref" href="#row-b32_type">Tür</a> satırında HEX seçin ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">CPNMUOJ1E8======</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">CPNMUOJ1E8======</code></p>
 <p>RFC&#x27;nin base32hex vektörü. Adına rağmen onaltılık değildir: karakterler V&#x27;ye kadar gider.</p>
 </div>
 <div class="example" id="example-crockford">
 <h3>Elle yazılacak bir kod<a class="anchor" href="#example-crockford">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#crockford" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Tür</dt><dd><code>Crockford&#x27;s</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Tür</dt><dd><code>Crockford&#x27;s</code></dd></dl>
 <ol>
 <li>İlk örneğin dosyasını açın ve bütün baytlarını seçin.</li>
 <li><b>Base32</b> algoritmasını, <a class="ref" href="#row-b32_type">Tür</a> satırında Crockford&#x27;s seçin ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">CSQPYRK1E8</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">CSQPYRK1E8</code></p>
 <p><code>=</code> yok, rakamla kolayca karıştırılan harf de yok.</p>
 </div>
 <div class="example" id="example-typed">
 <h3>Elle yazılmış bir kodun çözülmesi<a class="anchor" href="#example-typed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#typed" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>csqp-yrkl</code> · <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd><dt>Tür</dt><dd><code>Crockford&#x27;s</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">csqp-yrkl</code> · <span class="mono cp">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd><dt>Tür</dt><dd><code>Crockford&#x27;s</code></dd></dl>
 <ol>
 <li><code>csqp-yrkl</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
 <li><b>Base32</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Kodu Çöz” yapın, <a class="ref" href="#row-b32_type">Tür</a> satırında Crockford&#x27;s seçin ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">fooba</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">fooba</code></p>
 <p>Küçük harfler, bir kısa çizgi ve <code>1</code> yerine yazılmış <code>l</code>: <code>CSQPYRK1</code> olarak okunur.</p>
 </div>
 <div class="example" id="example-zbase32">
 <h3>z-base-32<a class="anchor" href="#example-zbase32">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#zbase32" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Tür</dt><dd><code>z-base-32</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Tür</dt><dd><code>z-base-32</code></dd></dl>
 <ol>
 <li>İlk örneğin dosyasını açın ve bütün baytlarını seçin.</li>
 <li><b>Base32</b> algoritmasını, <a class="ref" href="#row-b32_type">Tür</a> satırında z-base-32 seçin ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">c3zs6aubqe</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">c3zs6aubqe</code></p>
 <p>Küçük harfler, <code>=</code> yok: en kolay okunan karakterler en sık geçer.</p>
 </div>
 <div class="example" id="example-decode">
 <h3>Kod çözme<a class="anchor" href="#example-decode">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#decode" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>MZXW6YTBOI======</code> · <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">MZXW6YTBOI======</code> · <span class="mono cp">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
 <ol>
 <li><code>MZXW6YTBOI======</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
 <li><b>Base32</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Kodu Çöz” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">foobar</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">foobar</code></p>
 <p>İlk örneğin tersi. <code>=</code> olmasaydı çalıştırma hatayla biterdi.</p>
 </div>
 <div class="example" id="example-secret">
 <h3>Bir kimlik doğrulama uygulamasının gizli anahtarı<a class="anchor" href="#example-secret">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#secret" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> · <span class="mono">73 65 63 72 65 74 3D 4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50 26 69 73 73 75 65 72 3D 6D 65</span></dd><dt>Seçim</dt><dd>ofset 7, boyut 16: <span class="mono">4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> · <span class="mono cp">73 65 63 72 65 74 3D 4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50 26 69 73 73 75 65 72 3D 6D 65</span></dd><dt>Seçim</dt><dd>ofset 7, boyut 16: <span class="mono">4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
 <ol>
 <li><code>secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> metnini içeren bir dosya açın; bu, böyle uygulamaların taradığı QR kodundaki adresin bir parçasıdır.</li>
 <li>16 karakteri (<code>JBSWY3DPEHPK3PXP</code>) seçin: ofset 7&#x27;den başlayarak.</li>
 <li><b>Base32</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Kodu Çöz” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">48 65 6C 6C 6F 21 DE AD BE EF</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">48 65 6C 6C 6F 21 DE AD BE EF</span></p>
 <p>Kodların hesaplandığı anahtar, 10 bayt. Bazı hizmetler gizli anahtarı küçük harflerle ve boşluklu gösterir: önce büyük harfle ve boşluksuz yazın.</p>
 </div>
 </section>

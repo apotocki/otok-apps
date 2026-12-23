@@ -7,8 +7,8 @@
 <title>Z85 · Algoritmos do Otok Hex</title>
 <meta name="description" content="O Base85 do ZeroMQ, 4 bytes em 5 caracteres sem aspas nem barra invertida: chaves em código e arquivos de configuração.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -61,48 +61,48 @@
 <p>Z85: a extensão é <code>.z85</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Exemplos</h2>
 <div class="example" id="example-bytes">
 <h3>Codificar bytes<a class="anchor" href="#example-bytes">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#bytes" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><span class="mono">86 4F D2 6F B5 59 F7 5B</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">86 4F D2 6F B5 59 F7 5B</span></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono cp">86 4F D2 6F B5 59 F7 5B</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">86 4F D2 6F B5 59 F7 5B</span></dd></dl>
 <ol>
 <li>Abra um arquivo com os 8 bytes <code>86 4F D2 6F B5 59 F7 5B</code> e selecione todos.</li>
 <li>Na seção Algoritmo escolha <b>Z85</b> (grupo Codificadores); <a class="ref" href="#row-operation_type">Modo</a> é “Codificar”.</li>
 <li>Toque em <a class="ref" href="#row-run">Executar</a>: o texto abre em uma nova aba.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text">HelloWorld</code></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text cp">HelloWorld</code></p>
 <p>O teste da especificação: os bytes foram escolhidos para dar estas palavras.</p>
 </div>
 <div class="example" id="example-text">
 <h3>Codificar um texto<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#text" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">Hello World!</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>Hello World!</code> (12 bytes) e selecione todos os seus bytes.</li>
 <li>Escolha <b>Z85</b> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text">nm=QNzY&amp;b1A+]nf</code></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text cp">nm=QNzY&amp;b1A+]nf</code></p>
 <p>15 sinais, tantos quanto no Ascii85, mas outros: um texto só se decodifica com o algoritmo que o codificou.</p>
 </div>
 <div class="example" id="example-tail">
 <h3>Um comprimento que não é múltiplo de 4<a class="anchor" href="#example-tail">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#tail" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>foobar</code> (6 bytes) e selecione todos os seus bytes.</li>
 <li>Escolha <b>Z85</b> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text">w]zP%vr8</code></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text cp">w]zP%vr8</code></p>
 <p>5 sinais para <code>foob</code> e 3 para os dois últimos bytes. Para o ZeroMQ, complete antes os dados até um múltiplo de 4.</p>
 </div>
 <div class="example" id="example-key">
 <h3>Uma chave num arquivo de configuração<a class="anchor" href="#example-key">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/z85/#key" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>public-key = &quot;rq:rM&gt;}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7&quot;</code> · <span class="mono">70 75 62 6C 69 63 2D 6B 65 79 20 3D 20 22 72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37 22</span></dd><dt>Seleção</dt><dd>deslocamento 14, tamanho 40: <span class="mono">72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">public-key = &quot;rq:rM&gt;}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7&quot;</code> · <span class="mono cp">70 75 62 6C 69 63 2D 6B 65 79 20 3D 20 22 72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37 22</span></dd><dt>Seleção</dt><dd>deslocamento 14, tamanho 40: <span class="mono">72 71 3A 72 4D 3E 7D 55 3F 40 4C 6E 73 34 37 45 31 25 6B 52 2E 6F 40 6E 25 46 63 6D 6D 73 4C 2F 40 7B 48 38 5D 79 66 37</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>public-key = &quot;rq:rM&gt;}U?@Lns47E1%kR.o@n%FcmmsL/@{H8]yf7&quot;</code>, uma linha de um certificado CurveZMQ.</li>
 <li>Selecione os 40 sinais entre as aspas: a partir do deslocamento 14.</li>
 <li>Escolha <b>Z85</b>, coloque <a class="ref" href="#row-operation_type">Modo</a> em “Decodificar” e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">54 FC BA 24 E9 32 49 96 93 16 FB 61 7C 87 2B B0 C1 D1 FF 14 80 04 27 C5 94 CB FA CF 1B C2 D6 52</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">54 FC BA 24 E9 32 49 96 93 16 FB 61 7C 87 2B B0 C1 D1 FF 14 80 04 27 C5 94 CB FA CF 1B C2 D6 52</span></p>
 <p>Os 32 bytes de uma chave pública Curve25519, o exemplo da documentação do ZeroMQ.</p>
 </div>
 </section>

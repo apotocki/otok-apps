@@ -7,8 +7,8 @@
 <title>BITWISE · Otok Hex algoritmaları</title>
 <meta name="description" content="Her bayt üzerinde basit işlemler: bir anahtarla AND, OR, ADD, SUB; NOT; bitlerin kaydırılması ya da döndürülmesi.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -78,69 +78,69 @@
 <p>BITWISE: uzantı, küçük harflerle işlemin adıdır; kaydırma ve döndürmede bit sayısı da eklenir: <code>.and</code>, <code>.rol3</code>, tüm veri için <code>.rol3-data</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-parity">
 <h3>AND: eşlik bitinin temizlenmesi<a class="anchor" href="#example-parity">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#parity" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">C8 E5 EC EC EF</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">C8 E5 EC EC EF</span></dd><dt>Anahtar</dt><dd><span class="mono">7F</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">C8 E5 EC EC EF</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">C8 E5 EC EC EF</span></dd><dt>Anahtar</dt><dd><span class="mono cp">7F</span></dd></dl>
 <ol>
 <li><code>C8 E5 EC EC EF</code> baytlarını içeren bir dosya açın ve hepsini seçin.</li>
 <li>Algoritma bölümünde <b>BITWISE</b> algoritmasını seçin (“Bit İşlemleri” grubu); <a class="ref" href="#row-bitop">İşlem</a> AND durumundadır.</li>
 <li><a class="ref" href="#row-bitkey">Anahtar</a> satırına <code>7F</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: sonuç yeni bir sekmede açılır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">Hello</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">Hello</code></p>
 <p>Eski bir bilgisayardan ya da seri hattan gelen, her baytının en yüksek biti 1 olan bir metin. <code>7F</code> değerinde yalnızca o yerde 0 vardır.</p>
 </div>
 <div class="example" id="example-lower">
 <h3>OR: büyük harfleri küçük yapmak<a class="anchor" href="#example-lower">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#lower" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>Hello World</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64</span></dd><dt>İşlem</dt><dd><code>OR</code></dd><dt>Anahtar</dt><dd><span class="mono">20</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Hello World</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64</span></dd><dt>İşlem</dt><dd><code>OR</code></dd><dt>Anahtar</dt><dd><span class="mono cp">20</span></dd></dl>
 <ol>
 <li><code>Hello World</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
 <li><b>BITWISE</b> algoritmasını seçin, <a class="ref" href="#row-bitop">İşlem</a> satırını OR yapın, <a class="ref" href="#row-bitkey">Anahtar</a> satırına <code>20</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">hello world</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">hello world</code></p>
 <p>ASCII&#x27;de küçük harf, büyük harfin <code>20</code> biti 1 yapılmış hâlidir. <code>DF</code> ile AND bunun tersini yapar, ama boşluğu da <code>00</code> yapar.</p>
 </div>
 <div class="example" id="example-sub">
 <h3>SUB: birkaç baytlık anahtar<a class="anchor" href="#example-sub">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#sub" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>Igomq</code> · <span class="mono">49 67 6F 6D 71</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">49 67 6F 6D 71</span></dd><dt>İşlem</dt><dd><code>SUB</code></dd><dt>Anahtar</dt><dd><span class="mono">01 02 03</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Igomq</code> · <span class="mono cp">49 67 6F 6D 71</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">49 67 6F 6D 71</span></dd><dt>İşlem</dt><dd><code>SUB</code></dd><dt>Anahtar</dt><dd><span class="mono cp">01 02 03</span></dd></dl>
 <ol>
 <li><code>Igomq</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
 <li><b>BITWISE</b> algoritmasını seçin, <a class="ref" href="#row-bitop">İşlem</a> satırını SUB yapın, <a class="ref" href="#row-bitkey">Anahtar</a> satırına <code>01 02 03</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">Hello</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">Hello</code></p>
 <p>1, 2 ve 3 çıkarılır, sonra yine 1 ve 2. Aynı anahtarla ADD yeniden <code>Igomq</code> verir.</p>
 </div>
 <div class="example" id="example-invert">
 <h3>NOT: tersine çevrilmiş baytlar<a class="anchor" href="#example-invert">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#invert" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">B7 9A 93 93 90</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">B7 9A 93 93 90</span></dd><dt>İşlem</dt><dd><code>NOT</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">B7 9A 93 93 90</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">B7 9A 93 93 90</span></dd><dt>İşlem</dt><dd><code>NOT</code></dd></dl>
 <ol>
 <li><code>B7 9A 93 93 90</code> baytlarını içeren bir dosya açın ve hepsini seçin.</li>
 <li><b>BITWISE</b> algoritmasını seçin, <a class="ref" href="#row-bitop">İşlem</a> satırını NOT yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">Hello</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">Hello</code></p>
 <p>Sonuç üzerinde ikinci bir çalıştırma ilk baytları geri verir.</p>
 </div>
 <div class="example" id="example-rotate">
 <h3>ROR: her baytın bitlerinin döndürülmesi<a class="anchor" href="#example-rotate">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#rotate" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>B+cc{</code> · <span class="mono">42 2B 63 63 7B</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">42 2B 63 63 7B</span></dd><dt>İşlem</dt><dd><code>ROR</code></dd><dt>Bit</dt><dd><code>3</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">B+cc{</code> · <span class="mono cp">42 2B 63 63 7B</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">42 2B 63 63 7B</span></dd><dt>İşlem</dt><dd><code>ROR</code></dd><dt>Bit</dt><dd><code>3</code></dd></dl>
 <ol>
 <li><code>B+cc{</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
 <li><b>BITWISE</b> algoritmasını seçin, <a class="ref" href="#row-bitop">İşlem</a> satırını ROR, <a class="ref" href="#row-bitn">Bit</a> satırını 3 yapın; <a class="ref" href="#row-bitscope">Kapsam</a> “Her Bayt” durumundadır.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">Hello</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">Hello</code></p>
 <p>Baytlar ROL 3 ile döndürülmüştü. Sayıyı bilmiyorsanız 1&#x27;den 7&#x27;ye kadar deneyin: 5 bitlik ROR, 3 bitlik ROL ile aynıdır.</p>
 </div>
 <div class="example" id="example-stream">
 <h3>SHL: bir bit geç başlayan bir akış<a class="anchor" href="#example-stream">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bitwise/#stream" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">A4 32 B6 36 37 80</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">A4 32 B6 36 37 80</span></dd><dt>İşlem</dt><dd><code>SHL</code></dd><dt>Kapsam</dt><dd><code>Tüm Veri</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">A4 32 B6 36 37 80</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">A4 32 B6 36 37 80</span></dd><dt>İşlem</dt><dd><code>SHL</code></dd><dt>Kapsam</dt><dd><code>Tüm Veri</code></dd></dl>
 <ol>
 <li><code>A4 32 B6 36 37 80</code> baytlarını içeren bir dosya açın ve hepsini seçin.</li>
 <li><b>BITWISE</b> algoritmasını seçin, <a class="ref" href="#row-bitop">İşlem</a> satırını SHL, <a class="ref" href="#row-bitn">Bit</a> satırını 1, <a class="ref" href="#row-bitscope">Kapsam</a> satırını “Tüm Veri” yapın.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">48 65 6C 6C 6F 00</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">48 65 6C 6C 6F 00</span></p>
 <p>Fazladan bir bitin ardından gelen <code>Hello</code> metni; bir radyo alıcısı ya da mantık analizörü böyle kaydedebilir. “Her Bayt” ile sonuç <code>48 64 6C 6C 6E 00</code> olur: her baytın en yüksek biti kaybolur.</p>
 </div>
 </section>

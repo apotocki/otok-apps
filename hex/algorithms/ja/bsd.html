@@ -7,8 +7,8 @@
 <title>BSD checksum · Otok Hex のアルゴリズム</title>
 <meta name="description" content="Unix の sum コマンドの 16 ビットのチェックサム。各バイトを加える前に、合計を右に 1 ビット循環シフトします。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -61,49 +61,49 @@
 <p>BSD checksum は 2 バイトです。<code>0x3DC8</code> は 10 進数で 15816 で、<code>sum</code> の表示と同じです。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-text">
 <h3>テキストのチェックサム<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#text" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Wikipedia</code> · <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Wikipedia</code> · <span class="mono cp">57 69 6B 69 70 65 64 69 61</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
 <ol>
 <li>テキスト <code>Wikipedia</code>（9 バイト）のファイルを開きます。</li>
 <li>そのバイトをすべて選択します。</li>
 <li>「アルゴリズム」セクションで <b>BSD checksum</b>（グループ「チェックサムとCRC」）を選びます。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>ファイル全体に実行、9 Bytes</i> と表示されます。</li>
 </ol>
-<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x3DC8</code></p>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result cp">0x3DC8</code></p>
 <p>このファイルに対して <code>sum</code> は 15816 と表示します。同じ数の 10 進表記です。</p>
 </div>
 <div class="example" id="example-part">
 <h3>ファイルの一部のチェックサム<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Hello, Wikipedia!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 57 69 6B 69 70 65 64 69 61 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 9: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Hello, Wikipedia!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 57 69 6B 69 70 65 64 69 61 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 9: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
 <ol>
 <li>テキスト <code>Hello, Wikipedia!</code> のファイルを開きます。</li>
 <li><code>Wikipedia</code> の 9 バイトを選択します（オフセット 7 から）。</li>
 <li><b>BSD checksum</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x3DC8</code></p>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result cp">0x3DC8</code></p>
 <p>選択したバイトだけが対象です。結果は最初の例と同じです。</p>
 </div>
 <div class="example" id="example-order">
 <h3>バイトの順序<a class="anchor" href="#example-order">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#order" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>ab</code> · <span class="mono">61 62</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">ab</code> · <span class="mono cp">61 62</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62</span></dd></dl>
 <ol>
 <li>テキスト <code>ab</code>（2 バイト）のファイルを開き、両方のバイトを選択します。</li>
 <li><b>BSD checksum</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x8092</code></p>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result cp">0x8092</code></p>
 <p>テキスト <code>ba</code> では <code>0x0092</code> になります。<code>a</code>（0x61）は <code>b</code>（0x62）が加えられる前に循環シフトされ、最下位ビットが最上位に移ります。単純な和はどちらも 0x00C3 です。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空の入力<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bsd/#empty" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Wikipedia</code> · <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Wikipedia</code> · <span class="mono cp">57 69 6B 69 70 65 64 69 61</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
 <ol>
 <li>選択を解除します。</li>
 <li><b>BSD checksum</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>空の入力で実行</i> と表示されます。</li>
 </ol>
-<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x0000</code></p>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result cp">0x0000</code></p>
 <p>合計の初期値です。</p>
 </div>
 </section>

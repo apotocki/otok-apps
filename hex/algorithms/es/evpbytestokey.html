@@ -7,8 +7,8 @@
 <title>EVP_BYTESTOKEY · Algoritmos de Otok Hex</title>
 <meta name="description" content="La clave y el IV que openssl enc saca de una contraseña sin -pbkdf2: para archivos que empiezan por Salted__.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -84,11 +84,11 @@
 <p>EVP_BYTESTOKEY: un texto con una línea para la sal, otra para la clave y otra para el IV, en hexadecimal. Sin sal o sin IV su línea falta. La extensión es <code>.evp-key.txt</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-openssl">
 <h3>La clave y el IV de openssl enc<a class="anchor" href="#example-openssl">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#openssl" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Selección</dt><dd>todo: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sal</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>Selección</dt><dd>todo: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sal</dt><dd><span class="mono cp">01 02 03 04 05 06 07 08</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>password</code> y seleccione todos sus bytes.</li>
 <li>En la sección Algoritmo elija <b>EVP_BYTESTOKEY</b> (grupo Hashes); <a class="ref" href="#row-kdfhash">Tipo de hash</a> es SHA-256, <a class="ref" href="#row-kdfiter">Iteraciones</a> 1, <a class="ref" href="#row-kdfsize">Longitud de la clave (bytes)</a> 32 y <a class="ref" href="#row-evpivsize">Longitud del IV (bytes)</a> 16.</li>
@@ -96,7 +96,7 @@
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el texto se abre en una pestaña nueva.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: </p>
-<pre class="mono result-text">salt=0102030405060708
+<pre class="mono result-text cp">salt=0102030405060708
 key=2435177F1410536BAAD2ACC155C0F94783D58384573CB0F72157443606285D3F
 iv =F96EFC044E0F1613BF324245C95E7411
 </pre>
@@ -104,14 +104,14 @@ iv =F96EFC044E0F1613BF324245C95E7411
 </div>
 <div class="example" id="example-part">
 <h3>La contraseña como parte de un archivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#part" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>password=password;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Selección</dt><dd>desplazamiento 9, tamaño 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sal</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">password=password;</code> · <span class="mono cp">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Selección</dt><dd>desplazamiento 9, tamaño 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Sal</dt><dd><span class="mono cp">01 02 03 04 05 06 07 08</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>password=password;</code>.</li>
 <li>Seleccione el segundo <code>password</code>, 8 bytes: desde el desplazamiento 9.</li>
 <li>Elija <b>EVP_BYTESTOKEY</b>, escriba <code>01 02 03 04 05 06 07 08</code> en <a class="ref" href="#row-kdfsalt">Sal</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: </p>
-<pre class="mono result-text">salt=0102030405060708
+<pre class="mono result-text cp">salt=0102030405060708
 key=2435177F1410536BAAD2ACC155C0F94783D58384573CB0F72157443606285D3F
 iv =F96EFC044E0F1613BF324245C95E7411
 </pre>
@@ -119,14 +119,14 @@ iv =F96EFC044E0F1613BF324245C95E7411
 </div>
 <div class="example" id="example-file">
 <h3>La clave de un archivo cifrado<a class="anchor" href="#example-file">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#file" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>pass phrase</code> · <span class="mono">70 61 73 73 20 70 68 72 61 73 65</span></dd><dt>Selección</dt><dd>todo: <span class="mono">70 61 73 73 20 70 68 72 61 73 65</span></dd><dt>Sal</dt><dd><span class="mono">3C 99 2C B0 52 80 9C DC</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">pass phrase</code> · <span class="mono cp">70 61 73 73 20 70 68 72 61 73 65</span></dd><dt>Selección</dt><dd>todo: <span class="mono">70 61 73 73 20 70 68 72 61 73 65</span></dd><dt>Sal</dt><dd><span class="mono cp">3C 99 2C B0 52 80 9C DC</span></dd></dl>
 <ol>
 <li>Mire el comienzo del archivo cifrado: <code>53 61 6C 74 65 64 5F 5F</code> es <code>Salted__</code>, los 8 bytes siguientes son la sal, aquí <code>3C 99 2C B0 52 80 9C DC</code>. Cópielos.</li>
 <li>Abra un archivo con el texto <code>pass phrase</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>EVP_BYTESTOKEY</b>, pegue la sal en <a class="ref" href="#row-kdfsalt">Sal</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: </p>
-<pre class="mono result-text">salt=3C992CB052809CDC
+<pre class="mono result-text cp">salt=3C992CB052809CDC
 key=BA88C9D34ECF08D15B21FC898E53E26BAEAB57397CF41814FA08892E1436DE17
 iv =83926728888B003E5AA10103BDEFDED6
 </pre>
@@ -134,14 +134,14 @@ iv =83926728888B003E5AA10103BDEFDED6
 </div>
 <div class="example" id="example-md5">
 <h3>Un archivo anterior a OpenSSL 1.1.0<a class="anchor" href="#example-md5">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#md5" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Selección</dt><dd>todo: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tipo de hash</dt><dd><code>MD5</code></dd><dt>Sal</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>Selección</dt><dd>todo: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tipo de hash</dt><dd><code>MD5</code></dd><dt>Sal</dt><dd><span class="mono cp">01 02 03 04 05 06 07 08</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>password</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>EVP_BYTESTOKEY</b> y MD5 en <a class="ref" href="#row-kdfhash">Tipo de hash</a>.</li>
 <li>Escriba <code>01 02 03 04 05 06 07 08</code> en <a class="ref" href="#row-kdfsalt">Sal</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: </p>
-<pre class="mono result-text">salt=0102030405060708
+<pre class="mono result-text cp">salt=0102030405060708
 key=E7B0971E52CA5CC8D0539FB3412F6316F7BA2E6EE293D9F3457B99436B51CE02
 iv =8D450E2ED75A84A923D4EAC9FE49226B
 </pre>
@@ -149,14 +149,14 @@ iv =8D450E2ED75A84A923D4EAC9FE49226B
 </div>
 <div class="example" id="example-des3">
 <h3>Una clave para 3DES<a class="anchor" href="#example-des3">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#des3" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>test</code> · <span class="mono">74 65 73 74</span></dd><dt>Selección</dt><dd>todo: <span class="mono">74 65 73 74</span></dd><dt>Tipo de hash</dt><dd><code>MD5</code></dd><dt>Sal</dt><dd><span class="mono">A1 B2 C3 D4 E5 F6 07 18</span></dd><dt>Longitud de la clave (bytes)</dt><dd><code>24</code></dd><dt>Longitud del IV (bytes)</dt><dd><code>8</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">test</code> · <span class="mono cp">74 65 73 74</span></dd><dt>Selección</dt><dd>todo: <span class="mono">74 65 73 74</span></dd><dt>Tipo de hash</dt><dd><code>MD5</code></dd><dt>Sal</dt><dd><span class="mono cp">A1 B2 C3 D4 E5 F6 07 18</span></dd><dt>Longitud de la clave (bytes)</dt><dd><code>24</code></dd><dt>Longitud del IV (bytes)</dt><dd><code>8</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>test</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>EVP_BYTESTOKEY</b>, MD5 en <a class="ref" href="#row-kdfhash">Tipo de hash</a>, y escriba <code>A1 B2 C3 D4 E5 F6 07 18</code> en <a class="ref" href="#row-kdfsalt">Sal</a>.</li>
 <li>Escriba 24 en <a class="ref" href="#row-kdfsize">Longitud de la clave (bytes)</a> y 8 en <a class="ref" href="#row-evpivsize">Longitud del IV (bytes)</a>, y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: </p>
-<pre class="mono result-text">salt=A1B2C3D4E5F60718
+<pre class="mono result-text cp">salt=A1B2C3D4E5F60718
 key=721D3B137EA12943732AC5B8B3A1E3EB996A724CB0AC45DA
 iv =F34DE0637BE813CE
 </pre>
@@ -164,27 +164,27 @@ iv =F34DE0637BE813CE
 </div>
 <div class="example" id="example-nosalt">
 <h3>Sin sal<a class="anchor" href="#example-nosalt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#nosalt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Selección</dt><dd>todo: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tipo de hash</dt><dd><code>MD5</code></dd><dt>Longitud de la clave (bytes)</dt><dd><code>16</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>Selección</dt><dd>todo: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tipo de hash</dt><dd><code>MD5</code></dd><dt>Longitud de la clave (bytes)</dt><dd><code>16</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>password</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>EVP_BYTESTOKEY</b>, MD5 en <a class="ref" href="#row-kdfhash">Tipo de hash</a>, y deje <a class="ref" href="#row-kdfsalt">Sal</a> vacía.</li>
 <li>Escriba 16 en <a class="ref" href="#row-kdfsize">Longitud de la clave (bytes)</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: </p>
-<pre class="mono result-text">key=5F4DCC3B5AA765D61D8327DEB882CF99
+<pre class="mono result-text cp">key=5F4DCC3B5AA765D61D8327DEB882CF99
 iv =2B95990A9151374ABD8FF8C5A7A0FE08
 </pre>
 <p>La opción <code>-nosalt</code> y AES-128. La clave es simplemente el MD5 de la contraseña: por eso importa la sal.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>La entrada vacía<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/evpbytestokey/#empty" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd><dt>Sal</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd><dt>Sal</dt><dd><span class="mono cp">01 02 03 04 05 06 07 08</span></dd></dl>
 <ol>
 <li>Quite la selección.</li>
 <li>Elija <b>EVP_BYTESTOKEY</b>, escriba <code>01 02 03 04 05 06 07 08</code> en <a class="ref" href="#row-kdfsalt">Sal</a> y toque <a class="ref" href="#row-run">Ejecutar</a>: el botón dice <i>Ejecutar con entrada vacía</i>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: </p>
-<pre class="mono result-text">salt=0102030405060708
+<pre class="mono result-text cp">salt=0102030405060708
 key=66840DDA154E8A113C31DD0AD32F7F3A366A80E8136979D8F5A101D3D29D6F72
 iv =1392772D65AAA92EA1D222E7F8B47618
 </pre>

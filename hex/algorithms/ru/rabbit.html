@@ -7,8 +7,8 @@
 <title>RABBIT · алгоритмы Otok Hex</title>
 <meta name="description" content="Быстрый потоковый шифр из Дании (RFC 4503) с ключом 128 бит. Он есть в немногих программах.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -72,39 +72,39 @@
 <p>«Зашифровать» добавляет <code>.rabbit</code>, «Расшифровать» снимает его или добавляет <code>.decrypted</code>. В результате только зашифрованные данные, той же длины, что и исходные. Ни ключа, ни IV в нём нет, поэтому сохраните и IV.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Копировать" data-copied="Скопировано">
 <h2>Примеры</h2>
 <div class="example" id="example-encrypt">
 <h3>Зашифрованное предложение<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rabbit/#encrypt" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Ключ</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Ключ</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>The quick brown fox jumps over the lazy dog</code> и выделите все его байты.</li>
 <li>В разделе «Алгоритм» выберите <b>RABBIT</b> (группа «Шифрование»); <a class="ref" href="#row-operation_type">Режим</a> — «Зашифровать».</li>
 <li>Введите 16 байт <code>00 01 02 … 0E 0F</code> в <a class="ref" href="#row-rabbitkey">Ключ</a> и 8 байт <code>F0 F1 F2 F3 F4 F5 F6 F7</code> в <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: результат откроется в новой вкладке.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></p>
 <p>В OpenSSL этого шифра нет; в библиотеке C++ Crypto++ он есть. Такой ключ годится только для пробы.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>И обратно<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rabbit/#decrypt" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><span class="mono">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></dd><dt>Режим</dt><dd><code>Расшифровать</code></dd><dt>Ключ</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><span class="mono cp">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></dd><dt>Режим</dt><dd><code>Расшифровать</code></dd><dt>Ключ</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Откройте результат первого примера и выделите все его байты.</li>
 <li>Выберите <b>RABBIT</b>, в строке <a class="ref" href="#row-operation_type">Режим</a> — «Расшифровать», введите ключ и IV первого примера и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>«Зашифровать» делает здесь то же самое. С другим ключом ошибки не будет, только бессмысленные байты.</p>
 </div>
 <div class="example" id="example-known">
 <h3>Опубликованный пример<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rabbit/#known" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Ключ</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Ключ</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
 <ol>
 <li>Откройте файл с байтами <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> и выделите их все.</li>
 <li>Выберите <b>RABBIT</b>, в строке <a class="ref" href="#row-operation_type">Режим</a> — «Зашифровать», введите 16 байт <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> в <a class="ref" href="#row-rabbitkey">Ключ</a>.</li>
 <li>Оставьте <a class="ref" href="#row-iv">IV</a> пустым и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">02 F7 4A 1C 26 45 6B F5 EC D6 A5 36 F0 54 57 B1</span></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">02 F7 4A 1C 26 45 6B F5 EC D6 A5 36 F0 54 57 B1</span></p>
 <p>Первый пример RFC 4503, без IV — быстрая проверка любой программы с Rabbit. В RFC ключ, IV и каждые 16 байт потока записаны в обратном порядке.</p>
 </div>
 </section>

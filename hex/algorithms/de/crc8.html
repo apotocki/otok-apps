@@ -7,8 +7,8 @@
 <title>CRC-8 · Algorithmen von Otok Hex</title>
 <meta name="description" content="8-Bit-Prüfsummen (CRC) von SMBus, 1-Wire, ATM und mehr: Die Zeile „Variante“ wählt die Parameter des Standards.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -108,23 +108,23 @@
 <p>CRC-8 ist 1 Byte lang.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-check">
 <h3>Der Prüfwert<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc8/#check" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-8 (SMBUS)</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-8 (SMBUS)</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>123456789</code> (9 Bytes) und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>CRC-8</b>.</li>
 <li>Wählen Sie in <a class="ref" href="#row-crcvariant">Variante</a> <b>CRC-8 (SMBUS)</b>.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result">0xF4</code></p>
+<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result cp">0xF4</code></p>
 <p>Der Prüfwert der Variante in der Tabelle oben.</p>
 </div>
 <div class="example" id="example-onewire">
 <h3>Der ROM-Code eines 1-Wire-Geräts<a class="anchor" href="#example-onewire">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc8/#onewire" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">02 1C B8 01 00 00 00 A2</span></dd><dt>Auswahl</dt><dd>Offset 0, Größe 7: <span class="mono">02 1C B8 01 00 00 00</span></dd><dt>Variante</dt><dd><code>CRC-8/MAXIM</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">02 1C B8 01 00 00 00 A2</span></dd><dt>Auswahl</dt><dd>Offset 0, Größe 7: <span class="mono">02 1C B8 01 00 00 00</span></dd><dt>Variante</dt><dd><code>CRC-8/MAXIM</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit den Bytes <code>02 1C B8 01 00 00 00 A2</code>: dem ROM-Code eines 1-Wire-Geräts.</li>
 <li>Wählen Sie seine ersten 7 Bytes aus: den Familiencode <code>02</code> und die 48-Bit-Seriennummer.</li>
@@ -132,19 +132,19 @@
 <li>Wählen Sie in <a class="ref" href="#row-crcvariant">Variante</a> <b>CRC-8/MAXIM</b>.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result">0xA2</code></p>
+<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result cp">0xA2</code></p>
 <p>Das letzte Byte des Codes. Ein Lesegerät prüft den Code so: Die CRC aller 8 Bytes, die CRC eingeschlossen, ist 0.</p>
 </div>
 <div class="example" id="example-custom">
 <h3>Eine CRC, die nicht in der Liste steht<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc8/#custom" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>Benutzerdefiniert</code></dd><dt>Polynom</dt><dd><code>0x2F</code></dd><dt>Startwert</dt><dd><code>0xFF</code></dd><dt>Abschluss-XOR</dt><dd><code>0xFF</code></dd><dt>Eingabe spiegeln</dt><dd><code>Nein</code></dd><dt>Ausgabe spiegeln</dt><dd><code>Nein</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>Benutzerdefiniert</code></dd><dt>Polynom</dt><dd><code>0x2F</code></dd><dt>Startwert</dt><dd><code>0xFF</code></dd><dt>Abschluss-XOR</dt><dd><code>0xFF</code></dd><dt>Eingabe spiegeln</dt><dd><code>Nein</code></dd><dt>Ausgabe spiegeln</dt><dd><code>Nein</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>123456789</code> (9 Bytes) und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>CRC-8</b>.</li>
 <li>Wählen Sie in <a class="ref" href="#row-crcvariant">Variante</a> <b>Benutzerdefiniert</b> und setzen Sie <a class="ref" href="#row-crcpoly">Polynom</a> auf <code>2F</code>, <a class="ref" href="#row-crcinit">Startwert</a> und <a class="ref" href="#row-crcxor">Abschluss-XOR</a> auf <code>FF</code>, <a class="ref" href="#row-crcir">Eingabe spiegeln</a> und <a class="ref" href="#row-crcrr">Ausgabe spiegeln</a> auf <b>Nein</b>.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result">0xDF</code></p>
+<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result cp">0xDF</code></p>
 <p>Der Prüfwert von CRC-8/AUTOSAR aus dem CRC-Katalog, die nicht unter den Varianten ist: So lässt sich jede CRC dieser Breite einstellen.</p>
 </div>
 </section>

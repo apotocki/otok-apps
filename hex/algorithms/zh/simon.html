@@ -7,8 +7,8 @@
 <title>SIMON · Otok Hex 算法</title>
 <meta name="description" content="NSA 2013 年的轻量级加密算法，用于电子标签等最小的芯片。Speck 是面向软件的姊妹算法。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -129,38 +129,38 @@
 <p>“加密”加上 <code>.simon</code>，“解密”再把它去掉，或加上 <code>.decrypted</code>。结果中只有加密数据和标签：密钥和 IV 都不在其中，因此 IV 也要保存好。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-encrypt">
 <h3>加密一句话<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/simon/#encrypt" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>打开内容为 <code>The quick brown fox jumps over the lazy dog</code> 的文件，并选中全部字节。</li>
 <li>在“算法”部分选择 <b>SIMON</b>（“加密”组）；<a class="ref" href="#row-operation_type">模式</a> 为“加密”，<a class="ref" href="#row-simontype">类型</a> 为 128/256，<a class="ref" href="#row-cmode">加密模式</a> 为 CBC，<a class="ref" href="#row-padding">填充</a> 为 PKCS。</li>
 <li>在 <a class="ref" href="#row-simonkey">密钥</a> 中输入这 32 个字节 <code>00 01 02 … 1E 1F</code>，在 <a class="ref" href="#row-iv">IV</a> 中输入这 16 个字节 <code>F0 F1 F2 … FE FF</code>。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">DE 60 F6 10 F9 C0 00 74 CC 36 28 4C 9F 38 CE D4 C8 5B 16 2D 75 34 B5 86 20 67 00 DD 8A 8B BF C2 E5 0D 58 0F B0 31 E1 FC 7B 7C 85 A2 3D 6A D2 C0</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">DE 60 F6 10 F9 C0 00 74 CC 36 28 4C 9F 38 CE D4 C8 5B 16 2D 75 34 B5 86 20 67 00 DD 8A 8B BF C2 E5 0D 58 0F B0 31 E1 FC 7B 7C 85 A2 3D 6A D2 C0</span></p>
 <p>43 个字节加 5 个填充字节，共 3 块。OpenSSL 没有这种算法；C++ 库 Crypto++ 有。这样的密钥只适合试用。</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>再还原<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/simon/#decrypt" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">DE 60 F6 10 F9 C0 00 74 CC 36 28 4C 9F 38 CE D4 C8 5B 16 2D 75 34 B5 86 20 67 00 DD 8A 8B BF C2 E5 0D 58 0F B0 31 E1 FC 7B 7C 85 A2 3D 6A D2 C0</span></dd><dt>选区</dt><dd>全部: <span class="mono">DE 60 F6 10 F9 C0 00 74 CC 36 28 4C 9F 38 CE D4 C8 5B 16 2D 75 34 B5 86 20 67 00 DD 8A 8B BF C2 E5 0D 58 0F B0 31 E1 FC 7B 7C 85 A2 3D 6A D2 C0</span></dd><dt>模式</dt><dd><code>解密</code></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">DE 60 F6 10 F9 C0 00 74 CC 36 28 4C 9F 38 CE D4 C8 5B 16 2D 75 34 B5 86 20 67 00 DD 8A 8B BF C2 E5 0D 58 0F B0 31 E1 FC 7B 7C 85 A2 3D 6A D2 C0</span></dd><dt>选区</dt><dd>全部: <span class="mono">DE 60 F6 10 F9 C0 00 74 CC 36 28 4C 9F 38 CE D4 C8 5B 16 2D 75 34 B5 86 20 67 00 DD 8A 8B BF C2 E5 0D 58 0F B0 31 E1 FC 7B 7C 85 A2 3D 6A D2 C0</span></dd><dt>模式</dt><dd><code>解密</code></dd><dt>密钥</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>打开第一个示例的结果，并选中全部字节。</li>
 <li>选择 <b>SIMON</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解密”，输入第一个示例的密钥和 IV，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>换用其他密钥时，运行几乎总会因填充错误而结束。换用其他 IV 时，只有前 16 个字节是错的。</p>
 </div>
 <div class="example" id="example-block">
 <h3>单个块：已公布的示例<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/simon/#block" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>is a simoom in t</code> · <span class="mono">69 73 20 61 20 73 69 6D 6F 6F 6D 20 69 6E 20 74</span></dd><dt>选区</dt><dd>全部: <span class="mono">69 73 20 61 20 73 69 6D 6F 6F 6D 20 69 6E 20 74</span></dd><dt>密钥</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>加密模式</dt><dd><code>ECB</code></dd><dt>填充</dt><dd><code>零</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">is a simoom in t</code> · <span class="mono cp">69 73 20 61 20 73 69 6D 6F 6F 6D 20 69 6E 20 74</span></dd><dt>选区</dt><dd>全部: <span class="mono">69 73 20 61 20 73 69 6D 6F 6F 6D 20 69 6E 20 74</span></dd><dt>密钥</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>加密模式</dt><dd><code>ECB</code></dd><dt>填充</dt><dd><code>零</code></dd></dl>
 <ol>
 <li>打开内容为 <code>is a simoom in t</code> 的文件，并选中全部字节。</li>
 <li>选择 <b>SIMON</b>，将 <a class="ref" href="#row-cmode">加密模式</a> 设为 ECB，将 <a class="ref" href="#row-padding">填充</a> 设为“零”，输入第一个示例的密钥，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">68 B8 E7 EF 87 2A F7 3B A0 A3 C8 AF 79 55 2B 8D</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">68 B8 E7 EF 87 2A F7 3B A0 A3 C8 AF 79 55 2B 8D</span></p>
 <p>设计者针对 128/256 给出的示例，可快速检验任何 Simon 程序。设计者的论文以相反的顺序书写字节。若用 PKCS，后面还会多出一个填充块。</p>
 </div>
 </section>

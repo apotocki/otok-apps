@@ -7,8 +7,8 @@
 <title>SHAKE · Otok Hex 算法</title>
 <meta name="description" content="FIPS 202 中 SHA-3 的可扩展输出函数，输出长度任意；SHAKE128 和 SHAKE256：用于 Ed448、ML-KEM、ML-DSA、KMAC。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -65,59 +65,59 @@
 <p>文档就是输出，长度由 <a class="ref" href="#row-shake128d">哈希长度（位）</a> 决定：Python 的 <code>hashlib.shake_128(b&quot;abc&quot;).hexdigest(32)</code> 给出第一个示例的 32 字节。扩展名为 <code>.shake128</code> 或 <code>.shake256</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-abc">
 <h3>一段文本的输出<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/shake/#abc" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>算法</dt><dd><code>SHAKE128</code></dd><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>算法</dt><dd><code>SHAKE128</code></dd><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>打开内容为 <code>abc</code> 的文件（3 个字节）。</li>
 <li>选中它的全部字节。</li>
 <li>在“算法”部分选择 <b>SHAKE128</b>（“哈希”组）；<a class="ref" href="#row-shake128d">哈希长度（位）</a> 为 256。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：输出在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">58 81 09 2D D8 18 BF 5C F8 A3 DD B7 93 FB CB A7 40 97 D5 C5 26 A6 D3 5F 97 B8 33 51 94 0F 2C C8</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">58 81 09 2D D8 18 BF 5C F8 A3 DD B7 93 FB CB A7 40 97 D5 C5 26 A6 D3 5F 97 B8 33 51 94 0F 2C C8</span></p>
 <p>SHAKE128 的 32 字节，与 Python 的 <code>hashlib</code> 给出的相同。</p>
 </div>
 <div class="example" id="example-part">
 <h3>文件一部分的输出<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/shake/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>算法</dt><dd><code>SHAKE128</code></dd><dt>文件</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>选区</dt><dd>偏移 7，大小 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>算法</dt><dd><code>SHAKE128</code></dd><dt>文件</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>选区</dt><dd>偏移 7，大小 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>打开内容为 <code>Hello, abc!</code> 的文件。</li>
 <li>选中 <code>abc</code> 的 3 个字节：从偏移 7 开始。</li>
 <li>选择 <b>SHAKE128</b> 并点击 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">58 81 09 2D D8 18 BF 5C F8 A3 DD B7 93 FB CB A7 40 97 D5 C5 26 A6 D3 5F 97 B8 33 51 94 0F 2C C8</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">58 81 09 2D D8 18 BF 5C F8 A3 DD B7 93 FB CB A7 40 97 D5 C5 26 A6 D3 5F 97 B8 33 51 94 0F 2C C8</span></p>
 <p>只计算选中的字节：结果与第一个示例相同。</p>
 </div>
 <div class="example" id="example-shake256">
 <h3>SHAKE256<a class="anchor" href="#example-shake256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/shake/#shake256" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>算法</dt><dd><code>SHAKE256</code></dd><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>算法</dt><dd><code>SHAKE256</code></dd><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>打开内容为 <code>abc</code> 的文件并选中它的全部字节。</li>
 <li>选择 <b>SHAKE256</b>；<a class="ref" href="#row-shake256d">哈希长度（位）</a> 为 512。点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">48 33 66 60 13 60 A8 77 1C 68 63 08 0C C4 11 4D 8D B4 45 30 F8 F1 E1 EE 4F 94 EA 37 E7 8B 57 39 D5 A1 5B EF 18 6A 53 86 C7 57 44 C0 52 7E 1F AA 9F 87 26 E4 62 A1 2A 4F EB 06 BD 88 01 E7 51 E4</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">48 33 66 60 13 60 A8 77 1C 68 63 08 0C C4 11 4D 8D B4 45 30 F8 F1 E1 EE 4F 94 EA 37 E7 8B 57 39 D5 A1 5B EF 18 6A 53 86 C7 57 44 C0 52 7E 1F AA 9F 87 26 E4 62 A1 2A 4F EB 06 BD 88 01 E7 51 E4</span></p>
 <p>SHAKE256 的 64 字节：与 SHAKE128 是不同的函数，输出完全不同。</p>
 </div>
 <div class="example" id="example-shorter">
 <h3>较短的输出<a class="anchor" href="#example-shorter">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/shake/#shorter" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>算法</dt><dd><code>SHAKE256</code></dd><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd><dt>哈希长度（位）</dt><dd><code>256</code></dd></dl>
+<dl class="io"><dt>算法</dt><dd><code>SHAKE256</code></dd><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd><dt>哈希长度（位）</dt><dd><code>256</code></dd></dl>
 <ol>
 <li>打开内容为 <code>abc</code> 的文件并选中它的全部字节。</li>
 <li>选择 <b>SHAKE256</b>，在 <a class="ref" href="#row-shake256d">哈希长度（位）</a> 中输入 256，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">48 33 66 60 13 60 A8 77 1C 68 63 08 0C C4 11 4D 8D B4 45 30 F8 F1 E1 EE 4F 94 EA 37 E7 8B 57 39</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">48 33 66 60 13 60 A8 77 1C 68 63 08 0C C4 11 4D 8D B4 45 30 F8 F1 E1 EE 4F 94 EA 37 E7 8B 57 39</span></p>
 <p>上一个示例的前 32 字节：较短的输出是较长输出的开头。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/shake/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>算法</dt><dd><code>SHAKE128</code></dd><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd></dl>
+<dl class="io"><dt>算法</dt><dd><code>SHAKE128</code></dd><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd></dl>
 <ol>
 <li>取消选择。</li>
 <li>选择 <b>SHAKE128</b> 并点击 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">7F 9C 2B A4 E8 8F 82 7D 61 60 45 50 76 05 85 3E D7 3B 80 93 F6 EF BC 88 EB 1A 6E AC FA 66 EF 26</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">7F 9C 2B A4 E8 8F 82 7D 61 60 45 50 76 05 85 3E D7 3B 80 93 F6 EF BC 88 EB 1A 6E AC FA 66 EF 26</span></p>
 <p>空文件的 SHAKE128：<code>7f9c2ba4…fa66ef26</code> 表示该文件是空的。</p>
 </div>
 </section>

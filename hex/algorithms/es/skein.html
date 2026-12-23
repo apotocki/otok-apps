@@ -7,8 +7,8 @@
 <title>SKEIN · Algoritmos de Otok Hex</title>
 <meta name="description" content="El finalista de SHA-3 de Schneier y sus colegas, basado en Threefish: estados de 256, 512, 1024 bits, salida de cualquier tamaño, una clave (MAC).">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -72,90 +72,90 @@
 <p>Skein-512 tiene 64 bytes. La extensión del documento nombra el estado y el tamaño: <code>.skein512-512</code>, <code>.skein512-256</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-abc">
 <h3>El hash de un texto<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#abc" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>abc</code> (3 bytes).</li>
 <li>Seleccione todos sus bytes.</li>
 <li>En la sección Algoritmo elija <b>SKEIN</b> (grupo Hashes); <a class="ref" href="#row-skeintype">Tipo</a> es Skein-512, las demás filas están vacías.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el hash se abre en una pestaña nueva.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">8F 5D D9 EC 79 81 52 66 8E 35 12 94 96 B0 29 A9 60 C9 A9 B8 86 62 F7 F9 48 2F 11 0B 31 F9 F9 38 93 EC FB 25 C0 09 BA AD 9E 46 73 71 97 D5 63 03 79 81 6A 88 6A A0 55 26 D3 A7 0D F2 72 D9 6E 75</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">8F 5D D9 EC 79 81 52 66 8E 35 12 94 96 B0 29 A9 60 C9 A9 B8 86 62 F7 F9 48 2F 11 0B 31 F9 F9 38 93 EC FB 25 C0 09 BA AD 9E 46 73 71 97 D5 63 03 79 81 6A 88 6A A0 55 26 D3 A7 0D F2 72 D9 6E 75</span></p>
 <p>Skein-512-512, el Skein de la mayoría de las herramientas.</p>
 </div>
 <div class="example" id="example-part">
 <h3>El hash de una parte de un archivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#part" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selección</dt><dd>desplazamiento 7, tamaño 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selección</dt><dd>desplazamiento 7, tamaño 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>Hello, abc!</code>.</li>
 <li>Seleccione los 3 bytes de <code>abc</code>: desde el desplazamiento 7.</li>
 <li>Elija <b>SKEIN</b> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">8F 5D D9 EC 79 81 52 66 8E 35 12 94 96 B0 29 A9 60 C9 A9 B8 86 62 F7 F9 48 2F 11 0B 31 F9 F9 38 93 EC FB 25 C0 09 BA AD 9E 46 73 71 97 D5 63 03 79 81 6A 88 6A A0 55 26 D3 A7 0D F2 72 D9 6E 75</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">8F 5D D9 EC 79 81 52 66 8E 35 12 94 96 B0 29 A9 60 C9 A9 B8 86 62 F7 F9 48 2F 11 0B 31 F9 F9 38 93 EC FB 25 C0 09 BA AD 9E 46 73 71 97 D5 63 03 79 81 6A 88 6A A0 55 26 D3 A7 0D F2 72 D9 6E 75</span></p>
 <p>Solo cuentan los bytes seleccionados: el resultado es el del primer ejemplo.</p>
 </div>
 <div class="example" id="example-paper">
 <h3>El ejemplo del artículo de Skein<a class="anchor" href="#example-paper">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#paper" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">FF</span></dd><dt>Selección</dt><dd>todo: <span class="mono">FF</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">FF</span></dd><dt>Selección</dt><dd>todo: <span class="mono">FF</span></dd></dl>
 <ol>
 <li>Abra un archivo con el único byte <code>FF</code> y selecciónelo.</li>
 <li>Elija <b>SKEIN</b> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">71 B7 BC E6 FE 64 52 22 7B 9C ED 60 14 24 9E 5B F9 A9 75 4C 3A D6 18 CC C4 E0 AA E1 6B 31 6C C8 CA 69 8D 86 43 07 ED 3E 80 B6 EF 15 70 81 2A C5 27 2D C4 09 B5 A0 12 DF 2A 57 91 02 F3 40 61 7A</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">71 B7 BC E6 FE 64 52 22 7B 9C ED 60 14 24 9E 5B F9 A9 75 4C 3A D6 18 CC C4 E0 AA E1 6B 31 6C C8 CA 69 8D 86 43 07 ED 3E 80 B6 EF 15 70 81 2A C5 27 2D C4 09 B5 A0 12 DF 2A 57 91 02 F3 40 61 7A</span></p>
 <p>El primer vector de prueba del artículo de Skein 1.3: una comprobación de una implementación.</p>
 </div>
 <div class="example" id="example-bits256">
 <h3>Skein-512-256<a class="anchor" href="#example-bits256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#bits256" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Longitud del hash (bits)</dt><dd><code>256</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Longitud del hash (bits)</dt><dd><code>256</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>abc</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>SKEIN</b>, escriba 256 en <a class="ref" href="#row-skeinbits">Longitud del hash (bits)</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">09 77 B3 39 C3 C8 59 27 07 18 05 58 4D 54 60 D8 F2 0D A8 38 9B BE 97 C5 9B 1C FA C2 91 FE 95 27</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">09 77 B3 39 C3 C8 59 27 07 18 05 58 4D 54 60 D8 F2 0D A8 38 9B BE 97 C5 9B 1C FA C2 91 FE 95 27</span></p>
 <p>El estado de Skein-512 con un hash de 32 bytes: no el comienzo del del primer ejemplo.</p>
 </div>
 <div class="example" id="example-skein256">
 <h3>Skein-256<a class="anchor" href="#example-skein256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#skein256" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Tipo</dt><dd><code>Skein-256</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Tipo</dt><dd><code>Skein-256</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>abc</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>SKEIN</b>, ponga <a class="ref" href="#row-skeintype">Tipo</a> en Skein-256 y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">25 8B DE C3 43 B9 FD E1 63 92 21 A5 AE 01 44 A9 6E 55 2E 52 88 75 3C 5F EC 76 C0 5F C2 FC 18 70</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">25 8B DE C3 43 B9 FD E1 63 92 21 A5 AE 01 44 A9 6E 55 2E 52 88 75 3C 5F EC 76 C0 5F C2 FC 18 70</span></p>
 <p>Skein-256-256: también 32 bytes, pero un hash distinto de Skein-512-256.</p>
 </div>
 <div class="example" id="example-skein1024">
 <h3>Skein-1024<a class="anchor" href="#example-skein1024">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#skein1024" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Tipo</dt><dd><code>Skein-1024</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Tipo</dt><dd><code>Skein-1024</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>abc</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>SKEIN</b>, ponga <a class="ref" href="#row-skeintype">Tipo</a> en Skein-1024 y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">35 A5 99 A0 F9 1A BC DB 4C B7 3C 19 B8 CB 8D 94 77 42 D8 2C 30 91 37 A7 CA ED 29 E8 E0 A2 CA 7A 9F F9 A9 0C 34 C1 90 8C C7 E7 FD 99 BB 15 03 2F B8 6E 76 DF 21 B7 26 28 39 9B 5F 7C 3C C2 09 D7 BB 31 C9 9C D4 E1 94 65 62 2A 04 9A FB B8 7C 03 B5 CE 38 88 D1 7E 6E 66 72 79 EC 0A A9 B3 E2 71 26 24 C0 1B 5F 5B BE 1A 56 42 20 BD CF 69 90 AF 0C 25 39 01 9F 31 3F DD 74 06 CC A3 89 2A 1F 1F</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">35 A5 99 A0 F9 1A BC DB 4C B7 3C 19 B8 CB 8D 94 77 42 D8 2C 30 91 37 A7 CA ED 29 E8 E0 A2 CA 7A 9F F9 A9 0C 34 C1 90 8C C7 E7 FD 99 BB 15 03 2F B8 6E 76 DF 21 B7 26 28 39 9B 5F 7C 3C C2 09 D7 BB 31 C9 9C D4 E1 94 65 62 2A 04 9A FB B8 7C 03 B5 CE 38 88 D1 7E 6E 66 72 79 EC 0A A9 B3 E2 71 26 24 C0 1B 5F 5B BE 1A 56 42 20 BD CF 69 90 AF 0C 25 39 01 9F 31 3F DD 74 06 CC A3 89 2A 1F 1F</span></p>
 <p>Skein-1024-1024: un hash de 128 bytes.</p>
 </div>
 <div class="example" id="example-keyed">
 <h3>Un MAC con clave<a class="anchor" href="#example-keyed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#keyed" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Clave</dt><dd><code>secret</code> · <span class="mono">73 65 63 72 65 74</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Clave</dt><dd><code class="cp">secret</code> · <span class="mono cp">73 65 63 72 65 74</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>abc</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>SKEIN</b>.</li>
 <li>Cambie <a class="ref" href="#row-skeinkey">Clave</a> a texto con su botón, escriba <code>secret</code> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">99 08 BB 5F 43 DA B4 B5 FA 7B A8 98 F1 45 A9 99 F8 B4 35 03 4C 7C 9F 20 6F F7 C1 EF A3 7A E5 6F B9 71 51 26 B2 AC 7A BC CB 34 79 9A 33 C5 42 25 64 BD F6 6C BE EF 90 AA A4 54 B4 18 D0 F1 63 89</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">99 08 BB 5F 43 DA B4 B5 FA 7B A8 98 F1 45 A9 99 F8 B4 35 03 4C 7C 9F 20 6F F7 C1 EF A3 7A E5 6F B9 71 51 26 B2 AC 7A BC CB 34 79 9A 33 C5 42 25 64 BD F6 6C BE EF 90 AA A4 54 B4 18 D0 F1 63 89</span></p>
 <p>Skein-MAC con la clave <code>secret</code>; otra clave da una etiqueta completamente distinta.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>La entrada vacía<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/skein/#empty" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd></dl>
 <ol>
 <li>Quite la selección.</li>
 <li>Elija <b>SKEIN</b> y toque <a class="ref" href="#row-run">Ejecutar</a>: el botón dice <i>Ejecutar con entrada vacía</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">BC 5B 4C 50 92 55 19 C2 90 CC 63 42 77 AE 3D 62 57 21 23 95 CB A7 33 BB AD 37 A4 AF 0F A0 6A F4 1F CA 79 03 D0 65 64 FE A7 A2 D3 73 0D BD B8 0C 1F 85 56 2D FC C0 70 33 4E A4 D1 D9 E7 2C BA 7A</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">BC 5B 4C 50 92 55 19 C2 90 CC 63 42 77 AE 3D 62 57 21 23 95 CB A7 33 BB AD 37 A4 AF 0F A0 6A F4 1F CA 79 03 D0 65 64 FE A7 A2 D3 73 0D BD B8 0C 1F 85 56 2D FC C0 70 33 4E A4 D1 D9 E7 2C BA 7A</span></p>
 <p>El Skein-512-512 de un archivo vacío: <code>bc5b4c50…e72cba7a</code> significa que el archivo estaba vacío.</p>
 </div>
 </section>

@@ -7,8 +7,8 @@
 <title>Tiger/Tiger2 · Otok Hex algorithms</title>
 <meta name="description" content="Anderson and Biham&#x27;s 24-byte hash of 1995 for 64-bit processors, the hash of Tiger Tree Hash (magnet links, DC++); Tiger2 pads as SHA.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -88,11 +88,11 @@
             size and the passes: <code>.tiger-192.3</code>, <code>.tiger2-192.3</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-abc">
 <h3>The hash of a text<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#abc" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>abc</code> (3 bytes).</li>
 <li>Select all of its bytes.</li>
@@ -100,69 +100,69 @@
             <a class="ref" href="#row-tigbits">Bits</a> 192, <a class="ref" href="#row-tigpasses">Passes</a> 3.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the hash opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
 <p>An example of the NESSIE test vectors: a quick check of an implementation.</p>
 </div>
 <div class="example" id="example-part">
 <h3>The hash of a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selection</dt><dd>offset 7, size 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Selection</dt><dd>offset 7, size 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>Hello, abc!</code>.</li>
 <li>Select the 3 bytes of <code>abc</code>: from offset 7.</li>
 <li>Choose <b>Tiger/Tiger2</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
 <p>Only the selected bytes count: the result is the first example&#x27;s.</p>
 </div>
 <div class="example" id="example-fox">
 <h3>A sentence<a class="anchor" href="#example-fox">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#fox" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>The quick brown fox jumps over the lazy dog</code> (43 bytes) and select
             all of its bytes.</li>
 <li>Choose <b>Tiger/Tiger2</b> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62 85 F0 6D D5 D2 C5 B0 75</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62 85 F0 6D D5 D2 C5 B0 75</span></p>
 <p>The example most references give; the next examples run other rows on it.</p>
 </div>
 <div class="example" id="example-tiger128">
 <h3>A shorter size<a class="anchor" href="#example-tiger128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#tiger128" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Bits</dt><dd><code>128</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Bits</dt><dd><code>128</code></dd></dl>
 <ol>
 <li>Open the file of the sentence and select all of its bytes.</li>
 <li>Choose <b>Tiger/Tiger2</b>, set <a class="ref" href="#row-tigbits">Bits</a> to 128 and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62</span></p>
 <p>The first 16 bytes of the sentence&#x27;s Tiger/192: Tiger/128 and Tiger/160 are its beginning.</p>
 </div>
 <div class="example" id="example-tiger2">
 <h3>Tiger2<a class="anchor" href="#example-tiger2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#tiger2" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Hash Type</dt><dd><code>Tiger2</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Hash Type</dt><dd><code>Tiger2</code></dd></dl>
 <ol>
 <li>Open the file of the sentence and select all of its bytes.</li>
 <li>Choose <b>Tiger/Tiger2</b>, set <a class="ref" href="#row-tigtype">Hash Type</a> to Tiger2 and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">97 6A BF F8 06 2A 2E 9D CE A3 A1 AC E9 66 ED 9C 19 CB 85 55 8B 49 76 D8</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">97 6A BF F8 06 2A 2E 9D CE A3 A1 AC E9 66 ED 9C 19 CB 85 55 8B 49 76 D8</span></p>
 <p>Only the padding differs, and every byte of the hash.</p>
 </div>
 <div class="example" id="example-passes4">
 <h3>Four passes<a class="anchor" href="#example-passes4">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#passes4" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Passes</dt><dd><code>4</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Passes</dt><dd><code>4</code></dd></dl>
 <ol>
 <li>Open the file of the sentence and select all of its bytes.</li>
 <li>Choose <b>Tiger/Tiger2</b>, set <a class="ref" href="#row-tigpasses">Passes</a> to 4 and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">C1 F3 A7 04 E9 F6 26 7E 9F 75 FA 47 19 1F 83 C3 54 10 0A 04 C4 F1 DC 6F</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">C1 F3 A7 04 E9 F6 26 7E 9F 75 FA 47 19 1F 83 C3 54 10 0A 04 C4 F1 DC 6F</span></p>
 <p>The stronger variant: another hash of the same sentence.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd></dl>
 <ol>
 <li>Clear the selection.</li>
 <li>Choose <b>Tiger/Tiger2</b> and tap <a class="ref" href="#row-run">Run</a>: the button says <i>Run on Empty Input</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">32 93 AC 63 0C 13 F0 24 5F 92 BB B1 76 6E 16 16 7A 4E 58 49 2D DE 73 F3</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">32 93 AC 63 0C 13 F0 24 5F 92 BB B1 76 6E 16 16 7A 4E 58 49 2D DE 73 F3</span></p>
 <p>The Tiger/192 of an empty file: <code>3293ac63…2dde73f3</code> means the file was empty.</p>
 </div>
 </section>

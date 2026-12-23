@@ -7,8 +7,8 @@
 <title>POLY1305 · Algoritmos de Otok Hex</title>
 <meta name="description" content="Un autenticador de un solo uso (RFC 8439): una etiqueta de 16 bytes con una clave para un único mensaje; el MAC de ChaCha20-Poly1305.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -59,59 +59,59 @@
 <p>La etiqueta tiene 16 bytes. La extensión es <code>.poly1305</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-rfc8439">
 <h3>El ejemplo de la RFC 8439<a class="anchor" href="#example-rfc8439">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#rfc8439" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>Cryptographic Forum Research Group</code> · <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Selección</dt><dd>todo: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Clave</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">Cryptographic Forum Research Group</code> · <span class="mono cp">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Selección</dt><dd>todo: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Clave</dt><dd><span class="mono cp">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>Cryptographic Forum Research Group</code> y seleccione todos sus bytes.</li>
 <li>En la sección Algoritmo elija <b>POLY1305</b> (grupo Hashes).</li>
 <li>Escriba los 32 bytes <code>85 D6 BE 78 … F5 1B</code> en <a class="ref" href="#row-poly1305key">Clave</a>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: la etiqueta se abre en una pestaña nueva.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
 <p>El ejemplo de la RFC 8439, sección 2.5.2.</p>
 </div>
 <div class="example" id="example-part">
 <h3>La etiqueta de una parte de un archivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#part" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>Message: Cryptographic Forum Research Group.</code> · <span class="mono">4D 65 73 73 61 67 65 3A 20 43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70 2E</span></dd><dt>Selección</dt><dd>desplazamiento 9, tamaño 34: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Clave</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">Message: Cryptographic Forum Research Group.</code> · <span class="mono cp">4D 65 73 73 61 67 65 3A 20 43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70 2E</span></dd><dt>Selección</dt><dd>desplazamiento 9, tamaño 34: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Clave</dt><dd><span class="mono cp">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>Message: Cryptographic Forum Research Group.</code>.</li>
 <li>Seleccione los 34 bytes de <code>Cryptographic Forum Research Group</code>: desde el desplazamiento 9.</li>
 <li>Elija <b>POLY1305</b>, escriba la clave del primer ejemplo en <a class="ref" href="#row-poly1305key">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
 <p>Solo cuentan los bytes seleccionados: el resultado es el del ejemplo anterior.</p>
 </div>
 <div class="example" id="example-clamp">
 <h3>Los bits fijados de r<a class="anchor" href="#example-clamp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#clamp" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Clave</dt><dd><span class="mono">FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Clave</dt><dd><span class="mono cp">FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>abc</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>POLY1305</b>, escriba 16 bytes <code>FF</code> y 16 bytes <code>00</code> en <a class="ref" href="#row-poly1305key">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">4C 61 B8 0E A2 AC 88 0A A2 AC 88 0A A2 AC 88 0A</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">4C 61 B8 0E A2 AC 88 0A A2 AC 88 0A A2 AC 88 0A</span></p>
 <p>La clave <code>FF FF FF 0F FC FF FF 0F FC FF FF 0F FC FF FF 0F</code> seguida de 16 bytes cero da la misma etiqueta: es <code>r</code> tras fijarlo, sus bits puestos a cero no cuentan.</p>
 </div>
 <div class="example" id="example-rzero">
 <h3>Un r nulo<a class="anchor" href="#example-rzero">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#rzero" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Clave</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Clave</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></dd></dl>
 <ol>
 <li>Abra el archivo del ejemplo anterior y seleccione todos sus bytes.</li>
 <li>Elija <b>POLY1305</b>, escriba 16 bytes cero y luego <code>36 E5 F6 B5 … 86 3E</code> en <a class="ref" href="#row-poly1305key">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></p>
 <p>Con <code>r</code> nulo la etiqueta es <code>s</code> sean cuales sean los datos, como en el vector de prueba 2 del apéndice A.3 de la RFC 8439: una razón por la que la clave debe ser aleatoria.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>La entrada vacía<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#empty" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd><dt>Clave</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd><dt>Clave</dt><dd><span class="mono cp">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
 <ol>
 <li>Quite la selección.</li>
 <li>Elija <b>POLY1305</b>, escriba la clave del primer ejemplo en <a class="ref" href="#row-poly1305key">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>: el botón dice <i>Ejecutar con entrada vacía</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></p>
 <p>Sin bloques el acumulador queda en cero: la etiqueta es <code>s</code>, los 16 últimos bytes de la clave.</p>
 </div>
 </section>

@@ -7,8 +7,8 @@
 <title>POLY1305 · алгоритмы Otok Hex</title>
 <meta name="description" content="Одноразовый аутентификатор (RFC 8439): 16-байтная метка при ключе только для одного сообщения; MAC в ChaCha20-Poly1305.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -59,59 +59,59 @@
 <p>Метка имеет 16 байт. Расширение — <code>.poly1305</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Копировать" data-copied="Скопировано">
 <h2>Примеры</h2>
 <div class="example" id="example-rfc8439">
 <h3>Пример из RFC 8439<a class="anchor" href="#example-rfc8439">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#rfc8439" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>Cryptographic Forum Research Group</code> · <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Ключ</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">Cryptographic Forum Research Group</code> · <span class="mono cp">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Ключ</dt><dd><span class="mono cp">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>Cryptographic Forum Research Group</code> и выделите все его байты.</li>
 <li>В разделе «Алгоритм» выберите <b>POLY1305</b> (группа «Хеши»).</li>
 <li>Введите 32 байта <code>85 D6 BE 78 … F5 1B</code> в <a class="ref" href="#row-poly1305key">Ключ</a>.</li>
 <li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: метка откроется в новой вкладке.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
 <p>Пример из RFC 8439, раздел 2.5.2.</p>
 </div>
 <div class="example" id="example-part">
 <h3>Метка части файла<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#part" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>Message: Cryptographic Forum Research Group.</code> · <span class="mono">4D 65 73 73 61 67 65 3A 20 43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70 2E</span></dd><dt>Выделение</dt><dd>смещение 9, размер 34: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Ключ</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">Message: Cryptographic Forum Research Group.</code> · <span class="mono cp">4D 65 73 73 61 67 65 3A 20 43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70 2E</span></dd><dt>Выделение</dt><dd>смещение 9, размер 34: <span class="mono">43 72 79 70 74 6F 67 72 61 70 68 69 63 20 46 6F 72 75 6D 20 52 65 73 65 61 72 63 68 20 47 72 6F 75 70</span></dd><dt>Ключ</dt><dd><span class="mono cp">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>Message: Cryptographic Forum Research Group.</code>.</li>
 <li>Выделите 34 байта <code>Cryptographic Forum Research Group</code>: со смещения 9.</li>
 <li>Выберите <b>POLY1305</b>, введите ключ первого примера в <a class="ref" href="#row-poly1305key">Ключ</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">A8 06 1D C1 30 51 36 C6 C2 2B 8B AF 0C 01 27 A9</span></p>
 <p>Учитываются только выделенные байты: результат тот же, что в предыдущем примере.</p>
 </div>
 <div class="example" id="example-clamp">
 <h3>«Зажатые» биты r<a class="anchor" href="#example-clamp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#clamp" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">61 62 63</span></dd><dt>Ключ</dt><dd><span class="mono">FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">61 62 63</span></dd><dt>Ключ</dt><dd><span class="mono cp">FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>abc</code> и выделите все его байты.</li>
 <li>Выберите <b>POLY1305</b>, введите 16 байт <code>FF</code> и 16 байт <code>00</code> в <a class="ref" href="#row-poly1305key">Ключ</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">4C 61 B8 0E A2 AC 88 0A A2 AC 88 0A A2 AC 88 0A</span></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">4C 61 B8 0E A2 AC 88 0A A2 AC 88 0A A2 AC 88 0A</span></p>
 <p>Ключ <code>FF FF FF 0F FC FF FF 0F FC FF FF 0F FC FF FF 0F</code> и за ним 16 нулевых байт дают ту же метку: это <code>r</code> после «зажатия», его обнулённые биты не учитываются.</p>
 </div>
 <div class="example" id="example-rzero">
 <h3>Нулевое r<a class="anchor" href="#example-rzero">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#rzero" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">61 62 63</span></dd><dt>Ключ</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">61 62 63</span></dd><dt>Ключ</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></dd></dl>
 <ol>
 <li>Откройте файл предыдущего примера и выделите все его байты.</li>
 <li>Выберите <b>POLY1305</b>, введите 16 нулевых байт, а затем <code>36 E5 F6 B5 … 86 3E</code> в <a class="ref" href="#row-poly1305key">Ключ</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">36 E5 F6 B5 C5 E0 60 70 F0 EF CA 96 22 7A 86 3E</span></p>
 <p>При нулевом <code>r</code> метка равна <code>s</code> при любых данных, как в тестовом векторе 2 приложения A.3 RFC 8439: одна из причин, почему ключ должен быть случайным.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Пустые данные<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/poly1305/#empty" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>нет (пустые данные)</dd><dt>Ключ</dt><dd><span class="mono">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Выделение</dt><dd>нет (пустые данные)</dd><dt>Ключ</dt><dd><span class="mono cp">85 D6 BE 78 57 55 6D 33 7F 44 52 FE 42 D5 06 A8 01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></dd></dl>
 <ol>
 <li>Снимите выделение.</li>
 <li>Выберите <b>POLY1305</b>, введите ключ первого примера в <a class="ref" href="#row-poly1305key">Ключ</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>: на кнопке написано <i>Выполнить для пустых данных</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">01 03 80 8A FB 0D B2 FD 4A BF F6 AF 41 49 F5 1B</span></p>
 <p>Без блоков накопитель остаётся нулевым: метка — это <code>s</code>, последние 16 байт ключа.</p>
 </div>
 </section>

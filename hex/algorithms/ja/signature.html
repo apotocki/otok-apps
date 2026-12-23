@@ -7,8 +7,8 @@
 <title>SIGNATURE · Otok Hex のアルゴリズム</title>
 <meta name="description" content="秘密鍵でデータに署名し、公開鍵で署名を確かめます。RSA、ECDSA、Ed25519、ML-DSA など。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -131,11 +131,11 @@
 <p>「署名」は <code>.sig</code> を付けます。中身は署名だけで、データは入りません。「検証」では文書は開かず、メッセージだけが出ます。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-sign">
 <h3>Ed25519 で文に署名<a class="anchor" href="#example-sign">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#sign" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><pre class="mono result-text cp">-----BEGIN PRIVATE KEY-----
 MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
 -----END PRIVATE KEY-----
 </pre></dd></dl>
@@ -145,15 +145,15 @@ MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
 <li>上に示した鍵をファイルに保存し、<a class="ref" href="#row-sigkey">鍵</a> で選びます。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。結果が新しいタブで開きます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></p>
 <p>鍵は RFC 8410 の例で、試すとき専用です。Ed25519 は毎回同じ 64 バイトになり、OpenSSL でも同じです：<code>openssl pkeyutl -sign -rawin -inkey key.pem -in fox.txt</code>。</p>
 </div>
 <div class="example" id="example-verify">
 <h3>署名を確かめる<a class="anchor" href="#example-verify">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#verify" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>モード</dt><dd><code>検証</code></dd><dt>鍵</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>モード</dt><dd><code>検証</code></dd><dt>鍵</dt><dd><pre class="mono result-text cp">-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE=
 -----END PUBLIC KEY-----
-</pre></dd><dt>署名データ</dt><dd><span class="mono">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></dd></dl>
+</pre></dd><dt>署名データ</dt><dd><span class="mono cp">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></dd></dl>
 <ol>
 <li>最初の例のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>SIGNATURE</b> を選び、<a class="ref" href="#row-sigmode">モード</a> を「検証」にします。</li>
@@ -165,7 +165,7 @@ MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE=
 </div>
 <div class="example" id="example-ecdsa">
 <h3>P-256 の ECDSA、公開されている例<a class="anchor" href="#example-ecdsa">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#ecdsa" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>sample</code> · <span class="mono">73 61 6D 70 6C 65</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">73 61 6D 70 6C 65</span></dd><dt>鍵</dt><dd><pre class="mono result-text">-----BEGIN EC PRIVATE KEY-----
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">sample</code> · <span class="mono cp">73 61 6D 70 6C 65</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">73 61 6D 70 6C 65</span></dd><dt>鍵</dt><dd><pre class="mono result-text cp">-----BEGIN EC PRIVATE KEY-----
 MHcCAQEEIMmvqdhFunUWa1whV2ex1pNOUMPbNuibEnuKYisSD2choAoGCCqGSM49
 AwEHoUQDQgAEYP7UuiVanTHJYet0xjVtaMBJuJI7Yfps5mliLmDyn7Z5A/4QCLi8
 maQa6elWKLxk8vGyDC1+n1F3o8KU1EYimQ==
@@ -177,7 +177,7 @@ maQa6elWKLxk8vGyDC1+n1F3o8KU1EYimQ==
 <li>上に示した鍵をファイルに保存し、<a class="ref" href="#row-sigkey">鍵</a> で選びます。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。結果が新しいタブで開きます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">30 46 02 21 00 EF D4 8B 2A AC B6 A8 FD 11 40 DD 9C D4 5E 81 D6 9D 2C 87 7B 56 AA F9 91 C3 4D 0E A8 4E AF 37 16 02 21 00 F7 CB 1C 94 2D 65 7C 41 D4 36 C7 A1 B6 E2 9F 65 F3 E9 00 DB B9 AF F4 06 4D C4 AB 2F 84 3A CD A8</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">30 46 02 21 00 EF D4 8B 2A AC B6 A8 FD 11 40 DD 9C D4 5E 81 D6 9D 2C 87 7B 56 AA F9 91 C3 4D 0E A8 4E AF 37 16 02 21 00 F7 CB 1C 94 2D 65 7C 41 D4 36 C7 A1 B6 E2 9F 65 F3 E9 00 DB B9 AF F4 06 4D C4 AB 2F 84 3A CD A8</span></p>
 <p>RFC 6979 にある SHA-256 の例で、DER 形式です。<a class="ref" href="#row-sigformat">形式</a> を r ‖ s にすると、2 つの数の 64 バイトだけになります。OpenSSL ではこう確かめます：<code>openssl dgst -sha256 -verify pub.pem -signature sample.sig sample.txt</code>。</p>
 </div>
 </section>

@@ -7,8 +7,8 @@
 <title>STREEBOG (Стрибог, ГОСТ 34.11-2018) · Otok Hex algoritmaları</title>
 <meta name="description" content="Rus standardı GOST R 34.11-2012&#x27;nin (RFC 6986) özeti, 32 ya da 64 bayt: GOST imzalarının ve sertifikalarının özeti.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -59,59 +59,59 @@
 <p>Belgenin uzantısı boyutu adlandırır: <code>.streebog256</code>, <code>.streebog512</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-m1">
 <h3>Standardın örneği<a class="anchor" href="#example-m1">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#m1" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>012345678901234567890123456789012345678901234567890123456789012</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">012345678901234567890123456789012345678901234567890123456789012</code> · <span class="mono cp">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd></dl>
 <ol>
 <li>63 rakamlı <code>0123456789012…9012</code> içeren bir dosya açın: standarttaki gibi <code>01234567890</code> metni ve devamı.</li>
 <li>Tüm baytlarını seçin.</li>
 <li>Algoritma bölümünde <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b>&#x27;i seçin (“Hash Fonksiyonları” grubu); <a class="ref" href="#row-streebog_bits">Bit</a> 256&#x27;dır.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun: özet yeni bir sekmede açılır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">9D 15 1E EF D8 59 0B 89 DA A6 BA 6C B7 4A F9 27 5D D0 51 02 6B B1 49 A4 52 FD 84 E5 E5 7B 55 00</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">9D 15 1E EF D8 59 0B 89 DA A6 BA 6C B7 4A F9 27 5D D0 51 02 6B B1 49 A4 52 FD 84 E5 E5 7B 55 00</span></p>
 <p>GOST R 34.11-2012&#x27;nin ilk örneği, özeti bayt sırasıyla (standart onu sondan başlayarak yazar).</p>
 </div>
 <div class="example" id="example-part">
 <h3>Bir dosyanın bir bölümünün özeti<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#part" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>M1 = 012345678901234567890123456789012345678901234567890123456789012;</code> · <span class="mono">4D 31 20 3D 20 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 3B</span></dd><dt>Seçim</dt><dd>ofset 5, boyut 63: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">M1 = 012345678901234567890123456789012345678901234567890123456789012;</code> · <span class="mono cp">4D 31 20 3D 20 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 3B</span></dd><dt>Seçim</dt><dd>ofset 5, boyut 63: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd></dl>
 <ol>
 <li><code>M1 = 0123…9012;</code> metnini içeren bir dosya açın.</li>
 <li>63 rakamı seçin: 5 konumundan başlayarak.</li>
 <li><b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b>&#x27;i seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">9D 15 1E EF D8 59 0B 89 DA A6 BA 6C B7 4A F9 27 5D D0 51 02 6B B1 49 A4 52 FD 84 E5 E5 7B 55 00</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">9D 15 1E EF D8 59 0B 89 DA A6 BA 6C B7 4A F9 27 5D D0 51 02 6B B1 49 A4 52 FD 84 E5 E5 7B 55 00</span></p>
 <p>Yalnızca seçili baytlar sayılır: sonuç ilk örneğinkiyle aynıdır.</p>
 </div>
 <div class="example" id="example-m1bits512">
 <h3>Streebog-512<a class="anchor" href="#example-m1bits512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#m1bits512" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>012345678901234567890123456789012345678901234567890123456789012</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Bit</dt><dd><code>512</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">012345678901234567890123456789012345678901234567890123456789012</code> · <span class="mono cp">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32 33 34 35 36 37 38 39 30 31 32</span></dd><dt>Bit</dt><dd><code>512</code></dd></dl>
 <ol>
 <li>63 rakamın dosyasını açın ve bütün baytlarını seçin.</li>
 <li><b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b>&#x27;i seçin, <a class="ref" href="#row-streebog_bits">Bit</a> değerini 512 yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">1B 54 D0 1A 4A F5 B9 D5 CC 3D 86 D6 8D 28 54 62 B1 9A BC 24 75 22 2F 35 C0 85 12 2B E4 BA 1F FA 00 AD 30 F8 76 7B 3A 82 38 4C 65 74 F0 24 C3 11 E2 A4 81 33 2B 08 EF 7F 41 79 78 91 C1 64 6F 48</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">1B 54 D0 1A 4A F5 B9 D5 CC 3D 86 D6 8D 28 54 62 B1 9A BC 24 75 22 2F 35 C0 85 12 2B E4 BA 1F FA 00 AD 30 F8 76 7B 3A 82 38 4C 65 74 F0 24 C3 11 E2 A4 81 33 2B 08 EF 7F 41 79 78 91 C1 64 6F 48</span></p>
 <p>Standardın aynı örneği 512 bitle: ayrı bir özet, daha uzun bir Streebog-256 değil.</p>
 </div>
 <div class="example" id="example-m2">
 <h3>İkinci örnek: İgor Seferi Destanı<a class="anchor" href="#example-m2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#m2" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">D1 E5 20 E2 E5 F2 F0 E8 2C 20 D1 F2 F0 E8 E1 EE E6 E8 20 E2 ED F3 F6 E8 2C 20 E2 E5 FE F2 FA 20 F1 20 EC EE F0 FF 20 F1 F2 F0 E5 EB E0 EC E8 20 ED E0 20 F5 F0 E0 E1 F0 FB FF 20 EF EB FA EA FB 20 C8 E3 EE F0 E5 E2 FB</span></dd><dt>Seçim</dt><dd>tümü</dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">D1 E5 20 E2 E5 F2 F0 E8 2C 20 D1 F2 F0 E8 E1 EE E6 E8 20 E2 ED F3 F6 E8 2C 20 E2 E5 FE F2 FA 20 F1 20 EC EE F0 FF 20 F1 F2 F0 E5 EB E0 EC E8 20 ED E0 20 F5 F0 E0 E1 F0 FB FF 20 EF EB FA EA FB 20 C8 E3 EE F0 E5 E2 FB</span></dd><dt>Seçim</dt><dd>tümü</dd></dl>
 <ol>
 <li>Dosyanın altında gösterilen 72 baytlık bir dosya açın: İgor Seferi Destanı&#x27;ndan Windows-1251 kodlamasıyla bir satır, <i>Се ветри, Стрибожи внуци, веютъ с моря стрелами…</i> (burada rüzgârlar Stribog&#x27;un torunlarıdır).</li>
 <li>Bütün baytlarını seçin, <b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b>&#x27;i seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">9D D2 FE 4E 90 40 9E 5D A8 7F 53 97 6D 74 05 B0 C0 CA C6 28 FC 66 9A 74 1D 50 06 3C 55 7E 8F 50</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">9D D2 FE 4E 90 40 9E 5D A8 7F 53 97 6D 74 05 B0 C0 CA C6 28 FC 66 9A 74 1D 50 06 3C 55 7E 8F 50</span></p>
 <p>Standardın ikinci örneği: 72 bayt, bir bloktan fazla.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Boş girdi<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/streebog/#empty" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd></dl>
 <ol>
 <li>Seçimi kaldırın.</li>
 <li><b>STREEBOG (Стрибог, ГОСТ 34.11-2018)</b>&#x27;i seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun: düğmede <i>Boş girdiyle çalıştır</i> yazar.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">3F 53 9A 21 3E 97 C8 02 CC 22 9D 47 4C 6A A3 2A 82 5A 36 0B 2A 93 3A 94 9F D9 25 20 8D 9C E1 BB</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">3F 53 9A 21 3E 97 C8 02 CC 22 9D 47 4C 6A A3 2A 82 5A 36 0B 2A 93 3A 94 9F D9 25 20 8D 9C E1 BB</span></p>
 <p>Boş bir dosyanın Streebog-256&#x27;sı: <code>3f539a21…8d9ce1bb</code>, dosyanın boş olduğu anlamına gelir.</p>
 </div>
 </section>

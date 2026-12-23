@@ -7,8 +7,8 @@
 <title>CMAC · Otok Hex algoritmaları</title>
 <meta name="description" content="Bir blok şifreden MAC (RFC 4493, NIST SP 800-38B): LTE ve 5G&#x27;nin, Bluetooth&#x27;un, IPsec&#x27;in AES-CMAC&#x27;i; Kuznyechik ile GOST R 34.13-2015&#x27;in MAC&#x27;i.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -71,81 +71,81 @@
 <p>Etiket bloğun boyutundadır, <a class="ref" href="#row-cmactagsz">Etiket Boyutu (bayt)</a> ayarlanmadıkça AES için 16 bayt. OpenSSL ilk örneğinkini <code>openssl mac -cipher AES-128-CBC -macopt hexkey:2B7E151628AED2A6ABF7158809CF4F3C -in file CMAC</code> ile verir. Uzantı şifreyi adlandırır: <code>.cmac.aes-128</code>, <code>.cmac.kuznyechik</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-rfc4493">
 <h3>RFC 4493&#x27;ün örneği<a class="anchor" href="#example-rfc4493">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#rfc4493" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Anahtar</dt><dd><span class="mono">2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Anahtar</dt><dd><span class="mono cp">2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C</span></dd></dl>
 <ol>
 <li>16 bayt <code>6B C1 BE E2 … 17 2A</code> içeren bir dosya açın ve hepsini seçin.</li>
 <li>Algoritma bölümünde <b>CMAC</b>&#x27;i seçin (“Hash Fonksiyonları” grubu); <a class="ref" href="#row-cmaccipher">Şifre</a> AES-128&#x27;dir.</li>
 <li><a class="ref" href="#row-cmackey">Anahtar</a> satırına 16 bayt <code>2B 7E 15 16 … 4F 3C</code> yazın.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: etiket yeni bir sekmede açılır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">07 0A 16 B4 6B 4D 41 44 F7 9B DD 9D D0 4A 28 7C</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">07 0A 16 B4 6B 4D 41 44 F7 9B DD 9D D0 4A 28 7C</span></p>
 <p>RFC 4493&#x27;ün ve NIST SP 800-38B&#x27;nin 2. örneği: dolu bir blok, ilk alt anahtarla karıştırılır.</p>
 </div>
 <div class="example" id="example-part">
 <h3>Bir dosyanın bir parçasının etiketi<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#part" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A AE 2D 8A 57 1E 03 AC 9C 9E B7 6F AC 45 AF 8E 51 30 C8 1C 46 A3 5C E4 11 E5 FB C1 19 1A 0A 52 EF F6 9F 24 45 DF 4F 9B 17 AD 2B 41 7B E6 6C 37 10</span></dd><dt>Seçim</dt><dd>ofset 0, boyut 40: <span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A AE 2D 8A 57 1E 03 AC 9C 9E B7 6F AC 45 AF 8E 51 30 C8 1C 46 A3 5C E4 11</span></dd><dt>Anahtar</dt><dd><span class="mono">2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A AE 2D 8A 57 1E 03 AC 9C 9E B7 6F AC 45 AF 8E 51 30 C8 1C 46 A3 5C E4 11 E5 FB C1 19 1A 0A 52 EF F6 9F 24 45 DF 4F 9B 17 AD 2B 41 7B E6 6C 37 10</span></dd><dt>Seçim</dt><dd>ofset 0, boyut 40: <span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A AE 2D 8A 57 1E 03 AC 9C 9E B7 6F AC 45 AF 8E 51 30 C8 1C 46 A3 5C E4 11</span></dd><dt>Anahtar</dt><dd><span class="mono cp">2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C</span></dd></dl>
 <ol>
 <li>RFC 4493&#x27;ün 4. örneğindeki 64 bayt <code>6B C1 BE E2 … 37 10</code> içeren bir dosya açın.</li>
 <li>İlk 40 baytını seçin: ofset 0&#x27;dan başlayarak.</li>
 <li><b>CMAC</b>&#x27;i seçin, <a class="ref" href="#row-cmackey">Anahtar</a> satırına ilk örneğin anahtarını yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">DF A6 67 47 DE 9A E6 30 30 CA 32 61 14 97 C8 27</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">DF A6 67 47 DE 9A E6 30 30 CA 32 61 14 97 C8 27</span></p>
 <p>RFC 4493&#x27;ün 3. örneği: son blok 8 bayttır, bu yüzden doldurulur ve ikinci alt anahtarla karıştırılır.</p>
 </div>
 <div class="example" id="example-aes256">
 <h3>AES-256<a class="anchor" href="#example-aes256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#aes256" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Şifre</dt><dd><code>AES-256</code></dd><dt>Anahtar</dt><dd><span class="mono">60 3D EB 10 15 CA 71 BE 2B 73 AE F0 85 7D 77 81 1F 35 2C 07 3B 61 08 D7 2D 98 10 A3 09 14 DF F4</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Şifre</dt><dd><code>AES-256</code></dd><dt>Anahtar</dt><dd><span class="mono cp">60 3D EB 10 15 CA 71 BE 2B 73 AE F0 85 7D 77 81 1F 35 2C 07 3B 61 08 D7 2D 98 10 A3 09 14 DF F4</span></dd></dl>
 <ol>
 <li>İlk örneğin dosyasını açın ve bütün baytlarını seçin.</li>
 <li><b>CMAC</b>&#x27;i seçin, <a class="ref" href="#row-cmaccipher">Şifre</a> satırında AES-256 seçin, <a class="ref" href="#row-cmackey">Anahtar</a> satırına 32 bayt <code>60 3D EB 10 … DF F4</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">28 A7 02 3F 45 2E 8F 82 BD 4B F2 8D 8C 37 C3 5C</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">28 A7 02 3F 45 2E 8F 82 BD 4B F2 8D 8C 37 C3 5C</span></p>
 <p>NIST SP 800-38B&#x27;nin 256 bitlik anahtarlı örneği: etiket yine 16 bayttır, AES&#x27;in bloğu.</p>
 </div>
 <div class="example" id="example-tdea">
 <h3>3DES, 64 bitlik bir blok<a class="anchor" href="#example-tdea">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#tdea" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">6B C1 BE E2 2E 40 9F 96</span></dd><dt>Şifre</dt><dd><code>3DES</code></dd><dt>Anahtar</dt><dd><span class="mono">8A A8 3B F8 CB DA 10 62 0B C1 BF 19 FB B6 CD 58 BC 31 3D 4A 37 1C A8 B5</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">6B C1 BE E2 2E 40 9F 96</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">6B C1 BE E2 2E 40 9F 96</span></dd><dt>Şifre</dt><dd><code>3DES</code></dd><dt>Anahtar</dt><dd><span class="mono cp">8A A8 3B F8 CB DA 10 62 0B C1 BF 19 FB B6 CD 58 BC 31 3D 4A 37 1C A8 B5</span></dd></dl>
 <ol>
 <li>8 bayt <code>6B C1 BE E2 2E 40 9F 96</code> içeren bir dosya açın ve hepsini seçin.</li>
 <li><b>CMAC</b>&#x27;i seçin, <a class="ref" href="#row-cmaccipher">Şifre</a> satırında 3DES seçin, <a class="ref" href="#row-cmackey">Anahtar</a> satırına 24 bayt <code>8A A8 3B F8 … A8 B5</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">8E 8F 29 31 36 28 37 97</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">8E 8F 29 31 36 28 37 97</span></p>
 <p>NIST SP 800-38B&#x27;nin üç anahtarlı TDEA örneği: 8 baytlık bir etiket, 64 bitlik bloğunki.</p>
 </div>
 <div class="example" id="example-gost">
 <h3>GOST R 34.13-2015&#x27;in MAC&#x27;i<a class="anchor" href="#example-gost">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#gost" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">11 22 33 44 55 66 77 00 FF EE DD CC BB AA 99 88 00 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 11</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">11 22 33 44 55 66 77 00 FF EE DD CC BB AA 99 88 00 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 11</span></dd><dt>Şifre</dt><dd><code>KUZNYECHIK</code></dd><dt>Anahtar</dt><dd><span class="mono">88 99 AA BB CC DD EE FF 00 11 22 33 44 55 66 77 FE DC BA 98 76 54 32 10 01 23 45 67 89 AB CD EF</span></dd><dt>Etiket Boyutu (bayt)</dt><dd><code>8</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">11 22 33 44 55 66 77 00 FF EE DD CC BB AA 99 88 00 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 11</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">11 22 33 44 55 66 77 00 FF EE DD CC BB AA 99 88 00 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 11 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 22 33 44 55 66 77 88 99 AA BB CC EE FF 0A 00 11</span></dd><dt>Şifre</dt><dd><code>KUZNYECHIK</code></dd><dt>Anahtar</dt><dd><span class="mono cp">88 99 AA BB CC DD EE FF 00 11 22 33 44 55 66 77 FE DC BA 98 76 54 32 10 01 23 45 67 89 AB CD EF</span></dd><dt>Etiket Boyutu (bayt)</dt><dd><code>8</code></dd></dl>
 <ol>
 <li>64 bayt <code>11 22 33 44 … 00 11</code> içeren bir dosya açın ve hepsini seçin.</li>
 <li><b>CMAC</b>&#x27;i seçin ve <a class="ref" href="#row-cmaccipher">Şifre</a> satırında KUZNYECHIK seçin.</li>
 <li><a class="ref" href="#row-cmackey">Anahtar</a> satırına 32 bayt <code>88 99 AA BB … CD EF</code>, <a class="ref" href="#row-cmactagsz">Etiket Boyutu (bayt)</a> satırına 8 yazın.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">33 6F 4D 29 60 59 FB E3</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">33 6F 4D 29 60 59 FB E3</span></p>
 <p>Standardın A.1.6 örneği: 8 baytlık etiketle Kuznyechik, bloğun ilk yarısı.</p>
 </div>
 <div class="example" id="example-shortkey">
 <h3>Metin olarak yazılmış kısa bir anahtar<a class="anchor" href="#example-shortkey">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#shortkey" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Anahtar</dt><dd><code>secret</code> · <span class="mono">73 65 63 72 65 74</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Anahtar</dt><dd><code class="cp">secret</code> · <span class="mono cp">73 65 63 72 65 74</span></dd></dl>
 <ol>
 <li><code>abc</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
 <li><b>CMAC</b>&#x27;i seçin, <a class="ref" href="#row-cmackey">Anahtar</a> satırını düğmesiyle metne çevirin, <code>secret</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">BB 6C 9A 1F 74 DE 9A 78 09 5C A0 84 5F 31 69 87</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">BB 6C 9A 1F 74 DE 9A 78 09 5C A0 84 5F 31 69 87</span></p>
 <p><code>secret</code> metninin 6 baytı 10 sıfır baytla AES-128&#x27;in 16 baytına doldurulur: OpenSSL <code>73 65 63 72 65 74 00 … 00</code> anahtarı için bu etiketi verir. Ancak parola anahtar değildir: gerçek bir anahtar rastgeledir ya da paroladan türetilir.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Boş girdi<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/cmac/#empty" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd><dt>Anahtar</dt><dd><span class="mono">2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">6B C1 BE E2 2E 40 9F 96 E9 3D 7E 11 73 93 17 2A</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd><dt>Anahtar</dt><dd><span class="mono cp">2B 7E 15 16 28 AE D2 A6 AB F7 15 88 09 CF 4F 3C</span></dd></dl>
 <ol>
 <li>Seçimi kaldırın.</li>
 <li><b>CMAC</b>&#x27;i seçin, <a class="ref" href="#row-cmackey">Anahtar</a> satırına ilk örneğin anahtarını yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: düğmede <i>Boş girdiyle çalıştır</i> yazar.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">BB 1D 69 29 E9 59 37 28 7F A3 7D 12 9B 75 67 46</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">BB 1D 69 29 E9 59 37 28 7F A3 7D 12 9B 75 67 46</span></p>
 <p>RFC 4493&#x27;ün 1. örneği: boş ileti doldurulmuş tek bir bloktur, <code>80 00 … 00</code>.</p>
 </div>
 </section>

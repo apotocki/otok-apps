@@ -7,8 +7,8 @@
 <title>Tiger/Tiger2 · Algorithmen von Otok Hex</title>
 <meta name="description" content="Der 24-Byte-Hash von Anderson und Biham (1995) für 64-Bit-Prozessoren, der Hash des Tiger Tree Hash (Magnet-Links, DC++); Tiger2 füllt wie SHA auf.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -72,79 +72,79 @@
 <p>Tiger/192 ist 24 Bytes lang: <code>rhash --tiger</code> gibt den des ersten Beispiels als <code>2aab1484e8c158f2bfb8c5ff41b57a525129131c957b5f93</code> aus. Die Endung des Dokuments nennt den Typ, die Größe und die Durchgänge: <code>.tiger-192.3</code>, <code>.tiger2-192.3</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-abc">
 <h3>Der Hash eines Textes<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#abc" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>abc</code> (3 Bytes).</li>
 <li>Wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>Tiger/Tiger2</b> (Gruppe „Hashes“); <a class="ref" href="#row-tigtype">Hashtyp</a> ist Tiger, <a class="ref" href="#row-tigbits">Bits</a> 192, <a class="ref" href="#row-tigpasses">Durchläufe</a> 3.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Der Hash öffnet sich in einem neuen Tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
 <p>Ein Beispiel aus den NESSIE-Testvektoren: eine schnelle Prüfung einer Implementierung.</p>
 </div>
 <div class="example" id="example-part">
 <h3>Der Hash eines Teils einer Datei<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#part" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Auswahl</dt><dd>Offset 7, Größe 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Auswahl</dt><dd>Offset 7, Größe 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>Hello, abc!</code>.</li>
 <li>Wählen Sie die 3 Bytes von <code>abc</code> aus: ab Offset 7.</li>
 <li>Wählen Sie <b>Tiger/Tiger2</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">2A AB 14 84 E8 C1 58 F2 BF B8 C5 FF 41 B5 7A 52 51 29 13 1C 95 7B 5F 93</span></p>
 <p>Nur die ausgewählten Bytes zählen: Das Ergebnis ist das des ersten Beispiels.</p>
 </div>
 <div class="example" id="example-fox">
 <h3>Ein Satz<a class="anchor" href="#example-fox">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#fox" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>The quick brown fox jumps over the lazy dog</code> (43 Bytes) und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>Tiger/Tiger2</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62 85 F0 6D D5 D2 C5 B0 75</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62 85 F0 6D D5 D2 C5 B0 75</span></p>
 <p>Das Beispiel, das die meisten Quellen bringen; die nächsten Beispiele wenden andere Zeilen darauf an.</p>
 </div>
 <div class="example" id="example-tiger128">
 <h3>Eine kürzere Größe<a class="anchor" href="#example-tiger128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#tiger128" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Bits</dt><dd><code>128</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Bits</dt><dd><code>128</code></dd></dl>
 <ol>
 <li>Öffnen Sie die Datei mit dem Satz und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>Tiger/Tiger2</b>, stellen Sie <a class="ref" href="#row-tigbits">Bits</a> auf 128 und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">6D 12 A4 1E 72 E6 44 F0 17 B6 F0 E2 F7 B4 4C 62</span></p>
 <p>Die ersten 16 Bytes des Tiger/192 des Satzes: Tiger/128 und Tiger/160 sind sein Anfang.</p>
 </div>
 <div class="example" id="example-tiger2">
 <h3>Tiger2<a class="anchor" href="#example-tiger2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#tiger2" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Hashtyp</dt><dd><code>Tiger2</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Hashtyp</dt><dd><code>Tiger2</code></dd></dl>
 <ol>
 <li>Öffnen Sie die Datei mit dem Satz und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>Tiger/Tiger2</b>, stellen Sie <a class="ref" href="#row-tigtype">Hashtyp</a> auf Tiger2 und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">97 6A BF F8 06 2A 2E 9D CE A3 A1 AC E9 66 ED 9C 19 CB 85 55 8B 49 76 D8</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">97 6A BF F8 06 2A 2E 9D CE A3 A1 AC E9 66 ED 9C 19 CB 85 55 8B 49 76 D8</span></p>
 <p>Nur die Auffüllung ist anders, und jedes Byte des Hashes.</p>
 </div>
 <div class="example" id="example-passes4">
 <h3>Vier Durchgänge<a class="anchor" href="#example-passes4">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#passes4" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Durchläufe</dt><dd><code>4</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Durchläufe</dt><dd><code>4</code></dd></dl>
 <ol>
 <li>Öffnen Sie die Datei mit dem Satz und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>Tiger/Tiger2</b>, stellen Sie <a class="ref" href="#row-tigpasses">Durchläufe</a> auf 4 und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">C1 F3 A7 04 E9 F6 26 7E 9F 75 FA 47 19 1F 83 C3 54 10 0A 04 C4 F1 DC 6F</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">C1 F3 A7 04 E9 F6 26 7E 9F 75 FA 47 19 1F 83 C3 54 10 0A 04 C4 F1 DC 6F</span></p>
 <p>Die stärkere Variante: ein anderer Hash desselben Satzes.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Die leere Eingabe<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tiger/#empty" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd></dl>
 <ol>
 <li>Heben Sie die Auswahl auf.</li>
 <li>Wählen Sie <b>Tiger/Tiger2</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Die Schaltfläche zeigt <i>Auf leere Eingabe ausführen</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">32 93 AC 63 0C 13 F0 24 5F 92 BB B1 76 6E 16 16 7A 4E 58 49 2D DE 73 F3</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">32 93 AC 63 0C 13 F0 24 5F 92 BB B1 76 6E 16 16 7A 4E 58 49 2D DE 73 F3</span></p>
 <p>Der Tiger/192 einer leeren Datei: <code>3293ac63…2dde73f3</code> bedeutet, dass die Datei leer war.</p>
 </div>
 </section>

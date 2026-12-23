@@ -7,8 +7,8 @@
 <title>RIPEMD-128/160/256/320 · Algorithmen von Otok Hex</title>
 <meta name="description" content="RIPEMD-160 aus ISO/IEC 10118-3, der Hash der Bitcoin-Adressen, und seine Größen 128, 256 und 320. Nicht gebrochen; für die Formate, die ihn verwenden.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -60,59 +60,59 @@
 <p>RIPEMD-160 ist 20 Bytes lang: <code>openssl dgst -ripemd160</code> gibt den des ersten Beispiels als <code>8eb208f7e05d987a9b044a8e98c6b087f15a0bfc</code> aus. Die Endung des Dokuments ist die der Größe: <code>.ripemd160</code>, <code>.ripemd128</code>, <code>.ripemd256</code>, <code>.ripemd320</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-abc">
 <h3>Der Hash eines Textes<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#abc" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>abc</code> (3 Bytes).</li>
 <li>Wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>RIPEMD-128/160/256/320</b> (Gruppe „Hashes“); <a class="ref" href="#row-bits">Bits</a> ist 160.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Der Hash öffnet sich in einem neuen Tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">8E B2 08 F7 E0 5D 98 7A 9B 04 4A 8E 98 C6 B0 87 F1 5A 0B FC</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">8E B2 08 F7 E0 5D 98 7A 9B 04 4A 8E 98 C6 B0 87 F1 5A 0B FC</span></p>
 <p>Ein Beispiel aus den Testvektoren der Autoren von RIPEMD-160: eine schnelle Prüfung einer Implementierung.</p>
 </div>
 <div class="example" id="example-part">
 <h3>Der Hash eines Teils einer Datei<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#part" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Auswahl</dt><dd>Offset 7, Größe 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Auswahl</dt><dd>Offset 7, Größe 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>Hello, abc!</code>.</li>
 <li>Wählen Sie die 3 Bytes von <code>abc</code> aus: ab Offset 7.</li>
 <li>Wählen Sie <b>RIPEMD-128/160/256/320</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">8E B2 08 F7 E0 5D 98 7A 9B 04 4A 8E 98 C6 B0 87 F1 5A 0B FC</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">8E B2 08 F7 E0 5D 98 7A 9B 04 4A 8E 98 C6 B0 87 F1 5A 0B FC</span></p>
 <p>Nur die ausgewählten Bytes zählen: Das Ergebnis ist das des ersten Beispiels.</p>
 </div>
 <div class="example" id="example-ripemd128">
 <h3>RIPEMD-128<a class="anchor" href="#example-ripemd128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#ripemd128" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd><dt>Bits</dt><dd><code>128</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd><dt>Bits</dt><dd><code>128</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>abc</code> und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie <b>RIPEMD-128/160/256/320</b>, stellen Sie <a class="ref" href="#row-bits">Bits</a> auf 128 und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">C1 4A 12 19 9C 66 E4 BA 84 63 6B 0F 69 14 4C 77</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">C1 4A 12 19 9C 66 E4 BA 84 63 6B 0F 69 14 4C 77</span></p>
 <p>16 Bytes, und nichts gemein mit dem RIPEMD-160 desselben Textes.</p>
 </div>
 <div class="example" id="example-ripemd320">
 <h3>RIPEMD-320<a class="anchor" href="#example-ripemd320">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#ripemd320" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>a</code> · <span class="mono">61</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61</span></dd><dt>Bits</dt><dd><code>320</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">a</code> · <span class="mono cp">61</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61</span></dd><dt>Bits</dt><dd><code>320</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>a</code> (1 Byte) und markieren Sie ihn.</li>
 <li>Wählen Sie <b>RIPEMD-128/160/256/320</b>, stellen Sie <a class="ref" href="#row-bits">Bits</a> auf 320 und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">CE 78 85 06 38 F9 26 58 A5 A5 85 09 75 79 92 6D DA 66 7A 57 16 56 2C FC F6 FB E7 7F 63 54 2F 99 B0 47 05 D6 97 0D FF 5D</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">CE 78 85 06 38 F9 26 58 A5 A5 85 09 75 79 92 6D DA 66 7A 57 16 56 2C FC F6 FB E7 7F 63 54 2F 99 B0 47 05 D6 97 0D FF 5D</span></p>
 <p>40 Bytes, ein Testvektor der Autoren; so sicher wie RIPEMD-160, nur länger.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Die leere Eingabe<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ripemd/#empty" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd></dl>
 <ol>
 <li>Heben Sie die Auswahl auf.</li>
 <li>Wählen Sie <b>RIPEMD-128/160/256/320</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Die Schaltfläche zeigt <i>Auf leere Eingabe ausführen</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">9C 11 85 A5 C5 E9 FC 54 61 28 08 97 7E E8 F5 48 B2 25 8D 31</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">9C 11 85 A5 C5 E9 FC 54 61 28 08 97 7E E8 F5 48 B2 25 8D 31</span></p>
 <p>Der RIPEMD-160 einer leeren Datei: <code>9c1185a5…b2258d31</code> bedeutet, dass die Datei leer war.</p>
 </div>
 </section>

@@ -7,8 +7,8 @@
 <title>MD2/MD4/MD5 · Algorithmen von Otok Hex</title>
 <meta name="description" content="Die 16-Byte-Hashes von Ron Rivest aus RFC 1319-1321. MD5 ist überall (md5sum, ETags), aber gebrochen: gut gegen zufällige Schäden, nicht gegen Fälschung.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -61,59 +61,59 @@
 <p>Der Hash ist 16 Bytes lang: <code>md5sum</code> gibt den des ersten Beispiels als <code>900150983cd24fb0d6963f7d28e17f72</code> aus. Die Endung des Dokuments ist die des Typs: <code>.md5</code>, <code>.md4</code>, <code>.md2</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-abc">
 <h3>Der MD5 eines Textes<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#abc" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>abc</code> (3 Bytes).</li>
 <li>Wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>MD2/MD4/MD5</b> (Gruppe „Hashes“); <a class="ref" href="#row-mdtype">Hashtyp</a> ist MD5.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Der Hash öffnet sich in einem neuen Tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">90 01 50 98 3C D2 4F B0 D6 96 3F 7D 28 E1 7F 72</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">90 01 50 98 3C D2 4F B0 D6 96 3F 7D 28 E1 7F 72</span></p>
 <p>Ein Beispiel aus RFC 1321: eine schnelle Prüfung einer Implementierung.</p>
 </div>
 <div class="example" id="example-part">
 <h3>Der MD5 eines Teils einer Datei<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#part" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Auswahl</dt><dd>Offset 7, Größe 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Auswahl</dt><dd>Offset 7, Größe 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>Hello, abc!</code>.</li>
 <li>Wählen Sie die 3 Bytes von <code>abc</code> aus: ab Offset 7.</li>
 <li>Wählen Sie <b>MD2/MD4/MD5</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">90 01 50 98 3C D2 4F B0 D6 96 3F 7D 28 E1 7F 72</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">90 01 50 98 3C D2 4F B0 D6 96 3F 7D 28 E1 7F 72</span></p>
 <p>Nur die ausgewählten Bytes zählen: Das Ergebnis ist das des ersten Beispiels.</p>
 </div>
 <div class="example" id="example-md4">
 <h3>MD4<a class="anchor" href="#example-md4">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#md4" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd><dt>Hashtyp</dt><dd><code>MD4</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd><dt>Hashtyp</dt><dd><code>MD4</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>abc</code> und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie <b>MD2/MD4/MD5</b>, stellen Sie <a class="ref" href="#row-mdtype">Hashtyp</a> auf MD4 und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">A4 48 01 7A AF 21 D8 52 5F C1 0A E8 7A A6 72 9D</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">A4 48 01 7A AF 21 D8 52 5F C1 0A E8 7A A6 72 9D</span></p>
 <p>Das Beispiel aus RFC 1320: wieder 16 Bytes, ohne jede Gemeinsamkeit mit dem MD5 desselben Textes.</p>
 </div>
 <div class="example" id="example-md2">
 <h3>MD2<a class="anchor" href="#example-md2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#md2" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd><dt>Hashtyp</dt><dd><code>MD2</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd><dt>Hashtyp</dt><dd><code>MD2</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>abc</code> und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie <b>MD2/MD4/MD5</b>, stellen Sie <a class="ref" href="#row-mdtype">Hashtyp</a> auf MD2 und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">DA 85 3B 0D 3F 88 D9 9B 30 28 3A 69 E6 DE D6 BB</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">DA 85 3B 0D 3F 88 D9 9B 30 28 3A 69 E6 DE D6 BB</span></p>
 <p>Das Beispiel aus RFC 1319.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Die leere Eingabe<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#empty" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd></dl>
 <ol>
 <li>Heben Sie die Auswahl auf.</li>
 <li>Wählen Sie <b>MD2/MD4/MD5</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Die Schaltfläche zeigt <i>Auf leere Eingabe ausführen</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">D4 1D 8C D9 8F 00 B2 04 E9 80 09 98 EC F8 42 7E</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">D4 1D 8C D9 8F 00 B2 04 E9 80 09 98 EC F8 42 7E</span></p>
 <p>Der MD5 einer leeren Datei: <code>d41d8cd9…ecf8427e</code> in einer Prüfsummendatei oder einer Datenbank bedeutet, dass die Datei leer war.</p>
 </div>
 </section>

@@ -7,8 +7,8 @@
 <title>SIGNATURE · Otok Hex 算法</title>
 <meta name="description" content="用私钥对数据签名，用公钥验证签名：RSA、ECDSA、Ed25519、ML-DSA 等。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -131,11 +131,11 @@
 <p>“签名”添加 <code>.sig</code>：只有签名，不含数据。“验证”不打开文档，只显示一条消息。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-sign">
 <h3>用 Ed25519 对一句话签名<a class="anchor" href="#example-sign">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#sign" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+<dl class="io"><dt>文件</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><pre class="mono result-text cp">-----BEGIN PRIVATE KEY-----
 MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
 -----END PRIVATE KEY-----
 </pre></dd></dl>
@@ -145,15 +145,15 @@ MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
 <li>把上面所示的密钥保存为文件，并在 <a class="ref" href="#row-sigkey">密钥</a> 中选择它。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></p>
 <p>密钥是 RFC 8410 中的示例，仅供试用。Ed25519 每次都得到相同的 64 个字节，OpenSSL 的结果也一样：<code>openssl pkeyutl -sign -rawin -inkey key.pem -in fox.txt</code>。</p>
 </div>
 <div class="example" id="example-verify">
 <h3>验证该签名<a class="anchor" href="#example-verify">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#verify" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>模式</dt><dd><code>验证</code></dd><dt>密钥</dt><dd><pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+<dl class="io"><dt>文件</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>模式</dt><dd><code>验证</code></dd><dt>密钥</dt><dd><pre class="mono result-text cp">-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE=
 -----END PUBLIC KEY-----
-</pre></dd><dt>签名值</dt><dd><span class="mono">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></dd></dl>
+</pre></dd><dt>签名值</dt><dd><span class="mono cp">52 15 E8 68 A0 1E 42 E4 C4 CD D0 46 DE 53 E8 50 1B 10 8B B8 5B D1 9F 47 7D 81 55 25 5E 7D ED 22 DB F9 43 53 0E D7 A1 F0 87 43 E9 01 A2 5C BB A1 5B D2 33 37 0D 13 91 E9 FA 0A 46 AE 0E C4 FA 09</span></dd></dl>
 <ol>
 <li>打开第一个示例的文件，并选中它的全部字节。</li>
 <li>选择 <b>SIGNATURE</b>，将 <a class="ref" href="#row-sigmode">模式</a> 设为“验证”。</li>
@@ -165,7 +165,7 @@ MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE=
 </div>
 <div class="example" id="example-ecdsa">
 <h3>P-256 的 ECDSA，一个公开的示例<a class="anchor" href="#example-ecdsa">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/signature/#ecdsa" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>sample</code> · <span class="mono">73 61 6D 70 6C 65</span></dd><dt>选区</dt><dd>全部: <span class="mono">73 61 6D 70 6C 65</span></dd><dt>密钥</dt><dd><pre class="mono result-text">-----BEGIN EC PRIVATE KEY-----
+<dl class="io"><dt>文件</dt><dd><code class="cp">sample</code> · <span class="mono cp">73 61 6D 70 6C 65</span></dd><dt>选区</dt><dd>全部: <span class="mono">73 61 6D 70 6C 65</span></dd><dt>密钥</dt><dd><pre class="mono result-text cp">-----BEGIN EC PRIVATE KEY-----
 MHcCAQEEIMmvqdhFunUWa1whV2ex1pNOUMPbNuibEnuKYisSD2choAoGCCqGSM49
 AwEHoUQDQgAEYP7UuiVanTHJYet0xjVtaMBJuJI7Yfps5mliLmDyn7Z5A/4QCLi8
 maQa6elWKLxk8vGyDC1+n1F3o8KU1EYimQ==
@@ -177,7 +177,7 @@ maQa6elWKLxk8vGyDC1+n1F3o8KU1EYimQ==
 <li>把上面所示的密钥保存为文件，并在 <a class="ref" href="#row-sigkey">密钥</a> 中选择它。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">30 46 02 21 00 EF D4 8B 2A AC B6 A8 FD 11 40 DD 9C D4 5E 81 D6 9D 2C 87 7B 56 AA F9 91 C3 4D 0E A8 4E AF 37 16 02 21 00 F7 CB 1C 94 2D 65 7C 41 D4 36 C7 A1 B6 E2 9F 65 F3 E9 00 DB B9 AF F4 06 4D C4 AB 2F 84 3A CD A8</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">30 46 02 21 00 EF D4 8B 2A AC B6 A8 FD 11 40 DD 9C D4 5E 81 D6 9D 2C 87 7B 56 AA F9 91 C3 4D 0E A8 4E AF 37 16 02 21 00 F7 CB 1C 94 2D 65 7C 41 D4 36 C7 A1 B6 E2 9F 65 F3 E9 00 DB B9 AF F4 06 4D C4 AB 2F 84 3A CD A8</span></p>
 <p>RFC 6979 中使用 SHA-256 的示例，DER 格式。在 <a class="ref" href="#row-sigformat">格式</a> 中选 r ‖ s，则只得到两个数的 64 个字节。用 OpenSSL 验证该文件：<code>openssl dgst -sha256 -verify pub.pem -signature sample.sig sample.txt</code>。</p>
 </div>
 </section>

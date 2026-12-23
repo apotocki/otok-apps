@@ -7,8 +7,8 @@
 <title>Base32 · Otok Hex algorithms</title>
 <meta name="description" content="Bytes as letters and digits without mixed case, 5 bytes as 8 digits: authenticator secrets, codes to read aloud or type.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -77,81 +77,81 @@
             <code>.z-base32</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-text">
 <h3>Encoding a text<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#text" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Selection</dt><dd>all: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Selection</dt><dd>all: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>foobar</code> (6 bytes) and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>Base32</b> (group Encoders); <a class="ref" href="#row-operation_type">Mode</a> is Encode,
             <a class="ref" href="#row-b32_type">Type</a> is RFC 4648.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the text opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">MZXW6YTBOI======</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">MZXW6YTBOI======</code></p>
 <p>A test vector of RFC 4648: 10 digits and 6 <code>=</code> up to 16.</p>
 </div>
 <div class="example" id="example-hex">
 <h3>The HEX alphabet<a class="anchor" href="#example-hex">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#hex" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Selection</dt><dd>all: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Type</dt><dd><code>HEX</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Selection</dt><dd>all: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Type</dt><dd><code>HEX</code></dd></dl>
 <ol>
 <li>Open the file of the first example and select all of its bytes.</li>
 <li>Choose <b>Base32</b>, pick HEX in <a class="ref" href="#row-b32_type">Type</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">CPNMUOJ1E8======</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">CPNMUOJ1E8======</code></p>
 <p>The RFC&#x27;s vector for base32hex. In spite of the name it isn&#x27;t hexadecimal: its digits go up to V.</p>
 </div>
 <div class="example" id="example-crockford">
 <h3>A code to be typed<a class="anchor" href="#example-crockford">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#crockford" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Selection</dt><dd>all: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Type</dt><dd><code>Crockford&#x27;s</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Selection</dt><dd>all: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Type</dt><dd><code>Crockford&#x27;s</code></dd></dl>
 <ol>
 <li>Open the file of the first example and select all of its bytes.</li>
 <li>Choose <b>Base32</b>, pick Crockford&#x27;s in <a class="ref" href="#row-b32_type">Type</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">CSQPYRK1E8</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">CSQPYRK1E8</code></p>
 <p>No <code>=</code>, and no letters easily taken for a digit.</p>
 </div>
 <div class="example" id="example-typed">
 <h3>A typed code decoded<a class="anchor" href="#example-typed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#typed" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>csqp-yrkl</code> · <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Selection</dt><dd>all: <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Mode</dt><dd><code>Decode</code></dd><dt>Type</dt><dd><code>Crockford&#x27;s</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">csqp-yrkl</code> · <span class="mono cp">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Selection</dt><dd>all: <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Mode</dt><dd><code>Decode</code></dd><dt>Type</dt><dd><code>Crockford&#x27;s</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>csqp-yrkl</code> and select all of its bytes.</li>
 <li>Choose <b>Base32</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decode, pick Crockford&#x27;s in <a class="ref" href="#row-b32_type">Type</a> and tap
             <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">fooba</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">fooba</code></p>
 <p>Small letters, a hyphen and an <code>l</code> typed for <code>1</code>: read as <code>CSQPYRK1</code>.</p>
 </div>
 <div class="example" id="example-zbase32">
 <h3>z-base-32<a class="anchor" href="#example-zbase32">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#zbase32" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Selection</dt><dd>all: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Type</dt><dd><code>z-base-32</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Selection</dt><dd>all: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Type</dt><dd><code>z-base-32</code></dd></dl>
 <ol>
 <li>Open the file of the first example and select all of its bytes.</li>
 <li>Choose <b>Base32</b>, pick z-base-32 in <a class="ref" href="#row-b32_type">Type</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">c3zs6aubqe</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">c3zs6aubqe</code></p>
 <p>Small letters, no <code>=</code>: the digits easiest to read come most often.</p>
 </div>
 <div class="example" id="example-decode">
 <h3>Decoding<a class="anchor" href="#example-decode">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#decode" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>MZXW6YTBOI======</code> · <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Selection</dt><dd>all: <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">MZXW6YTBOI======</code> · <span class="mono cp">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Selection</dt><dd>all: <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>MZXW6YTBOI======</code> and select all of its bytes.</li>
 <li>Choose <b>Base32</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decode and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">foobar</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">foobar</code></p>
 <p>The first example taken back. Without the <code>=</code> the run would end with an error.</p>
 </div>
 <div class="example" id="example-secret">
 <h3>The secret of an authenticator app<a class="anchor" href="#example-secret">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#secret" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> · <span class="mono">73 65 63 72 65 74 3D 4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50 26 69 73 73 75 65 72 3D 6D 65</span></dd><dt>Selection</dt><dd>offset 7, size 16: <span class="mono">4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> · <span class="mono cp">73 65 63 72 65 74 3D 4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50 26 69 73 73 75 65 72 3D 6D 65</span></dd><dt>Selection</dt><dd>offset 7, size 16: <span class="mono">4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50</span></dd><dt>Mode</dt><dd><code>Decode</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code>, a part of the address in the QR code such apps
             scan.</li>
 <li>Select the 16 digits <code>JBSWY3DPEHPK3PXP</code>: from offset 7.</li>
 <li>Choose <b>Base32</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decode and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">48 65 6C 6C 6F 21 DE AD BE EF</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">48 65 6C 6C 6F 21 DE AD BE EF</span></p>
 <p>The key the codes are computed with, 10 bytes. Some services show the secret in small letters with spaces:
             write it in capitals without them first.</p>
 </div>

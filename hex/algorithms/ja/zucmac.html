@@ -7,8 +7,8 @@
 <title>ZUC MAC · Otok Hex のアルゴリズム</title>
 <meta name="description" content="中国のストリーム暗号 ZUC の MAC。LTE と 5G の 128-EIA3（4 バイトのタグ）と、ZUC-256 の 4、8、16 バイトのタグです。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -94,69 +94,69 @@
 <p>タグは 4 バイトで、ZUC-256 では <a class="ref" href="#row-zuctagsz">タグ長（バイト）</a> のサイズです。拡張子は種類を示します：<code>.128-eia3</code>, <code>.zuc-128-mac</code>, <code>.zuc-256-mac</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-eia3">
 <h3>128-EIA3<a class="anchor" href="#example-eia3">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#eia3" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>カウンター</dt><dd><code>2839566810</code></dd><dt>ベアラ</dt><dd><code>10</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono cp">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>カウンター</dt><dd><code class="cp">2839566810</code></dd><dt>ベアラ</dt><dd><code>10</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>テキスト <code>The quick brown fox jumps over the lazy dog</code> のファイルを開き、そのバイトをすべて選択します。</li>
 <li>「アルゴリズム」セクションで <b>ZUC MAC</b>（「ハッシュ」グループ）を選びます。<a class="ref" href="#row-zucmactype">種類</a> は 128-EIA3 です。</li>
 <li><a class="ref" href="#row-zuckey">鍵</a> に 16 バイト <code>C9 E6 CE C4 … AB 0A</code> を、<a class="ref" href="#row-zuccount">カウンター</a> に 2839566810 (0xA94059DA) を、<a class="ref" href="#row-zucbearer">ベアラ</a> に 10 を入力し、<a class="ref" href="#row-zucdirection">方向</a> で 1 を選びます。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。タグが新しいタブで開きます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">7D B0 48 C7</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">7D B0 48 C7</span></p>
 <p>3GPP の 2 番目のテストセットの鍵、COUNT、BEARER、DIRECTION を、整数バイトの文に使っています。</p>
 </div>
 <div class="example" id="example-part">
 <h3>ファイルの一部のタグ<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Message: The quick brown fox jumps over the lazy dog.</code> · <span class="mono">4D 65 73 73 61 67 65 3A 20 54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67 2E</span></dd><dt>選択範囲</dt><dd>オフセット 9、サイズ 43: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>カウンター</dt><dd><code>2839566810</code></dd><dt>ベアラ</dt><dd><code>10</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Message: The quick brown fox jumps over the lazy dog.</code> · <span class="mono cp">4D 65 73 73 61 67 65 3A 20 54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67 2E</span></dd><dt>選択範囲</dt><dd>オフセット 9、サイズ 43: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono cp">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>カウンター</dt><dd><code class="cp">2839566810</code></dd><dt>ベアラ</dt><dd><code>10</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>テキスト <code>Message: The quick brown fox jumps over the lazy dog.</code> のファイルを開きます。</li>
 <li>文の 43 バイトを選択します。オフセット 9 からです。</li>
 <li><b>ZUC MAC</b> を選び、最初の例の鍵、COUNT、BEARER、DIRECTION を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">7D B0 48 C7</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">7D B0 48 C7</span></p>
 <p>選択したバイトだけが対象です。結果は最初の例と同じです。</p>
 </div>
 <div class="example" id="example-rawiv">
 <h3>EIA3 の IV を使う ZUC-128<a class="anchor" href="#example-rawiv">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#rawiv" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>種類</dt><dd><code>ZUC-128</code></dd><dt>鍵</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>IV</dt><dd><span class="mono">A9 40 59 DA 50 00 00 00 29 40 59 DA 50 00 80 00</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>種類</dt><dd><code>ZUC-128</code></dd><dt>鍵</dt><dd><span class="mono cp">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>IV</dt><dd><span class="mono cp">A9 40 59 DA 50 00 00 00 29 40 59 DA 50 00 80 00</span></dd></dl>
 <ol>
 <li>最初の例のファイルを開き、そのバイトをすべて選択します。</li>
 <li><b>ZUC MAC</b> を選び、<a class="ref" href="#row-zucmactype">種類</a> で ZUC-128 を選び、最初の例の鍵を入力します。</li>
 <li><a class="ref" href="#row-iv">IV</a> に 16 バイト <code>A9 40 59 DA 50 00 00 00 29 40 59 DA 50 00 80 00</code> を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">7D B0 48 C7</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">7D B0 48 C7</span></p>
 <p>最初の例のタグです。EIA3 はこの IV を使う ZUC-128 の MAC です。COUNT、BEARER（3 ビットずらす）とゼロを 2 回並べ、バイト 8 と 14 の最上位ビットを DIRECTION で反転します。</p>
 </div>
 <div class="example" id="example-zuc256">
 <h3>ZUC-256<a class="anchor" href="#example-zuc256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#zuc256" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>種類</dt><dd><code>ZUC-256</code></dd><dt>鍵</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>種類</dt><dd><code>ZUC-256</code></dd><dt>鍵</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
 <ol>
 <li>50 個のゼロバイトのファイルを開き、すべて選択します。</li>
 <li><b>ZUC MAC</b> を選び、<a class="ref" href="#row-zucmactype">種類</a> で ZUC-256 を選び、<a class="ref" href="#row-zuckey">鍵</a> に 32 個、<a class="ref" href="#row-iv">IV</a> に 25 個のゼロバイトを入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">9B 97 2A 74</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">9B 97 2A 74</span></p>
 <p>ZUC-256 の論文の最初の MAC の例。ゼロのビット 400 個、ゼロの鍵と IV、4 バイトのタグです。</p>
 </div>
 <div class="example" id="example-zuc256tag16">
 <h3>ZUC-256 の 16 バイトのタグ<a class="anchor" href="#example-zuc256tag16">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#zuc256tag16" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>種類</dt><dd><code>ZUC-256</code></dd><dt>鍵</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>タグ長（バイト）</dt><dd><code>16</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>種類</dt><dd><code>ZUC-256</code></dd><dt>鍵</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>タグ長（バイト）</dt><dd><code>16</code></dd></dl>
 <ol>
 <li>前の例と同じようにし、<a class="ref" href="#row-run">実行</a> をタップする前に <a class="ref" href="#row-zuctagsz">タグ長（バイト）</a> で 16 を選びます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">D8 5E 54 BB CB 96 00 96 70 84 C9 52 A1 65 4B 26</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">D8 5E 54 BB CB 96 00 96 70 84 C9 52 A1 65 4B 26</span></p>
 <p>同じ論文の 128 ビットのタグです。4 バイトのタグで始まらず、サイズごとに固有の定数があります。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空の入力<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#empty" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd><dt>鍵</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>カウンター</dt><dd><code>2839566810</code></dd><dt>ベアラ</dt><dd><code>10</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd><dt>鍵</dt><dd><span class="mono cp">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>カウンター</dt><dd><code class="cp">2839566810</code></dd><dt>ベアラ</dt><dd><code>10</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>選択を解除します。</li>
 <li><b>ZUC MAC</b> を選び、最初の例の鍵、COUNT、BEARER、DIRECTION を入力して <a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>空の入力で実行</i> と表示されます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">73 7B 3D 84</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">73 7B 3D 84</span></p>
 <p>ビットがなく、2 つの窓だけです。何もないデータのタグでも、鍵とパケットの番号に依存します。</p>
 </div>
 </section>

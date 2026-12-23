@@ -7,8 +7,8 @@
 <title>GOST 28147-89 MAC · Algorithmen von Otok Hex</title>
 <meta name="description" content="Der MAC von GOST 28147-89 (имитовставка), wie gost-mac von gost-engine: standardmäßig ein 4-Byte-Tag, die S-Box von CryptoPro.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -89,69 +89,69 @@
 <p>Das Tag hat die Größe von <a class="ref" href="#row-gost89tagsz">Taglänge (Bytes)</a>. gost-engine ergibt das des ersten Beispiels mit <code>openssl dgst -engine gost -mac gost-mac -macopt hexkey:202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F file</code>. Die Endung ist <code>.gost89-mac</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-engine">
 <h3>Das Tag von gost-engine<a class="anchor" href="#example-engine">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost89mac/#engine" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Schlüssel</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Schlüssel</dt><dd><span class="mono cp">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit den 23 Bytes <code>03 0A 11 18 … 96 9D</code> und markieren Sie alle.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>GOST 28147-89 MAC</b> (Gruppe „Hashes“); <a class="ref" href="#row-magmasbox">S-Box</a> ist CryptoPro A.</li>
 <li>Geben Sie die 32 Bytes <code>20 21 22 23 … 3E 3F</code> in <a class="ref" href="#row-gost89key">Schlüssel</a> ein.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Das Tag öffnet sich in einem neuen Tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">9B 3F D0 3B</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">9B 3F D0 3B</span></p>
 <p>Die Bytes <code>7i + 3</code> und der Schlüssel aus den Bytes 0x20 bis 0x3F: gost-mac von gost-engine ergibt dasselbe Tag.</p>
 </div>
 <div class="example" id="example-part">
 <h3>Das Tag eines Teils einer Datei<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost89mac/#part" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">FF 03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D FF</span></dd><dt>Auswahl</dt><dd>Offset 1, Größe 23: <span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Schlüssel</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">FF 03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D FF</span></dd><dt>Auswahl</dt><dd>Offset 1, Größe 23: <span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Schlüssel</dt><dd><span class="mono cp">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit den 25 Bytes <code>FF 03 0A 11 … 9F FF</code>.</li>
 <li>Markieren Sie die 23 Bytes <code>03 0A 11 18 … 96 9D</code>: ab Offset 1.</li>
 <li>Wählen Sie <b>GOST 28147-89 MAC</b>, geben Sie den Schlüssel des ersten Beispiels in <a class="ref" href="#row-gost89key">Schlüssel</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">9B 3F D0 3B</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">9B 3F D0 3B</span></p>
 <p>Nur die ausgewählten Bytes zählen: Das Ergebnis ist das des ersten Beispiels.</p>
 </div>
 <div class="example" id="example-tag8">
 <h3>Ein 8-Byte-Tag<a class="anchor" href="#example-tag8">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost89mac/#tag8" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Schlüssel</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>Taglänge (Bytes)</dt><dd><code>8</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Schlüssel</dt><dd><span class="mono cp">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>Taglänge (Bytes)</dt><dd><code>8</code></dd></dl>
 <ol>
 <li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>GOST 28147-89 MAC</b>, geben Sie den Schlüssel des ersten Beispiels und 8 in <a class="ref" href="#row-gost89tagsz">Taglänge (Bytes)</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">9B 3F D0 3B C2 50 32 F8</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">9B 3F D0 3B C2 50 32 F8</span></p>
 <p>Der ganze Zustand: Seine ersten 4 Bytes sind das Tag des ersten Beispiels.</p>
 </div>
 <div class="example" id="example-tc26z">
 <h3>Die S-Box TC26 Z<a class="anchor" href="#example-tc26z">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost89mac/#tc26z" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">03 0A 11 18 1F 26 2D 34</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">03 0A 11 18 1F 26 2D 34</span></dd><dt>Schlüssel</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>S-Box</dt><dd><code>tc26-z</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">03 0A 11 18 1F 26 2D 34</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">03 0A 11 18 1F 26 2D 34</span></dd><dt>Schlüssel</dt><dd><span class="mono cp">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>S-Box</dt><dd><code>tc26-z</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit den 8 Bytes <code>03 0A 11 18 1F 26 2D 34</code> und markieren Sie alle.</li>
 <li>Wählen Sie <b>GOST 28147-89 MAC</b>, wählen Sie TC26 Z in <a class="ref" href="#row-magmasbox">S-Box</a>, geben Sie den Schlüssel des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">AE 38 E3 0E</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">AE 38 E3 0E</span></p>
 <p>gost-mac-12 von gost-engine, das diese S-Box nimmt. Auf eine Nachricht aus einem Block folgt ein Nullblock, wie dort.</p>
 </div>
 <div class="example" id="example-iv">
 <h3>Ein IV<a class="anchor" href="#example-iv">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost89mac/#iv" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Schlüssel</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>IV</dt><dd><span class="mono">00 01 02 03 04 05 06 07</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Schlüssel</dt><dd><span class="mono cp">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>IV</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07</span></dd></dl>
 <ol>
 <li>Öffnen Sie die Datei des ersten Beispiels und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>GOST 28147-89 MAC</b>, geben Sie den Schlüssel des ersten Beispiels und die 8 Bytes <code>00 01 02 03 04 05 06 07</code> in <a class="ref" href="#row-iv">IV</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">F2 23 5A F3</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">F2 23 5A F3</span></p>
 <p>Ein anderes Tag: Der IV ist der Zustand vor dem ersten Block, und die andere Seite braucht ihn auch.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Die leere Eingabe<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost89mac/#empty" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd><dt>Schlüssel</dt><dd><span class="mono">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">03 0A 11 18 1F 26 2D 34 3B 42 49 50 57 5E 65 6C 73 7A 81 88 8F 96 9D</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd><dt>Schlüssel</dt><dd><span class="mono cp">20 21 22 23 24 25 26 27 28 29 2A 2B 2C 2D 2E 2F 30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd></dl>
 <ol>
 <li>Heben Sie die Auswahl auf.</li>
 <li>Wählen Sie <b>GOST 28147-89 MAC</b>, geben Sie den Schlüssel des ersten Beispiels in <a class="ref" href="#row-gost89key">Schlüssel</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Die Schaltfläche zeigt <i>Auf leere Eingabe ausführen</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">00 00 00 00</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">00 00 00 00</span></p>
 <p>Keine Blöcke, nichts verschlüsselt: Das Tag ist der IV, hier Nullen, gleich welcher Schlüssel – gost-engine ergibt dasselbe. Dieser MAC kann keine leere Nachricht authentifizieren.</p>
 </div>
 </section>

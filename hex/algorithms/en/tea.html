@@ -7,8 +7,8 @@
 <title>TEA/XTEA · Otok Hex algorithms</title>
 <meta name="description" content="Tiny ciphers of a few lines of code, met in games and small devices. For new data take AES.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -120,48 +120,48 @@
             data: the key and the IV aren&#x27;t in it, so keep the IV too.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-encrypt">
 <h3>A sentence encrypted<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tea/#encrypt" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>The quick brown fox jumps over the lazy dog</code> and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>TEA/XTEA</b> (group Encryption); <a class="ref" href="#row-operation_type">Mode</a> is Encrypt, <a class="ref" href="#row-teatype">Type</a> is TEA, <a class="ref" href="#row-cmode">Cipher Mode</a> is CBC, <a class="ref" href="#row-padding">Padding</a> is PKCS.</li>
 <li>Type the 16 bytes <code>00 01 02 … 0E 0F</code> into <a class="ref" href="#row-teakey">Key</a> and the 8 bytes <code>F0 F1 F2 … F6 F7</code> into <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the result opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">FA C3 E0 22 2A 54 8F 5D 85 20 59 5A 7C F8 F9 66 8B 20 87 DF 44 3C 70 08 11 2B 98 65 67 CB 7A 28 B1 57 10 02 E4 8B CA 57 50 00 CA 24 CE 99 CF 11</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">FA C3 E0 22 2A 54 8F 5D 85 20 59 5A 7C F8 F9 66 8B 20 87 DF 44 3C 70 08 11 2B 98 65 67 CB 7A 28 B1 57 10 02 E4 8B CA 57 50 00 CA 24 CE 99 CF 11</span></p>
 <p>43 bytes and 5 of padding make 6 blocks. OpenSSL doesn&#x27;t have this cipher. A key like this one is for trying only.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>And back<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tea/#decrypt" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">FA C3 E0 22 2A 54 8F 5D 85 20 59 5A 7C F8 F9 66 8B 20 87 DF 44 3C 70 08 11 2B 98 65 67 CB 7A 28 B1 57 10 02 E4 8B CA 57 50 00 CA 24 CE 99 CF 11</span></dd><dt>Selection</dt><dd>all: <span class="mono">FA C3 E0 22 2A 54 8F 5D 85 20 59 5A 7C F8 F9 66 8B 20 87 DF 44 3C 70 08 11 2B 98 65 67 CB 7A 28 B1 57 10 02 E4 8B CA 57 50 00 CA 24 CE 99 CF 11</span></dd><dt>Mode</dt><dd><code>Decrypt</code></dd><dt>Key</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">FA C3 E0 22 2A 54 8F 5D 85 20 59 5A 7C F8 F9 66 8B 20 87 DF 44 3C 70 08 11 2B 98 65 67 CB 7A 28 B1 57 10 02 E4 8B CA 57 50 00 CA 24 CE 99 CF 11</span></dd><dt>Selection</dt><dd>all: <span class="mono">FA C3 E0 22 2A 54 8F 5D 85 20 59 5A 7C F8 F9 66 8B 20 87 DF 44 3C 70 08 11 2B 98 65 67 CB 7A 28 B1 57 10 02 E4 8B CA 57 50 00 CA 24 CE 99 CF 11</span></dd><dt>Mode</dt><dd><code>Decrypt</code></dd><dt>Key</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Open the result of the first example and select all of its bytes.</li>
 <li>Choose <b>TEA/XTEA</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decrypt, type the key and the IV of the first example and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>With another key the run ends, nearly always, with an error of the padding. With another IV only the first 8 bytes are wrong.</p>
 </div>
 <div class="example" id="example-block">
 <h3>One block, a published example<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tea/#block" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">00 00 00 00 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 00 00 00 00 00 00 00</span></dd><dt>Key</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Cipher Mode</dt><dd><code>ECB</code></dd><dt>Padding</dt><dd><code>Zeros</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 00 00 00 00 00 00 00</span></dd><dt>Key</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Cipher Mode</dt><dd><code>ECB</code></dd><dt>Padding</dt><dd><code>Zeros</code></dd></dl>
 <ol>
 <li>Open a file with the bytes <code>00 00 00 00 00 00 00 00</code> and select all of them.</li>
 <li>Choose <b>TEA/XTEA</b>, set <a class="ref" href="#row-cmode">Cipher Mode</a> to ECB and <a class="ref" href="#row-padding">Padding</a> to Zeros, type the 16 bytes <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> into <a class="ref" href="#row-teakey">Key</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">41 EA 3A 0A 94 BA A9 40</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">41 EA 3A 0A 94 BA A9 40</span></p>
 <p>An example of the authors of TEA: a quick check of any TEA program. One that gives other bytes takes them in another order. With PKCS a second block would follow, the padding.</p>
 </div>
 <div class="example" id="example-xtea">
 <h3>The same with XTEA<a class="anchor" href="#example-xtea">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/tea/#xtea" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Type</dt><dd><code>XTEA</code></dd><dt>Key</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Type</dt><dd><code>XTEA</code></dd><dt>Key</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Open the file of the first example and select all of its bytes.</li>
 <li>Choose <b>TEA/XTEA</b>, set <a class="ref" href="#row-teatype">Type</a> to XTEA, type the key and the IV of the first example and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">73 93 1E 29 19 D2 CD 6D 63 5D D3 59 0B 21 C9 42 1A 0D 1D EB A4 CD 87 98 22 1F F9 40 05 97 B0 CB 43 2F 2A 91 AB 06 64 9B 9D 8C BC 65 19 78 34 D7</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">73 93 1E 29 19 D2 CD 6D 63 5D D3 59 0B 21 C9 42 1A 0D 1D EB A4 CD 87 98 22 1F F9 40 05 97 B0 CB 43 2F 2A 91 AB 06 64 9B 9D 8C BC 65 19 78 34 D7</span></p>
 <p>All the bytes differ from those of the first example: XTEA is another cipher, not a mode of TEA.</p>
 </div>
 </section>

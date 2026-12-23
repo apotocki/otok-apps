@@ -7,8 +7,8 @@
 <title>Base64 · Otok Hex 算法</title>
 <meta name="description" content="把字节写成文本的常用方法，3 个字节写成 4 个字符：邮件附件、网页、JSON、密钥、证书。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -60,70 +60,70 @@
 <p>Base64：扩展名是 <code>.base64</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-text">
 <h3>编码一段文本<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base64/#text" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>全部: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>全部: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
 <ol>
 <li>打开内容为 <code>foobar</code> 的文件（6 个字节），并选中它的全部字节。</li>
 <li>在“算法”部分选择 <b>Base64</b>（“编码器”组）；<a class="ref" href="#row-operation_type">模式</a> 为“编码”。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：文本会在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Zm9vYmFy</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">Zm9vYmFy</code></p>
 <p>RFC 4648 的测试向量：6 个字节，8 个字符，无需填充。</p>
 </div>
 <div class="example" id="example-padding">
 <h3>末尾的 =<a class="anchor" href="#example-padding">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base64/#padding" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>偏移 0，大小 4: <span class="mono">66 6F 6F 62</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>选区</dt><dd>偏移 0，大小 4: <span class="mono">66 6F 6F 62</span></dd></dl>
 <ol>
 <li>在第一个示例的文件中选中前 4 个字节 <code>foob</code>。</li>
 <li>选择 <b>Base64</b>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Zm9vYg==</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">Zm9vYg==</code></p>
 <p>前三个字节之后还剩一个：2 个字符加 <code>==</code>。</p>
 </div>
 <div class="example" id="example-decode">
 <h3>解码<a class="anchor" href="#example-decode">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base64/#decode" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Zm9vYg==</code> · <span class="mono">5A 6D 39 76 59 67 3D 3D</span></dd><dt>选区</dt><dd>全部: <span class="mono">5A 6D 39 76 59 67 3D 3D</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Zm9vYg==</code> · <span class="mono cp">5A 6D 39 76 59 67 3D 3D</span></dd><dt>选区</dt><dd>全部: <span class="mono">5A 6D 39 76 59 67 3D 3D</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
 <ol>
 <li>打开内容为 <code>Zm9vYg==</code> 的文件并选中它的全部字节。</li>
 <li>选择 <b>Base64</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解码”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">foob</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">foob</code></p>
 <p>上一个示例的逆过程。<code>==</code> 可以省略。</p>
 </div>
 <div class="example" id="example-auth">
 <h3>HTTP 标头中的密码<a class="anchor" href="#example-auth">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base64/#auth" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Authorization: Basic dXNlcjpwYXNzd29yZA==</code> · <span class="mono">41 75 74 68 6F 72 69 7A 61 74 69 6F 6E 3A 20 42 61 73 69 63 20 64 58 4E 6C 63 6A 70 77 59 58 4E 7A 64 32 39 79 5A 41 3D 3D</span></dd><dt>选区</dt><dd>偏移 21，大小 20: <span class="mono">64 58 4E 6C 63 6A 70 77 59 58 4E 7A 64 32 39 79 5A 41 3D 3D</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Authorization: Basic dXNlcjpwYXNzd29yZA==</code> · <span class="mono cp">41 75 74 68 6F 72 69 7A 61 74 69 6F 6E 3A 20 42 61 73 69 63 20 64 58 4E 6C 63 6A 70 77 59 58 4E 7A 64 32 39 79 5A 41 3D 3D</span></dd><dt>选区</dt><dd>偏移 21，大小 20: <span class="mono">64 58 4E 6C 63 6A 70 77 59 58 4E 7A 64 32 39 79 5A 41 3D 3D</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
 <ol>
 <li>打开内容为 <code>Authorization: Basic dXNlcjpwYXNzd29yZA==</code> 的文件，这是录下的网络请求中的一行。</li>
 <li>选中 <code>Basic</code> 之后的 20 个字符：从偏移 21 开始。</li>
 <li>选择 <b>Base64</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解码”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">user:password</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">user:password</code></p>
 <p>用户名和密码，任何看到该请求的人都能读出：只有 HTTPS 能保护它们。</p>
 </div>
 <div class="example" id="example-dataurl">
 <h3>网页中内嵌的图片<a class="anchor" href="#example-dataurl">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base64/#dataurl" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==</code> · <span class="mono">64 61 74 61 3A 69 6D 61 67 65 2F 67 69 66 3B 62 61 73 65 36 34 2C 52 30 6C 47 4F 44 6C 68 41 51 41 42 41 49 41 41 41 41 41 41 41 50 2F 2F 2F 79 48 35 42 41 45 41 41 41 41 41 4C 41 41 41 41 41 41 42 41 41 45 41 41 41 49 43 52 41 45 41 4F 77 3D 3D</span></dd><dt>选区</dt><dd>偏移 22，大小 60: <span class="mono">52 30 6C 47 4F 44 6C 68 41 51 41 42 41 49 41 41 41 41 41 41 41 50 2F 2F 2F 79 48 35 42 41 45 41 41 41 41 41 4C 41 41 41 41 41 41 42 41 41 45 41 41 41 49 43 52 41 45 41 4F 77 3D 3D</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==</code> · <span class="mono cp">64 61 74 61 3A 69 6D 61 67 65 2F 67 69 66 3B 62 61 73 65 36 34 2C 52 30 6C 47 4F 44 6C 68 41 51 41 42 41 49 41 41 41 41 41 41 41 50 2F 2F 2F 79 48 35 42 41 45 41 41 41 41 41 4C 41 41 41 41 41 41 42 41 41 45 41 41 41 49 43 52 41 45 41 4F 77 3D 3D</span></dd><dt>选区</dt><dd>偏移 22，大小 60: <span class="mono">52 30 6C 47 4F 44 6C 68 41 51 41 42 41 49 41 41 41 41 41 41 41 50 2F 2F 2F 79 48 35 42 41 45 41 41 41 41 41 4C 41 41 41 41 41 41 42 41 41 45 41 41 41 49 43 52 41 45 41 4F 77 3D 3D</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
 <ol>
 <li>打开内容为 <code>data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==</code> 的文件，这是一个包含图片本身的地址。</li>
 <li>选中逗号之后的全部 60 个字符：从偏移 22 开始。</li>
 <li>选择 <b>Base64</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解码”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">47 49 46 38 39 61 01 00 01 00 80 00 00 00 00 00 FF FF FF 21 F9 04 01 00 00 00 00 2C 00 00 00 00 01 00 01 00 00 02 02 44 01 00 3B</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">47 49 46 38 39 61 01 00 01 00 80 00 00 00 00 00 FF FF FF 21 F9 04 01 00 00 00 00 2C 00 00 00 00 01 00 01 00 00 02 02 44 01 00 3B</span></p>
 <p>一个完整的单像素 GIF 文件，43 个字节：以 <code>GIF89a</code> 开头。</p>
 </div>
 <div class="example" id="example-jwt">
 <h3>JSON Web Token 的头部<a class="anchor" href="#example-jwt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base64/#jwt" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0</code> · <span class="mono">65 79 4A 68 62 47 63 69 4F 69 4A 49 55 7A 49 31 4E 69 49 73 49 6E 52 35 63 43 49 36 49 6B 70 58 56 43 4A 39 2E 65 79 4A 7A 64 57 49 69 4F 69 49 78 4D 6A 4D 30 4E 54 59 33 4F 44 6B 77 49 6E 30</span></dd><dt>选区</dt><dd>偏移 0，大小 36: <span class="mono">65 79 4A 68 62 47 63 69 4F 69 4A 49 55 7A 49 31 4E 69 49 73 49 6E 52 35 63 43 49 36 49 6B 70 58 56 43 4A 39</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0</code> · <span class="mono cp">65 79 4A 68 62 47 63 69 4F 69 4A 49 55 7A 49 31 4E 69 49 73 49 6E 52 35 63 43 49 36 49 6B 70 58 56 43 4A 39 2E 65 79 4A 7A 64 57 49 69 4F 69 49 78 4D 6A 4D 30 4E 54 59 33 4F 44 6B 77 49 6E 30</span></dd><dt>选区</dt><dd>偏移 0，大小 36: <span class="mono">65 79 4A 68 62 47 63 69 4F 69 4A 49 55 7A 49 31 4E 69 49 73 49 6E 52 35 63 43 49 36 49 6B 70 58 56 43 4A 39</span></dd><dt>模式</dt><dd><code>解码</code></dd></dl>
 <ol>
 <li>打开内容为 <code>eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0</code> 的文件，这是令牌的前两部分。</li>
 <li>选中点号之前的 36 个字符。</li>
 <li>选择 <b>Base64</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解码”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">{&quot;alg&quot;:&quot;HS256&quot;,&quot;typ&quot;:&quot;JWT&quot;}</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">{&quot;alg&quot;:&quot;HS256&quot;,&quot;typ&quot;:&quot;JWT&quot;}</code></p>
 <p>令牌采用 base64url，解码同样能读取。点号之后的部分也可以用同样的方法解码。</p>
 </div>
 </section>

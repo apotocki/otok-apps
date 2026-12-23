@@ -7,8 +7,8 @@
 <title>RC6 · Algorithmes de Otok Hex</title>
 <meta name="description" content="Le successeur de RC5, finaliste du concours AES. Peu de programmes l’ont ; pour de nouvelles données, prenez AES.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -112,38 +112,38 @@
 <p>Chiffrer ajoute <code>.rc6</code>, Déchiffrer l’enlève, ou ajoute <code>.decrypted</code>. Le résultat ne contient que les données chiffrées et le tag : ni la clé ni l’IV n’y sont, conservez donc aussi l’IV.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copier" data-copied="Copié">
 <h2>Exemples</h2>
 <div class="example" id="example-encrypt">
 <h3>Une phrase chiffrée<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc6/#encrypt" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
-<dl class="io"><dt>Fichier</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Fichier</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clé</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Ouvrez un fichier contenant le texte <code>The quick brown fox jumps over the lazy dog</code> et sélectionnez tous ses octets.</li>
 <li>Dans la section Algorithme, choisissez <b>RC6</b> (groupe Chiffrement) ; <a class="ref" href="#row-operation_type">Mode</a> vaut « Chiffrer », <a class="ref" href="#row-wordsz">Taille de mot</a> vaut 32, <a class="ref" href="#row-cmode">Mode de chiffrement</a> vaut CBC, <a class="ref" href="#row-padding">Remplissage</a> vaut PKCS.</li>
 <li>Saisissez les 32 octets <code>00 01 02 … 1E 1F</code> dans <a class="ref" href="#row-key">Clé</a> et les 16 octets <code>F0 F1 F2 … FE FF</code> dans <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Touchez <a class="ref" href="#row-run">Exécuter</a> : le résultat s’ouvre dans un nouvel onglet.</li>
 </ol>
-<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">6B E5 24 35 EC AD 3B 86 66 FE A6 26 E1 49 FD D6 05 B4 F9 BD 0B A5 41 45 20 74 F7 D7 34 04 E3 DC 64 E3 34 BA 62 2A F4 A6 11 B6 A1 EF 5A 8A 44 78</span></p>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono cp">6B E5 24 35 EC AD 3B 86 66 FE A6 26 E1 49 FD D6 05 B4 F9 BD 0B A5 41 45 20 74 F7 D7 34 04 E3 DC 64 E3 34 BA 62 2A F4 A6 11 B6 A1 EF 5A 8A 44 78</span></p>
 <p>43 octets et 5 de remplissage font 3 blocs. OpenSSL n’a pas ce chiffrement. Une clé comme celle-ci ne sert qu’aux essais.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>Et retour<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc6/#decrypt" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
-<dl class="io"><dt>Fichier</dt><dd><span class="mono">6B E5 24 35 EC AD 3B 86 66 FE A6 26 E1 49 FD D6 05 B4 F9 BD 0B A5 41 45 20 74 F7 D7 34 04 E3 DC 64 E3 34 BA 62 2A F4 A6 11 B6 A1 EF 5A 8A 44 78</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">6B E5 24 35 EC AD 3B 86 66 FE A6 26 E1 49 FD D6 05 B4 F9 BD 0B A5 41 45 20 74 F7 D7 34 04 E3 DC 64 E3 34 BA 62 2A F4 A6 11 B6 A1 EF 5A 8A 44 78</span></dd><dt>Mode</dt><dd><code>Déchiffrer</code></dd><dt>Clé</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono cp">6B E5 24 35 EC AD 3B 86 66 FE A6 26 E1 49 FD D6 05 B4 F9 BD 0B A5 41 45 20 74 F7 D7 34 04 E3 DC 64 E3 34 BA 62 2A F4 A6 11 B6 A1 EF 5A 8A 44 78</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">6B E5 24 35 EC AD 3B 86 66 FE A6 26 E1 49 FD D6 05 B4 F9 BD 0B A5 41 45 20 74 F7 D7 34 04 E3 DC 64 E3 34 BA 62 2A F4 A6 11 B6 A1 EF 5A 8A 44 78</span></dd><dt>Mode</dt><dd><code>Déchiffrer</code></dd><dt>Clé</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Ouvrez le résultat du premier exemple et sélectionnez tous ses octets.</li>
 <li>Choisissez <b>RC6</b>, mettez <a class="ref" href="#row-operation_type">Mode</a> sur « Déchiffrer », saisissez la clé et l’IV du premier exemple et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Avec une autre clé, l’exécution se termine presque toujours par une erreur de remplissage. Avec un autre IV, seuls les 16 premiers octets sont faux.</p>
 </div>
 <div class="example" id="example-block">
 <h3>Un bloc, un exemple publié<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc6/#block" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
-<dl class="io"><dt>Fichier</dt><dd><span class="mono">02 13 24 35 46 57 68 79 8A 9B AC BD CE DF E0 F1</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">02 13 24 35 46 57 68 79 8A 9B AC BD CE DF E0 F1</span></dd><dt>Clé</dt><dd><span class="mono">01 23 45 67 89 AB CD EF 01 12 23 34 45 56 67 78 89 9A AB BC CD DE EF F0 10 32 54 76 98 BA DC FE</span></dd><dt>Mode de chiffrement</dt><dd><code>ECB</code></dd><dt>Remplissage</dt><dd><code>Zéros</code></dd></dl>
+<dl class="io"><dt>Fichier</dt><dd><span class="mono cp">02 13 24 35 46 57 68 79 8A 9B AC BD CE DF E0 F1</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">02 13 24 35 46 57 68 79 8A 9B AC BD CE DF E0 F1</span></dd><dt>Clé</dt><dd><span class="mono cp">01 23 45 67 89 AB CD EF 01 12 23 34 45 56 67 78 89 9A AB BC CD DE EF F0 10 32 54 76 98 BA DC FE</span></dd><dt>Mode de chiffrement</dt><dd><code>ECB</code></dd><dt>Remplissage</dt><dd><code>Zéros</code></dd></dl>
 <ol>
 <li>Ouvrez un fichier contenant les octets <code>02 13 24 35 46 57 68 79 8A 9B AC BD CE DF E0 F1</code> et sélectionnez-les tous.</li>
 <li>Choisissez <b>RC6</b>, mettez <a class="ref" href="#row-cmode">Mode de chiffrement</a> sur ECB et <a class="ref" href="#row-padding">Remplissage</a> sur « Zéros », saisissez les 32 octets <code>01 23 45 67 89 AB CD EF 01 12 23 34 45 56 67 78 89 9A AB BC CD DE EF F0 10 32 54 76 98 BA DC FE</code> dans <a class="ref" href="#row-key">Clé</a> et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono">C8 24 18 16 F0 D7 E4 89 20 AD 16 A1 67 4E 5D 48</span></p>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono cp">C8 24 18 16 F0 D7 E4 89 20 AD 16 A1 67 4E 5D 48</span></p>
 <p>Un exemple de l’article sur RC6, avec une clé de 256 bits : un contrôle rapide de tout programme RC6. Avec PKCS, un second bloc suivrait, le remplissage.</p>
 </div>
 </section>

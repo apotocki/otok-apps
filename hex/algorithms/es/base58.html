@@ -7,8 +7,8 @@
 <title>Base58 · Algoritmos de Otok Hex</title>
 <meta name="description" content="Bytes como un solo número, en letras y cifras sin signos que se confundan: direcciones de Bitcoin y XRP, IPFS, con o sin suma de verificación.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -73,78 +73,78 @@
 <p>Base58: la extensión es <code>.base58</code> con cualquier alfabeto.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-text">
 <h3>Codificar un texto<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#text" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Selección</dt><dd>todo: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">Hello World!</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Selección</dt><dd>todo: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>Hello World!</code> (12 bytes) y seleccione todos sus bytes.</li>
 <li>En la sección Algoritmo elija <b>Base58</b> (grupo Codificadores); <a class="ref" href="#row-operation_type">Modo</a> es «Codificar», <a class="ref" href="#row-b58type">Alfabeto</a> es BITCOIN, <a class="ref" href="#row-b58check">Suma de verificación</a> es «No».</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el texto se abre en una pestaña nueva.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">2NEpo7TZRRrLZSi2U</code></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text cp">2NEpo7TZRRrLZSi2U</code></p>
 <p>Un vector de prueba del Internet-Draft de Base58.</p>
 </div>
 <div class="example" id="example-zeros">
 <h3>Bytes cero al principio<a class="anchor" href="#example-zeros">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#zeros" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">00 00 28 7F B4 CD</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 00 28 7F B4 CD</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">00 00 28 7F B4 CD</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 00 28 7F B4 CD</span></dd></dl>
 <ol>
 <li>Abra un archivo con los 6 bytes <code>00 00 28 7F B4 CD</code> y selecciónelos todos.</li>
 <li>Elija <b>Base58</b> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">11233QC4</code></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text cp">11233QC4</code></p>
 <p>Un vector del mismo borrador. Un número no tiene ceros al principio, así que cada uno de los dos bytes cero se escribe como <code>1</code>.</p>
 </div>
 <div class="example" id="example-flickr">
 <h3>Otro alfabeto<a class="anchor" href="#example-flickr">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#flickr" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Selección</dt><dd>todo: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Alfabeto</dt><dd><code>FLICKR</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">Hello World!</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Selección</dt><dd>todo: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Alfabeto</dt><dd><code>FLICKR</code></dd></dl>
 <ol>
 <li>Abra el archivo del primer ejemplo y seleccione todos sus bytes.</li>
 <li>Elija <b>Base58</b> y, en <a class="ref" href="#row-b58type">Alfabeto</a>, FLICKR, y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">2nePN7syqqRkyrH2t</code></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text cp">2nePN7syqqRkyrH2t</code></p>
 <p>El mismo número que en el primer ejemplo: las cifras <code>2</code> y <code>7</code> siguen igual, cada letra es otra.</p>
 </div>
 <div class="example" id="example-address">
 <h3>Comprobar una dirección de Bitcoin<a class="anchor" href="#example-address">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#address" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>bitcoin:16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe?amount=0.1</code> · <span class="mono">62 69 74 63 6F 69 6E 3A 31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65 3F 61 6D 6F 75 6E 74 3D 30 2E 31</span></dd><dt>Selección</dt><dd>desplazamiento 8, tamaño 34: <span class="mono">31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd><dt>Suma de verificación</dt><dd><code>Sí</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">bitcoin:16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe?amount=0.1</code> · <span class="mono cp">62 69 74 63 6F 69 6E 3A 31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65 3F 61 6D 6F 75 6E 74 3D 30 2E 31</span></dd><dt>Selección</dt><dd>desplazamiento 8, tamaño 34: <span class="mono">31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd><dt>Suma de verificación</dt><dd><code>Sí</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>bitcoin:16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe?amount=0.1</code>, como en el código QR de un pago.</li>
 <li>Seleccione los 34 signos de la dirección, <code>16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe</code>: desde el desplazamiento 8.</li>
 <li>Elija <b>Base58</b>, ponga <a class="ref" href="#row-operation_type">Modo</a> en «Decodificar» y <a class="ref" href="#row-b58check">Suma de verificación</a> en «Sí» y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></p>
 <p>21 bytes: la versión <code>00</code> y el hash de 20 bytes de la clave pública. La suma de verificación era correcta; si no, habría un error. No dice si alguien tiene la clave.</p>
 </div>
 <div class="example" id="example-check">
 <h3>Una dirección a partir de su hash<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#check" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Suma de verificación</dt><dd><code>Sí</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Suma de verificación</dt><dd><code>Sí</code></dd></dl>
 <ol>
 <li>Abra un archivo con los 21 bytes del resultado anterior, <code>00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</code>, y selecciónelos todos.</li>
 <li>Elija <b>Base58</b>, ponga <a class="ref" href="#row-b58check">Suma de verificación</a> en «Sí» y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe</code></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text cp">16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe</code></p>
 <p>El primer signo es <code>1</code> porque la versión es un byte cero.</p>
 </div>
 <div class="example" id="example-ripple">
 <h3>Una cuenta del XRP Ledger<a class="anchor" href="#example-ripple">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#ripple" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> · <span class="mono">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Selección</dt><dd>todo: <span class="mono">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd><dt>Alfabeto</dt><dd><code>RIPPLE</code></dd><dt>Suma de verificación</dt><dd><code>Sí</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> · <span class="mono cp">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Selección</dt><dd>todo: <span class="mono">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd><dt>Alfabeto</dt><dd><code>RIPPLE</code></dd><dt>Suma de verificación</dt><dd><code>Sí</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>Base58</b>, ponga <a class="ref" href="#row-operation_type">Modo</a> en «Decodificar», elija RIPPLE en <a class="ref" href="#row-b58type">Alfabeto</a>, ponga <a class="ref" href="#row-b58check">Suma de verificación</a> en «Sí» y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">00 B5 F7 62 79 8A 53 D5 43 A0 14 CA F8 B2 97 CF F8 F2 F9 37 E8</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">00 B5 F7 62 79 8A 53 D5 43 A0 14 CA F8 B2 97 CF F8 F2 F9 37 E8</span></p>
 <p>La primera cuenta del registro: la versión <code>00</code> y los 20 bytes de la cuenta. Con el alfabeto BITCOIN es un error.</p>
 </div>
 <div class="example" id="example-ipfs">
 <h3>El hash de una dirección IPFS<a class="anchor" href="#example-ipfs">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#ipfs" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn</code> · <span class="mono">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Selección</dt><dd>todo: <span class="mono">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn</code> · <span class="mono cp">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Selección</dt><dd>todo: <span class="mono">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>Base58</b>, ponga <a class="ref" href="#row-operation_type">Modo</a> en «Decodificar» y toque <a class="ref" href="#row-run">Ejecutar</a>; <a class="ref" href="#row-b58check">Suma de verificación</a> se queda en «No».</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">12 20 59 94 84 39 06 5F 29 61 9E F4 12 80 CB B9 32 BE 52 C5 6D 99 C5 96 6B 65 E0 11 12 39 F0 98 BB EF</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">12 20 59 94 84 39 06 5F 29 61 9E F4 12 80 CB B9 32 BE 52 C5 6D 99 C5 96 6B 65 E0 11 12 39 F0 98 BB EF</span></p>
 <p>La dirección de la carpeta vacía: <code>12</code> significa SHA-256, <code>20</code> es su tamaño, 32 bytes, y luego viene el hash. Estas direcciones no tienen suma de verificación.</p>
 </div>
 </section>

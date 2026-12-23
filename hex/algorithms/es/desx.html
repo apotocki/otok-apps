@@ -7,8 +7,8 @@
 <title>DESX · Algoritmos de Otok Hex</title>
 <meta name="description" content="DES con dos claves más combinadas por XOR, como en EFS de Windows 2000. Solo para datos antiguos.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -87,38 +87,38 @@
 <p>Cifrar añade <code>.desx</code>, Descifrar lo quita, o añade <code>.decrypted</code>. El resultado solo tiene los datos cifrados: ni la clave ni el IV están en él, así que guarde también el IV.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-encrypt">
 <h3>Una frase cifrada<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/desx/#encrypt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>The quick brown fox jumps over the lazy dog</code> y seleccione todos sus bytes.</li>
 <li>En la sección Algoritmo elija <b>DESX</b> (grupo Cifrado); <a class="ref" href="#row-operation_type">Modo</a> es «Cifrar», <a class="ref" href="#row-cmode">Modo de cifrado</a> es CBC, <a class="ref" href="#row-padding">Relleno</a> es PKCS.</li>
 <li>Escriba los 24 bytes <code>00 01 02 … 16 17</code> en <a class="ref" href="#row-desxkey">Clave</a> y los 8 bytes <code>F0 F1 F2 … F6 F7</code> en <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">0B 39 00 71 31 89 6C AD 4E 3C 47 C7 DF 9D 44 DE 73 68 95 34 DC 9C 5F 01 E5 0E 0F CB 27 89 9E 42 4C 70 43 20 C5 D5 7F E0 A6 7E 3A 94 0D A7 DC 4E</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">0B 39 00 71 31 89 6C AD 4E 3C 47 C7 DF 9D 44 DE 73 68 95 34 DC 9C 5F 01 E5 0E 0F CB 27 89 9E 42 4C 70 43 20 C5 D5 7F E0 A6 7E 3A 94 0D A7 DC 4E</span></p>
 <p>43 bytes y 5 de relleno forman 6 bloques. OpenSSL da lo mismo con <code>openssl enc -desx-cbc -K 000102030405060708090a0b0c0d0e0f1011121314151617 -iv f0f1f2f3f4f5f6f7 -provider legacy -provider default -in file</code>. Una clave como esta es solo para probar.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>Y de vuelta<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/desx/#decrypt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">0B 39 00 71 31 89 6C AD 4E 3C 47 C7 DF 9D 44 DE 73 68 95 34 DC 9C 5F 01 E5 0E 0F CB 27 89 9E 42 4C 70 43 20 C5 D5 7F E0 A6 7E 3A 94 0D A7 DC 4E</span></dd><dt>Selección</dt><dd>todo: <span class="mono">0B 39 00 71 31 89 6C AD 4E 3C 47 C7 DF 9D 44 DE 73 68 95 34 DC 9C 5F 01 E5 0E 0F CB 27 89 9E 42 4C 70 43 20 C5 D5 7F E0 A6 7E 3A 94 0D A7 DC 4E</span></dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">0B 39 00 71 31 89 6C AD 4E 3C 47 C7 DF 9D 44 DE 73 68 95 34 DC 9C 5F 01 E5 0E 0F CB 27 89 9E 42 4C 70 43 20 C5 D5 7F E0 A6 7E 3A 94 0D A7 DC 4E</span></dd><dt>Selección</dt><dd>todo: <span class="mono">0B 39 00 71 31 89 6C AD 4E 3C 47 C7 DF 9D 44 DE 73 68 95 34 DC 9C 5F 01 E5 0E 0F CB 27 89 9E 42 4C 70 43 20 C5 D5 7F E0 A6 7E 3A 94 0D A7 DC 4E</span></dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Abra el resultado del primer ejemplo y seleccione todos sus bytes.</li>
 <li>Elija <b>DESX</b>, ponga <a class="ref" href="#row-operation_type">Modo</a> en «Descifrar», escriba la clave y el IV del primer ejemplo y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Con otra clave la ejecución termina casi siempre con un error del relleno. Con otro IV solo son incorrectos los primeros 8 bytes.</p>
 </div>
 <div class="example" id="example-block">
 <h3>Sin la segunda y la tercera parte es DES<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/desx/#block" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>Now is t</code> · <span class="mono">4E 6F 77 20 69 73 20 74</span></dd><dt>Selección</dt><dd>todo: <span class="mono">4E 6F 77 20 69 73 20 74</span></dd><dt>Clave</dt><dd><span class="mono">01 23 45 67 89 AB CD EF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Modo de cifrado</dt><dd><code>ECB</code></dd><dt>Relleno</dt><dd><code>Ceros</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">Now is t</code> · <span class="mono cp">4E 6F 77 20 69 73 20 74</span></dd><dt>Selección</dt><dd>todo: <span class="mono">4E 6F 77 20 69 73 20 74</span></dd><dt>Clave</dt><dd><span class="mono cp">01 23 45 67 89 AB CD EF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Modo de cifrado</dt><dd><code>ECB</code></dd><dt>Relleno</dt><dd><code>Ceros</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>Now is t</code> y seleccione todos sus bytes.</li>
 <li>Elija <b>DESX</b>, ponga <a class="ref" href="#row-cmode">Modo de cifrado</a> en ECB y <a class="ref" href="#row-padding">Relleno</a> en «Ceros», escriba los 24 bytes <code>01 23 45 67 89 AB CD EF 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> en <a class="ref" href="#row-desxkey">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">3F A4 0E 8A 98 4D 48 15</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">3F A4 0E 8A 98 4D 48 15</span></p>
 <p>Un XOR con ceros no cambia nada, así que este es el resultado de <a class="ref" href="des.html">DES</a> con los 8 primeros bytes de la clave. Con PKCS seguiría un segundo bloque, el relleno.</p>
 </div>
 </section>

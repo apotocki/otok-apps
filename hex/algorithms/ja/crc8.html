@@ -7,8 +7,8 @@
 <title>CRC-8 · Otok Hex のアルゴリズム</title>
 <meta name="description" content="SMBus、1-Wire、ATM などの 8 ビット巡回冗長検査。「バリアント」行で規格のパラメーターを選びます。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -107,23 +107,23 @@
 <p>CRC-8 は 1 バイトです。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-check">
 <h3>チェック値<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc8/#check" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>バリアント</dt><dd><code>CRC-8 (SMBUS)</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>バリアント</dt><dd><code>CRC-8 (SMBUS)</code></dd></dl>
 <ol>
 <li>テキスト <code>123456789</code>（9 バイト）のファイルを開き、そのバイトをすべて選択します。</li>
 <li>「アルゴリズム」セクションで <b>CRC-8</b> を選びます。</li>
 <li><a class="ref" href="#row-crcvariant">バリアント</a> で <b>CRC-8 (SMBUS)</b> を選びます。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-result">結果</a>: <code class="result">0xF4</code></p>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result cp">0xF4</code></p>
 <p>上の表にあるそのバリアントのチェック値です。</p>
 </div>
 <div class="example" id="example-onewire">
 <h3>1-Wire デバイスの ROM コード<a class="anchor" href="#example-onewire">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc8/#onewire" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">02 1C B8 01 00 00 00 A2</span></dd><dt>選択範囲</dt><dd>オフセット 0、サイズ 7: <span class="mono">02 1C B8 01 00 00 00</span></dd><dt>バリアント</dt><dd><code>CRC-8/MAXIM</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">02 1C B8 01 00 00 00 A2</span></dd><dt>選択範囲</dt><dd>オフセット 0、サイズ 7: <span class="mono">02 1C B8 01 00 00 00</span></dd><dt>バリアント</dt><dd><code>CRC-8/MAXIM</code></dd></dl>
 <ol>
 <li>バイト <code>02 1C B8 01 00 00 00 A2</code> のファイルを開きます。1-Wire デバイスの ROM コードです。</li>
 <li>最初の 7 バイトを選択します：ファミリーコード <code>02</code> と 48 ビットのシリアル番号です。</li>
@@ -131,19 +131,19 @@
 <li><a class="ref" href="#row-crcvariant">バリアント</a> で <b>CRC-8/MAXIM</b> を選びます。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-result">結果</a>: <code class="result">0xA2</code></p>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result cp">0xA2</code></p>
 <p>コードの最後のバイトです。読み取り側はこうして検査します：CRC を含む 8 バイトすべての CRC は 0 になります。</p>
 </div>
 <div class="example" id="example-custom">
 <h3>リストにない CRC<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc8/#custom" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>バリアント</dt><dd><code>カスタム</code></dd><dt>多項式</dt><dd><code>0x2F</code></dd><dt>初期値</dt><dd><code>0xFF</code></dd><dt>最終 XOR</dt><dd><code>0xFF</code></dd><dt>入力を反転</dt><dd><code>いいえ</code></dd><dt>出力を反転</dt><dd><code>いいえ</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>バリアント</dt><dd><code>カスタム</code></dd><dt>多項式</dt><dd><code>0x2F</code></dd><dt>初期値</dt><dd><code>0xFF</code></dd><dt>最終 XOR</dt><dd><code>0xFF</code></dd><dt>入力を反転</dt><dd><code>いいえ</code></dd><dt>出力を反転</dt><dd><code>いいえ</code></dd></dl>
 <ol>
 <li>テキスト <code>123456789</code>（9 バイト）のファイルを開き、そのバイトをすべて選択します。</li>
 <li>「アルゴリズム」セクションで <b>CRC-8</b> を選びます。</li>
 <li><a class="ref" href="#row-crcvariant">バリアント</a> で <b>カスタム</b> を選び、<a class="ref" href="#row-crcpoly">多項式</a> を <code>2F</code>、<a class="ref" href="#row-crcinit">初期値</a> と <a class="ref" href="#row-crcxor">最終 XOR</a> を <code>FF</code>、<a class="ref" href="#row-crcir">入力を反転</a> と <a class="ref" href="#row-crcrr">出力を反転</a> を <b>いいえ</b> にします。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-result">結果</a>: <code class="result">0xDF</code></p>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result cp">0xDF</code></p>
 <p>CRC カタログの CRC-8/AUTOSAR のチェック値です。これはバリアントにありませんが、この幅の CRC ならどれでもこうして設定できます。</p>
 </div>
 </section>

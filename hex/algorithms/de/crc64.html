@@ -7,8 +7,8 @@
 <title>CRC-64 · Algorithmen von Otok Hex</title>
 <meta name="description" content="64-Bit-Prüfsummen (CRC): ECMA-182 und die CRC-64 von XZ-Dateien; die Zeile „Variante“ wählt die Parameter.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -101,42 +101,42 @@
 <p>CRC-64 ist 8 Bytes lang, angezeigt mit dem höchstwertigen Byte zuerst; eine .xz-Datei speichert sie mit dem niedrigstwertigen Byte zuerst.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-check">
 <h3>Der Prüfwert<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#check" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-64 (ECMA-182)</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-64 (ECMA-182)</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>123456789</code> (9 Bytes) und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>CRC-64</b>.</li>
 <li>Wählen Sie in <a class="ref" href="#row-crcvariant">Variante</a> <b>CRC-64 (ECMA-182)</b>.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result">0x6C40 DF5F 0B49 7347</code></p>
+<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result cp">0x6C40 DF5F 0B49 7347</code></p>
 <p>Der Prüfwert der Variante in der Tabelle oben.</p>
 </div>
 <div class="example" id="example-xz">
 <h3>Eine andere Variante: CRC-64/XZ<a class="anchor" href="#example-xz">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#xz" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-64/XZ</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-64/XZ</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>123456789</code> (9 Bytes) und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>CRC-64</b>.</li>
 <li>Wählen Sie in <a class="ref" href="#row-crcvariant">Variante</a> <b>CRC-64/XZ</b>.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result">0x995D C9BB DF19 39FA</code></p>
+<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result cp">0x995D C9BB DF19 39FA</code></p>
 <p>Dieselben Bytes, eine andere Variante: eine andere CRC. Die Prüfsumme, die eine .xz-Datei dieses Textes speichern würde.</p>
 </div>
 <div class="example" id="example-custom">
 <h3>Eine CRC, die nicht in der Liste steht<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#custom" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>Benutzerdefiniert</code></dd><dt>Polynom</dt><dd><code>0x1B</code></dd><dt>Startwert</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>Abschluss-XOR</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>Eingabe spiegeln</dt><dd><code>Ja</code></dd><dt>Ausgabe spiegeln</dt><dd><code>Ja</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>Benutzerdefiniert</code></dd><dt>Polynom</dt><dd><code>0x1B</code></dd><dt>Startwert</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>Abschluss-XOR</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>Eingabe spiegeln</dt><dd><code>Ja</code></dd><dt>Ausgabe spiegeln</dt><dd><code>Ja</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>123456789</code> (9 Bytes) und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>CRC-64</b>.</li>
 <li>Wählen Sie in <a class="ref" href="#row-crcvariant">Variante</a> <b>Benutzerdefiniert</b> und setzen Sie <a class="ref" href="#row-crcpoly">Polynom</a> auf <code>1B</code>, <a class="ref" href="#row-crcinit">Startwert</a> und <a class="ref" href="#row-crcxor">Abschluss-XOR</a> auf <code>FFFFFFFFFFFFFFFF</code>, <a class="ref" href="#row-crcir">Eingabe spiegeln</a> und <a class="ref" href="#row-crcrr">Ausgabe spiegeln</a> auf <b>Ja</b>.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result">0xB909 56C7 75A4 1001</code></p>
+<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result cp">0xB909 56C7 75A4 1001</code></p>
 <p>Der Prüfwert von CRC-64/GO-ISO aus dem CRC-Katalog, die nicht unter den Varianten ist: So lässt sich jede CRC dieser Breite einstellen.</p>
 </div>
 </section>

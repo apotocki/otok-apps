@@ -7,8 +7,8 @@
 <title>CRC-32 · Algoritmos de Otok Hex</title>
 <meta name="description" content="El CRC de 32 bits de ZIP, gzip, PNG y Ethernet, y sus variantes: CRC-32C de iSCSI y ext4, BZIP2, MPEG-2 y otros.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -107,23 +107,23 @@
 <p>CRC-32 ocupa 4 bytes, mostrados con el byte más significativo primero. Un formato puede guardarlo al revés: PNG lo guarda con el byte más significativo primero, ZIP y gzip con el menos significativo primero.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-check">
 <h3>El valor de comprobación<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc32/#check" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Selección</dt><dd>todo: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-32 (ISO-HDLC)</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Selección</dt><dd>todo: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-32 (ISO-HDLC)</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>123456789</code> (9 bytes) y seleccione todos sus bytes.</li>
 <li>En la sección «Algoritmo», elija <b>CRC-32</b>.</li>
 <li>En <a class="ref" href="#row-crcvariant">Variante</a>, elija <b>CRC-32 (ISO-HDLC)</b>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Resultado</a>: <code class="result">0xCBF4 3926</code></p>
+<p><a class="ref" href="#row-result">Resultado</a>: <code class="result cp">0xCBF4 3926</code></p>
 <p>El valor de comprobación de la variante en la tabla de arriba.</p>
 </div>
 <div class="example" id="example-png">
 <h3>El CRC de un chunk PNG<a class="anchor" href="#example-png">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc32/#png" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">00 00 00 00 49 45 4E 44 AE 42 60 82</span></dd><dt>Selección</dt><dd>desplazamiento 4, tamaño 4: <span class="mono">49 45 4E 44</span></dd><dt>Variante</dt><dd><code>CRC-32 (ISO-HDLC)</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">00 00 00 00 49 45 4E 44 AE 42 60 82</span></dd><dt>Selección</dt><dd>desplazamiento 4, tamaño 4: <span class="mono">49 45 4E 44</span></dd><dt>Variante</dt><dd><code>CRC-32 (ISO-HDLC)</code></dd></dl>
 <ol>
 <li>Abra un archivo con los bytes <code>00 00 00 00 49 45 4E 44 AE 42 60 82</code>: el último chunk de un archivo PNG (su longitud 0, su tipo <code>IEND</code>, su CRC).</li>
 <li>Seleccione los 4 bytes del tipo <code>IEND</code>: desde el desplazamiento 4.</li>
@@ -131,31 +131,31 @@
 <li>En <a class="ref" href="#row-crcvariant">Variante</a>, elija <b>CRC-32 (ISO-HDLC)</b>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Resultado</a>: <code class="result">0xAE42 6082</code></p>
+<p><a class="ref" href="#row-result">Resultado</a>: <code class="result cp">0xAE42 6082</code></p>
 <p>Los 4 últimos bytes del chunk: PNG guarda el CRC del tipo y los datos de un chunk tras ellos, con el byte más significativo primero. Todo archivo PNG termina con estos 12 bytes.</p>
 </div>
 <div class="example" id="example-crc32c">
 <h3>Otra variante: CRC-32C<a class="anchor" href="#example-crc32c">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc32/#crc32c" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Selección</dt><dd>todo: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-32C</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Selección</dt><dd>todo: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-32C</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>123456789</code> (9 bytes) y seleccione todos sus bytes.</li>
 <li>En la sección «Algoritmo», elija <b>CRC-32</b>.</li>
 <li>En <a class="ref" href="#row-crcvariant">Variante</a>, elija <b>CRC-32C</b>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Resultado</a>: <code class="result">0xE306 9283</code></p>
+<p><a class="ref" href="#row-result">Resultado</a>: <code class="result cp">0xE306 9283</code></p>
 <p>Los mismos bytes, otro polinomio: otro CRC. El valor de comprobación de la variante en la tabla de arriba.</p>
 </div>
 <div class="example" id="example-custom">
 <h3>Un CRC que no está en la lista<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc32/#custom" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Selección</dt><dd>todo: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>Personalizado</code></dd><dt>Polinomio</dt><dd><code>0xF4ACFB13</code></dd><dt>Valor inicial</dt><dd><code>0xFFFFFFFF</code></dd><dt>XOR final</dt><dd><code>0xFFFFFFFF</code></dd><dt>Reflejar entrada</dt><dd><code>Sí</code></dd><dt>Reflejar salida</dt><dd><code>Sí</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Selección</dt><dd>todo: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>Personalizado</code></dd><dt>Polinomio</dt><dd><code>0xF4ACFB13</code></dd><dt>Valor inicial</dt><dd><code>0xFFFFFFFF</code></dd><dt>XOR final</dt><dd><code>0xFFFFFFFF</code></dd><dt>Reflejar entrada</dt><dd><code>Sí</code></dd><dt>Reflejar salida</dt><dd><code>Sí</code></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>123456789</code> (9 bytes) y seleccione todos sus bytes.</li>
 <li>En la sección «Algoritmo», elija <b>CRC-32</b>.</li>
 <li>En <a class="ref" href="#row-crcvariant">Variante</a>, elija <b>Personalizado</b> y ponga <a class="ref" href="#row-crcpoly">Polinomio</a> en <code>F4ACFB13</code>, <a class="ref" href="#row-crcinit">Valor inicial</a> y <a class="ref" href="#row-crcxor">XOR final</a> en <code>FFFFFFFF</code>, <a class="ref" href="#row-crcir">Reflejar entrada</a> y <a class="ref" href="#row-crcrr">Reflejar salida</a> en <b>Sí</b>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Resultado</a>: <code class="result">0x1697 D06A</code></p>
+<p><a class="ref" href="#row-result">Resultado</a>: <code class="result cp">0x1697 D06A</code></p>
 <p>El valor de comprobación de CRC-32/AUTOSAR del catálogo de CRC, que no está entre las variantes: así se configura cualquier CRC de este ancho.</p>
 </div>
 </section>

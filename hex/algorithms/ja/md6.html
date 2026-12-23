@@ -7,8 +7,8 @@
 <title>MD6 · Otok Hex のアルゴリズム</title>
 <meta name="description" content="Rivest が 2008 年に作ったツリー型ハッシュで、SHA-3 の候補。1〜512 ビット。鍵・ラウンド数・木の高さは任意です。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -77,80 +77,80 @@
 <p>MD6-256 は 32 バイトです。最初の例のハッシュは <code>230637d4e6845cf0d092b558e87625f03881dd53a7439da34cf3b94ed0d8b2c5</code> です。ドキュメントの拡張子は <code>.md6</code> です。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-abc">
 <h3>テキストのハッシュ<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#abc" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>テキスト <code>abc</code>（3 バイト）のファイルを開きます。</li>
 <li>そのバイトをすべて選択します。</li>
 <li>「アルゴリズム」セクションで <b>MD6</b>（「ハッシュ」グループ）を選びます。<a class="ref" href="#row-md6-d">ハッシュ長 (ビット)</a> は 256 で、ほかの行は空です。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。ハッシュが新しいタブで開きます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">23 06 37 D4 E6 84 5C F0 D0 92 B5 58 E8 76 25 F0 38 81 DD 53 A7 43 9D A3 4C F3 B9 4E D0 D8 B2 C5</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">23 06 37 D4 E6 84 5C F0 D0 92 B5 58 E8 76 25 F0 38 81 DD 53 A7 43 9D A3 4C F3 B9 4E D0 D8 B2 C5</span></p>
 <p>本来の 104 ラウンドと完全な木による MD6-256 で、ほとんどのツールの MD6 です。</p>
 </div>
 <div class="example" id="example-part">
 <h3>ファイルの一部のハッシュ<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>テキスト <code>Hello, abc!</code> のファイルを開きます。</li>
 <li><code>abc</code> の 3 バイトを選択します（オフセット 7 から）。</li>
 <li><b>MD6</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">23 06 37 D4 E6 84 5C F0 D0 92 B5 58 E8 76 25 F0 38 81 DD 53 A7 43 9D A3 4C F3 B9 4E D0 D8 B2 C5</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">23 06 37 D4 E6 84 5C F0 D0 92 B5 58 E8 76 25 F0 38 81 DD 53 A7 43 9D A3 4C F3 B9 4E D0 D8 B2 C5</span></p>
 <p>選択したバイトだけが対象です。結果は最初の例と同じです。</p>
 </div>
 <div class="example" id="example-bits512">
 <h3>MD6-512<a class="anchor" href="#example-bits512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#bits512" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>ハッシュ長 (ビット)</dt><dd><code>512</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>ハッシュ長 (ビット)</dt><dd><code>512</code></dd></dl>
 <ol>
 <li>テキスト <code>abc</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>MD6</b> を選び、<a class="ref" href="#row-md6-d">ハッシュ長 (ビット)</a> を 512 にして <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">00 91 82 45 27 1E 37 7A 7F FB 20 2B 90 F3 BD A5 47 7D 8F EA B1 2D 8A 3A 89 94 EB C5 5F E6 E7 4C A8 34 15 20 03 2E EE A3 FD EF 89 2F 28 82 37 8F 63 62 12 AF 4B 26 83 CC F8 0B F0 25 B7 D9 B4 57</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">00 91 82 45 27 1E 37 7A 7F FB 20 2B 90 F3 BD A5 47 7D 8F EA B1 2D 8A 3A 89 94 EB C5 5F E6 E7 4C A8 34 15 20 03 2E EE A3 FD EF 89 2F 28 82 37 8F 63 62 12 AF 4B 26 83 CC F8 0B F0 25 B7 D9 B4 57</span></p>
 <p>168 ラウンドの別のハッシュです。先頭は最初の例の MD6-256 ではありません。</p>
 </div>
 <div class="example" id="example-keyed">
 <h3>鍵付きの MAC<a class="anchor" href="#example-keyed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#keyed" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>鍵</dt><dd><code>abcde12345</code> · <span class="mono">61 62 63 64 65 31 32 33 34 35</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>鍵</dt><dd><code class="cp">abcde12345</code> · <span class="mono cp">61 62 63 64 65 31 32 33 34 35</span></dd></dl>
 <ol>
 <li>テキスト <code>abc</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>MD6</b> を選びます。</li>
 <li><a class="ref" href="#row-md6-k">鍵</a> をボタンでテキストに切り替え、<code>abcde12345</code> と入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">80 91 2A 62 AE DE 4D 4B 26 39 54 76 7E A6 4E FB CF 9F C5 FF 6C 02 EF B6 02 84 D0 5F CA 8E 9E A0</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">80 91 2A 62 AE DE 4D 4B 26 39 54 76 7E A6 4E FB CF 9F C5 FF 6C 02 EF B6 02 84 D0 5F CA 8E 9E A0</span></p>
 <p>MD6 レポートの例の鍵です。鍵が違えばまったく別のタグになります。</p>
 </div>
 <div class="example" id="example-rounds">
 <h3>5 ラウンド<a class="anchor" href="#example-rounds">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#rounds" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>ラウンド数</dt><dd><code>5</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>ラウンド数</dt><dd><code>5</code></dd></dl>
 <ol>
 <li>テキスト <code>abc</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>MD6</b> を選び、<a class="ref" href="#row-md6-r">ラウンド数</a> に 5 と入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">88 54 C1 4D C2 84 F8 40 ED 71 AD 7B A5 42 85 5C E1 89 63 3E 48 C7 97 A5 51 21 A7 46 BE 48 CE C8</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">88 54 C1 4D C2 84 F8 40 ED 71 AD 7B A5 42 85 5C E1 89 63 3E 48 C7 97 A5 51 21 A7 46 BE 48 CE C8</span></p>
 <p>MD6 レポートの例で、レポートにはその各ステップが示されています。安全にはラウンドが少なすぎ、実装の確認用です。</p>
 </div>
 <div class="example" id="example-sequential">
 <h3>逐次モード<a class="anchor" href="#example-sequential">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#sequential" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>モード制御</dt><dd><code>0</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>モード制御</dt><dd><code>0</code></dd></dl>
 <ol>
 <li>テキスト <code>abc</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>MD6</b> を選び、<a class="ref" href="#row-md6-l">モード制御</a> に 0 と入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">93 C7 0C 8D 38 E1 D0 B5 83 02 4A 3F 17 C9 5F E2 3B 3A 19 BF AD 96 D5 67 F1 E5 22 B8 9E C7 B3 65</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">93 C7 0C 8D 38 E1 D0 B5 83 02 4A 3F 17 C9 5F E2 3B 3A 19 BF AD 96 D5 67 F1 E5 22 B8 9E C7 B3 65</span></p>
 <p>木の代わりに圧縮の 1 本の連鎖です。これほど短い入力でも別のハッシュになります。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空の入力<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#empty" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
 <ol>
 <li>選択を解除します。</li>
 <li><b>MD6</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>空の入力で実行</i> と表示されます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">BC A3 8B 24 A8 04 AA 37 D8 21 D3 1A F0 0F 55 98 23 01 22 C5 BB FC 4C 4A D5 ED 40 E4 25 8F 04 CA</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">BC A3 8B 24 A8 04 AA 37 D8 21 D3 1A F0 0F 55 98 23 01 22 C5 BB FC 4C 4A D5 ED 40 E4 25 8F 04 CA</span></p>
 <p>空のファイルの MD6-256 です。<code>bca38b24…258f04ca</code> なら、そのファイルは空でした。</p>
 </div>
 </section>

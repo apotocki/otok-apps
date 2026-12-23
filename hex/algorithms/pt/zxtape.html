@@ -7,8 +7,8 @@
 <title>ZX Spectrum Tape · Algoritmos do Otok Hex</title>
 <meta name="description" content="Transforma bytes em uma fita do ZX Spectrum, como som (WAV) ou arquivo TAP, e os lê de volta.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -89,37 +89,37 @@
 <p>Codificar acrescenta <code>.wav</code> ou <code>.tap</code>; Decodificar tira.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Exemplos</h2>
 <div class="example" id="example-tap">
 <h3>Um texto como arquivo TAP<a class="anchor" href="#example-tap">#</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Saída</dt><dd><code>TAP</code></dd><dt>Endereço inicial</dt><dd><code>32768</code></dd><dt>Nome da fita</dt><dd><code>hello</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">Hello World!</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Saída</dt><dd><code>TAP</code></dd><dt>Endereço inicial</dt><dd><code>32768</code></dd><dt>Nome da fita</dt><dd><code>hello</code></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>Hello World!</code> e selecione todos os seus bytes.</li>
 <li>Na seção Algoritmo escolha <b>ZX Spectrum Tape</b> (grupo Exportar) e ponha <a class="ref" href="#row-zxout">Saída</a> em TAP, <a class="ref" href="#row-zxaddr">Endereço inicial</a> em 32768 e <a class="ref" href="#row-zxname">Nome da fita</a> em <code>hello</code>.</li>
 <li>Toque em <a class="ref" href="#row-run">Executar</a>: a fita abre no reprodutor.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></p>
 <p>Antes de cada bloco vem o seu tamanho, com o byte baixo primeiro. <code>13 00</code>: 19 bytes de cabeçalho com o nome <code>hello</code>, o tamanho <code>0C 00</code> e o endereço <code>00 80</code>. <code>0E 00</code>: 14 bytes, <code>FF</code> para dados, os 12 bytes do texto e o byte de verificação <code>FE</code>.</p>
 </div>
 <div class="example" id="example-back">
 <h3>E de volta<a class="anchor" href="#example-back">#</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>hello.txt.tap</code> · <span class="mono">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code>hello.txt.tap</code> · <span class="mono cp">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd></dl>
 <ol>
 <li>Abra a fita, um arquivo com os bytes mostrados acima, ou fique no reprodutor depois do primeiro exemplo. Não é preciso selecionar nada.</li>
 <li>Escolha <b>ZX Spectrum Tape</b>, ponha <a class="ref" href="#row-operation_type">Modo</a> em “Decodificar” e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text">Hello World!</code></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text cp">Hello World!</code></p>
 <p>Mude um byte do texto na fita e Decodificar termina com um erro: o byte de verificação já não bate.</p>
 </div>
 <div class="example" id="example-second">
 <h3>O segundo bloco de uma fita<a class="anchor" href="#example-second">#</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>two.tap</code> · <span class="mono">13 00 00 03 6F 6E 65 20 20 20 20 20 20 20 05 00 00 80 00 80 42 07 00 FF 46 69 72 73 74 A5 13 00 00 03 74 77 6F 20 20 20 20 20 20 20 06 00 00 80 00 80 49 08 00 FF 53 65 63 6F 6E 64 CF</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd><dt>Número do bloco</dt><dd><code>2</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code>two.tap</code> · <span class="mono cp">13 00 00 03 6F 6E 65 20 20 20 20 20 20 20 05 00 00 80 00 80 42 07 00 FF 46 69 72 73 74 A5 13 00 00 03 74 77 6F 20 20 20 20 20 20 20 06 00 00 80 00 80 49 08 00 FF 53 65 63 6F 6E 64 CF</span></dd><dt>Modo</dt><dd><code>Decodificar</code></dd><dt>Número do bloco</dt><dd><code>2</code></dd></dl>
 <ol>
 <li>Abra a fita, um arquivo com os bytes mostrados acima.</li>
 <li>Escolha <b>ZX Spectrum Tape</b>, ponha <a class="ref" href="#row-operation_type">Modo</a> em Decodificar e <a class="ref" href="#row-zxblock">Número do bloco</a> em 2, e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text">Second</code></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text cp">Second</code></p>
 <p>Arquivos TAP podem ser juntados um após o outro em uma só fita. Esta são dois deles, com os textos First e Second.</p>
 </div>
 </section>

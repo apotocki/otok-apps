@@ -7,8 +7,8 @@
 <title>RC4 · Otok Hex のアルゴリズム</title>
 <meta name="description" content="破られたストリーム暗号で、WEP、古い PDF や Office のファイル、古い TLS で使われました。古いデータを読むためだけに使います。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -77,48 +77,48 @@
 <p>「暗号化」は <code>.rc4</code> を付け、「復号」はそれを取り除くか、<code>.decrypted</code> を付けます。結果に入るのは暗号化データだけで、長さは入力と同じです。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-encrypt">
 <h3>文を暗号化する<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc4/#encrypt" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>テキスト <code>The quick brown fox jumps over the lazy dog</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li>「アルゴリズム」セクションで <b>RC4</b>（「暗号化」グループ）を選びます。<a class="ref" href="#row-operation_type">モード</a> は「暗号化」です。</li>
 <li><a class="ref" href="#row-rc4key">鍵</a> に 16 バイト <code>00 01 02 … 0E 0F</code> を入力します。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。結果が新しいタブで開きます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">BD F4 25 D9 36 97 70 AF 6D FB F5 B4 61 AA 44 6F B5 1E F9 7F 98 C2 2F 9E FC BE CA AF 9C 45 C3 76 33 5F 6B 73 51 79 9B 38 E5 38 5A</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">BD F4 25 D9 36 97 70 AF 6D FB F5 B4 61 AA 44 6F B5 1E F9 7F 98 C2 2F 9E FC BE CA AF 9C 45 C3 76 33 5F 6B 73 51 79 9B 38 E5 38 5A</span></p>
 <p>OpenSSL でも <code>openssl enc -rc4 -K 000102030405060708090a0b0c0d0e0f -provider legacy -provider default -in file</code> で同じ結果になります。このような鍵は試すときだけにしてください。</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>元に戻す<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc4/#decrypt" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">BD F4 25 D9 36 97 70 AF 6D FB F5 B4 61 AA 44 6F B5 1E F9 7F 98 C2 2F 9E FC BE CA AF 9C 45 C3 76 33 5F 6B 73 51 79 9B 38 E5 38 5A</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">BD F4 25 D9 36 97 70 AF 6D FB F5 B4 61 AA 44 6F B5 1E F9 7F 98 C2 2F 9E FC BE CA AF 9C 45 C3 76 33 5F 6B 73 51 79 9B 38 E5 38 5A</span></dd><dt>モード</dt><dd><code>復号</code></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">BD F4 25 D9 36 97 70 AF 6D FB F5 B4 61 AA 44 6F B5 1E F9 7F 98 C2 2F 9E FC BE CA AF 9C 45 C3 76 33 5F 6B 73 51 79 9B 38 E5 38 5A</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">BD F4 25 D9 36 97 70 AF 6D FB F5 B4 61 AA 44 6F B5 1E F9 7F 98 C2 2F 9E FC BE CA AF 9C 45 C3 76 33 5F 6B 73 51 79 9B 38 E5 38 5A</span></dd><dt>モード</dt><dd><code>復号</code></dd><dt>鍵</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>最初の例の結果を開き、すべてのバイトを選択します。</li>
 <li><b>RC4</b> を選び、<a class="ref" href="#row-operation_type">モード</a> を「復号」にし、最初の例の鍵を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>ここでは「暗号化」も同じ処理です。別の鍵でもエラーにはならず、意味のないバイトになるだけです。</p>
 </div>
 <div class="example" id="example-known">
 <h3>公開されている例<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc4/#known" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Plaintext</code> · <span class="mono">50 6C 61 69 6E 74 65 78 74</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">50 6C 61 69 6E 74 65 78 74</span></dd><dt>鍵</dt><dd><span class="mono">4B 65 79</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Plaintext</code> · <span class="mono cp">50 6C 61 69 6E 74 65 78 74</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">50 6C 61 69 6E 74 65 78 74</span></dd><dt>鍵</dt><dd><span class="mono cp">4B 65 79</span></dd></dl>
 <ol>
 <li>テキスト <code>Plaintext</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>RC4</b> を選び、<a class="ref" href="#row-operation_type">モード</a> を「暗号化」にし、<a class="ref" href="#row-rc4key">鍵</a> に 3 バイト <code>4B 65 79</code> を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">BB F3 16 E8 D9 40 AF 0A D3</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">BB F3 16 E8 D9 40 AF 0A D3</span></p>
 <p>鍵はテキスト「Key」です。ウィキペディアに載っている例です。RC4 のプログラムを手早く確かめられます。</p>
 </div>
 <div class="example" id="example-drop">
 <h3>RC4-drop[768]<a class="anchor" href="#example-drop">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rc4/#drop" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>スキップするビット数</dt><dd><code>6144</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>鍵</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>スキップするビット数</dt><dd><code>6144</code></dd></dl>
 <ol>
 <li>最初の例のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>RC4</b> を選び、<a class="ref" href="#row-rc4skipbits">スキップするビット数</a> を 6144 にし、最初の例の鍵を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">2E 77 40 9C 0B 28 A1 77 80 80 25 44 05 34 53 45 6E A2 B0 CF CF D2 A8 63 E8 18 ED 0C 55 6D 0D DB 54 47 7C 24 FC 80 8E 87 0C 3D 11</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">2E 77 40 9C 0B 28 A1 77 80 80 25 44 05 34 53 45 6E A2 B0 CF CF D2 A8 63 E8 18 ED 0C 55 6D 0D DB 54 47 7C 24 FC 80 8E 87 0C 3D 11</span></p>
 <p>6144 ビットは 768 バイトです。文の前に 768 バイトを足して暗号化し、その分を切り取るのと同じです。</p>
 </div>
 </section>

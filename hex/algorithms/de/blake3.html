@@ -7,8 +7,8 @@
 <title>BLAKE3 · Algorithmen von Otok Hex</title>
 <meta name="description" content="Ein sehr schneller, paralleler Hash von 2020: ein Hash beliebiger Länge, ein MAC mit Schlüssel, eine Schlüsselableitung (b3sum).">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -78,71 +78,71 @@
 <p>Der Hash ist 32 Bytes lang: <code>b3sum</code> gibt den des ersten Beispiels als <code>6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85</code> aus. Die Endung des Dokuments ist die des Modus: <code>.blake3</code>, <code>.blake3-keyed</code>, <code>.blake3-derive</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-abc">
 <h3>Der Hash eines Textes<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#abc" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>abc</code> (3 Bytes).</li>
 <li>Wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>BLAKE3</b> (Gruppe „Hashes“); <a class="ref" href="#row-blake3mode">Modus</a> ist Hash, <a class="ref" href="#row-blake3bits">Hashlänge (Bit)</a> 256.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Der Hash öffnet sich in einem neuen Tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85</span></p>
 <p><code>b3sum</code> gibt für die Datei dasselbe aus.</p>
 </div>
 <div class="example" id="example-part">
 <h3>Der Hash eines Teils einer Datei<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#part" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Auswahl</dt><dd>Offset 7, Größe 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Auswahl</dt><dd>Offset 7, Größe 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>Hello, abc!</code>.</li>
 <li>Wählen Sie die 3 Bytes von <code>abc</code> aus: ab Offset 7.</li>
 <li>Wählen Sie <b>BLAKE3</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85</span></p>
 <p>Nur die ausgewählten Bytes zählen: Das Ergebnis ist das des ersten Beispiels.</p>
 </div>
 <div class="example" id="example-long">
 <h3>Eine längere Ausgabe<a class="anchor" href="#example-long">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#long" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd><dt>Hashlänge (Bit)</dt><dd><code>512</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd><dt>Hashlänge (Bit)</dt><dd><code>512</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>abc</code> und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie <b>BLAKE3</b>, stellen Sie <a class="ref" href="#row-blake3bits">Hashlänge (Bit)</a> auf 512 und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85 1F B2 50 AE 73 93 F5 D0 28 13 B6 5D 52 1A 0D 49 2D 9B A0 9C F7 CE 7F 4C FF D9 00 F2 33 74 BF 0B</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">64 37 B3 AC 38 46 51 33 FF B6 3B 75 27 3A 8D B5 48 C5 58 46 5D 79 DB 03 FD 35 9C 6C D5 BD 9D 85 1F B2 50 AE 73 93 F5 D0 28 13 B6 5D 52 1A 0D 49 2D 9B A0 9C F7 CE 7F 4C FF D9 00 F2 33 74 BF 0B</span></p>
 <p>64 Bytes, und die ersten 32 sind der Hash des ersten Beispiels: <code>b3sum --length 64</code>.</p>
 </div>
 <div class="example" id="example-keyed">
 <h3>Ein MAC mit Schlüssel<a class="anchor" href="#example-keyed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#keyed" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd><dt>Modus</dt><dd><code>Keyed</code></dd><dt>Schlüssel</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd><dt>Modus</dt><dd><code>Keyed</code></dd><dt>Schlüssel</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>abc</code> und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie <b>BLAKE3</b> und stellen Sie <a class="ref" href="#row-blake3mode">Modus</a> auf Keyed.</li>
 <li>Geben Sie die 32 Bytes <code>00 01 02 … 1F</code> in <a class="ref" href="#row-blake3key">Schlüssel</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">6D A5 44 95 D8 15 2F 2B CB A8 7B D7 28 2D F7 09 01 CD B6 6B 44 48 ED 5F 4C 7B D2 85 2B 8B 55 32</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">6D A5 44 95 D8 15 2F 2B CB A8 7B D7 28 2D F7 09 01 CD B6 6B 44 48 ED 5F 4C 7B D2 85 2B 8B 55 32</span></p>
 <p>Mit einem anderen Schlüssel ist das Tag völlig anders und hat nichts mit dem einfachen Hash gemein.</p>
 </div>
 <div class="example" id="example-derive">
 <h3>Einen Schlüssel ableiten<a class="anchor" href="#example-derive">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#derive" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd><dt>Modus</dt><dd><code>Derive Key</code></dd><dt>Info</dt><dd><code>example.com 2026-12-21 session key</code> · <span class="mono">65 78 61 6D 70 6C 65 2E 63 6F 6D 20 32 30 32 36 2D 31 32 2D 32 31 20 73 65 73 73 69 6F 6E 20 6B 65 79</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">61 62 63</span></dd><dt>Modus</dt><dd><code>Derive Key</code></dd><dt>Info</dt><dd><code class="cp">example.com 2026-12-21 session key</code> · <span class="mono cp">65 78 61 6D 70 6C 65 2E 63 6F 6D 20 32 30 32 36 2D 31 32 2D 32 31 20 73 65 73 73 69 6F 6E 20 6B 65 79</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Schlüsselmaterial, hier dem Text <code>abc</code>, und markieren Sie alle ihre Bytes.</li>
 <li>Wählen Sie <b>BLAKE3</b> und stellen Sie <a class="ref" href="#row-blake3mode">Modus</a> auf Derive Key.</li>
 <li>Schalten Sie <a class="ref" href="#row-blake3context">Info</a> mit seiner Schaltfläche auf Text um, geben Sie <code>example.com 2026-12-21 session key</code> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">E1 86 8E 0C 77 B9 0E 88 68 30 D9 E5 95 B5 BE 24 E6 1A E4 24 A6 F0 3D 87 AE 21 42 39 14 A6 0F E3</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">E1 86 8E 0C 77 B9 0E 88 68 30 D9 E5 95 B5 BE 24 E6 1A E4 24 A6 F0 3D 87 AE 21 42 39 14 A6 0F E3</span></p>
 <p>Ein 32-Byte-Schlüssel; ein anderer Kontext ergibt aus demselben Material einen anderen Schlüssel.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Die leere Eingabe<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake3/#empty" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Auswahl</dt><dd>keine (leere Eingabe)</dd></dl>
 <ol>
 <li>Heben Sie die Auswahl auf.</li>
 <li>Wählen Sie <b>BLAKE3</b> und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Die Schaltfläche zeigt <i>Auf leere Eingabe ausführen</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">AF 13 49 B9 F5 F9 A1 A6 A0 40 4D EA 36 DC C9 49 9B CB 25 C9 AD C1 12 B7 CC 9A 93 CA E4 1F 32 62</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">AF 13 49 B9 F5 F9 A1 A6 A0 40 4D EA 36 DC C9 49 9B CB 25 C9 AD C1 12 B7 CC 9A 93 CA E4 1F 32 62</span></p>
 <p>Der BLAKE3 einer leeren Datei: <code>af1349b9…e41f3262</code> in einer Prüfsummendatei bedeutet, dass die Datei leer war.</p>
 </div>
 </section>

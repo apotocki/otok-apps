@@ -7,8 +7,8 @@
 <title>Deflate · Otok Hex 算法</title>
 <meta name="description" content="ZIP、.gz、PNG 和网页使用的压缩算法。Inflate 还原数据。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -71,60 +71,60 @@
 <p>Deflate 带 GZIP 头时加上 <code>.gz</code>，不带时加上 <code>.deflated</code>；Inflate 再把它们去掉，或加上 <code>.inflated</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-deflate">
 <h3>压缩一段文本<a class="anchor" href="#example-deflate">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/deflate/#deflate" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
 <ol>
 <li>打开内容为 <code>Hello Hello Hello Hello!</code> 的文件，并选中全部字节。</li>
 <li>在“算法”部分选择 <b>Deflate</b>（“压缩”组）；<a class="ref" href="#row-operation_type">模式</a> 为Deflate。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">F3 48 CD C9 C9 57 F0 40 27 15 01</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">F3 48 CD C9 C9 57 F0 40 27 15 01</span></p>
 <p>11 个字节，而不是 24 个：单词只写一次，其余是对它的引用。没有重复的数据，例如已加密或已压缩的文件，会略微变长。</p>
 </div>
 <div class="example" id="example-inflate">
 <h3>再还原<a class="anchor" href="#example-inflate">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/deflate/#inflate" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>选区</dt><dd>全部: <span class="mono">F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>模式</dt><dd><code>Inflate</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>选区</dt><dd>全部: <span class="mono">F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>模式</dt><dd><code>Inflate</code></dd></dl>
 <ol>
 <li>打开包含字节 <code>F3 48 CD C9 C9 57 F0 40 27 15 01</code> 的文件并全部选中。</li>
 <li>选择 <b>Deflate</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为Inflate，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>把第一个例子的结果还原。不需要指定级别：数据本身包含所需的一切。</p>
 </div>
 <div class="example" id="example-gzip">
 <h3>.gz 文件<a class="anchor" href="#example-gzip">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/deflate/#gzip" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">1F 8B 08 00 00 00 00 00 00 03 F3 48 CD C9 C9 57 F0 40 27 15 01 C4 E9 E8 1B 18 00 00 00</span></dd><dt>选区</dt><dd>全部: <span class="mono">1F 8B 08 00 00 00 00 00 00 03 F3 48 CD C9 C9 57 F0 40 27 15 01 C4 E9 E8 1B 18 00 00 00</span></dd><dt>模式</dt><dd><code>Inflate</code></dd><dt>GZIP 头</dt><dd><code>是</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">1F 8B 08 00 00 00 00 00 00 03 F3 48 CD C9 C9 57 F0 40 27 15 01 C4 E9 E8 1B 18 00 00 00</span></dd><dt>选区</dt><dd>全部: <span class="mono">1F 8B 08 00 00 00 00 00 00 03 F3 48 CD C9 C9 57 F0 40 27 15 01 C4 E9 E8 1B 18 00 00 00</span></dd><dt>模式</dt><dd><code>Inflate</code></dd><dt>GZIP 头</dt><dd><code>是</code></dd></dl>
 <ol>
 <li>打开包含字节 <code>1F 8B 08 00 00 00 00 00 00 03 F3 48 CD C9 C9 57 F0 40 27 15 01 C4 E9 E8 1B 18 00 00 00</code> 的文件并全部选中。</li>
 <li>选择 <b>Deflate</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为Inflate，<a class="ref" href="#row-dcheader">GZIP 头</a> 设为是。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>前 10 个字节是文件头（<code>1F 8B</code> 是该格式的标志），最后 8 个是 CRC-32 和文本长度。Inflate 会检查它们：文件损坏时运行会以错误结束。</p>
 </div>
 <div class="example" id="example-zip">
 <h3>ZIP 压缩包中的文件<a class="anchor" href="#example-zip">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/deflate/#zip" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">50 4B 03 04 14 00 00 00 08 00 00 00 21 5C C4 E9 E8 1B 0B 00 00 00 18 00 00 00 05 00 00 00 61 2E 74 78 74 F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>选区</dt><dd>偏移 35，大小 11: <span class="mono">F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>模式</dt><dd><code>Inflate</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">50 4B 03 04 14 00 00 00 08 00 00 00 21 5C C4 E9 E8 1B 0B 00 00 00 18 00 00 00 05 00 00 00 61 2E 74 78 74 F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>选区</dt><dd>偏移 35，大小 11: <span class="mono">F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>模式</dt><dd><code>Inflate</code></dd></dl>
 <ol>
 <li>打开包含字节 <code>50 4B 03 04 14 00 00 00 08 00 00 00 21 5C C4 E9 E8 1B 0B 00 00 00 18 00 00 00 05 00 00 00 61 2E 74 78 74 F3 48 CD C9 C9 57 F0 40 27 15 01</code> 的文件，这是一个 ZIP 压缩包的开头。</li>
 <li>选中从偏移 35 开始的 11 个字节：文件头 30 个字节，文件名 <code>a.txt</code> 5 个。</li>
 <li>选择 <b>Deflate</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为Inflate；<a class="ref" href="#row-dcheader">GZIP 头</a> 为否。点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>大小写在文件头里：偏移 18 处的 4 个字节，低位在前，是 <code>0B 00 00 00</code>，即 11。偏移 8 处是压缩方法：8 表示 Deflate，0 表示未压缩存储。</p>
 </div>
 <div class="example" id="example-zlib">
 <h3>PNG 或 PDF 中的数据<a class="anchor" href="#example-zlib">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/deflate/#zlib" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">78 9C F3 48 CD C9 C9 57 F0 40 27 15 01 69 55 08 52</span></dd><dt>选区</dt><dd>偏移 2，大小 11: <span class="mono">F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>模式</dt><dd><code>Inflate</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">78 9C F3 48 CD C9 C9 57 F0 40 27 15 01 69 55 08 52</span></dd><dt>选区</dt><dd>偏移 2，大小 11: <span class="mono">F3 48 CD C9 C9 57 F0 40 27 15 01</span></dd><dt>模式</dt><dd><code>Inflate</code></dd></dl>
 <ol>
 <li>打开包含字节 <code>78 9C F3 48 CD C9 C9 57 F0 40 27 15 01 69 55 08 52</code> 的文件。</li>
 <li>选中从偏移 2 开始的 11 个字节：不含最前面 2 个和最后 4 个。</li>
 <li>选择 <b>Deflate</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为Inflate；<a class="ref" href="#row-dcheader">GZIP 头</a> 为否。点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>这是 zlib 格式（RFC 1950）：文件头（多为 <code>78 9C</code>、<code>78 DA</code> 或 <code>78 01</code>）、数据，以及 4 字节的 Adler-32 校验和。</p>
 </div>
 </section>

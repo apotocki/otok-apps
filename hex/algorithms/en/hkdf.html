@@ -7,8 +7,8 @@
 <title>HKDF · Otok Hex algorithms</title>
 <meta name="description" content="Keys from a strong secret (RFC 5869): extract and expand, both with HMAC. Not for passwords.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -104,11 +104,11 @@
             Extract <code>.hkdf-prk.sha256</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-rfc5869">
 <h3>A key from a secret<a class="anchor" href="#example-rfc5869">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hkdf/#rfc5869" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Selection</dt><dd>all: <span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Salt</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C</span></dd><dt>Info</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9</span></dd><dt>Key Length (bytes)</dt><dd><code>42</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Selection</dt><dd>all: <span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Salt</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C</span></dd><dt>Info</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9</span></dd><dt>Key Length (bytes)</dt><dd><code>42</code></dd></dl>
 <ol>
 <li>Open a file of 22 bytes <code>0B</code> and select all of them.</li>
 <li>In the Algorithm section choose <b>HKDF</b> (group Hashes); <a class="ref" href="#row-kdfhash">Hash Type</a> is SHA-256 and
@@ -117,77 +117,77 @@
             <code>F0 F1 … F8 F9</code> into <a class="ref" href="#row-kdfinfo">Info</a> and 42 into <a class="ref" href="#row-kdfsize">Key Length (bytes)</a>.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the key opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">3C B2 5F 25 FA AC D5 7A 90 43 4F 64 D0 36 2F 2A 2D 2D 0A 90 CF 1A 5A 4C 5D B0 2D 56 EC C4 C5 BF 34 00 72 08 D5 B8 87 18 58 65</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">3C B2 5F 25 FA AC D5 7A 90 43 4F 64 D0 36 2F 2A 2D 2D 0A 90 CF 1A 5A 4C 5D B0 2D 56 EC C4 C5 BF 34 00 72 08 D5 B8 87 18 58 65</span></p>
 <p>Test case 1 of RFC 5869.</p>
 </div>
 <div class="example" id="example-part">
 <h3>The secret as a part of a file<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hkdf/#part" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">73 65 63 72 65 74 3A 20 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 00 00</span></dd><dt>Selection</dt><dd>offset 8, size 22: <span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Salt</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C</span></dd><dt>Info</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9</span></dd><dt>Key Length (bytes)</dt><dd><code>42</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">73 65 63 72 65 74 3A 20 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 00 00</span></dd><dt>Selection</dt><dd>offset 8, size 22: <span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Salt</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C</span></dd><dt>Info</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9</span></dd><dt>Key Length (bytes)</dt><dd><code>42</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>secret: </code> (8 bytes), 22 bytes <code>0B</code> and 2 zero
             bytes.</li>
 <li>Select the 22 bytes: from offset 8.</li>
 <li>Choose <b>HKDF</b>, fill in the rows as in the first example and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">3C B2 5F 25 FA AC D5 7A 90 43 4F 64 D0 36 2F 2A 2D 2D 0A 90 CF 1A 5A 4C 5D B0 2D 56 EC C4 C5 BF 34 00 72 08 D5 B8 87 18 58 65</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">3C B2 5F 25 FA AC D5 7A 90 43 4F 64 D0 36 2F 2A 2D 2D 0A 90 CF 1A 5A 4C 5D B0 2D 56 EC C4 C5 BF 34 00 72 08 D5 B8 87 18 58 65</span></p>
 <p>Only the selected bytes count: the result is the first example&#x27;s.</p>
 </div>
 <div class="example" id="example-label">
 <h3>Another key from the same secret<a class="anchor" href="#example-label">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hkdf/#label" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Selection</dt><dd>all: <span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Salt</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C</span></dd><dt>Info</dt><dd><code>encryption key</code> · <span class="mono">65 6E 63 72 79 70 74 69 6F 6E 20 6B 65 79</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Selection</dt><dd>all: <span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Salt</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C</span></dd><dt>Info</dt><dd><code class="cp">encryption key</code> · <span class="mono cp">65 6E 63 72 79 70 74 69 6F 6E 20 6B 65 79</span></dd></dl>
 <ol>
 <li>Open the file of the first example and select all of its bytes.</li>
 <li>Choose <b>HKDF</b> and type the salt of the first example into <a class="ref" href="#row-kdfsalt">Salt</a>.</li>
 <li>Switch <a class="ref" href="#row-kdfinfo">Info</a> to text with its button, type <code>encryption key</code> and tap
             <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">66 8F E5 43 85 1E 4E 76 5D 01 B5 EB CF A4 23 60 79 7D D2 68 1B 34 08 7F B0 8A D4 3B BD 73 F5 56</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">66 8F E5 43 85 1E 4E 76 5D 01 B5 EB CF A4 23 60 79 7D D2 68 1B 34 08 7F B0 8A D4 3B BD 73 F5 56</span></p>
 <p>32 bytes, an AES-256 key. Another label, such as <code>MAC key</code>, gives a key that says nothing
             about this one.</p>
 </div>
 <div class="example" id="example-extract">
 <h3>Extract: the pseudorandom key<a class="anchor" href="#example-extract">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hkdf/#extract" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Selection</dt><dd>all: <span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Mode</dt><dd><code>Extract</code></dd><dt>Salt</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Selection</dt><dd>all: <span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Mode</dt><dd><code>Extract</code></dd><dt>Salt</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C</span></dd></dl>
 <ol>
 <li>Open the file of the first example and select all of its bytes.</li>
 <li>Choose <b>HKDF</b>, pick Extract in <a class="ref" href="#row-hkdfmode">Mode</a>, type the salt of the first example into
             <a class="ref" href="#row-kdfsalt">Salt</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">07 77 09 36 2C 2E 32 DF 0D DC 3F 0D C4 7B BA 63 90 B6 C7 3B B5 0F 9C 31 22 EC 84 4A D7 C2 B3 E5</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">07 77 09 36 2C 2E 32 DF 0D DC 3F 0D C4 7B BA 63 90 B6 C7 3B B5 0F 9C 31 22 EC 84 4A D7 C2 B3 E5</span></p>
 <p>The PRK of test case 1: <a class="ref" href="hmac.html">HMAC</a> of the secret with the salt as its key gives the same
             bytes.</p>
 </div>
 <div class="example" id="example-expand">
 <h3>Expand: keys from the PRK<a class="anchor" href="#example-expand">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hkdf/#expand" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">07 77 09 36 2C 2E 32 DF 0D DC 3F 0D C4 7B BA 63 90 B6 C7 3B B5 0F 9C 31 22 EC 84 4A D7 C2 B3 E5</span></dd><dt>Selection</dt><dd>all: <span class="mono">07 77 09 36 2C 2E 32 DF 0D DC 3F 0D C4 7B BA 63 90 B6 C7 3B B5 0F 9C 31 22 EC 84 4A D7 C2 B3 E5</span></dd><dt>Mode</dt><dd><code>Expand</code></dd><dt>Info</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9</span></dd><dt>Key Length (bytes)</dt><dd><code>42</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">07 77 09 36 2C 2E 32 DF 0D DC 3F 0D C4 7B BA 63 90 B6 C7 3B B5 0F 9C 31 22 EC 84 4A D7 C2 B3 E5</span></dd><dt>Selection</dt><dd>all: <span class="mono">07 77 09 36 2C 2E 32 DF 0D DC 3F 0D C4 7B BA 63 90 B6 C7 3B B5 0F 9C 31 22 EC 84 4A D7 C2 B3 E5</span></dd><dt>Mode</dt><dd><code>Expand</code></dd><dt>Info</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9</span></dd><dt>Key Length (bytes)</dt><dd><code>42</code></dd></dl>
 <ol>
 <li>Open the result of the previous example, a file of 32 bytes, and select all of them.</li>
 <li>Choose <b>HKDF</b>, pick Expand in <a class="ref" href="#row-hkdfmode">Mode</a>, type the Info of the first example into
             <a class="ref" href="#row-kdfinfo">Info</a> and 42 into <a class="ref" href="#row-kdfsize">Key Length (bytes)</a>, and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">3C B2 5F 25 FA AC D5 7A 90 43 4F 64 D0 36 2F 2A 2D 2D 0A 90 CF 1A 5A 4C 5D B0 2D 56 EC C4 C5 BF 34 00 72 08 D5 B8 87 18 58 65</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">3C B2 5F 25 FA AC D5 7A 90 43 4F 64 D0 36 2F 2A 2D 2D 0A 90 CF 1A 5A 4C 5D B0 2D 56 EC C4 C5 BF 34 00 72 08 D5 B8 87 18 58 65</span></p>
 <p>The first example&#x27;s key: HKDF is Extract, then Expand.</p>
 </div>
 <div class="example" id="example-nosalt">
 <h3>Without salt and Info<a class="anchor" href="#example-nosalt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hkdf/#nosalt" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Selection</dt><dd>all: <span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Key Length (bytes)</dt><dd><code>42</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Selection</dt><dd>all: <span class="mono">0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B 0B</span></dd><dt>Key Length (bytes)</dt><dd><code>42</code></dd></dl>
 <ol>
 <li>Open the file of the first example and select all of its bytes.</li>
 <li>Choose <b>HKDF</b>, leave <a class="ref" href="#row-kdfsalt">Salt</a> and <a class="ref" href="#row-kdfinfo">Info</a> empty, type 42 into
             <a class="ref" href="#row-kdfsize">Key Length (bytes)</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">8D A4 E7 75 A5 63 C1 8F 71 5F 80 2A 06 3C 5A 31 B8 A1 1F 5C 5E E1 87 9E C3 45 4E 5F 3C 73 8D 2D 9D 20 13 95 FA A4 B6 1A 96 C8</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">8D A4 E7 75 A5 63 C1 8F 71 5F 80 2A 06 3C 5A 31 B8 A1 1F 5C 5E E1 87 9E C3 45 4E 5F 3C 73 8D 2D 9D 20 13 95 FA A4 B6 1A 96 C8</span></p>
 <p>Test case 3 of RFC 5869.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>The empty input<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/hkdf/#empty" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd><dt>Salt</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C</span></dd><dt>Info</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9</span></dd><dt>Key Length (bytes)</dt><dd><code>42</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selection</dt><dd>none (the empty input)</dd><dt>Salt</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C</span></dd><dt>Info</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9</span></dd><dt>Key Length (bytes)</dt><dd><code>42</code></dd></dl>
 <ol>
 <li>Clear the selection.</li>
 <li>Choose <b>HKDF</b>, fill in the rows as in the first example and tap <a class="ref" href="#row-run">Run</a>: the button says
             <i>Run on Empty Input</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">4D D4 49 BA 19 11 C5 7D 79 60 3E 7E 90 24 52 F7 96 01 B5 E4 D7 B2 35 CE 0E 11 A7 78 9A 17 76 60 99 72 50 13 CD 1C 97 A5 2D 03</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">4D D4 49 BA 19 11 C5 7D 79 60 3E 7E 90 24 52 F7 96 01 B5 E4 D7 B2 35 CE 0E 11 A7 78 9A 17 76 60 99 72 50 13 CD 1C 97 A5 2D 03</span></p>
 <p>A key from no secret: anyone who knows the salt and Info can compute it.</p>
 </div>
 </section>

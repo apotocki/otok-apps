@@ -7,8 +7,8 @@
 <title>LEA 128/192/256 · Algoritmos do Otok Hex</title>
 <meta name="description" content="Uma cifra coreana leve de 2013, rápida sem instruções AES (ISO/IEC 29192-2). Chaves de 128, 192 ou 256 bits.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -129,38 +129,38 @@
 <p>Cifrar acrescenta <code>.lea</code>, Decifrar o retira, ou acrescenta <code>.decrypted</code>. O resultado só tem os dados cifrados e a tag: nem a chave nem o IV estão nele, por isso guarde também o IV.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Exemplos</h2>
 <div class="example" id="example-encrypt">
 <h3>Uma frase cifrada<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lea/#encrypt" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Chave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>The quick brown fox jumps over the lazy dog</code> e selecione todos os seus bytes.</li>
 <li>Na seção Algoritmo escolha <b>LEA 128/192/256</b> (grupo Criptografia); <a class="ref" href="#row-operation_type">Modo</a> é “Cifrar”, <a class="ref" href="#row-leakeysz">Tamanho da chave</a> é 256, <a class="ref" href="#row-cmode">Modo de cifra</a> é CBC, <a class="ref" href="#row-padding">Preenchimento</a> é PKCS.</li>
 <li>Digite os 32 bytes <code>00 01 02 … 1E 1F</code> em <a class="ref" href="#row-leakey">Chave</a> e os 16 bytes <code>F0 F1 F2 … FE FF</code> em <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Toque em <a class="ref" href="#row-run">Executar</a>: o resultado abre-se numa nova aba.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">55 58 BD CF B9 4E 72 77 3A B9 54 52 4C 8B 1B DC 5E 1E 3F C2 8A A5 36 EC DF FF 37 BF C5 70 0A 39 25 EB 99 56 0E 20 AB 8F E4 C3 18 0A 7A F4 2F 9F</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">55 58 BD CF B9 4E 72 77 3A B9 54 52 4C 8B 1B DC 5E 1E 3F C2 8A A5 36 EC DF FF 37 BF C5 70 0A 39 25 EB 99 56 0E 20 AB 8F E4 C3 18 0A 7A F4 2F 9F</span></p>
 <p>43 bytes e 5 de preenchimento formam 3 blocos. O OpenSSL não tem esta cifra; a biblioteca de C++ Crypto++ tem. Uma chave como esta é só para testar.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>E de volta<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lea/#decrypt" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><span class="mono">55 58 BD CF B9 4E 72 77 3A B9 54 52 4C 8B 1B DC 5E 1E 3F C2 8A A5 36 EC DF FF 37 BF C5 70 0A 39 25 EB 99 56 0E 20 AB 8F E4 C3 18 0A 7A F4 2F 9F</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">55 58 BD CF B9 4E 72 77 3A B9 54 52 4C 8B 1B DC 5E 1E 3F C2 8A A5 36 EC DF FF 37 BF C5 70 0A 39 25 EB 99 56 0E 20 AB 8F E4 C3 18 0A 7A F4 2F 9F</span></dd><dt>Modo</dt><dd><code>Decifrar</code></dd><dt>Chave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono cp">55 58 BD CF B9 4E 72 77 3A B9 54 52 4C 8B 1B DC 5E 1E 3F C2 8A A5 36 EC DF FF 37 BF C5 70 0A 39 25 EB 99 56 0E 20 AB 8F E4 C3 18 0A 7A F4 2F 9F</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">55 58 BD CF B9 4E 72 77 3A B9 54 52 4C 8B 1B DC 5E 1E 3F C2 8A A5 36 EC DF FF 37 BF C5 70 0A 39 25 EB 99 56 0E 20 AB 8F E4 C3 18 0A 7A F4 2F 9F</span></dd><dt>Modo</dt><dd><code>Decifrar</code></dd><dt>Chave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Abra o resultado do primeiro exemplo e selecione todos os seus bytes.</li>
 <li>Escolha <b>LEA 128/192/256</b>, coloque <a class="ref" href="#row-operation_type">Modo</a> em “Decifrar”, digite a chave e o IV do primeiro exemplo e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Com outra chave a execução termina quase sempre com um erro de preenchimento. Com outro IV só os primeiros 16 bytes ficam errados.</p>
 </div>
 <div class="example" id="example-block">
 <h3>Um bloco, o exemplo da norma<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lea/#block" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><span class="mono">30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>Chave</dt><dd><span class="mono">0F 1E 2D 3C 4B 5A 69 78 87 96 A5 B4 C3 D2 E1 F0 F0 E1 D2 C3 B4 A5 96 87 78 69 5A 4B 3C 2D 1E 0F</span></dd><dt>Modo de cifra</dt><dd><code>ECB</code></dd><dt>Preenchimento</dt><dd><code>Zeros</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><span class="mono cp">30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</span></dd><dt>Chave</dt><dd><span class="mono cp">0F 1E 2D 3C 4B 5A 69 78 87 96 A5 B4 C3 D2 E1 F0 F0 E1 D2 C3 B4 A5 96 87 78 69 5A 4B 3C 2D 1E 0F</span></dd><dt>Modo de cifra</dt><dd><code>ECB</code></dd><dt>Preenchimento</dt><dd><code>Zeros</code></dd></dl>
 <ol>
 <li>Abra um arquivo com os bytes <code>30 31 32 33 34 35 36 37 38 39 3A 3B 3C 3D 3E 3F</code> e selecione todos.</li>
 <li>Escolha <b>LEA 128/192/256</b>, coloque <a class="ref" href="#row-cmode">Modo de cifra</a> em ECB e <a class="ref" href="#row-padding">Preenchimento</a> em “Zeros”, digite os 32 bytes <code>0F 1E 2D 3C 4B 5A 69 78 87 96 A5 B4 C3 D2 E1 F0 F0 E1 D2 C3 B4 A5 96 87 78 69 5A 4B 3C 2D 1E 0F</code> em <a class="ref" href="#row-leakey">Chave</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">D6 51 AF F6 47 B1 89 C1 3A 89 00 CA 27 F9 E1 97</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">D6 51 AF F6 47 B1 89 C1 3A 89 00 CA 27 F9 E1 97</span></p>
 <p>O exemplo da norma para chaves de 256 bits: uma verificação rápida de qualquer programa LEA. Com PKCS viria um segundo bloco, o preenchimento.</p>
 </div>
 </section>

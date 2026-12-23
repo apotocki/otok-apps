@@ -7,8 +7,8 @@
 <title>SIPHASH · Otok Hex のアルゴリズム</title>
 <meta name="description" content="短い入力のための高速な鍵付きハッシュで、ハッシュフラッディング対策です。Python、Rust、Ruby のハッシュテーブル。8 か 16 バイトのタグ。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -70,69 +70,69 @@
 <p>タグは 8 か 16 バイトで、参照コードが出力するとおり 64 ビットのワードをリトルエンディアンで並べたものです。数値が欲しいプログラムはそのようにバイトを読みます。拡張子は変種を示します：<code>.siphash-2-4</code>, <code>.siphash128-1-3</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-paper">
 <h3>論文の例<a class="anchor" href="#example-paper">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#paper" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>鍵</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>15 バイト <code>00 01 02 03 … 0D 0E</code> のファイルを開き、すべて選択します。</li>
 <li>「アルゴリズム」セクションで <b>SIPHASH</b>（「ハッシュ」グループ）を選びます。<a class="ref" href="#row-sipbits">ビット数</a> は 64、<a class="ref" href="#row-siprounds">ラウンド数</a> は 2-4 です。</li>
 <li><a class="ref" href="#row-sipkey">鍵</a> に 16 バイト <code>00 01 02 03 … 0E 0F</code> を入力します。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。タグが新しいタブで開きます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">E5 45 BE 49 61 CA 29 A1</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">E5 45 BE 49 61 CA 29 A1</span></p>
 <p>SipHash の論文の例で、論文はタグを数値 <code>A129CA6149BE45E5</code> として載せています。同じバイトを逆順にしたものです。</p>
 </div>
 <div class="example" id="example-part">
 <h3>ファイルの一部のタグ<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E FF</span></dd><dt>選択範囲</dt><dd>オフセット 1、サイズ 15: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E FF</span></dd><dt>選択範囲</dt><dd>オフセット 1、サイズ 15: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>鍵</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>17 バイト <code>FF 00 01 … 0E FF</code> のファイルを開きます。</li>
 <li>15 バイト <code>00 01 02 03 … 0D 0E</code> を選択します。オフセット 1 からです。</li>
 <li><b>SIPHASH</b> を選び、<a class="ref" href="#row-sipkey">鍵</a> に最初の例の鍵を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">E5 45 BE 49 61 CA 29 A1</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">E5 45 BE 49 61 CA 29 A1</span></p>
 <p>選択したバイトだけが対象です。結果は最初の例と同じです。</p>
 </div>
 <div class="example" id="example-sip128">
 <h3>SipHash128<a class="anchor" href="#example-sip128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#sip128" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>ビット数</dt><dd><code>128</code></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>ビット数</dt><dd><code>128</code></dd><dt>鍵</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>最初の例のファイルを開き、そのバイトをすべて選択します。</li>
 <li><b>SIPHASH</b> を選び、<a class="ref" href="#row-sipbits">ビット数</a> で 128 を選び、最初の例の鍵を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">54 93 E9 99 33 B0 A8 11 7E 08 EC 0F 97 CF C3 D9</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">54 93 E9 99 33 B0 A8 11 7E 08 EC 0F 97 CF C3 D9</span></p>
 <p>16 バイト版。参照コードのテストベクトルです。</p>
 </div>
 <div class="example" id="example-sip13">
 <h3>SipHash-1-3<a class="anchor" href="#example-sip13">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#sip13" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>ラウンド数</dt><dd><code>1-3</code></dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>ラウンド数</dt><dd><code>1-3</code></dd><dt>鍵</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>最初の例のファイルを開き、そのバイトをすべて選択します。</li>
 <li><b>SIPHASH</b> を選び、<a class="ref" href="#row-siprounds">ラウンド数</a> で 1-3 を選び、最初の例の鍵を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">56 99 51 2A 6D D8 20 D3</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">56 99 51 2A 6D D8 20 D3</span></p>
 <p>ラウンドが少なく、別のタグになります。Python と Rust のハッシュテーブルの変種です。</p>
 </div>
 <div class="example" id="example-text">
 <h3>テキストとテキストの鍵<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#text" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>hello</code> · <span class="mono">68 65 6C 6C 6F</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">68 65 6C 6C 6F</span></dd><dt>鍵</dt><dd><code>0123456789ABCDEF</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 41 42 43 44 45 46</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">hello</code> · <span class="mono cp">68 65 6C 6C 6F</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">68 65 6C 6C 6F</span></dd><dt>鍵</dt><dd><code class="cp">0123456789ABCDEF</code> · <span class="mono cp">30 31 32 33 34 35 36 37 38 39 41 42 43 44 45 46</span></dd></dl>
 <ol>
 <li>テキスト <code>hello</code> のファイルを開き、そのバイトをすべて選択します。</li>
 <li><b>SIPHASH</b> を選び、<a class="ref" href="#row-sipkey">鍵</a> をそのボタンでテキストに切り替え、16 文字 <code>0123456789ABCDEF</code> を入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">E2 8C 74 48 E9 74 19 3D</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">E2 8C 74 48 E9 74 19 3D</span></p>
 <p>鍵はテキストの 16 バイトです。ハッシュテーブルなら代わりにランダムなバイトを使います。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空の入力<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/siphash/#empty" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd><dt>鍵</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd><dt>鍵</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>選択を解除します。</li>
 <li><b>SIPHASH</b> を選び、<a class="ref" href="#row-sipkey">鍵</a> に最初の例の鍵を入力して <a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>空の入力で実行</i> と表示されます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">31 0E 0E DD 47 DB 6F 72</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">31 0E 0E DD 47 DB 6F 72</span></p>
 <p>参照コードの最初のテストベクトル。バイト 0 から 15 の鍵による空のメッセージです。</p>
 </div>
 </section>

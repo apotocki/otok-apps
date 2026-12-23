@@ -7,8 +7,8 @@
 <title>Base32 · алгоритмы Otok Hex</title>
 <meta name="description" content="Байты буквами и цифрами в одном регистре, 5 байт — 8 знаков: секреты приложений-аутентификаторов, коды, которые диктуют или вводят вручную.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -66,78 +66,78 @@
 <p>Base32: тип указан в расширении: <code>.base32</code>, <code>.base32hex</code>, <code>.base32cf</code> или <code>.z-base32</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Копировать" data-copied="Скопировано">
 <h2>Примеры</h2>
 <div class="example" id="example-text">
 <h3>Кодирование текста<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#text" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>foobar</code> (6 байт) и выделите все его байты.</li>
 <li>В разделе «Алгоритм» выберите <b>Base32</b> (группа «Кодировщики»); <a class="ref" href="#row-operation_type">Режим</a> — «Кодировать», <a class="ref" href="#row-b32_type">Тип</a> — RFC 4648.</li>
 <li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: текст откроется в новой вкладке.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">MZXW6YTBOI======</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">MZXW6YTBOI======</code></p>
 <p>Тестовый вектор из RFC 4648: 10 знаков и 6 <code>=</code> до 16.</p>
 </div>
 <div class="example" id="example-hex">
 <h3>Алфавит HEX<a class="anchor" href="#example-hex">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#hex" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Тип</dt><dd><code>HEX</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Тип</dt><dd><code>HEX</code></dd></dl>
 <ol>
 <li>Откройте файл первого примера и выделите все его байты.</li>
 <li>Выберите <b>Base32</b>, а в <a class="ref" href="#row-b32_type">Тип</a> — HEX, и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">CPNMUOJ1E8======</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">CPNMUOJ1E8======</code></p>
 <p>Вектор из RFC для base32hex. Несмотря на название, это не шестнадцатеричная запись: знаки доходят до V.</p>
 </div>
 <div class="example" id="example-crockford">
 <h3>Код для ручного ввода<a class="anchor" href="#example-crockford">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#crockford" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Тип</dt><dd><code>Crockford&#x27;s</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Тип</dt><dd><code>Crockford&#x27;s</code></dd></dl>
 <ol>
 <li>Откройте файл первого примера и выделите все его байты.</li>
 <li>Выберите <b>Base32</b>, а в <a class="ref" href="#row-b32_type">Тип</a> — Crockford&#x27;s, и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">CSQPYRK1E8</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">CSQPYRK1E8</code></p>
 <p>Нет ни <code>=</code>, ни букв, которые легко принять за цифру.</p>
 </div>
 <div class="example" id="example-typed">
 <h3>Декодирование набранного кода<a class="anchor" href="#example-typed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#typed" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>csqp-yrkl</code> · <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd><dt>Тип</dt><dd><code>Crockford&#x27;s</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">csqp-yrkl</code> · <span class="mono cp">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd><dt>Тип</dt><dd><code>Crockford&#x27;s</code></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>csqp-yrkl</code> и выделите все его байты.</li>
 <li>Выберите <b>Base32</b>, в <a class="ref" href="#row-operation_type">Режим</a> — «Декодировать», в <a class="ref" href="#row-b32_type">Тип</a> — Crockford&#x27;s, и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">fooba</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">fooba</code></p>
 <p>Строчные буквы, дефис и <code>l</code> вместо <code>1</code>: читается как <code>CSQPYRK1</code>.</p>
 </div>
 <div class="example" id="example-zbase32">
 <h3>z-base-32<a class="anchor" href="#example-zbase32">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#zbase32" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Тип</dt><dd><code>z-base-32</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Тип</dt><dd><code>z-base-32</code></dd></dl>
 <ol>
 <li>Откройте файл первого примера и выделите все его байты.</li>
 <li>Выберите <b>Base32</b>, а в <a class="ref" href="#row-b32_type">Тип</a> — z-base-32, и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">c3zs6aubqe</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">c3zs6aubqe</code></p>
 <p>Строчные буквы, без <code>=</code>: чаще всего встречаются самые удобочитаемые знаки.</p>
 </div>
 <div class="example" id="example-decode">
 <h3>Декодирование<a class="anchor" href="#example-decode">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#decode" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>MZXW6YTBOI======</code> · <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">MZXW6YTBOI======</code> · <span class="mono cp">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>MZXW6YTBOI======</code> и выделите все его байты.</li>
 <li>Выберите <b>Base32</b>, в <a class="ref" href="#row-operation_type">Режим</a> — «Декодировать», и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">foobar</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">foobar</code></p>
 <p>Первый пример в обратную сторону. Без <code>=</code> запуск закончился бы ошибкой.</p>
 </div>
 <div class="example" id="example-secret">
 <h3>Секрет приложения-аутентификатора<a class="anchor" href="#example-secret">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#secret" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> · <span class="mono">73 65 63 72 65 74 3D 4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50 26 69 73 73 75 65 72 3D 6D 65</span></dd><dt>Выделение</dt><dd>смещение 7, размер 16: <span class="mono">4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> · <span class="mono cp">73 65 63 72 65 74 3D 4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50 26 69 73 73 75 65 72 3D 6D 65</span></dd><dt>Выделение</dt><dd>смещение 7, размер 16: <span class="mono">4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> — это часть адреса из QR-кода, который сканируют такие приложения.</li>
 <li>Выделите 16 знаков <code>JBSWY3DPEHPK3PXP</code>: со смещения 7.</li>
 <li>Выберите <b>Base32</b>, в <a class="ref" href="#row-operation_type">Режим</a> — «Декодировать», и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">48 65 6C 6C 6F 21 DE AD BE EF</span></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">48 65 6C 6C 6F 21 DE AD BE EF</span></p>
 <p>Ключ, по которому вычисляются коды, 10 байт. Некоторые сервисы показывают секрет строчными буквами и с пробелами: сначала запишите его прописными и без них.</p>
 </div>
 </section>

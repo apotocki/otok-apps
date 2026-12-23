@@ -7,8 +7,8 @@
 <title>SCRYPT · Otok Hex 算法</title>
 <meta name="description" content="由口令得到密钥，既耗时间又耗内存（RFC 7914），使显卡猜测变慢。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -82,60 +82,60 @@
 <p>派生出的字节。在 Python 中，<code>hashlib.scrypt(b&quot;pleaseletmein&quot;, salt=b&quot;SodiumChloride&quot;, n=16384, r=8, p=1, dklen=64).hex()</code> 得到第一个示例的结果。扩展名为 <code>.scrypt</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-rfc7914">
 <h3>由口令得到密钥<a class="anchor" href="#example-rfc7914">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#rfc7914" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>pleaseletmein</code> · <span class="mono">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>盐值</dt><dd><code>SodiumChloride</code> · <span class="mono">53 6F 64 69 75 6D 43 68 6C 6F 72 69 64 65</span></dd><dt>密钥长度（字节）</dt><dd><code>64</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">pleaseletmein</code> · <span class="mono cp">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>盐值</dt><dd><code class="cp">SodiumChloride</code> · <span class="mono cp">53 6F 64 69 75 6D 43 68 6C 6F 72 69 64 65</span></dd><dt>密钥长度（字节）</dt><dd><code>64</code></dd></dl>
 <ol>
 <li>打开一个文本为 <code>pleaseletmein</code> 的文件，并选中其全部字节。</li>
 <li>在“算法”部分选择 <b>SCRYPT</b>（“哈希”组）；<a class="ref" href="#row-scryptlogn">成本（log₂ N）</a> 为 14，<a class="ref" href="#row-scryptr">块大小</a> 为 8，<a class="ref" href="#row-scryptp">并行度</a> 为 1。</li>
 <li>用按钮把 <a class="ref" href="#row-kdfsalt">盐值</a> 切换为文本并输入 <code>SodiumChloride</code>；在 <a class="ref" href="#row-kdfsize">密钥长度（字节）</a> 中输入 64。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：密钥会在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">70 23 BD CB 3A FD 73 48 46 1C 06 CD 81 FD 38 EB FD A8 FB BA 90 4F 8E 3E A9 B5 43 F6 54 5D A1 F2 D5 43 29 55 61 3F 0F CF 62 D4 97 05 24 2A 9A F9 E6 1E 85 DC 0D 65 1E 40 DF CF 01 7B 45 57 58 87</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">70 23 BD CB 3A FD 73 48 46 1C 06 CD 81 FD 38 EB FD A8 FB BA 90 4F 8E 3E A9 B5 43 F6 54 5D A1 F2 D5 43 29 55 61 3F 0F CF 62 D4 97 05 24 2A 9A F9 E6 1E 85 DC 0D 65 1E 40 DF CF 01 7B 45 57 58 87</span></p>
 <p>RFC 7914 的第三个向量：N = 16384，内存 16 MiB。</p>
 </div>
 <div class="example" id="example-part">
 <h3>口令是文件的一部分<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>password=pleaseletmein;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 6C 65 61 73 65 6C 65 74 6D 65 69 6E 3B</span></dd><dt>选区</dt><dd>偏移 9，大小 13: <span class="mono">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>盐值</dt><dd><code>SodiumChloride</code> · <span class="mono">53 6F 64 69 75 6D 43 68 6C 6F 72 69 64 65</span></dd><dt>密钥长度（字节）</dt><dd><code>64</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">password=pleaseletmein;</code> · <span class="mono cp">70 61 73 73 77 6F 72 64 3D 70 6C 65 61 73 65 6C 65 74 6D 65 69 6E 3B</span></dd><dt>选区</dt><dd>偏移 9，大小 13: <span class="mono">70 6C 65 61 73 65 6C 65 74 6D 65 69 6E</span></dd><dt>盐值</dt><dd><code class="cp">SodiumChloride</code> · <span class="mono cp">53 6F 64 69 75 6D 43 68 6C 6F 72 69 64 65</span></dd><dt>密钥长度（字节）</dt><dd><code>64</code></dd></dl>
 <ol>
 <li>打开一个文本为 <code>password=pleaseletmein;</code> 的文件。</li>
 <li>选中 <code>pleaseletmein</code> 这 13 个字节：从偏移量 9 开始。</li>
 <li>选择 <b>SCRYPT</b>，按第一个示例填写各行，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">70 23 BD CB 3A FD 73 48 46 1C 06 CD 81 FD 38 EB FD A8 FB BA 90 4F 8E 3E A9 B5 43 F6 54 5D A1 F2 D5 43 29 55 61 3F 0F CF 62 D4 97 05 24 2A 9A F9 E6 1E 85 DC 0D 65 1E 40 DF CF 01 7B 45 57 58 87</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">70 23 BD CB 3A FD 73 48 46 1C 06 CD 81 FD 38 EB FD A8 FB BA 90 4F 8E 3E A9 B5 43 F6 54 5D A1 F2 D5 43 29 55 61 3F 0F CF 62 D4 97 05 24 2A 9A F9 E6 1E 85 DC 0D 65 1E 40 DF CF 01 7B 45 57 58 87</span></p>
 <p>只计算选中的字节：结果与第一个示例相同。</p>
 </div>
 <div class="example" id="example-lanes">
 <h3>16 个通道<a class="anchor" href="#example-lanes">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#lanes" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>盐值</dt><dd><code>NaCl</code> · <span class="mono">4E 61 43 6C</span></dd><dt>成本（log₂ N）</dt><dd><code>10</code></dd><dt>并行度</dt><dd><code>16</code></dd><dt>密钥长度（字节）</dt><dd><code>64</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>盐值</dt><dd><code class="cp">NaCl</code> · <span class="mono cp">4E 61 43 6C</span></dd><dt>成本（log₂ N）</dt><dd><code>10</code></dd><dt>并行度</dt><dd><code>16</code></dd><dt>密钥长度（字节）</dt><dd><code>64</code></dd></dl>
 <ol>
 <li>打开一个文本为 <code>password</code> 的文件，并选中其全部字节。</li>
 <li>选择 <b>SCRYPT</b>，在 <a class="ref" href="#row-kdfsalt">盐值</a> 中以文本输入 <code>NaCl</code>，在 <a class="ref" href="#row-scryptlogn">成本（log₂ N）</a> 中输入 10，在 <a class="ref" href="#row-scryptp">并行度</a> 中输入 16，在 <a class="ref" href="#row-kdfsize">密钥长度（字节）</a> 中输入 64，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">FD BA BE 1C 9D 34 72 00 78 56 E7 19 0D 01 E9 FE 7C 6A D7 CB C8 23 78 30 E7 73 76 63 4B 37 31 62 2E AF 30 D9 2E 22 A3 88 6F F1 09 27 9D 98 30 DA C7 27 AF B9 4A 83 EE 6D 83 60 CB DF A2 CC 06 40</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">FD BA BE 1C 9D 34 72 00 78 56 E7 19 0D 01 E9 FE 7C 6A D7 CB C8 23 78 30 E7 73 76 63 4B 37 31 62 2E AF 30 D9 2E 22 A3 88 6F F1 09 27 9D 98 30 DA C7 27 AF B9 4A 83 EE 6D 83 60 CB DF A2 CC 06 40</span></p>
 <p>RFC 7914 的第二个向量：N = 1024，内存 1 MiB，依次进行 16 遍。</p>
 </div>
 <div class="example" id="example-litecoin">
 <h3>莱特币第一个区块的工作量证明<a class="anchor" href="#example-litecoin">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#litecoin" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97 B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</span></dd><dt>选区</dt><dd>全部</dd><dt>盐值</dt><dd><span class="mono">01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97 B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</span></dd><dt>成本（log₂ N）</dt><dd><code>10</code></dd><dt>块大小</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97 B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</span></dd><dt>选区</dt><dd>全部</dd><dt>盐值</dt><dd><span class="mono cp">01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97 B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</span></dd><dt>成本（log₂ N）</dt><dd><code>10</code></dd><dt>块大小</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>打开一个内容为区块头的文件，共 80 字节：<code>01 00 00 00</code>、32 个零字节、<code>D9 CE D4 ED 11 30 F7 B7 FA AD 9B E2 53 23 FF AF A3 32 32 A1 7C 3E DF 6C FD 97 BE E6 BA FB DD 97</code>、<code>B9 AA 8E 4E F0 FF 0F 1E CD 51 3F 7C</code>。全部选中。</li>
 <li>选择 <b>SCRYPT</b>，并在 <a class="ref" href="#row-kdfsalt">盐值</a> 中输入同样的 80 个字节。</li>
 <li>在 <a class="ref" href="#row-scryptlogn">成本（log₂ N）</a> 中输入 10，在 <a class="ref" href="#row-scryptr">块大小</a> 中输入 1；<a class="ref" href="#row-scryptp">并行度</a> 保持 1，<a class="ref" href="#row-kdfsize">密钥长度（字节）</a> 保持 32。点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">00 1E 67 B0 13 72 6F D7 38 2E 9A CB 69 16 5B 4B 63 16 22 7F B3 15 6B 5B 41 4B A6 34 0C 05 00 00</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">00 1E 67 B0 13 72 6F D7 38 2E 9A CB 69 16 5B 4B 63 16 22 7F B3 15 6B 5B 41 4B A6 34 0C 05 00 00</span></p>
 <p>从最后一个字节读起，这个数以零开头：它低于区块的目标值，因此区块有效。区块头既是口令，也是盐值。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/scrypt/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>成本（log₂ N）</dt><dd><code>4</code></dd><dt>块大小</dt><dd><code>1</code></dd><dt>密钥长度（字节）</dt><dd><code>64</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>成本（log₂ N）</dt><dd><code>4</code></dd><dt>块大小</dt><dd><code>1</code></dd><dt>密钥长度（字节）</dt><dd><code>64</code></dd></dl>
 <ol>
 <li>取消选择。</li>
 <li>选择 <b>SCRYPT</b>，将 <a class="ref" href="#row-kdfsalt">盐值</a> 留空，在 <a class="ref" href="#row-scryptlogn">成本（log₂ N）</a> 中输入 4，在 <a class="ref" href="#row-scryptr">块大小</a> 中输入 1，在 <a class="ref" href="#row-kdfsize">密钥长度（字节）</a> 中输入 64，然后点按 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">77 D6 57 62 38 65 7B 20 3B 19 CA 42 C1 8A 04 97 F1 6B 48 44 E3 07 4A E8 DF DF FA 3F ED E2 14 42 FC D0 06 9D ED 09 48 F8 32 6A 75 3A 0F C8 1F 17 E8 D3 E0 FB 2E 0D 36 28 CF 35 E2 0C 38 D1 89 06</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">77 D6 57 62 38 65 7B 20 3B 19 CA 42 C1 8A 04 97 F1 6B 48 44 E3 07 4A E8 DF DF FA 3F ED E2 14 42 FC D0 06 9D ED 09 48 F8 32 6A 75 3A 0F C8 1F 17 E8 D3 E0 FB 2E 0D 36 28 CF 35 E2 0C 38 D1 89 06</span></p>
 <p>RFC 7914 的第一个向量：空口令，空盐值，N = 16。</p>
 </div>
 </section>

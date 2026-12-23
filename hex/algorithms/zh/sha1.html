@@ -7,8 +7,8 @@
 <title>SHA1 · Otok Hex 算法</title>
 <meta name="description" content="FIPS 180 的 20 字节哈希，Git 仍在使用。已被攻破：可以构造碰撞，只用于与已公布的 SHA-1 比对。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -53,49 +53,49 @@
 <p>哈希为 20 字节：<code>sha1sum</code> 把第一个示例的哈希打印为 <code>a9993e364706816aba3e25717850c26c9cd0d89d</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-abc">
 <h3>文本的哈希<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha1/#abc" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>打开内容为 <code>abc</code> 的文件（3 个字节）。</li>
 <li>选中它的全部字节。</li>
 <li>在“算法”部分选择 <b>SHA1</b>（“哈希”组）。</li>
 <li>点击 <a class="ref" href="#row-run">运行</a>：哈希在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">A9 99 3E 36 47 06 81 6A BA 3E 25 71 78 50 C2 6C 9C D0 D8 9D</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">A9 99 3E 36 47 06 81 6A BA 3E 25 71 78 50 C2 6C 9C D0 D8 9D</span></p>
 <p>FIPS 180 中的示例：快速检查一个实现。</p>
 </div>
 <div class="example" id="example-part">
 <h3>文件一部分的哈希<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha1/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>选区</dt><dd>偏移 7，大小 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>选区</dt><dd>偏移 7，大小 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>打开内容为 <code>Hello, abc!</code> 的文件。</li>
 <li>选中 <code>abc</code> 的 3 个字节：从偏移 7 开始。</li>
 <li>选择 <b>SHA1</b> 并点击 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">A9 99 3E 36 47 06 81 6A BA 3E 25 71 78 50 C2 6C 9C D0 D8 9D</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">A9 99 3E 36 47 06 81 6A BA 3E 25 71 78 50 C2 6C 9C D0 D8 9D</span></p>
 <p>只计算选中的字节：结果与第一个示例相同。</p>
 </div>
 <div class="example" id="example-long">
 <h3>多于一个块<a class="anchor" href="#example-long">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha1/#long" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq</code> · <span class="mono">61 62 63 64 62 63 64 65 63 64 65 66 64 65 66 67 65 66 67 68 66 67 68 69 67 68 69 6A 68 69 6A 6B 69 6A 6B 6C 6A 6B 6C 6D 6B 6C 6D 6E 6C 6D 6E 6F 6D 6E 6F 70 6E 6F 70 71</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63 64 62 63 64 65 63 64 65 66 64 65 66 67 65 66 67 68 66 67 68 69 67 68 69 6A 68 69 6A 6B 69 6A 6B 6C 6A 6B 6C 6D 6B 6C 6D 6E 6C 6D 6E 6F 6D 6E 6F 70 6E 6F 70 71</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq</code> · <span class="mono cp">61 62 63 64 62 63 64 65 63 64 65 66 64 65 66 67 65 66 67 68 66 67 68 69 67 68 69 6A 68 69 6A 6B 69 6A 6B 6C 6A 6B 6C 6D 6B 6C 6D 6E 6C 6D 6E 6F 6D 6E 6F 70 6E 6F 70 71</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63 64 62 63 64 65 63 64 65 66 64 65 66 67 65 66 67 68 66 67 68 69 67 68 69 6A 68 69 6A 6B 69 6A 6B 6C 6A 6B 6C 6D 6B 6C 6D 6E 6C 6D 6E 6F 6D 6E 6F 70 6E 6F 70 71</span></dd></dl>
 <ol>
 <li>打开含有上面所示 56 个字母的文件，并选中它的全部字节。</li>
 <li>选择 <b>SHA1</b> 并点击 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">84 98 3E 44 1C 3B D2 6E BA AE 4A A1 F9 51 29 E5 E5 46 70 F1</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">84 98 3E 44 1C 3B D2 6E BA AE 4A A1 F9 51 29 E5 E5 46 70 F1</span></p>
 <p>SHA-1 按 64 字节的块读取数据，末尾的填充和长度至少还要 9 字节：这 56 字节需要两个块。FIPS 180 的第二个示例。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/sha1/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd></dl>
 <ol>
 <li>取消选择。</li>
 <li>选择 <b>SHA1</b> 并点击 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">DA 39 A3 EE 5E 6B 4B 0D 32 55 BF EF 95 60 18 90 AF D8 07 09</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">DA 39 A3 EE 5E 6B 4B 0D 32 55 BF EF 95 60 18 90 AF D8 07 09</span></p>
 <p>空文件的哈希：校验和文件中的 <code>da39a3ee…afd80709</code> 表示该文件是空的。</p>
 </div>
 </section>

@@ -7,8 +7,8 @@
 <title>Adler-32 · Otok Hex のアルゴリズム</title>
 <meta name="description" content="Mark Adler による 32 ビットのチェックサム。CRC-32 より高速ですが、短いデータでは弱くなります。zlib ストリームと PNG 画像はデータの後にこれを格納します。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -61,39 +61,39 @@
 <p>Adler-32 は 4 バイトです。<code>0x11E6 0398</code> は B = 0x11E6、A = 0x0398 です。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-text">
 <h3>テキストのチェックサム<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/adler32/#text" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Wikipedia</code> · <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Wikipedia</code> · <span class="mono cp">57 69 6B 69 70 65 64 69 61</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
 <ol>
 <li>テキスト <code>Wikipedia</code>（9 バイト）のファイルを開きます。</li>
 <li>そのバイトをすべて選択します。</li>
 <li>「アルゴリズム」セクションで <b>Adler-32</b>（グループ「チェックサムとCRC」）を選びます。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>ファイル全体に実行、9 Bytes</i> と表示されます。</li>
 </ol>
-<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x11E6 0398</code></p>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result cp">0x11E6 0398</code></p>
 <p>上の zlib ストリームと同じ値です。</p>
 </div>
 <div class="example" id="example-part">
 <h3>ファイルの一部のチェックサム<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/adler32/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Hello, Wikipedia!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 57 69 6B 69 70 65 64 69 61 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 9: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Hello, Wikipedia!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 57 69 6B 69 70 65 64 69 61 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 9: <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd></dl>
 <ol>
 <li>テキスト <code>Hello, Wikipedia!</code> のファイルを開きます。</li>
 <li><code>Wikipedia</code> の 9 バイトを選択します（オフセット 7 から）。</li>
 <li><b>Adler-32</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x11E6 0398</code></p>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result cp">0x11E6 0398</code></p>
 <p>選択したバイトだけが対象です。結果は最初の例と同じです。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空の入力<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/adler32/#empty" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Wikipedia</code> · <span class="mono">57 69 6B 69 70 65 64 69 61</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Wikipedia</code> · <span class="mono cp">57 69 6B 69 70 65 64 69 61</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
 <ol>
 <li>選択を解除します。</li>
 <li><b>Adler-32</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>空の入力で実行</i> と表示されます。</li>
 </ol>
-<p><a class="ref" href="#row-result">結果</a>: <code class="result">0x0000 0001</code></p>
+<p><a class="ref" href="#row-result">結果</a>: <code class="result cp">0x0000 0001</code></p>
 <p>A = 1、B = 0：和の初期値です。</p>
 </div>
 </section>

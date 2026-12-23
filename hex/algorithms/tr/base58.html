@@ -7,8 +7,8 @@
 <title>Base58 · Otok Hex algoritmaları</title>
 <meta name="description" content="Baytlar tek bir sayı olarak, birbirine benzemeyen harf ve rakamlarla yazılır: Bitcoin ve XRP adresleri, IPFS; sağlama toplamıyla ya da onsuz.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -73,78 +73,78 @@
 <p>Base58: uzantı her alfabede <code>.base58</code> olur.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-text">
 <h3>Bir metni kodlama<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#text" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Hello World!</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
 <ol>
 <li><code>Hello World!</code> metnini (12 bayt) içeren bir dosya açın ve tüm baytlarını seçin.</li>
 <li>Algoritma bölümünde <b>Base58</b> algoritmasını seçin (“Kodlayıcılar” grubu); <a class="ref" href="#row-operation_type">Mod</a> “Kodla”, <a class="ref" href="#row-b58type">Alfabe</a> BITCOIN, <a class="ref" href="#row-b58check">Sağlama Toplamı</a> “Hayır” durumundadır.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: metin yeni bir sekmede açılır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">2NEpo7TZRRrLZSi2U</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">2NEpo7TZRRrLZSi2U</code></p>
 <p>Base58 Internet-Draft&#x27;ının bir test vektörü.</p>
 </div>
 <div class="example" id="example-zeros">
 <h3>Baştaki sıfır baytları<a class="anchor" href="#example-zeros">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#zeros" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">00 00 28 7F B4 CD</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">00 00 28 7F B4 CD</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">00 00 28 7F B4 CD</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">00 00 28 7F B4 CD</span></dd></dl>
 <ol>
 <li>6 baytlık <code>00 00 28 7F B4 CD</code> dosyasını açın ve hepsini seçin.</li>
 <li><b>Base58</b> algoritmasını seçin ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">11233QC4</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">11233QC4</code></p>
 <p>Aynı taslağın bir vektörü. Bir sayının başında sıfır olmaz, bu yüzden iki sıfır baytının her biri <code>1</code> olarak yazılır.</p>
 </div>
 <div class="example" id="example-flickr">
 <h3>Başka bir alfabe<a class="anchor" href="#example-flickr">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#flickr" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Alfabe</dt><dd><code>FLICKR</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Hello World!</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Alfabe</dt><dd><code>FLICKR</code></dd></dl>
 <ol>
 <li>İlk örneğin dosyasını açın ve bütün baytlarını seçin.</li>
 <li><b>Base58</b> algoritmasını, <a class="ref" href="#row-b58type">Alfabe</a> satırında FLICKR seçin ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">2nePN7syqqRkyrH2t</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">2nePN7syqqRkyrH2t</code></p>
 <p>İlk örnekteki sayının aynısı: <code>2</code> ve <code>7</code> rakamları kalır, her harf başka bir harftir.</p>
 </div>
 <div class="example" id="example-address">
 <h3>Bir Bitcoin adresinin doğrulanması<a class="anchor" href="#example-address">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#address" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>bitcoin:16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe?amount=0.1</code> · <span class="mono">62 69 74 63 6F 69 6E 3A 31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65 3F 61 6D 6F 75 6E 74 3D 30 2E 31</span></dd><dt>Seçim</dt><dd>ofset 8, boyut 34: <span class="mono">31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd><dt>Sağlama Toplamı</dt><dd><code>Evet</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">bitcoin:16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe?amount=0.1</code> · <span class="mono cp">62 69 74 63 6F 69 6E 3A 31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65 3F 61 6D 6F 75 6E 74 3D 30 2E 31</span></dd><dt>Seçim</dt><dd>ofset 8, boyut 34: <span class="mono">31 36 66 74 53 45 51 34 63 74 51 46 44 74 56 5A 69 55 42 75 73 51 55 6A 52 72 47 68 4D 33 4A 59 77 65</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd><dt>Sağlama Toplamı</dt><dd><code>Evet</code></dd></dl>
 <ol>
 <li>Bir ödemenin QR kodundaki gibi <code>bitcoin:16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe?amount=0.1</code> metnini içeren bir dosya açın.</li>
 <li>Adresin 34 karakterini (<code>16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe</code>) seçin: ofset 8&#x27;den başlayarak.</li>
 <li><b>Base58</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Kodu Çöz”, <a class="ref" href="#row-b58check">Sağlama Toplamı</a> satırını “Evet” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></p>
 <p>21 bayt: <code>00</code> sürümü ve açık anahtarın 20 baytlık özeti. Sağlama toplamı doğruydu, yoksa hata olurdu; anahtarın birinde olup olmadığını söylemez.</p>
 </div>
 <div class="example" id="example-check">
 <h3>Özetinden oluşturulan adres<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#check" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Sağlama Toplamı</dt><dd><code>Evet</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</span></dd><dt>Sağlama Toplamı</dt><dd><code>Evet</code></dd></dl>
 <ol>
 <li>Önceki sonucun 21 baytını (<code>00 3E 33 5F 0A B2 09 A2 24 9F B6 4B AD F3 C1 E4 B0 A8 C8 EA 70</code>) içeren bir dosya açın ve hepsini seçin.</li>
 <li><b>Base58</b> algoritmasını seçin, <a class="ref" href="#row-b58check">Sağlama Toplamı</a> satırını “Evet” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">16ftSEQ4ctQFDtVZiUBusQUjRrGhM3JYwe</code></p>
 <p>İlk karakter <code>1</code>, çünkü sürüm bir sıfır baytıdır.</p>
 </div>
 <div class="example" id="example-ripple">
 <h3>Bir XRP Ledger hesabı<a class="anchor" href="#example-ripple">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#ripple" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> · <span class="mono">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd><dt>Alfabe</dt><dd><code>RIPPLE</code></dd><dt>Sağlama Toplamı</dt><dd><code>Evet</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> · <span class="mono cp">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">72 48 62 39 43 4A 41 57 79 42 34 72 6A 39 31 56 52 57 6E 39 36 44 6B 75 6B 47 34 62 77 64 74 79 54 68</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd><dt>Alfabe</dt><dd><code>RIPPLE</code></dd><dt>Sağlama Toplamı</dt><dd><code>Evet</code></dd></dl>
 <ol>
 <li><code>rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
 <li><b>Base58</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Kodu Çöz” yapın, <a class="ref" href="#row-b58type">Alfabe</a> satırında RIPPLE seçin, <a class="ref" href="#row-b58check">Sağlama Toplamı</a> satırını “Evet” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">00 B5 F7 62 79 8A 53 D5 43 A0 14 CA F8 B2 97 CF F8 F2 F9 37 E8</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">00 B5 F7 62 79 8A 53 D5 43 A0 14 CA F8 B2 97 CF F8 F2 F9 37 E8</span></p>
 <p>Defterin ilk hesabı: <code>00</code> sürümü ve hesabın 20 baytı. BITCOIN alfabesiyle hata olur.</p>
 </div>
 <div class="example" id="example-ipfs">
 <h3>Bir IPFS adresindeki özet<a class="anchor" href="#example-ipfs">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base58/#ipfs" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn</code> · <span class="mono">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn</code> · <span class="mono cp">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">51 6D 55 4E 4C 4C 73 50 41 43 43 7A 31 76 4C 78 51 56 6B 58 71 71 4C 58 35 52 31 58 33 34 35 71 71 66 48 62 73 66 36 37 68 76 41 33 4E 6E</span></dd><dt>Mod</dt><dd><code>Kodu Çöz</code></dd></dl>
 <ol>
 <li><code>QmUNLLsPACCz1vLxQVkXqqLX5R1X345qqfHbsf67hvA3Nn</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
 <li><b>Base58</b> algoritmasını seçin, <a class="ref" href="#row-operation_type">Mod</a> satırını “Kodu Çöz” yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun; <a class="ref" href="#row-b58check">Sağlama Toplamı</a> “Hayır” kalır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">12 20 59 94 84 39 06 5F 29 61 9E F4 12 80 CB B9 32 BE 52 C5 6D 99 C5 96 6B 65 E0 11 12 39 F0 98 BB EF</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">12 20 59 94 84 39 06 5F 29 61 9E F4 12 80 CB B9 32 BE 52 C5 6D 99 C5 96 6B 65 E0 11 12 39 F0 98 BB EF</span></p>
 <p>Boş klasörün adresi: <code>12</code> SHA-256 demektir, <code>20</code> boyutudur, 32 bayt; ardından özet gelir. Bu adreslerde sağlama toplamı yoktur.</p>
 </div>
 </section>

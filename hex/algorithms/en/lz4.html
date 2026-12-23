@@ -7,8 +7,8 @@
 <title>LZ4 · Otok Hex algorithms</title>
 <meta name="description" content="Compression made for speed: restores almost as fast as a copy, the results are larger.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -70,37 +70,37 @@
 <p>Compress adds <code>.lz4</code>, Decompress takes it off again, or adds <code>.extracted</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-compress">
 <h3>A text compressed<a class="anchor" href="#example-compress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lz4/#compress" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Selection</dt><dd>all: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Selection</dt><dd>all: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>Hello Hello Hello Hello!</code> and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>LZ4</b> (group Compression); <a class="ref" href="#row-operation_type">Mode</a> is Compress.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the result opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</span></p>
 <p>30 bytes, 15 of them for the frame: the block inside is 15 bytes for the 24 of the text. The words are still readable in it: LZ4 copies what is new and refers to what isn&#x27;t.</p>
 </div>
 <div class="example" id="example-decompress">
 <h3>And back<a class="anchor" href="#example-decompress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lz4/#decompress" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</span></dd><dt>Mode</dt><dd><code>Decompress</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</span></dd><dt>Mode</dt><dd><code>Decompress</code></dd></dl>
 <ol>
 <li>Open a file with the bytes <code>04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</code> and select all of them.</li>
 <li>Choose <b>LZ4</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decompress and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>The result of the first example taken back. The level isn&#x27;t asked: the data tell all that is needed.</p>
 </div>
 <div class="example" id="example-frames">
 <h3>Two frames in a row<a class="anchor" href="#example-frames">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lz4/#frames" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">04 22 4D 18 40 40 C0 06 00 00 80 48 65 6C 6C 6F 20 00 00 00 00 04 22 4D 18 40 40 C0 06 00 00 80 57 6F 72 6C 64 21 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">04 22 4D 18 40 40 C0 06 00 00 80 48 65 6C 6C 6F 20 00 00 00 00 04 22 4D 18 40 40 C0 06 00 00 80 57 6F 72 6C 64 21 00 00 00 00</span></dd><dt>Mode</dt><dd><code>Decompress</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">04 22 4D 18 40 40 C0 06 00 00 80 48 65 6C 6C 6F 20 00 00 00 00 04 22 4D 18 40 40 C0 06 00 00 80 57 6F 72 6C 64 21 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">04 22 4D 18 40 40 C0 06 00 00 80 48 65 6C 6C 6F 20 00 00 00 00 04 22 4D 18 40 40 C0 06 00 00 80 57 6F 72 6C 64 21 00 00 00 00</span></dd><dt>Mode</dt><dd><code>Decompress</code></dd></dl>
 <ol>
 <li>Open a file with the bytes <code>04 22 4D 18 40 40 C0 06 00 00 80 48 65 6C 6C 6F 20 00 00 00 00 04 22 4D 18 40 40 C0 06 00 00 80 57 6F 72 6C 64 21 00 00 00 00</code> and select all of them.</li>
 <li>Choose <b>LZ4</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decompress and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">Hello World!</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">Hello World!</code></p>
 <p>Compressed files may be joined to one: Decompress gives their contents one after another. These two hold <code>Hello </code> and <code>World!</code>, stored without compression because they are so short.</p>
 </div>
 </section>

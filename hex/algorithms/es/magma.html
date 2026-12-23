@@ -7,8 +7,8 @@
 <title>MAGMA (Магма, ГОСТ 34.12-2018) · Algoritmos de Otok Hex</title>
 <meta name="description" content="El cifrado soviético GOST 28147-89, hoy llamado Magma, con bloques de 8 bytes y clave de 256 bits. Las dos formas.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -137,49 +137,49 @@
 <p>Cifrar añade <code>.magma</code>, Descifrar lo quita, o añade <code>.decrypted</code>. El resultado solo tiene los datos cifrados y la etiqueta: ni la clave ni el IV están en él, así que guarde también el IV. Una clave exportada recibe <code>.kexp15</code>; una importada, <code>.key</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-encrypt">
 <h3>Una frase cifrada<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/magma/#encrypt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>The quick brown fox jumps over the lazy dog</code> y seleccione todos sus bytes.</li>
 <li>En la sección Algoritmo elija <b>MAGMA (Магма, ГОСТ 34.12-2018)</b> (grupo Cifrado); <a class="ref" href="#row-operation_type">Modo</a> es «Cifrar», <a class="ref" href="#row-magmastd">Norma</a> es GOST R 34.12-2015, <a class="ref" href="#row-cmode">Modo de cifrado</a> es CBC, <a class="ref" href="#row-padding">Relleno</a> es PKCS.</li>
 <li>Escriba los 32 bytes <code>00 01 02 … 1E 1F</code> en <a class="ref" href="#row-magmakey">Clave</a> y los 8 bytes <code>F0 F1 F2 F3 F4 F5 F6 F7</code> en <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></p>
 <p>43 bytes y 5 de relleno forman 6 bloques. OpenSSL solo tiene este cifrado con el añadido gost-engine. Una clave como esta es solo para probar.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>Y de vuelta<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/magma/#decrypt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 1D 4F F1 62 31 70 9E A4 D5 CD DF 75 36 7B 21 04 AD 34 31 68 59 BC 78 14 A1 D9 D7 9D 83 79 C8 58 E7 F1 6E 93 74 78 72 60 AD FD 67 69 F1 92 A9</span></dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Abra el resultado del primer ejemplo y seleccione todos sus bytes.</li>
 <li>Elija <b>MAGMA (Магма, ГОСТ 34.12-2018)</b>, ponga <a class="ref" href="#row-operation_type">Modo</a> en «Descifrar», escriba la clave y el IV del primer ejemplo y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Con otra clave la ejecución termina casi siempre con un error del relleno. Con otro IV solo son incorrectos los primeros 8 bytes.</p>
 </div>
 <div class="example" id="example-block">
 <h3>Un bloque, un ejemplo publicado<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/magma/#block" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">FE DC BA 98 76 54 32 10</span></dd><dt>Selección</dt><dd>todo: <span class="mono">FE DC BA 98 76 54 32 10</span></dd><dt>Clave</dt><dd><span class="mono">FF EE DD CC BB AA 99 88 77 66 55 44 33 22 11 00 F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd><dt>Modo de cifrado</dt><dd><code>ECB</code></dd><dt>Relleno</dt><dd><code>Ceros</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">FE DC BA 98 76 54 32 10</span></dd><dt>Selección</dt><dd>todo: <span class="mono">FE DC BA 98 76 54 32 10</span></dd><dt>Clave</dt><dd><span class="mono cp">FF EE DD CC BB AA 99 88 77 66 55 44 33 22 11 00 F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd><dt>Modo de cifrado</dt><dd><code>ECB</code></dd><dt>Relleno</dt><dd><code>Ceros</code></dd></dl>
 <ol>
 <li>Abra un archivo con los bytes <code>FE DC BA 98 76 54 32 10</code> y selecciónelos todos.</li>
 <li>Elija <b>MAGMA (Магма, ГОСТ 34.12-2018)</b> y ponga <a class="ref" href="#row-cmode">Modo de cifrado</a> en ECB y <a class="ref" href="#row-padding">Relleno</a> en «Ceros».</li>
 <li>Escriba los 32 bytes <code>FF EE DD CC BB AA 99 88 77 66 55 44 33 22 11 00 F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</code> en <a class="ref" href="#row-magmakey">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">4E E9 01 E5 C2 D8 CA 3D</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">4E E9 01 E5 C2 D8 CA 3D</span></p>
 <p>El ejemplo de la norma y de la RFC 8891: una comprobación rápida de cualquier programa de Magma. Con PKCS seguiría un segundo bloque, el relleno.</p>
 </div>
 <div class="example" id="example-gost89">
 <h3>El antiguo GOST 28147-89<a class="anchor" href="#example-gost89">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/magma/#gost89" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Norma</dt><dd><code>GOST 28147-89</code></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Modo de cifrado</dt><dd><code>CNT</code></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Norma</dt><dd><code>GOST 28147-89</code></dd><dt>Clave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Modo de cifrado</dt><dd><code>CNT</code></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Abra el archivo del primer ejemplo y seleccione todos sus bytes.</li>
 <li>Elija <b>MAGMA (Магма, ГОСТ 34.12-2018)</b>, ponga <a class="ref" href="#row-magmastd">Norma</a> en GOST 28147-89 y <a class="ref" href="#row-cmode">Modo de cifrado</a> en CNT, escriba la clave y el IV del primer ejemplo y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">0C 2E 37 60 06 41 AE 1B 85 C0 85 9E D2 2D 56 B1 8D 0C 05 02 00 E8 5B 0E 7C 4D 49 94 0E 7C A0 6C DA DC 0F D7 23 15 95 4B B5 E8 5C</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">0C 2E 37 60 06 41 AE 1B 85 C0 85 9E D2 2D 56 B1 8D 0C 05 02 00 E8 5B 0E 7C 4D 49 94 0E 7C A0 6C DA DC 0F D7 23 15 95 4B B5 E8 5C</span></p>
 <p>Es el <code>gost89-cnt</code> de gost-engine, con la S-box CryptoPro A, la elegida al principio en <a class="ref" href="#row-magmasbox">Caja S</a>. Con otra S-box no hay error, solo bytes sin sentido.</p>
 </div>
 </section>

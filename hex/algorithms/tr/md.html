@@ -7,8 +7,8 @@
 <title>MD2/MD4/MD5 · Otok Hex algoritmaları</title>
 <meta name="description" content="Ron Rivest&#x27;in RFC 1319-1321&#x27;deki 16 baytlık özetleri. MD5 her yerde (md5sum, ETag) ama kırılmıştır: kazara bozulmaya karşı iyidir, sahteciliğe karşı değil.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -61,59 +61,59 @@
 <p>Özet 16 bayttır: <code>md5sum</code> ilk örneğinkini <code>900150983cd24fb0d6963f7d28e17f72</code> olarak yazdırır. Belgenin uzantısı türünkidir: <code>.md5</code>, <code>.md4</code>, <code>.md2</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-abc">
 <h3>Bir metnin MD5&#x27;i<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#abc" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li><code>abc</code> metnini içeren bir dosya açın (3 bayt).</li>
 <li>Tüm baytlarını seçin.</li>
 <li>Algoritma bölümünde <b>MD2/MD4/MD5</b>&#x27;i seçin (“Hash Fonksiyonları” grubu); <a class="ref" href="#row-mdtype">Hash Türü</a> MD5&#x27;tir.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun: özet yeni bir sekmede açılır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">90 01 50 98 3C D2 4F B0 D6 96 3F 7D 28 E1 7F 72</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">90 01 50 98 3C D2 4F B0 D6 96 3F 7D 28 E1 7F 72</span></p>
 <p>RFC 1321&#x27;den bir örnek: bir gerçekleştirmenin hızlı denetimi.</p>
 </div>
 <div class="example" id="example-part">
 <h3>Bir dosyanın bir bölümünün MD5&#x27;i<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#part" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Seçim</dt><dd>ofset 7, boyut 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Seçim</dt><dd>ofset 7, boyut 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li><code>Hello, abc!</code> metnini içeren bir dosya açın.</li>
 <li><code>abc</code> sözcüğünün 3 baytını seçin: ofset 7&#x27;den başlayarak.</li>
 <li><b>MD2/MD4/MD5</b>&#x27;yı seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">90 01 50 98 3C D2 4F B0 D6 96 3F 7D 28 E1 7F 72</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">90 01 50 98 3C D2 4F B0 D6 96 3F 7D 28 E1 7F 72</span></p>
 <p>Yalnızca seçili baytlar sayılır: sonuç ilk örneğinkiyle aynıdır.</p>
 </div>
 <div class="example" id="example-md4">
 <h3>MD4<a class="anchor" href="#example-md4">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#md4" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Hash Türü</dt><dd><code>MD4</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Hash Türü</dt><dd><code>MD4</code></dd></dl>
 <ol>
 <li><code>abc</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
 <li><b>MD2/MD4/MD5</b>&#x27;i seçin, <a class="ref" href="#row-mdtype">Hash Türü</a> değerini MD4 yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">A4 48 01 7A AF 21 D8 52 5F C1 0A E8 7A A6 72 9D</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">A4 48 01 7A AF 21 D8 52 5F C1 0A E8 7A A6 72 9D</span></p>
 <p>RFC 1320&#x27;nin örneği: yine 16 bayt, aynı metnin MD5&#x27;iyle hiçbir ortak yanı yok.</p>
 </div>
 <div class="example" id="example-md2">
 <h3>MD2<a class="anchor" href="#example-md2">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#md2" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Hash Türü</dt><dd><code>MD2</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Hash Türü</dt><dd><code>MD2</code></dd></dl>
 <ol>
 <li><code>abc</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
 <li><b>MD2/MD4/MD5</b>&#x27;i seçin, <a class="ref" href="#row-mdtype">Hash Türü</a> değerini MD2 yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">DA 85 3B 0D 3F 88 D9 9B 30 28 3A 69 E6 DE D6 BB</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">DA 85 3B 0D 3F 88 D9 9B 30 28 3A 69 E6 DE D6 BB</span></p>
 <p>RFC 1319&#x27;un örneği.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Boş girdi<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md/#empty" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd></dl>
 <ol>
 <li>Seçimi kaldırın.</li>
 <li><b>MD2/MD4/MD5</b>&#x27;yı seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun: düğmede <i>Boş girdiyle çalıştır</i> yazar.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">D4 1D 8C D9 8F 00 B2 04 E9 80 09 98 EC F8 42 7E</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">D4 1D 8C D9 8F 00 B2 04 E9 80 09 98 EC F8 42 7E</span></p>
 <p>Boş bir dosyanın MD5&#x27;i: bir sağlama toplamı dosyasında ya da veritabanında <code>d41d8cd9…ecf8427e</code>, dosyanın boş olduğu anlamına gelir.</p>
 </div>
 </section>

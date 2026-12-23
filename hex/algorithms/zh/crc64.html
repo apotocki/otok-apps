@@ -7,8 +7,8 @@
 <title>CRC-64 · Otok Hex 算法</title>
 <meta name="description" content="64 位循环冗余校验：ECMA-182 和 XZ 文件的 CRC-64；“变体”行选择参数。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -100,42 +100,42 @@
 <p>CRC-64 为 8 个字节，按最高有效字节在前显示；.xz 文件按最低有效字节在前保存它。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-check">
 <h3>校验值<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#check" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>选区</dt><dd>全部: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>变体</dt><dd><code>CRC-64 (ECMA-182)</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>选区</dt><dd>全部: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>变体</dt><dd><code>CRC-64 (ECMA-182)</code></dd></dl>
 <ol>
 <li>打开一个内容为 <code>123456789</code> 的文件（9 个字节）并选中它的全部字节。</li>
 <li>在“算法”部分选择 <b>CRC-64</b>。</li>
 <li>在<a class="ref" href="#row-crcvariant">变体</a>中选择 <b>CRC-64 (ECMA-182)</b>。</li>
 <li>点击 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-result">结果</a>: <code class="result">0x6C40 DF5F 0B49 7347</code></p>
+<p><a class="ref" href="#row-result">结果</a>: <code class="result cp">0x6C40 DF5F 0B49 7347</code></p>
 <p>上表中该变体的校验值。</p>
 </div>
 <div class="example" id="example-xz">
 <h3>另一个变体：CRC-64/XZ<a class="anchor" href="#example-xz">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#xz" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>选区</dt><dd>全部: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>变体</dt><dd><code>CRC-64/XZ</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>选区</dt><dd>全部: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>变体</dt><dd><code>CRC-64/XZ</code></dd></dl>
 <ol>
 <li>打开一个内容为 <code>123456789</code> 的文件（9 个字节）并选中它的全部字节。</li>
 <li>在“算法”部分选择 <b>CRC-64</b>。</li>
 <li>在<a class="ref" href="#row-crcvariant">变体</a>中选择 <b>CRC-64/XZ</b>。</li>
 <li>点击 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-result">结果</a>: <code class="result">0x995D C9BB DF19 39FA</code></p>
+<p><a class="ref" href="#row-result">结果</a>: <code class="result cp">0x995D C9BB DF19 39FA</code></p>
 <p>相同的字节，不同的变体：不同的 CRC。这段文本的 .xz 文件会保存这个校验值。</p>
 </div>
 <div class="example" id="example-custom">
 <h3>列表中没有的 CRC<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#custom" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>选区</dt><dd>全部: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>变体</dt><dd><code>自定义</code></dd><dt>多项式</dt><dd><code>0x1B</code></dd><dt>初始值</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>结果异或值</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>输入反转</dt><dd><code>是</code></dd><dt>输出反转</dt><dd><code>是</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>选区</dt><dd>全部: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>变体</dt><dd><code>自定义</code></dd><dt>多项式</dt><dd><code>0x1B</code></dd><dt>初始值</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>结果异或值</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>输入反转</dt><dd><code>是</code></dd><dt>输出反转</dt><dd><code>是</code></dd></dl>
 <ol>
 <li>打开一个内容为 <code>123456789</code> 的文件（9 个字节）并选中它的全部字节。</li>
 <li>在“算法”部分选择 <b>CRC-64</b>。</li>
 <li>在<a class="ref" href="#row-crcvariant">变体</a>中选择<b>自定义</b>，把<a class="ref" href="#row-crcpoly">多项式</a>设为 <code>1B</code>，<a class="ref" href="#row-crcinit">初始值</a>和<a class="ref" href="#row-crcxor">结果异或值</a>设为 <code>FFFFFFFFFFFFFFFF</code>，<a class="ref" href="#row-crcir">输入反转</a>和<a class="ref" href="#row-crcrr">输出反转</a>设为<b>是</b>。</li>
 <li>点击 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-result">结果</a>: <code class="result">0xB909 56C7 75A4 1001</code></p>
+<p><a class="ref" href="#row-result">结果</a>: <code class="result cp">0xB909 56C7 75A4 1001</code></p>
 <p>CRC 目录中 CRC-64/GO-ISO 的校验值，它不在变体列表中：这一宽度的任何 CRC 都可以这样设置。</p>
 </div>
 </section>

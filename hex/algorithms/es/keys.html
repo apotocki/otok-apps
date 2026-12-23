@@ -7,8 +7,8 @@
 <title>KEYS (PEM/DER) · Algoritmos de Otok Hex</title>
 <meta name="description" content="Muestra lo que hay en los archivos de claves (PEM, DER); crea, convierte, cifra y descifra claves. Verlas es gratis.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -169,11 +169,11 @@
 <p>El informe es un archivo <code>.txt</code> en inglés. Una clave termina en <code>.pem</code> o <code>.der</code>, con una palabra delante que dice qué se hizo, como <code>.pub</code> o <code>.encrypted</code>. Una clave generada lleva el nombre de su tipo: <code>p-256.pem</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-inspect">
 <h3>Qué hay en un archivo de clave<a class="anchor" href="#example-inspect">#</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+<dl class="io"><dt>Archivo</dt><dd><pre class="mono result-text cp">-----BEGIN PRIVATE KEY-----
 MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
 -----END PRIVATE KEY-----
 </pre></dd><dt>Selección</dt><dd>todo</dd></dl>
@@ -183,7 +183,7 @@ MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: </p>
-<pre class="mono result-text">Format: PEM &quot;PRIVATE KEY&quot;, PKCS#8 PrivateKeyInfo
+<pre class="mono result-text cp">Format: PEM &quot;PRIVATE KEY&quot;, PKCS#8 PrivateKeyInfo
 Size: 48 bytes
 Key: Ed25519 (Edwards), private
 Size: 255 bits
@@ -195,7 +195,7 @@ Private components: hidden (Show Private Key: Yes)
 </div>
 <div class="example" id="example-public">
 <h3>La clave pública de una privada<a class="anchor" href="#example-public">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keys/#public" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+<dl class="io"><dt>Archivo</dt><dd><pre class="mono result-text cp">-----BEGIN PRIVATE KEY-----
 MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
 -----END PRIVATE KEY-----
 </pre></dd><dt>Selección</dt><dd>todo</dd><dt>Modo</dt><dd><code>Clave pública</code></dd></dl>
@@ -205,7 +205,7 @@ MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: </p>
-<pre class="mono result-text">-----BEGIN PUBLIC KEY-----
+<pre class="mono result-text cp">-----BEGIN PUBLIC KEY-----
 MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE=
 -----END PUBLIC KEY-----
 </pre>
@@ -213,7 +213,7 @@ MCowBQYDK2VwAyEAGb9ECWmEzf6FQbrBZ9w7lshQhqowtrbLDFw4rXAxZuE=
 </div>
 <div class="example" id="example-convert">
 <h3>Una clave EC antigua en PKCS#8<a class="anchor" href="#example-convert">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keys/#convert" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><pre class="mono result-text">-----BEGIN EC PRIVATE KEY-----
+<dl class="io"><dt>Archivo</dt><dd><pre class="mono result-text cp">-----BEGIN EC PRIVATE KEY-----
 MHcCAQEEIMmvqdhFunUWa1whV2ex1pNOUMPbNuibEnuKYisSD2choAoGCCqGSM49
 AwEHoUQDQgAEYP7UuiVanTHJYet0xjVtaMBJuJI7Yfps5mliLmDyn7Z5A/4QCLi8
 maQa6elWKLxk8vGyDC1+n1F3o8KU1EYimQ==
@@ -225,7 +225,7 @@ maQa6elWKLxk8vGyDC1+n1F3o8KU1EYimQ==
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: </p>
-<pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+<pre class="mono result-text cp">-----BEGIN PRIVATE KEY-----
 MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgya+p2EW6dRZrXCFX
 Z7HWk05Qw9s26JsSe4piKxIPZyGhRANCAARg/tS6JVqdMclh63TGNW1owEm4kjth
 +mzmaWIuYPKftnkD/hAIuLyZpBrp6VYovGTy8bIMLX6fUXejwpTURiKZ
@@ -235,20 +235,20 @@ Z7HWk05Qw9s26JsSe4piKxIPZyGhRANCAARg/tS6JVqdMclh63TGNW1owEm4kjth
 </div>
 <div class="example" id="example-decrypt">
 <h3>Abrir una clave cifrada<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/keys/#decrypt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><pre class="mono result-text">-----BEGIN ENCRYPTED PRIVATE KEY-----
+<dl class="io"><dt>Archivo</dt><dd><pre class="mono result-text cp">-----BEGIN ENCRYPTED PRIVATE KEY-----
 MIGjMF8GCSqGSIb3DQEFDTBSMDEGCSqGSIb3DQEFDDAkBBCdld6uzje4re96XUf6
 PKSGAgIIADAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQBKgQQQsT4pUAMIldUjBqL
 HEILLARAq3OhkVA/LZEYdI9I0zwnygIxLV3b6HwXwrQM5RPHbEQKyU+tdaEs8YQ4
 ceMNDs73Xm19Wcbhct4BJXULguLG3Q==
 -----END ENCRYPTED PRIVATE KEY-----
-</pre></dd><dt>Selección</dt><dd>todo</dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Contraseña</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd></dl>
+</pre></dd><dt>Selección</dt><dd>todo</dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Contraseña</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd></dl>
 <ol>
 <li>Abra un archivo con la clave mostrada arriba y seleccione todos sus bytes.</li>
 <li>Elija <b>KEYS (PEM/DER)</b> y ponga <a class="ref" href="#row-keymode">Modo</a> en «Descifrar».</li>
 <li>Cambie <a class="ref" href="#row-keypass">Contraseña</a> a texto con el botón de la fila, escriba <code>password</code> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: </p>
-<pre class="mono result-text">-----BEGIN PRIVATE KEY-----
+<pre class="mono result-text cp">-----BEGIN PRIVATE KEY-----
 MC4CAQAwBQYDK2VwBCIEINTuctv5E1hK1bbY8fdp+K06/nwoy/HU++CXqI9EdVhC
 -----END PRIVATE KEY-----
 </pre>

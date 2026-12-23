@@ -7,8 +7,8 @@
 <title>SAFER · Otok Hex algorithms</title>
 <meta name="description" content="James Massey’s ciphers of the 1990s, K and SK, with keys of 64 or 128 bits. For new data take AES.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -119,38 +119,38 @@
             data: the key and the IV aren&#x27;t in it, so keep the IV too.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-encrypt">
 <h3>A sentence encrypted<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/safer/#encrypt" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>The quick brown fox jumps over the lazy dog</code> and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>SAFER</b> (group Encryption); <a class="ref" href="#row-operation_type">Mode</a> is Encrypt, <a class="ref" href="#row-safertype">Type</a> is SK-128, <a class="ref" href="#row-cmode">Cipher Mode</a> is CBC, <a class="ref" href="#row-padding">Padding</a> is PKCS.</li>
 <li>Type the 16 bytes <code>00 01 02 … 0E 0F</code> into <a class="ref" href="#row-saferkey">Key</a> and the 8 bytes <code>F0 F1 F2 … F6 F7</code> into <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the result opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">C4 C1 E6 F7 02 ED EC E5 2C 12 8C E9 CF 7B 40 EB 0D 17 42 AB DF D2 02 6B 13 FA 45 54 58 24 AC 49 66 3F 96 5B 64 59 9B AE BD 48 4B 69 F5 D5 58 51</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">C4 C1 E6 F7 02 ED EC E5 2C 12 8C E9 CF 7B 40 EB 0D 17 42 AB DF D2 02 6B 13 FA 45 54 58 24 AC 49 66 3F 96 5B 64 59 9B AE BD 48 4B 69 F5 D5 58 51</span></p>
 <p>43 bytes and 5 of padding make 6 blocks. OpenSSL doesn’t have this cipher; the C++ library Crypto++ does. A key like this one is for trying only.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>And back<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/safer/#decrypt" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">C4 C1 E6 F7 02 ED EC E5 2C 12 8C E9 CF 7B 40 EB 0D 17 42 AB DF D2 02 6B 13 FA 45 54 58 24 AC 49 66 3F 96 5B 64 59 9B AE BD 48 4B 69 F5 D5 58 51</span></dd><dt>Selection</dt><dd>all: <span class="mono">C4 C1 E6 F7 02 ED EC E5 2C 12 8C E9 CF 7B 40 EB 0D 17 42 AB DF D2 02 6B 13 FA 45 54 58 24 AC 49 66 3F 96 5B 64 59 9B AE BD 48 4B 69 F5 D5 58 51</span></dd><dt>Mode</dt><dd><code>Decrypt</code></dd><dt>Key</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">C4 C1 E6 F7 02 ED EC E5 2C 12 8C E9 CF 7B 40 EB 0D 17 42 AB DF D2 02 6B 13 FA 45 54 58 24 AC 49 66 3F 96 5B 64 59 9B AE BD 48 4B 69 F5 D5 58 51</span></dd><dt>Selection</dt><dd>all: <span class="mono">C4 C1 E6 F7 02 ED EC E5 2C 12 8C E9 CF 7B 40 EB 0D 17 42 AB DF D2 02 6B 13 FA 45 54 58 24 AC 49 66 3F 96 5B 64 59 9B AE BD 48 4B 69 F5 D5 58 51</span></dd><dt>Mode</dt><dd><code>Decrypt</code></dd><dt>Key</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Open the result of the first example and select all of its bytes.</li>
 <li>Choose <b>SAFER</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decrypt, type the key and the IV of the first example and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>With another key the run ends, nearly always, with an error of the padding. With another IV only the first 8 bytes are wrong.</p>
 </div>
 <div class="example" id="example-block">
 <h3>One block, a published example<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/safer/#block" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">01 02 03 04 05 06 07 08</span></dd><dt>Selection</dt><dd>all: <span class="mono">01 02 03 04 05 06 07 08</span></dd><dt>Key</dt><dd><span class="mono">01 02 03 04 05 06 07 08 00 00 00 00 00 00 00 00</span></dd><dt>Cipher Mode</dt><dd><code>ECB</code></dd><dt>Padding</dt><dd><code>Zeros</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">01 02 03 04 05 06 07 08</span></dd><dt>Selection</dt><dd>all: <span class="mono">01 02 03 04 05 06 07 08</span></dd><dt>Key</dt><dd><span class="mono cp">01 02 03 04 05 06 07 08 00 00 00 00 00 00 00 00</span></dd><dt>Cipher Mode</dt><dd><code>ECB</code></dd><dt>Padding</dt><dd><code>Zeros</code></dd></dl>
 <ol>
 <li>Open a file with the bytes <code>01 02 03 04 05 06 07 08</code> and select all of them.</li>
 <li>Choose <b>SAFER</b>, set <a class="ref" href="#row-cmode">Cipher Mode</a> to ECB and <a class="ref" href="#row-padding">Padding</a> to Zeros, type the 16 bytes <code>01 02 03 04 05 06 07 08 00 00 00 00 00 00 00 00</code> into <a class="ref" href="#row-saferkey">Key</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">FF 78 11 E4 B3 A7 2E 71</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">FF 78 11 E4 B3 A7 2E 71</span></p>
 <p>A known example for SK-128 with 10 rounds: a quick check of any SAFER program. With PKCS a second block would follow, the padding.</p>
 </div>
 </section>

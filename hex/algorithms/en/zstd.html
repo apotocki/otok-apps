@@ -7,8 +7,8 @@
 <title>ZSTD · Otok Hex algorithms</title>
 <meta name="description" content="Zstandard, .zst files: smaller than Deflate and faster. Linux packages, the web, backups.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -78,47 +78,47 @@
 <p>Compress adds <code>.zst</code>, Decompress takes it off again, or adds <code>.extracted</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-compress">
 <h3>A text compressed<a class="anchor" href="#example-compress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zstd/#compress" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Selection</dt><dd>all: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Selection</dt><dd>all: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>Hello Hello Hello Hello!</code> and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>ZSTD</b> (group Compression); <a class="ref" href="#row-operation_type">Mode</a> is Compress.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the result opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></p>
 <p>26 bytes for the 24 of the text: 6 for the header, 3 before the block, 4 for the checksum. The <code>zstd</code> program writes the length of the file into the header too, so its bytes may differ; both restore the same.</p>
 </div>
 <div class="example" id="example-nocheck">
 <h3>Without the checksum<a class="anchor" href="#example-nocheck">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zstd/#nocheck" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Selection</dt><dd>all: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Checksum</dt><dd><code>No</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Selection</dt><dd>all: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Checksum</dt><dd><code>No</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>Hello Hello Hello Hello!</code> and select all of its bytes.</li>
 <li>Choose <b>ZSTD</b>, set <a class="ref" href="#row-zstdcheck">Checksum</a> to No and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">28 B5 2F FD 00 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">28 B5 2F FD 00 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11</span></p>
 <p>Shorter by 4 bytes; the fifth byte, the description of the frame, is <code>00</code> instead of <code>04</code>.</p>
 </div>
 <div class="example" id="example-decompress">
 <h3>And back<a class="anchor" href="#example-decompress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zstd/#decompress" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></dd><dt>Selection</dt><dd>all: <span class="mono">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></dd><dt>Mode</dt><dd><code>Decompress</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></dd><dt>Selection</dt><dd>all: <span class="mono">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></dd><dt>Mode</dt><dd><code>Decompress</code></dd></dl>
 <ol>
 <li>Open a file with the bytes <code>28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</code> and select all of them.</li>
 <li>Choose <b>ZSTD</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decompress and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>The level and the checksum aren&#x27;t asked: the data tell all that is needed.</p>
 </div>
 <div class="example" id="example-frames">
 <h3>Two frames in a row<a class="anchor" href="#example-frames">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zstd/#frames" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">28 B5 2F FD 04 58 31 00 00 48 65 6C 6C 6F 20 CB 1F 1B D7 28 B5 2F FD 04 58 31 00 00 57 6F 72 6C 64 21 9D 86 47 14</span></dd><dt>Selection</dt><dd>all: <span class="mono">28 B5 2F FD 04 58 31 00 00 48 65 6C 6C 6F 20 CB 1F 1B D7 28 B5 2F FD 04 58 31 00 00 57 6F 72 6C 64 21 9D 86 47 14</span></dd><dt>Mode</dt><dd><code>Decompress</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">28 B5 2F FD 04 58 31 00 00 48 65 6C 6C 6F 20 CB 1F 1B D7 28 B5 2F FD 04 58 31 00 00 57 6F 72 6C 64 21 9D 86 47 14</span></dd><dt>Selection</dt><dd>all: <span class="mono">28 B5 2F FD 04 58 31 00 00 48 65 6C 6C 6F 20 CB 1F 1B D7 28 B5 2F FD 04 58 31 00 00 57 6F 72 6C 64 21 9D 86 47 14</span></dd><dt>Mode</dt><dd><code>Decompress</code></dd></dl>
 <ol>
 <li>Open a file with the bytes <code>28 B5 2F FD 04 58 31 00 00 48 65 6C 6C 6F 20 CB 1F 1B D7 28 B5 2F FD 04 58 31 00 00 57 6F 72 6C 64 21 9D 86 47 14</code> and select all of them.</li>
 <li>Choose <b>ZSTD</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decompress and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">Hello World!</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">Hello World!</code></p>
 <p>Compressed files may be joined to one, and <code>pzstd</code> writes a large file as many frames: Decompress gives their contents one after another.</p>
 </div>
 </section>

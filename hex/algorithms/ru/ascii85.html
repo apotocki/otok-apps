@@ -7,8 +7,8 @@
 <title>Ascii85 · алгоритмы Otok Hex</title>
 <meta name="description" content="4 байта — 5 печатных символов, короче, чем Base64: текстовый вид данных в файлах PDF и PostScript.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -67,68 +67,68 @@
 <p>Ascii85: расширение <code>.ascii85</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Копировать" data-copied="Скопировано">
 <h2>Примеры</h2>
 <div class="example" id="example-text">
 <h3>Кодирование текста<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#text" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">Hello World!</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>Hello World!</code> (12 байт) и выделите все его байты.</li>
 <li>В разделе «Алгоритм» выберите <b>Ascii85</b> (группа «Кодировщики»); <a class="ref" href="#row-operation_type">Режим</a> — «Кодировать», <a class="ref" href="#row-ascii85-mode">Сокращение y</a> — «Нет».</li>
 <li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: текст откроется в новой вкладке.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">87cURD]i,&quot;Ebo80</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">87cURD]i,&quot;Ebo80</code></p>
 <p>15 знаков на 12 байт; Base64 нужно 16.</p>
 </div>
 <div class="example" id="example-tail">
 <h3>Длина, не кратная 4<a class="anchor" href="#example-tail">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#tail" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>foobar</code> (6 байт) и выделите все его байты.</li>
 <li>Выберите <b>Ascii85</b> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">AoDTs@&lt;)</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">AoDTs@&lt;)</code></p>
 <p>5 знаков на <code>foob</code> и 3 на последние два байта.</p>
 </div>
 <div class="example" id="example-zeros">
 <h3>Нулевые байты<a class="anchor" href="#example-zeros">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#zeros" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><span class="mono">00 00 00 00 66 6F 6F 62</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">00 00 00 00 66 6F 6F 62</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><span class="mono cp">00 00 00 00 66 6F 6F 62</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">00 00 00 00 66 6F 6F 62</span></dd></dl>
 <ol>
 <li>Откройте файл с 8 байтами <code>00 00 00 00 66 6F 6F 62</code> и выделите их все.</li>
 <li>Выберите <b>Ascii85</b> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">zAoDTs</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">zAoDTs</code></p>
 <p>Первые 4 байта — нули: одна <code>z</code>. Она заменяет только целую четвёрку.</p>
 </div>
 <div class="example" id="example-spaces">
 <h3>Пробелы как y<a class="anchor" href="#example-spaces">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#spaces" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>name    value   </code> · <span class="mono">6E 61 6D 65 20 20 20 20 76 61 6C 75 65 20 20 20</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">6E 61 6D 65 20 20 20 20 76 61 6C 75 65 20 20 20</span></dd><dt>Сокращение y</dt><dd><code>Да</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">name    value   </code> · <span class="mono cp">6E 61 6D 65 20 20 20 20 76 61 6C 75 65 20 20 20</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">6E 61 6D 65 20 20 20 20 76 61 6C 75 65 20 20 20</span></dd><dt>Сокращение y</dt><dd><code>Да</code></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>name</code>, 4 пробела, <code>value</code> и 3 пробела (16 байт) и выделите все его байты.</li>
 <li>Выберите <b>Ascii85</b>, в <a class="ref" href="#row-ascii85-mode">Сокращение y</a> — «Да», и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">DIIBnyG%#30AKW*&lt;</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">DIIBnyG%#30AKW*&lt;</code></p>
 <p>4 пробела после <code>name</code> — это <code>y</code>. С «Нет» они записаны как <code>+&lt;VdL</code>.</p>
 </div>
 <div class="example" id="example-decode">
 <h3>Декодирование<a class="anchor" href="#example-decode">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#decode" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>87cUR D]i,&quot;  Ebo80</code> · <span class="mono">38 37 63 55 52 20 44 5D 69 2C 22 20 20 45 62 6F 38 30</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">38 37 63 55 52 20 44 5D 69 2C 22 20 20 45 62 6F 38 30</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">87cUR D]i,&quot;  Ebo80</code> · <span class="mono cp">38 37 63 55 52 20 44 5D 69 2C 22 20 20 45 62 6F 38 30</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">38 37 63 55 52 20 44 5D 69 2C 22 20 20 45 62 6F 38 30</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>87cUR D]i,&quot;  Ebo80</code> и выделите все его байты.</li>
 <li>Выберите <b>Ascii85</b>, в <a class="ref" href="#row-operation_type">Режим</a> — «Декодировать», и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">Hello World!</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">Hello World!</code></p>
 <p>Первый пример в обратную сторону; пробелы пропускаются.</p>
 </div>
 <div class="example" id="example-pdf">
 <h3>Поток файла PDF<a class="anchor" href="#example-pdf">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascii85/#pdf" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>stream 6&lt;#&#x27;U87cURD^cf.C*5rE~&gt; endstream</code> · <span class="mono">73 74 72 65 61 6D 20 36 3C 23 27 55 38 37 63 55 52 44 5E 63 66 2E 43 2A 35 72 45 7E 3E 20 65 6E 64 73 74 72 65 61 6D</span></dd><dt>Выделение</dt><dd>смещение 7, размер 20: <span class="mono">36 3C 23 27 55 38 37 63 55 52 44 5E 63 66 2E 43 2A 35 72 45</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">stream 6&lt;#&#x27;U87cURD^cf.C*5rE~&gt; endstream</code> · <span class="mono cp">73 74 72 65 61 6D 20 36 3C 23 27 55 38 37 63 55 52 44 5E 63 66 2E 43 2A 35 72 45 7E 3E 20 65 6E 64 73 74 72 65 61 6D</span></dd><dt>Выделение</dt><dd>смещение 7, размер 20: <span class="mono">36 3C 23 27 55 38 37 63 55 52 44 5E 63 66 2E 43 2A 35 72 45</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>stream 6&lt;#&#x27;U87cURD^cf.C*5rE~&gt; endstream</code> — это кусок файла PDF, у потока которого фильтр <code>/ASCII85Decode</code>.</li>
 <li>Выделите 20 знаков между <code>stream</code> и <code>~&gt;</code>: со смещения 7.</li>
 <li>Выберите <b>Ascii85</b>, в <a class="ref" href="#row-operation_type">Режим</a> — «Декодировать», и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">BT (Hello) Tj ET</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">BT (Hello) Tj ET</code></p>
 <p>Команды, которые рисуют слово Hello. Если у потока есть ещё и <code>/FlateDecode</code>, здесь будут сжатые данные.</p>
 </div>
 </section>

@@ -7,8 +7,8 @@
 <title>ZX Spectrum Tape · алгоритмы Otok Hex</title>
 <meta name="description" content="Превращает байты в кассету ZX Spectrum — звук (WAV) или файл TAP — и читает их с неё обратно.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -89,37 +89,37 @@
 <p>«Кодировать» добавляет <code>.wav</code> или <code>.tap</code>, «Декодировать» убирает.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Копировать" data-copied="Скопировано">
 <h2>Примеры</h2>
 <div class="example" id="example-tap">
 <h3>Текст в виде файла TAP<a class="anchor" href="#example-tap">#</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>Hello World!</code> · <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Вывод</dt><dd><code>TAP</code></dd><dt>Начальный адрес</dt><dd><code>32768</code></dd><dt>Имя ленты</dt><dd><code>hello</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">Hello World!</code> · <span class="mono cp">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">48 65 6C 6C 6F 20 57 6F 72 6C 64 21</span></dd><dt>Вывод</dt><dd><code>TAP</code></dd><dt>Начальный адрес</dt><dd><code>32768</code></dd><dt>Имя ленты</dt><dd><code>hello</code></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>Hello World!</code> и выделите все его байты.</li>
 <li>В разделе «Алгоритм» выберите <b>ZX Spectrum Tape</b> (группа «Экспорт»), задайте <a class="ref" href="#row-zxout">Вывод</a> — TAP, <a class="ref" href="#row-zxaddr">Начальный адрес</a> — 32768, <a class="ref" href="#row-zxname">Имя ленты</a> — <code>hello</code>.</li>
 <li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: лента откроется в плеере.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></p>
 <p>Перед каждым блоком стоит его длина, младший байт первым. <code>13 00</code>: 19 байт заголовка с именем <code>hello</code>, длиной <code>0C 00</code> и адресом <code>00 80</code>. <code>0E 00</code>: 14 байт — <code>FF</code>, знак данных, 12 байт текста и контрольный байт <code>FE</code>.</p>
 </div>
 <div class="example" id="example-back">
 <h3>И обратно<a class="anchor" href="#example-back">#</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>hello.txt.tap</code> · <span class="mono">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code>hello.txt.tap</code> · <span class="mono cp">13 00 00 03 68 65 6C 6C 6F 20 20 20 20 20 0C 00 00 80 00 80 4D 0E 00 FF 48 65 6C 6C 6F 20 57 6F 72 6C 64 21 FE</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd></dl>
 <ol>
 <li>Откройте ленту, файл с байтами, показанными выше, или останьтесь в плеере после первого примера. Выделять ничего не нужно.</li>
 <li>Выберите <b>ZX Spectrum Tape</b>, задайте <a class="ref" href="#row-operation_type">Режим</a> — «Декодировать» и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">Hello World!</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">Hello World!</code></p>
 <p>Измените на ленте один байт текста, и декодирование кончится ошибкой: контрольный байт больше не сходится.</p>
 </div>
 <div class="example" id="example-second">
 <h3>Второй блок ленты<a class="anchor" href="#example-second">#</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>two.tap</code> · <span class="mono">13 00 00 03 6F 6E 65 20 20 20 20 20 20 20 05 00 00 80 00 80 42 07 00 FF 46 69 72 73 74 A5 13 00 00 03 74 77 6F 20 20 20 20 20 20 20 06 00 00 80 00 80 49 08 00 FF 53 65 63 6F 6E 64 CF</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd><dt>Номер блока</dt><dd><code>2</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code>two.tap</code> · <span class="mono cp">13 00 00 03 6F 6E 65 20 20 20 20 20 20 20 05 00 00 80 00 80 42 07 00 FF 46 69 72 73 74 A5 13 00 00 03 74 77 6F 20 20 20 20 20 20 20 06 00 00 80 00 80 49 08 00 FF 53 65 63 6F 6E 64 CF</span></dd><dt>Режим</dt><dd><code>Декодировать</code></dd><dt>Номер блока</dt><dd><code>2</code></dd></dl>
 <ol>
 <li>Откройте ленту, файл с байтами, показанными выше.</li>
 <li>Выберите <b>ZX Spectrum Tape</b>, задайте <a class="ref" href="#row-operation_type">Режим</a> — «Декодировать», <a class="ref" href="#row-zxblock">Номер блока</a> — 2 и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">Second</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">Second</code></p>
 <p>Файлы TAP можно склеить один за другим в одну ленту. Эта — из двух, с текстами First и Second.</p>
 </div>
 </section>

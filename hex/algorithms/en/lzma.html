@@ -7,8 +7,8 @@
 <title>LZMA/LZMA2 · Otok Hex algorithms</title>
 <meta name="description" content="The compression of 7-Zip and .xz: very small results, slow to compress, faster to restore.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -80,37 +80,37 @@
 <p>Compress adds <code>.xz</code> for LZMA2 and <code>.lzma</code> for LZMA; Decompress takes either off again, or adds <code>.extracted</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-compress">
 <h3>A text compressed<a class="anchor" href="#example-compress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lzma/#compress" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Selection</dt><dd>all: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Selection</dt><dd>all: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>Hello Hello Hello Hello!</code> and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>LZMA/LZMA2</b> (group Compression); <a class="ref" href="#row-operation_type">Mode</a> is Compress.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the result opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></p>
 <p>72 bytes for the 24 of the text: the headers and checksums of <code>.xz</code> take most of them. The format is meant for files.</p>
 </div>
 <div class="example" id="example-xz">
 <h3>A .xz file<a class="anchor" href="#example-xz">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lzma/#xz" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></dd><dt>Selection</dt><dd>all</dd><dt>Mode</dt><dd><code>Decompress</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></dd><dt>Selection</dt><dd>all</dd><dt>Mode</dt><dd><code>Decompress</code></dd></dl>
 <ol>
 <li>Open a file with the bytes <code>FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</code> and select all of them.</li>
 <li>Choose <b>LZMA/LZMA2</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decompress; <a class="ref" href="#row-lzmatype">Format</a> is LZMA2. Tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>The preset isn&#x27;t asked: the data tell all that is needed. A damaged <code>.xz</code> ends with an error.</p>
 </div>
 <div class="example" id="example-lzma">
 <h3>A .lzma file<a class="anchor" href="#example-lzma">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lzma/#lzma" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>Mode</dt><dd><code>Decompress</code></dd><dt>Format</dt><dd><code>LZMA</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>Mode</dt><dd><code>Decompress</code></dd><dt>Format</dt><dd><code>LZMA</code></dd></dl>
 <ol>
 <li>Open a file with the bytes <code>5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</code> and select all of them.</li>
 <li>Choose <b>LZMA/LZMA2</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decompress and <a class="ref" href="#row-lzmatype">Format</a> to LZMA, and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>The header is 13 bytes: the parameters, the size of the dictionary and the length of the data, here <code>FF</code> eight times: unknown, the data have an end mark.</p>
 </div>
 </section>

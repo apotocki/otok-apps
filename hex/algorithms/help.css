@@ -47,6 +47,7 @@ code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monosp
 .row:first-of-type, .example:first-of-type { border-top: 0; }
 :target { scroll-margin-top: 12px; }
 .row:target, .example:target { background: color-mix(in srgb, var(--brass-light) 18%, transparent); border-radius: 8px; }
+code { overflow-wrap: break-word; } /* a long key in a command: no wider than the page */
 dl.io { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0 10px; }
 dl.io dt { color: var(--muted); } dl.io dd { margin: 0; }
 ol { margin: 0 0 10px; padding-left: 24px; }
@@ -54,6 +55,18 @@ ol { margin: 0 0 10px; padding-left: 24px; }
 .result-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 svg.qr { display: block; width: 100%; max-width: 260px; margin: 6px 0 10px; border-radius: 6px; }
 pre.result-text { padding: 6px 10px; margin: 6px 0 10px; }
+/* the copy button of an example's value (help.js): a finger's target that doesn't make the line higher; a text of
+   several lines has it in its corner */
+.copy { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: -8px 0;
+  padding: 0; border: 0; border-radius: 8px; background: none; color: var(--teal); vertical-align: middle; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; }
+.copy:hover { background: color-mix(in srgb, var(--teal) 14%, transparent); }
+.copy svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+  stroke-linejoin: round; }
+.copy.done { color: var(--brass); }
+.copy-box { position: relative; }
+.copy-box pre.result-text { padding-right: 44px; }
+.copy-box .copy { position: absolute; top: 2px; right: 2px; margin: 0; }
 .ref { font-weight: 600; }
 /* what the app is, for the visitors from elsewhere than the app (THEME_SCRIPT: data-from) */
 /* the icon in the middle of the text's height, however many lines the width gives it */

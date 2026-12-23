@@ -7,8 +7,8 @@
 <title>CRC-8 · Otok Hex algorithms</title>
 <meta name="description" content="8-bit cyclic redundancy checks of SMBus, 1-Wire, ATM and more: the Variant row picks the standard&#x27;s parameters.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -124,23 +124,23 @@
 <p>CRC-8 is 1 byte.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-check">
 <h3>The check value<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc8/#check" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Selection</dt><dd>all: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variant</dt><dd><code>CRC-8 (SMBUS)</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Selection</dt><dd>all: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variant</dt><dd><code>CRC-8 (SMBUS)</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>123456789</code> (9 bytes) and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>CRC-8</b>.</li>
 <li>In <a class="ref" href="#row-crcvariant">Variant</a> choose <b>CRC-8 (SMBUS)</b>.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Result</a>: <code class="result">0xF4</code></p>
+<p><a class="ref" href="#row-result">Result</a>: <code class="result cp">0xF4</code></p>
 <p>The variant&#x27;s check value in the table above.</p>
 </div>
 <div class="example" id="example-onewire">
 <h3>The ROM code of a 1-Wire device<a class="anchor" href="#example-onewire">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc8/#onewire" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">02 1C B8 01 00 00 00 A2</span></dd><dt>Selection</dt><dd>offset 0, size 7: <span class="mono">02 1C B8 01 00 00 00</span></dd><dt>Variant</dt><dd><code>CRC-8/MAXIM</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">02 1C B8 01 00 00 00 A2</span></dd><dt>Selection</dt><dd>offset 0, size 7: <span class="mono">02 1C B8 01 00 00 00</span></dd><dt>Variant</dt><dd><code>CRC-8/MAXIM</code></dd></dl>
 <ol>
 <li>Open a file with the bytes <code>02 1C B8 01 00 00 00 A2</code>: the ROM code of a 1-Wire
             device.</li>
@@ -149,13 +149,13 @@
 <li>In <a class="ref" href="#row-crcvariant">Variant</a> choose <b>CRC-8/MAXIM</b>.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Result</a>: <code class="result">0xA2</code></p>
+<p><a class="ref" href="#row-result">Result</a>: <code class="result cp">0xA2</code></p>
 <p>The code&#x27;s last byte. A reader checks the code so: the CRC of all 8 bytes, the CRC included, is
             0.</p>
 </div>
 <div class="example" id="example-custom">
 <h3>A CRC that isn&#x27;t in the list<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc8/#custom" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Selection</dt><dd>all: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variant</dt><dd><code>Custom</code></dd><dt>Polynomial</dt><dd><code>0x2F</code></dd><dt>Initial Value</dt><dd><code>0xFF</code></dd><dt>Final XOR</dt><dd><code>0xFF</code></dd><dt>Reflect Input</dt><dd><code>No</code></dd><dt>Reflect Output</dt><dd><code>No</code></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Selection</dt><dd>all: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variant</dt><dd><code>Custom</code></dd><dt>Polynomial</dt><dd><code>0x2F</code></dd><dt>Initial Value</dt><dd><code>0xFF</code></dd><dt>Final XOR</dt><dd><code>0xFF</code></dd><dt>Reflect Input</dt><dd><code>No</code></dd><dt>Reflect Output</dt><dd><code>No</code></dd></dl>
 <ol>
 <li>Open a file with the text <code>123456789</code> (9 bytes) and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>CRC-8</b>.</li>
@@ -164,7 +164,7 @@
             <a class="ref" href="#row-crcrr">Reflect Output</a> to <b>No</b>.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Result</a>: <code class="result">0xDF</code></p>
+<p><a class="ref" href="#row-result">Result</a>: <code class="result cp">0xDF</code></p>
 <p>The check value of CRC-8/AUTOSAR of the CRC catalogue, which isn&#x27;t among the variants: any CRC of
             this width can be set so.</p>
 </div>

@@ -7,8 +7,8 @@
 <title>ARGON2 · Otok Hex algoritmaları</title>
 <meta name="description" content="Paroladan anahtar, bugünün ilk tercihi (RFC 9106): süre ve bellek ayrı ayrı ayarlanır. Argon2id, Argon2i, Argon2d.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -102,73 +102,73 @@
 <p>Türetilen baytlar. Referans gerçeklemenin komutu <code>echo -n password | argon2 somesalt -id -t 3 -m 16 -p 4 -r</code> ilk örneğinkileri yazdırır. Uzantı türdür: <code>.argon2id</code>, <code>.argon2i</code> ya da <code>.argon2d</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-argon2id">
 <h3>Paroladan anahtar<a class="anchor" href="#example-argon2id">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#argon2id" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tuz</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tuz</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd></dl>
 <ol>
 <li><code>password</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
 <li>Algoritma bölümünde <b>ARGON2</b>&#x27;yi seçin (“Hash Fonksiyonları” grubu); <a class="ref" href="#row-argon2type">Tür</a> Argon2id, <a class="ref" href="#row-argon2t">Geçiş Sayısı</a> 3, <a class="ref" href="#row-argon2m">Bellek (KiB)</a> 65536, <a class="ref" href="#row-argon2p">Paralellik</a> 4&#x27;tür.</li>
 <li><a class="ref" href="#row-kdfsalt">Tuz</a> satırını düğmesiyle metne geçirip <code>somesalt</code> yazın.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: anahtar yeni bir sekmede açılır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
 <p>2 GiB belleğin fazla geldiği yerlerde RFC 9106&#x27;nın önerdiği sayılar bunlardır.</p>
 </div>
 <div class="example" id="example-part">
 <h3>Bir dosyanın parçası olarak parola<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#part" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>password=password;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Seçim</dt><dd>ofset 9, boyut 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tuz</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">password=password;</code> · <span class="mono cp">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Seçim</dt><dd>ofset 9, boyut 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tuz</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd></dl>
 <ol>
 <li><code>password=password;</code> metnini içeren bir dosya açın.</li>
 <li>İkinci <code>password</code> sözcüğünü, 8 baytı seçin: ofset 9&#x27;dan başlayarak.</li>
 <li><b>ARGON2</b>&#x27;yi seçin, <a class="ref" href="#row-kdfsalt">Tuz</a> satırına metin olarak <code>somesalt</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
 <p>Yalnızca seçili baytlar sayılır: sonuç ilk örneğinkiyle aynıdır.</p>
 </div>
 <div class="example" id="example-command">
 <h3>argon2 komutunun yazdırdığı<a class="anchor" href="#example-command">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#command" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tür</dt><dd><code>Argon2i</code></dd><dt>Tuz</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd><dt>Geçiş Sayısı</dt><dd><code>2</code></dd><dt>Anahtar Uzunluğu (bayt)</dt><dd><code>24</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tür</dt><dd><code>Argon2i</code></dd><dt>Tuz</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd><dt>Geçiş Sayısı</dt><dd><code>2</code></dd><dt>Anahtar Uzunluğu (bayt)</dt><dd><code>24</code></dd></dl>
 <ol>
 <li><code>password</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
 <li><b>ARGON2</b>&#x27;yi seçin, <a class="ref" href="#row-argon2type">Tür</a> satırını Argon2i yapın ve <a class="ref" href="#row-kdfsalt">Tuz</a> satırına metin olarak <code>somesalt</code> yazın.</li>
 <li><a class="ref" href="#row-argon2t">Geçiş Sayısı</a> satırına 2, <a class="ref" href="#row-kdfsize">Anahtar Uzunluğu (bayt)</a> satırına 24 yazın; <a class="ref" href="#row-argon2m">Bellek (KiB)</a> 65536, <a class="ref" href="#row-argon2p">Paralellik</a> 4 kalır. <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">45 D7 AC 72 E7 6F 24 2B 20 B7 7B 9B F9 BF 9D 59 15 89 4E 66 9A 24 E6 C6</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">45 D7 AC 72 E7 6F 24 2B 20 B7 7B 9B F9 BF 9D 59 15 89 4E 66 9A 24 E6 C6</span></p>
 <p>Referans gerçeklemenin örneği: <code>echo -n password | argon2 somesalt -t 2 -m 16 -p 4 -l 24</code>. <code>-id</code> verilmezse komut Argon2i&#x27;yi kullanır.</p>
 </div>
 <div class="example" id="example-stored">
 <h3>Parolayı saklanan bir dizgiyle denetleme<a class="anchor" href="#example-stored">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#stored" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tuz</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd><dt>Geçiş Sayısı</dt><dd><code>2</code></dd><dt>Bellek (KiB)</dt><dd><code>19456</code></dd><dt>Paralellik</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Tuz</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd><dt>Geçiş Sayısı</dt><dd><code>2</code></dd><dt>Bellek (KiB)</dt><dd><code>19456</code></dd><dt>Paralellik</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>Saklanan dizgi <code>$argon2id$v=19$m=19456,t=2,p=1$c29tZXNhbHQ$PL01amPyeUuxG7H0vIr5X+qHkZvWnHmGBGXFYvh8z2E</code>: tür, sürüm, bellek, geçişler, şeritler, ardından Base64 olarak tuz ve anahtar.</li>
 <li><code>password</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
 <li><b>ARGON2</b>&#x27;yi seçin; <code>c29tZXNhbHQ</code>, <code>somesalt</code> metninin Base64 biçimidir: <a class="ref" href="#row-kdfsalt">Tuz</a> satırına metin olarak <code>somesalt</code> yazın.</li>
 <li><a class="ref" href="#row-argon2t">Geçiş Sayısı</a> satırına 2, <a class="ref" href="#row-argon2m">Bellek (KiB)</a> satırına 19456, <a class="ref" href="#row-argon2p">Paralellik</a> satırına 1 yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">3C BD 35 6A 63 F2 79 4B B1 1B B1 F4 BC 8A F9 5F EA 87 91 9B D6 9C 79 86 04 65 C5 62 F8 7C CF 61</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">3C BD 35 6A 63 F2 79 4B B1 1B B1 F4 BC 8A F9 5F EA 87 91 9B D6 9C 79 86 04 65 C5 62 F8 7C CF 61</span></p>
 <p>Dizginin son bölümü bu baytların Base64 biçimidir, demek ki parola doğru. Sayılar OWASP&#x27;ın bir site için alt sınırıdır.</p>
 </div>
 <div class="example" id="example-rfc9106">
 <h3>Gizli değer ve ilişkili veriyle<a class="anchor" href="#example-rfc9106">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#rfc9106" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>Tuz</dt><dd><span class="mono">02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02</span></dd><dt>Bellek (KiB)</dt><dd><code>32</code></dd><dt>Gizli Değer</dt><dd><span class="mono">03 03 03 03 03 03 03 03</span></dd><dt>İlişkili Veri</dt><dd><span class="mono">04 04 04 04 04 04 04 04 04 04 04 04</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>Tuz</dt><dd><span class="mono cp">02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02</span></dd><dt>Bellek (KiB)</dt><dd><code>32</code></dd><dt>Gizli Değer</dt><dd><span class="mono cp">03 03 03 03 03 03 03 03</span></dd><dt>İlişkili Veri</dt><dd><span class="mono cp">04 04 04 04 04 04 04 04 04 04 04 04</span></dd></dl>
 <ol>
 <li>32 tane <code>01</code> baytından oluşan bir dosya açın ve hepsini seçin.</li>
 <li><b>ARGON2</b>&#x27;yi seçin, <a class="ref" href="#row-kdfsalt">Tuz</a> satırına 16 tane <code>02</code> baytı, <a class="ref" href="#row-argon2m">Bellek (KiB)</a> satırına 32 yazın.</li>
 <li><a class="ref" href="#row-argon2k">Gizli Değer</a> satırına 8 tane <code>03</code> baytı, <a class="ref" href="#row-argon2x">İlişkili Veri</a> satırına 12 tane <code>04</code> baytı yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">0D 64 0D F5 8D 78 76 6C 08 C0 37 A3 4A 8B 53 C9 D0 1E F0 45 2D 75 B6 5E B5 25 20 E9 6B 01 E6 59</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">0D 64 0D F5 8D 78 76 6C 08 C0 37 A3 4A 8B 53 C9 D0 1E F0 45 2D 75 B6 5E B5 25 20 E9 6B 01 E6 59</span></p>
 <p>RFC 9106&#x27;nın Argon2id vektörü: 32 KiB, 4 şerit için en az değerdir.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Boş girdi<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#empty" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd><dt>Tuz</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd><dt>Tuz</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd></dl>
 <ol>
 <li>Seçimi kaldırın.</li>
 <li><b>ARGON2</b>&#x27;yi seçin, <a class="ref" href="#row-kdfsalt">Tuz</a> satırına metin olarak <code>somesalt</code> yazın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: düğmede <i>Boş girdiyle çalıştır</i> yazar.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">5D F1 C6 36 D7 25 DA 11 66 7A 10 EE F7 EF C4 AF 28 7A DF 51 FF 24 34 D1 B3 23 42 00 36 6E 07 CC</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">5D F1 C6 36 D7 25 DA 11 66 7A 10 EE F7 EF C4 AF 28 7A DF 51 FF 24 34 D1 B3 23 42 00 36 6E 07 CC</span></p>
 <p>Boş parolanın anahtarı. Tuz boş olamaz: ARGON2 en az 8 bayt ister.</p>
 </div>
 </section>

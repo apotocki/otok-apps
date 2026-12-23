@@ -7,8 +7,8 @@
 <title>MD6 · Algoritmos do Otok Hex</title>
 <meta name="description" content="O hash em árvore de Rivest de 2008, candidato ao SHA-3: de 1 a 512 bits, com chave, rodadas e altura da árvore opcionais.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -78,80 +78,80 @@
 <p>O MD6-256 tem 32 bytes: o do primeiro exemplo é <code>230637d4e6845cf0d092b558e87625f03881dd53a7439da34cf3b94ed0d8b2c5</code>. A extensão do documento é <code>.md6</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Exemplos</h2>
 <div class="example" id="example-abc">
 <h3>O hash de um texto<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#abc" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>abc</code> (3 bytes).</li>
 <li>Selecione todos os seus bytes.</li>
 <li>Na seção Algoritmo escolha <b>MD6</b> (grupo Hashes); <a class="ref" href="#row-md6-d">Comprimento do hash (bits)</a> é 256, as outras linhas estão vazias.</li>
 <li>Toque em <a class="ref" href="#row-run">Executar</a>: o hash abre numa nova aba.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">23 06 37 D4 E6 84 5C F0 D0 92 B5 58 E8 76 25 F0 38 81 DD 53 A7 43 9D A3 4C F3 B9 4E D0 D8 B2 C5</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">23 06 37 D4 E6 84 5C F0 D0 92 B5 58 E8 76 25 F0 38 81 DD 53 A7 43 9D A3 4C F3 B9 4E D0 D8 B2 C5</span></p>
 <p>O MD6-256 com as suas próprias 104 rodadas e a árvore completa: o MD6 da maioria das ferramentas.</p>
 </div>
 <div class="example" id="example-part">
 <h3>O hash de uma parte de um arquivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#part" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Seleção</dt><dd>deslocamento 7, tamanho 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>Seleção</dt><dd>deslocamento 7, tamanho 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>Hello, abc!</code>.</li>
 <li>Selecione os 3 bytes de <code>abc</code>: a partir do deslocamento 7.</li>
 <li>Escolha <b>MD6</b> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">23 06 37 D4 E6 84 5C F0 D0 92 B5 58 E8 76 25 F0 38 81 DD 53 A7 43 9D A3 4C F3 B9 4E D0 D8 B2 C5</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">23 06 37 D4 E6 84 5C F0 D0 92 B5 58 E8 76 25 F0 38 81 DD 53 A7 43 9D A3 4C F3 B9 4E D0 D8 B2 C5</span></p>
 <p>Só os bytes selecionados contam: o resultado é o do primeiro exemplo.</p>
 </div>
 <div class="example" id="example-bits512">
 <h3>MD6-512<a class="anchor" href="#example-bits512">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#bits512" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd><dt>Comprimento do hash (bits)</dt><dd><code>512</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd><dt>Comprimento do hash (bits)</dt><dd><code>512</code></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>abc</code> e selecione todos os seus bytes.</li>
 <li>Escolha <b>MD6</b>, defina <a class="ref" href="#row-md6-d">Comprimento do hash (bits)</a> como 512 e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">00 91 82 45 27 1E 37 7A 7F FB 20 2B 90 F3 BD A5 47 7D 8F EA B1 2D 8A 3A 89 94 EB C5 5F E6 E7 4C A8 34 15 20 03 2E EE A3 FD EF 89 2F 28 82 37 8F 63 62 12 AF 4B 26 83 CC F8 0B F0 25 B7 D9 B4 57</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">00 91 82 45 27 1E 37 7A 7F FB 20 2B 90 F3 BD A5 47 7D 8F EA B1 2D 8A 3A 89 94 EB C5 5F E6 E7 4C A8 34 15 20 03 2E EE A3 FD EF 89 2F 28 82 37 8F 63 62 12 AF 4B 26 83 CC F8 0B F0 25 B7 D9 B4 57</span></p>
 <p>Um hash próprio, com 168 rodadas: o seu início não é o MD6-256 do primeiro exemplo.</p>
 </div>
 <div class="example" id="example-keyed">
 <h3>Um MAC com chave<a class="anchor" href="#example-keyed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#keyed" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd><dt>Chave</dt><dd><code>abcde12345</code> · <span class="mono">61 62 63 64 65 31 32 33 34 35</span></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd><dt>Chave</dt><dd><code class="cp">abcde12345</code> · <span class="mono cp">61 62 63 64 65 31 32 33 34 35</span></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>abc</code> e selecione todos os seus bytes.</li>
 <li>Escolha <b>MD6</b>.</li>
 <li>Mude <a class="ref" href="#row-md6-k">Chave</a> para texto com o seu botão, digite <code>abcde12345</code> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">80 91 2A 62 AE DE 4D 4B 26 39 54 76 7E A6 4E FB CF 9F C5 FF 6C 02 EF B6 02 84 D0 5F CA 8E 9E A0</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">80 91 2A 62 AE DE 4D 4B 26 39 54 76 7E A6 4E FB CF 9F C5 FF 6C 02 EF B6 02 84 D0 5F CA 8E 9E A0</span></p>
 <p>A chave dos exemplos do relatório do MD6; outra chave dá uma etiqueta totalmente diferente.</p>
 </div>
 <div class="example" id="example-rounds">
 <h3>Cinco rodadas<a class="anchor" href="#example-rounds">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#rounds" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd><dt>Rodadas</dt><dd><code>5</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd><dt>Rodadas</dt><dd><code>5</code></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>abc</code> e selecione todos os seus bytes.</li>
 <li>Escolha <b>MD6</b>, digite 5 em <a class="ref" href="#row-md6-r">Rodadas</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">88 54 C1 4D C2 84 F8 40 ED 71 AD 7B A5 42 85 5C E1 89 63 3E 48 C7 97 A5 51 21 A7 46 BE 48 CE C8</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">88 54 C1 4D C2 84 F8 40 ED 71 AD 7B A5 42 85 5C E1 89 63 3E 48 C7 97 A5 51 21 A7 46 BE 48 CE C8</span></p>
 <p>O exemplo do relatório do MD6, que mostra cada um dos seus passos: rodadas de menos para ser seguro, uma verificação de uma implementação.</p>
 </div>
 <div class="example" id="example-sequential">
 <h3>O modo sequencial<a class="anchor" href="#example-sequential">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#sequential" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd><dt>Controle de modo</dt><dd><code>0</code></dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">61 62 63</span></dd><dt>Controle de modo</dt><dd><code>0</code></dd></dl>
 <ol>
 <li>Abra um arquivo com o texto <code>abc</code> e selecione todos os seus bytes.</li>
 <li>Escolha <b>MD6</b>, digite 0 em <a class="ref" href="#row-md6-l">Controle de modo</a> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">93 C7 0C 8D 38 E1 D0 B5 83 02 4A 3F 17 C9 5F E2 3B 3A 19 BF AD 96 D5 67 F1 E5 22 B8 9E C7 B3 65</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">93 C7 0C 8D 38 E1 D0 B5 83 02 4A 3F 17 C9 5F E2 3B 3A 19 BF AD 96 D5 67 F1 E5 22 B8 9E C7 B3 65</span></p>
 <p>Uma cadeia de compressões no lugar da árvore: outro hash, mesmo de uma entrada tão curta.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>A entrada vazia<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/md6/#empty" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
-<dl class="io"><dt>Arquivo</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Seleção</dt><dd>nenhuma (entrada vazia)</dd></dl>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seleção</dt><dd>nenhuma (entrada vazia)</dd></dl>
 <ol>
 <li>Desfaça a seleção.</li>
 <li>Escolha <b>MD6</b> e toque em <a class="ref" href="#row-run">Executar</a>: o botão diz <i>Executar com entrada vazia</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono">BC A3 8B 24 A8 04 AA 37 D8 21 D3 1A F0 0F 55 98 23 01 22 C5 BB FC 4C 4A D5 ED 40 E4 25 8F 04 CA</span></p>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">BC A3 8B 24 A8 04 AA 37 D8 21 D3 1A F0 0F 55 98 23 01 22 C5 BB FC 4C 4A D5 ED 40 E4 25 8F 04 CA</span></p>
 <p>O MD6-256 de um arquivo vazio: <code>bca38b24…258f04ca</code> significa que o arquivo estava vazio.</p>
 </div>
 </section>

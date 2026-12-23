@@ -7,8 +7,8 @@
 <title>CRC-16 · Algorithmen von Otok Hex</title>
 <meta name="description" content="16-Bit-Prüfsummen (CRC) von Modbus, XMODEM, X.25, USB und mehr: Die Zeile „Variante“ wählt die Parameter des Standards.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -121,23 +121,23 @@
 <p>CRC-16 ist 2 Bytes lang, angezeigt mit dem höchstwertigen Byte zuerst. Ein Format kann sie andersherum speichern: Modbus sendet das niedrige Byte zuerst (das zweite Beispiel).</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-check">
 <h3>Der Prüfwert<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc16/#check" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-16 (ARC)</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>CRC-16 (ARC)</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>123456789</code> (9 Bytes) und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>CRC-16</b>.</li>
 <li>Wählen Sie in <a class="ref" href="#row-crcvariant">Variante</a> <b>CRC-16 (ARC)</b>.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result">0xBB3D</code></p>
+<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result cp">0xBB3D</code></p>
 <p>Der Prüfwert der Variante in der Tabelle oben.</p>
 </div>
 <div class="example" id="example-modbus">
 <h3>Die CRC eines Modbus-RTU-Rahmens<a class="anchor" href="#example-modbus">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc16/#modbus" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">01 03 00 00 00 0A C5 CD</span></dd><dt>Auswahl</dt><dd>Offset 0, Größe 6: <span class="mono">01 03 00 00 00 0A</span></dd><dt>Variante</dt><dd><code>CRC-16/MODBUS</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">01 03 00 00 00 0A C5 CD</span></dd><dt>Auswahl</dt><dd>Offset 0, Größe 6: <span class="mono">01 03 00 00 00 0A</span></dd><dt>Variante</dt><dd><code>CRC-16/MODBUS</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit den Bytes <code>01 03 00 00 00 0A C5 CD</code>: einer Modbus-RTU-Anfrage (Gerät 1, 10 Register ab 0 lesen).</li>
 <li>Wählen Sie ihre ersten 6 Bytes aus, die Anfrage ohne die CRC.</li>
@@ -145,19 +145,19 @@
 <li>Wählen Sie in <a class="ref" href="#row-crcvariant">Variante</a> <b>CRC-16/MODBUS</b>.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result">0xCDC5</code></p>
+<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result cp">0xCDC5</code></p>
 <p>Die letzten 2 Bytes des Rahmens, <code>C5 CD</code>: Modbus sendet die CRC mit dem niedrigen Byte zuerst. Ein Gerät prüft den Rahmen so: Die CRC aller 8 Bytes, die CRC eingeschlossen, ist 0.</p>
 </div>
 <div class="example" id="example-custom">
 <h3>Eine CRC, die nicht in der Liste steht<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc16/#custom" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>Benutzerdefiniert</code></dd><dt>Polynom</dt><dd><code>0x1021</code></dd><dt>Startwert</dt><dd><code>0x0000</code></dd><dt>Abschluss-XOR</dt><dd><code>0xFFFF</code></dd><dt>Eingabe spiegeln</dt><dd><code>Nein</code></dd><dt>Ausgabe spiegeln</dt><dd><code>Nein</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Variante</dt><dd><code>Benutzerdefiniert</code></dd><dt>Polynom</dt><dd><code>0x1021</code></dd><dt>Startwert</dt><dd><code>0x0000</code></dd><dt>Abschluss-XOR</dt><dd><code>0xFFFF</code></dd><dt>Eingabe spiegeln</dt><dd><code>Nein</code></dd><dt>Ausgabe spiegeln</dt><dd><code>Nein</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>123456789</code> (9 Bytes) und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>CRC-16</b>.</li>
 <li>Wählen Sie in <a class="ref" href="#row-crcvariant">Variante</a> <b>Benutzerdefiniert</b> und setzen Sie <a class="ref" href="#row-crcpoly">Polynom</a> auf <code>1021</code>, <a class="ref" href="#row-crcinit">Startwert</a> auf <code>0</code>, <a class="ref" href="#row-crcxor">Abschluss-XOR</a> auf <code>FFFF</code>, <a class="ref" href="#row-crcir">Eingabe spiegeln</a> und <a class="ref" href="#row-crcrr">Ausgabe spiegeln</a> auf <b>Nein</b>.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result">0xCE3C</code></p>
+<p><a class="ref" href="#row-result">Ergebnis</a>: <code class="result cp">0xCE3C</code></p>
 <p>Der Prüfwert von CRC-16/GSM aus dem CRC-Katalog, die nicht unter den Varianten ist: So lässt sich jede CRC dieser Breite einstellen.</p>
 </div>
 </section>

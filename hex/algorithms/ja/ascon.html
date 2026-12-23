@@ -7,8 +7,8 @@
 <title>ASCON · Otok Hex のアルゴリズム</title>
 <meta name="description" content="小型機器向けの NIST のハッシュ（SP 800-232）。センサー、スマートカード、マイコン用で、32 バイトまたは任意の長さの出力です。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -72,81 +72,81 @@
 <p>ASCON：ハッシュ、または <a class="ref" href="#row-asconbits">ハッシュ長 (ビット)</a> の長さの出力です。拡張子が種類を示します：<code>.ascon-hash256</code>、<code>.ascon-xof128</code>、<code>.ascon-cxof128</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-abc">
 <h3>テキストのハッシュ<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#abc" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>テキスト <code>abc</code>（3 バイト）のファイルを開きます。</li>
 <li>そのバイトをすべて選択します。</li>
 <li>「アルゴリズム」セクションで <b>ASCON</b>（「ハッシュ」グループ）を選びます。<a class="ref" href="#row-ascontype">種類</a> は Ascon-Hash256 です。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。ハッシュが新しいタブで開きます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">45 AA 03 43 1C 3C 82 9B 3B 06 6F 33 E8 44 B0 CC 4D 20 A4 5A F9 2D 3D CF DF 34 F4 0F C2 09 35 CF</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">45 AA 03 43 1C 3C 82 9B 3B 06 6F 33 E8 44 B0 CC 4D 20 A4 5A F9 2D 3D CF DF 34 F4 0F C2 09 35 CF</span></p>
 <p>32 バイトで、参照実装 ascon-c と同じ値です。</p>
 </div>
 <div class="example" id="example-part">
 <h3>ファイルの一部のハッシュ<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#part" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>テキスト <code>Hello, abc!</code> のファイルを開きます。</li>
 <li><code>abc</code> の 3 バイトを選択します（オフセット 7 から）。</li>
 <li><b>ASCON</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">45 AA 03 43 1C 3C 82 9B 3B 06 6F 33 E8 44 B0 CC 4D 20 A4 5A F9 2D 3D CF DF 34 F4 0F C2 09 35 CF</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">45 AA 03 43 1C 3C 82 9B 3B 06 6F 33 E8 44 B0 CC 4D 20 A4 5A F9 2D 3D CF DF 34 F4 0F C2 09 35 CF</span></p>
 <p>選択したバイトだけが対象です。結果は最初の例と同じです。</p>
 </div>
 <div class="example" id="example-xof">
 <h3>32 バイトの出力<a class="anchor" href="#example-xof">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#xof" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>種類</dt><dd><code>Ascon-XOF128</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>種類</dt><dd><code>Ascon-XOF128</code></dd></dl>
 <ol>
 <li>テキスト <code>abc</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>ASCON</b> を選び、<a class="ref" href="#row-ascontype">種類</a> で Ascon-XOF128 を選びます。<a class="ref" href="#row-asconbits">ハッシュ長 (ビット)</a> は 256 です。<a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">B8 71 98 61 3D 72 42 32 50 5B AA 68 18 7F 92 57 08 C0 09 FE 6E C1 3D 19 CE 3C 7A A6 B2 0B 2F 0B</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">B8 71 98 61 3D 72 42 32 50 5B AA 68 18 7F 92 57 08 C0 09 FE 6E C1 3D 19 CE 3C 7A A6 B2 0B 2F 0B</span></p>
 <p>最初の例のハッシュと同じ長さですが、別の関数なので共通点はありません。</p>
 </div>
 <div class="example" id="example-longer">
 <h3>長い出力<a class="anchor" href="#example-longer">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#longer" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>種類</dt><dd><code>Ascon-XOF128</code></dd><dt>ハッシュ長 (ビット)</dt><dd><code>512</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>種類</dt><dd><code>Ascon-XOF128</code></dd><dt>ハッシュ長 (ビット)</dt><dd><code>512</code></dd></dl>
 <ol>
 <li>テキスト <code>abc</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>ASCON</b> を選び、<a class="ref" href="#row-ascontype">種類</a> で Ascon-XOF128 を選び、<a class="ref" href="#row-asconbits">ハッシュ長 (ビット)</a> に 512 と入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">B8 71 98 61 3D 72 42 32 50 5B AA 68 18 7F 92 57 08 C0 09 FE 6E C1 3D 19 CE 3C 7A A6 B2 0B 2F 0B 23 B7 AA 1A 12 D7 D7 B2 F5 B4 AB 65 4B 14 27 11 BA 3A CF DD C0 2B C9 F5 D4 67 C6 C5 A7 74 54 62</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">B8 71 98 61 3D 72 42 32 50 5B AA 68 18 7F 92 57 08 C0 09 FE 6E C1 3D 19 CE 3C 7A A6 B2 0B 2F 0B 23 B7 AA 1A 12 D7 D7 B2 F5 B4 AB 65 4B 14 27 11 BA 3A CF DD C0 2B C9 F5 D4 67 C6 C5 A7 74 54 62</span></p>
 <p>先頭の 32 バイトは前の例と同じです。短い出力は長い出力の先頭です。</p>
 </div>
 <div class="example" id="example-custom">
 <h3>カスタマイズ文字列<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#custom" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>種類</dt><dd><code>Ascon-CXOF128</code></dd><dt>カスタマイズ文字列</dt><dd><code>app</code> · <span class="mono">61 70 70</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>種類</dt><dd><code>Ascon-CXOF128</code></dd><dt>カスタマイズ文字列</dt><dd><code class="cp">app</code> · <span class="mono cp">61 70 70</span></dd></dl>
 <ol>
 <li>テキスト <code>abc</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>ASCON</b> を選び、<a class="ref" href="#row-ascontype">種類</a> で Ascon-CXOF128 を選びます。</li>
 <li><a class="ref" href="#row-asconcustom">カスタマイズ文字列</a> をそのボタンでテキストに切り替え、<code>app</code> と入力して <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">48 12 2E C7 70 07 7B 0E E9 DB 40 22 10 30 C5 E1 3A 1D B3 36 9B 7F 86 BC 63 29 FA 31 DE 53 35 36</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">48 12 2E C7 70 07 7B 0E E9 DB 40 22 10 30 C5 E1 3A 1D B3 36 9B 7F 86 BC 63 29 FA 31 DE 53 35 36</span></p>
 <p>文字列を <code>backup</code> にすると出力は <code>A2 B4 E5 06 … 89 0B</code> になります。用途ごとに別の出力です。</p>
 </div>
 <div class="example" id="example-vector">
 <h3>作者によるテストベクトル<a class="anchor" href="#example-vector">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#vector" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><span class="mono">00 01 02 03</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">00 01 02 03</span></dd><dt>種類</dt><dd><code>Ascon-CXOF128</code></dd><dt>ハッシュ長 (ビット)</dt><dd><code>512</code></dd><dt>カスタマイズ文字列</dt><dd><span class="mono">10 11 12 13</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><span class="mono cp">00 01 02 03</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">00 01 02 03</span></dd><dt>種類</dt><dd><code>Ascon-CXOF128</code></dd><dt>ハッシュ長 (ビット)</dt><dd><code>512</code></dd><dt>カスタマイズ文字列</dt><dd><span class="mono cp">10 11 12 13</span></dd></dl>
 <ol>
 <li>4 バイト <code>00 01 02 03</code> のファイルを開き、すべて選択します。</li>
 <li><b>ASCON</b> を選び、<a class="ref" href="#row-ascontype">種類</a> で Ascon-CXOF128 を選び、<a class="ref" href="#row-asconbits">ハッシュ長 (ビット)</a> に 512 と入力します。</li>
 <li><a class="ref" href="#row-asconcustom">カスタマイズ文字列</a> に <code>10 11 12 13</code> と入力し、<a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">03 9E 4A 77 79 7D 5A E8 6D 7E 3F F5 F7 3E 06 42 85 A1 AD 01 D4 9B 2E 82 CC FF 8D 1E A2 75 D8 43 4D 2B 29 DC E1 05 83 05 48 FE 61 9E 35 92 7D 67 40 1C 57 7E A9 8A 4F 94 F6 71 BF 06 99 70 AE C5</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">03 9E 4A 77 79 7D 5A E8 6D 7E 3F F5 F7 3E 06 42 85 A1 AD 01 D4 9B 2E 82 CC FF 8D 1E A2 75 D8 43 4D 2B 29 DC E1 05 83 05 48 FE 61 9E 35 92 7D 67 40 1C 57 7E A9 8A 4F 94 F6 71 BF 06 99 70 AE C5</span></p>
 <p>ascon-c リポジトリにある既知の答えの 1 つで、実装の確認に使えます。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空の入力<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/ascon/#empty" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>なし（空の入力）</dd></dl>
 <ol>
 <li>選択を解除します。</li>
 <li><b>ASCON</b> を選び、<a class="ref" href="#row-run">実行</a> をタップします。ボタンには <i>空の入力で実行</i> と表示されます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">0B 3B E5 85 0F 2F 6B 98 CA F2 9F 8F DE A8 9B 64 A1 FA 70 AA 24 9B 8F 83 9B D5 3B AA 30 4D 92 B2</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">0B 3B E5 85 0F 2F 6B 98 CA F2 9F 8F DE A8 9B 64 A1 FA 70 AA 24 9B 8F 83 9B D5 3B AA 30 4D 92 B2</span></p>
 <p>空のファイルの Ascon-Hash256 です。<code>0b3be585…304d92b2</code> なら、そのファイルは空でした。</p>
 </div>
 </section>

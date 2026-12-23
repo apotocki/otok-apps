@@ -7,8 +7,8 @@
 <title>BCRYPT · Otok Hex 算法</title>
 <meta name="description" content="网站存储口令的形式：内含盐值的 $2b$... 字符串。可生成字符串、核对口令、显示各部分。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -83,23 +83,23 @@
 <p>BCRYPT：在“哈希”模式下，结果就是字符串本身，60 个字符的文本，扩展名 <code>.bcrypt</code>；在“解析”模式下是四行文本，扩展名 <code>.bcrypt.txt</code>。“验证”模式不打开文档：由一条消息说明口令是否匹配。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-hash">
 <h3>口令的字符串<a class="anchor" href="#example-hash">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#hash" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>成本（log₂ N）</dt><dd><code>10</code></dd><dt>盐值</dt><dd><span class="mono">3F FB 2A FB 03 50 91 E9 A2 CF 86 CE 4D BA 8E D2</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>成本（log₂ N）</dt><dd><code>10</code></dd><dt>盐值</dt><dd><span class="mono cp">3F FB 2A FB 03 50 91 E9 A2 CF 86 CE 4D BA 8E D2</span></dd></dl>
 <ol>
 <li>打开一个文本为 <code>password</code> 的文件，并选中其全部字节。</li>
 <li>在“算法”部分选择 <b>BCRYPT</b>（“哈希”组）；<a class="ref" href="#row-bcryptmode">模式</a> 为“哈希”，<a class="ref" href="#row-bcryptversion">版本</a> 为 2b。</li>
 <li>在 <a class="ref" href="#row-bcryptcost">成本（log₂ N）</a> 中输入 10，在 <a class="ref" href="#row-bcryptsalt">盐值</a> 中输入盐值 <code>3F FB 2A FB 03 50 91 E9 A2 CF 86 CE 4D BA 8E D2</code>。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：字符串会在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code></p>
 <p>盐值留空时，每次运行都会得到不同的字符串，而且每一个都正确。</p>
 </div>
 <div class="example" id="example-verify">
 <h3>核对口令<a class="anchor" href="#example-verify">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#verify" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>rasmuslerdorf</code> · <span class="mono">72 61 73 6D 75 73 6C 65 72 64 6F 72 66</span></dd><dt>选区</dt><dd>全部: <span class="mono">72 61 73 6D 75 73 6C 65 72 64 6F 72 66</span></dd><dt>模式</dt><dd><code>验证</code></dd><dt>bcrypt 字符串</dt><dd><code>$2y$12$4Umg0rCJwMswRw/l.SwHvuQV01coP0eWmGzd61QH2RvAOMANUBGC.</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">rasmuslerdorf</code> · <span class="mono cp">72 61 73 6D 75 73 6C 65 72 64 6F 72 66</span></dd><dt>选区</dt><dd>全部: <span class="mono">72 61 73 6D 75 73 6C 65 72 64 6F 72 66</span></dd><dt>模式</dt><dd><code>验证</code></dd><dt>bcrypt 字符串</dt><dd><code class="cp">$2y$12$4Umg0rCJwMswRw/l.SwHvuQV01coP0eWmGzd61QH2RvAOMANUBGC.</code></dd></dl>
 <ol>
 <li>打开一个文本为 <code>rasmuslerdorf</code> 的文件，并选中其全部字节。</li>
 <li>选择 <b>BCRYPT</b>，并将 <a class="ref" href="#row-bcryptmode">模式</a> 设为“验证”。</li>
@@ -110,7 +110,7 @@
 </div>
 <div class="example" id="example-part">
 <h3>口令是文件的一部分<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>password=password;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>选区</dt><dd>偏移 9，大小 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>模式</dt><dd><code>验证</code></dd><dt>bcrypt 字符串</dt><dd><code>$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">password=password;</code> · <span class="mono cp">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>选区</dt><dd>偏移 9，大小 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>模式</dt><dd><code>验证</code></dd><dt>bcrypt 字符串</dt><dd><code class="cp">$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code></dd></dl>
 <ol>
 <li>打开一个文本为 <code>password=password;</code> 的文件。</li>
 <li>选中第二个 <code>password</code>，共 8 个字节：从偏移量 9 开始。</li>
@@ -121,13 +121,13 @@
 </div>
 <div class="example" id="example-parse">
 <h3>字符串里有什么<a class="anchor" href="#example-parse">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#parse" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code> · <span class="mono">24 32 62 24 31 30 24 4E 39 71 6F 38 75 4C 4F 69 63 6B 67 78 32 5A 4D 52 5A 6F 4D 79 65 38 66 4F 73 69 54 57 5A 71 59 74 6B 78 76 58 6B 4B 6D 38 42 4D 7A 6A 54 37 74 2F 76 49 64 71</span></dd><dt>选区</dt><dd>全部: <span class="mono">24 32 62 24 31 30 24 4E 39 71 6F 38 75 4C 4F 69 63 6B 67 78 32 5A 4D 52 5A 6F 4D 79 65 38 66 4F 73 69 54 57 5A 71 59 74 6B 78 76 58 6B 4B 6D 38 42 4D 7A 6A 54 37 74 2F 76 49 64 71</span></dd><dt>模式</dt><dd><code>解析</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code> · <span class="mono cp">24 32 62 24 31 30 24 4E 39 71 6F 38 75 4C 4F 69 63 6B 67 78 32 5A 4D 52 5A 6F 4D 79 65 38 66 4F 73 69 54 57 5A 71 59 74 6B 78 76 58 6B 4B 6D 38 42 4D 7A 6A 54 37 74 2F 76 49 64 71</span></dd><dt>选区</dt><dd>全部: <span class="mono">24 32 62 24 31 30 24 4E 39 71 6F 38 75 4C 4F 69 63 6B 67 78 32 5A 4D 52 5A 6F 4D 79 65 38 66 4F 73 69 54 57 5A 71 59 74 6B 78 76 58 6B 4B 6D 38 42 4D 7A 6A 54 37 74 2F 76 49 64 71</span></dd><dt>模式</dt><dd><code>解析</code></dd></dl>
 <ol>
 <li>打开一个文本为 <code>$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code> 的文件，并选中其全部字节。</li>
 <li>选择 <b>BCRYPT</b>，将 <a class="ref" href="#row-bcryptmode">模式</a> 设为“解析”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
 <p><a class="ref" href="#row-document">结果（新标签页）</a>: </p>
-<pre class="mono result-text">version=$2b$
+<pre class="mono result-text cp">version=$2b$
 cost=10
 salt=3FFB2AFB035091E9A2CF86CE4DBA8ED2
 hash=FA142E91561BB1ABE6CF1666328F833B5955F6F07129FB
@@ -136,22 +136,22 @@ hash=FA142E91561BB1ABE6CF1666328F833B5955F6F07129FB
 </div>
 <div class="example" id="example-long">
 <h3>超过 72 字节的口令<a class="anchor" href="#example-long">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#long" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789chars after 72 are ignored</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 61 62 63 64 65 66 67 68 69 6A 6B 6C 6D 6E 6F 70 71 72 73 74 75 76 77 78 79 7A 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 30 31 32 33 34 35 36 37 38 39 63 68 61 72 73 20 61 66 74 65 72 20 37 32 20 61 72 65 20 69 67 6E 6F 72 65 64</span></dd><dt>选区</dt><dd>全部</dd><dt>成本（log₂ N）</dt><dd><code>5</code></dd><dt>盐值</dt><dd><span class="mono">71 D7 9F 82 18 A3 92 59 A7 A2 9A AB B2 DB AF C3</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789chars after 72 are ignored</code> · <span class="mono cp">30 31 32 33 34 35 36 37 38 39 61 62 63 64 65 66 67 68 69 6A 6B 6C 6D 6E 6F 70 71 72 73 74 75 76 77 78 79 7A 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 30 31 32 33 34 35 36 37 38 39 63 68 61 72 73 20 61 66 74 65 72 20 37 32 20 61 72 65 20 69 67 6E 6F 72 65 64</span></dd><dt>选区</dt><dd>全部</dd><dt>成本（log₂ N）</dt><dd><code>5</code></dd><dt>盐值</dt><dd><span class="mono cp">71 D7 9F 82 18 A3 92 59 A7 A2 9A AB B2 DB AF C3</span></dd></dl>
 <ol>
 <li>打开一个文本为 <code>0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789chars after 72 are ignored</code> 的文件，并选中其全部字节。</li>
 <li>选择 <b>BCRYPT</b>，在 <a class="ref" href="#row-bcryptcost">成本（log₂ N）</a> 中输入 5，在 <a class="ref" href="#row-bcryptsalt">盐值</a> 中输入 <code>71 D7 9F 82 18 A3 92 59 A7 A2 9A AB B2 DB AF C3</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">$2b$05$abcdefghijklmnopqrstuu5s2v8.iXieOjg/.AySBTTZIIVFJeBui</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">$2b$05$abcdefghijklmnopqrstuu5s2v8.iXieOjg/.AySBTTZIIVFJeBui</code></p>
 <p>crypt_blowfish 的测试向量。只选中前 72 个字节，即到第二个 <code>9</code> 为止，得到的字符串相同。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>成本（log₂ N）</dt><dd><code>5</code></dd><dt>盐值</dt><dd><span class="mono">10 41 04 10 41 04 10 41 04 10 41 04 10 41 04 10</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>成本（log₂ N）</dt><dd><code>5</code></dd><dt>盐值</dt><dd><span class="mono cp">10 41 04 10 41 04 10 41 04 10 41 04 10 41 04 10</span></dd></dl>
 <ol>
 <li>取消选择。</li>
 <li>选择 <b>BCRYPT</b>，在 <a class="ref" href="#row-bcryptcost">成本（log₂ N）</a> 中输入 5，在 <a class="ref" href="#row-bcryptsalt">盐值</a> 中输入 <code>10 41 04 10 41 04 10 41 04 10 41 04 10 41 04 10</code>，然后点按 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">$2b$05$CCCCCCCCCCCCCCCCCCCCC.7uG0VCzI2bS7j6ymqJi9CdcdxiRTWNy</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">$2b$05$CCCCCCCCCCCCCCCCCCCCC.7uG0VCzI2bS7j6ymqJi9CdcdxiRTWNy</code></p>
 <p>空口令的字符串。</p>
 </div>
 </section>

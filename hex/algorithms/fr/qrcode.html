@@ -7,8 +7,8 @@
 <title>QR Code · Algorithmes de Otok Hex</title>
 <meta name="description" content="Dessine les octets sélectionnés, 2331 au plus, sous forme de code QR : une image PNG que l’appareil photo de tout téléphone peut lire.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -53,11 +53,11 @@
 <p>Ici, c’est une image PNG dont le nom reçoit <code>.png</code>, large d’environ 1000 pixels, et elle s’ouvre comme image. La marge blanche fait partie du code : ne la coupez pas.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copier" data-copied="Copié">
 <h2>Exemples</h2>
 <div class="example" id="example-link">
 <h3>Un lien pour un autre téléphone<a class="anchor" href="#example-link">#</a></h3>
-<dl class="io"><dt>Fichier</dt><dd><code>https://apps.otok-dev.com/hex/</code> · <span class="mono">68 74 74 70 73 3A 2F 2F 61 70 70 73 2E 6F 74 6F 6B 2D 64 65 76 2E 63 6F 6D 2F 68 65 78 2F</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">68 74 74 70 73 3A 2F 2F 61 70 70 73 2E 6F 74 6F 6B 2D 64 65 76 2E 63 6F 6D 2F 68 65 78 2F</span></dd></dl>
+<dl class="io"><dt>Fichier</dt><dd><code class="cp">https://apps.otok-dev.com/hex/</code> · <span class="mono cp">68 74 74 70 73 3A 2F 2F 61 70 70 73 2E 6F 74 6F 6B 2D 64 65 76 2E 63 6F 6D 2F 68 65 78 2F</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">68 74 74 70 73 3A 2F 2F 61 70 70 73 2E 6F 74 6F 6B 2D 64 65 76 2E 63 6F 6D 2F 68 65 78 2F</span></dd></dl>
 <ol>
 <li>Ouvrez un fichier contenant le texte <code>https://apps.otok-dev.com/hex/</code> et sélectionnez tous ses octets.</li>
 <li>Dans la section Algorithme, choisissez <b>QR Code</b> (groupe Exportation) et touchez <a class="ref" href="#row-run">Exécuter</a> : l’image s’ouvre dans un nouvel onglet.</li>
@@ -69,7 +69,7 @@
 </div>
 <div class="example" id="example-wifi">
 <h3>Un mot de passe Wi-Fi, à partir d’une partie de fichier<a class="anchor" href="#example-wifi">#</a></h3>
-<dl class="io"><dt>Fichier</dt><dd><code>Guests: WIFI:T:WPA;S:Guest;P:hello-2026;;</code> · <span class="mono">47 75 65 73 74 73 3A 20 57 49 46 49 3A 54 3A 57 50 41 3B 53 3A 47 75 65 73 74 3B 50 3A 68 65 6C 6C 6F 2D 32 30 32 36 3B 3B</span></dd><dt>Sélection</dt><dd>décalage 8, taille 33: <span class="mono">57 49 46 49 3A 54 3A 57 50 41 3B 53 3A 47 75 65 73 74 3B 50 3A 68 65 6C 6C 6F 2D 32 30 32 36 3B 3B</span></dd></dl>
+<dl class="io"><dt>Fichier</dt><dd><code class="cp">Guests: WIFI:T:WPA;S:Guest;P:hello-2026;;</code> · <span class="mono cp">47 75 65 73 74 73 3A 20 57 49 46 49 3A 54 3A 57 50 41 3B 53 3A 47 75 65 73 74 3B 50 3A 68 65 6C 6C 6F 2D 32 30 32 36 3B 3B</span></dd><dt>Sélection</dt><dd>décalage 8, taille 33: <span class="mono">57 49 46 49 3A 54 3A 57 50 41 3B 53 3A 47 75 65 73 74 3B 50 3A 68 65 6C 6C 6F 2D 32 30 32 36 3B 3B</span></dd></dl>
 <ol>
 <li>Ouvrez un fichier contenant le texte <code>Guests: WIFI:T:WPA;S:Guest;P:hello-2026;;</code> et sélectionnez les 33 derniers octets, à partir de <code>WIFI:</code>.</li>
 <li>Dans la section Algorithme, choisissez <b>QR Code</b> (groupe Exportation) et touchez <a class="ref" href="#row-run">Exécuter</a> : l’image s’ouvre dans un nouvel onglet.</li>

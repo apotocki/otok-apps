@@ -7,8 +7,8 @@
 <title>LZ4 · Algorithmen von Otok Hex</title>
 <meta name="description" content="Komprimierung für Geschwindigkeit: Entpacken fast so schnell wie Kopieren, dafür größere Ergebnisse.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -65,37 +65,37 @@
 <p>Komprimieren hängt <code>.lz4</code> an, Entpacken nimmt es wieder weg oder hängt <code>.extracted</code> an.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-compress">
 <h3>Ein Text wird komprimiert<a class="anchor" href="#example-compress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lz4/#compress" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>Hello Hello Hello Hello!</code> und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>LZ4</b> (Gruppe „Komprimierung“); <a class="ref" href="#row-operation_type">Modus</a> ist „Komprimieren“.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Das Ergebnis öffnet sich in einem neuen Tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</span></p>
 <p>30 Bytes, 15 davon für den Rahmen: Der Block darin hat 15 Bytes für die 24 des Textes. Die Wörter bleiben darin lesbar: LZ4 kopiert Neues und verweist auf den Rest.</p>
 </div>
 <div class="example" id="example-decompress">
 <h3>Und zurück<a class="anchor" href="#example-decompress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lz4/#decompress" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</span></dd><dt>Modus</dt><dd><code>Entpacken</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</span></dd><dt>Modus</dt><dd><code>Entpacken</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit den Bytes <code>04 22 4D 18 40 40 C0 0F 00 00 00 69 48 65 6C 6C 6F 20 06 00 50 65 6C 6C 6F 21 00 00 00 00</code> und wählen Sie alle aus.</li>
 <li>Wählen Sie <b>LZ4</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Entpacken“ und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>Das Ergebnis des ersten Beispiels, zurückverwandelt. Die Stufe wird nicht gebraucht: Alles Nötige steht in den Daten.</p>
 </div>
 <div class="example" id="example-frames">
 <h3>Zwei Frames hintereinander<a class="anchor" href="#example-frames">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lz4/#frames" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">04 22 4D 18 40 40 C0 06 00 00 80 48 65 6C 6C 6F 20 00 00 00 00 04 22 4D 18 40 40 C0 06 00 00 80 57 6F 72 6C 64 21 00 00 00 00</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">04 22 4D 18 40 40 C0 06 00 00 80 48 65 6C 6C 6F 20 00 00 00 00 04 22 4D 18 40 40 C0 06 00 00 80 57 6F 72 6C 64 21 00 00 00 00</span></dd><dt>Modus</dt><dd><code>Entpacken</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">04 22 4D 18 40 40 C0 06 00 00 80 48 65 6C 6C 6F 20 00 00 00 00 04 22 4D 18 40 40 C0 06 00 00 80 57 6F 72 6C 64 21 00 00 00 00</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">04 22 4D 18 40 40 C0 06 00 00 80 48 65 6C 6C 6F 20 00 00 00 00 04 22 4D 18 40 40 C0 06 00 00 80 57 6F 72 6C 64 21 00 00 00 00</span></dd><dt>Modus</dt><dd><code>Entpacken</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit den Bytes <code>04 22 4D 18 40 40 C0 06 00 00 80 48 65 6C 6C 6F 20 00 00 00 00 04 22 4D 18 40 40 C0 06 00 00 80 57 6F 72 6C 64 21 00 00 00 00</code> und wählen Sie alle aus.</li>
 <li>Wählen Sie <b>LZ4</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Entpacken“ und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">Hello World!</code></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text cp">Hello World!</code></p>
 <p>Komprimierte Dateien dürfen aneinandergehängt werden: Beim Entpacken folgen ihre Inhalte aufeinander. Diese beiden enthalten <code>Hello </code> und <code>World!</code>, unkomprimiert gespeichert, weil sie so kurz sind.</p>
 </div>
 </section>

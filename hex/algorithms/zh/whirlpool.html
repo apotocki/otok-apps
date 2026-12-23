@@ -7,8 +7,8 @@
 <title>Whirlpool · Otok Hex 算法</title>
 <meta name="description" content="Rijmen 与 Barreto 的 64 字节哈希（2000），ISO/IEC 10118-3，基于类似 AES 的分组密码；VeraCrypt 的密钥派生。未被攻破。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -52,49 +52,49 @@
 <p>哈希为 64 字节：<code>rhash --whirlpool</code> 把第一个示例的哈希打印为 <code>4e2448a4c6f486bb…76d4eef5</code>。文档的扩展名为 <code>.whirlpool</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-abc">
 <h3>文本的哈希<a class="anchor" href="#example-abc">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/whirlpool/#abc" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>打开内容为 <code>abc</code> 的文件（3 个字节）。</li>
 <li>选中它的全部字节。</li>
 <li>在“算法”部分选择 <b>Whirlpool</b>（“哈希”组）。</li>
 <li>点击 <a class="ref" href="#row-run">运行</a>：哈希在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">4E 24 48 A4 C6 F4 86 BB 16 B6 56 2C 73 B4 02 0B F3 04 3E 3A 73 1B CE 72 1A E1 B3 03 D9 7E 6D 4C 71 81 EE BD B6 C5 7E 27 7D 0E 34 95 71 14 CB D6 C7 97 FC 9D 95 D8 B5 82 D2 25 29 20 76 D4 EE F5</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">4E 24 48 A4 C6 F4 86 BB 16 B6 56 2C 73 B4 02 0B F3 04 3E 3A 73 1B CE 72 1A E1 B3 03 D9 7E 6D 4C 71 81 EE BD B6 C5 7E 27 7D 0E 34 95 71 14 CB D6 C7 97 FC 9D 95 D8 B5 82 D2 25 29 20 76 D4 EE F5</span></p>
 <p>ISO/IEC 10118-3 测试向量中的一个示例：快速检查实现是否正确。</p>
 </div>
 <div class="example" id="example-part">
 <h3>文件一部分的哈希<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/whirlpool/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Hello, abc!</code> · <span class="mono">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>选区</dt><dd>偏移 7，大小 3: <span class="mono">61 62 63</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Hello, abc!</code> · <span class="mono cp">48 65 6C 6C 6F 2C 20 61 62 63 21</span></dd><dt>选区</dt><dd>偏移 7，大小 3: <span class="mono">61 62 63</span></dd></dl>
 <ol>
 <li>打开内容为 <code>Hello, abc!</code> 的文件。</li>
 <li>选中 <code>abc</code> 的 3 个字节：从偏移 7 开始。</li>
 <li>选择 <b>Whirlpool</b> 并点击 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">4E 24 48 A4 C6 F4 86 BB 16 B6 56 2C 73 B4 02 0B F3 04 3E 3A 73 1B CE 72 1A E1 B3 03 D9 7E 6D 4C 71 81 EE BD B6 C5 7E 27 7D 0E 34 95 71 14 CB D6 C7 97 FC 9D 95 D8 B5 82 D2 25 29 20 76 D4 EE F5</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">4E 24 48 A4 C6 F4 86 BB 16 B6 56 2C 73 B4 02 0B F3 04 3E 3A 73 1B CE 72 1A E1 B3 03 D9 7E 6D 4C 71 81 EE BD B6 C5 7E 27 7D 0E 34 95 71 14 CB D6 C7 97 FC 9D 95 D8 B5 82 D2 25 29 20 76 D4 EE F5</span></p>
 <p>只计算选中的字节：结果与第一个示例相同。</p>
 </div>
 <div class="example" id="example-fox">
 <h3>一个句子<a class="anchor" href="#example-fox">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/whirlpool/#fox" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
 <ol>
 <li>打开一个含有文本 <code>The quick brown fox jumps over the lazy dog</code>（43 字节）的文件，并选中它的全部字节。</li>
 <li>选择 <b>Whirlpool</b> 并点击 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">B9 7D E5 12 E9 1E 38 28 B4 0D 2B 0F DC E9 CE B3 C4 A7 1F 9B EA 8D 88 E7 5C 4F A8 54 DF 36 72 5F D2 B5 2E B6 54 4E DC AC D6 F8 BE DD FE A4 03 CB 55 AE 31 F0 3A D6 2A 5E F5 4E 42 EE 82 C3 FB 35</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">B9 7D E5 12 E9 1E 38 28 B4 0D 2B 0F DC E9 CE B3 C4 A7 1F 9B EA 8D 88 E7 5C 4F A8 54 DF 36 72 5F D2 B5 2E B6 54 4E DC AC D6 F8 BE DD FE A4 03 CB 55 AE 31 F0 3A D6 2A 5E F5 4E 42 EE 82 C3 FB 35</span></p>
 <p>大多数资料给出的示例；多一个或少一个字母，每个字节都会改变。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/whirlpool/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd></dl>
 <ol>
 <li>取消选择。</li>
 <li>选择 <b>Whirlpool</b> 并点击 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">19 FA 61 D7 55 22 A4 66 9B 44 E3 9C 1D 2E 17 26 C5 30 23 21 30 D4 07 F8 9A FE E0 96 49 97 F7 A7 3E 83 BE 69 8B 28 8F EB CF 88 E3 E0 3C 4F 07 57 EA 89 64 E5 9B 63 D9 37 08 B1 38 CC 42 A6 6E B3</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">19 FA 61 D7 55 22 A4 66 9B 44 E3 9C 1D 2E 17 26 C5 30 23 21 30 D4 07 F8 9A FE E0 96 49 97 F7 A7 3E 83 BE 69 8B 28 8F EB CF 88 E3 E0 3C 4F 07 57 EA 89 64 E5 9B 63 D9 37 08 B1 38 CC 42 A6 6E B3</span></p>
 <p>空文件的 Whirlpool：<code>19fa61d7…42a66eb3</code> 表示该文件是空的。</p>
 </div>
 </section>

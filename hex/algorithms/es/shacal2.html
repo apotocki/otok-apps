@@ -7,8 +7,8 @@
 <title>SHACAL-2 · Algoritmos de Otok Hex</title>
 <meta name="description" content="El interior del hash SHA-256 usado como cifrado: bloques de 256 bits, claves de hasta 512.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -87,38 +87,38 @@
 <p>Cifrar añade <code>.shacal2</code>, Descifrar lo quita, o añade <code>.decrypted</code>. El resultado solo tiene los datos cifrados: ni la clave ni el IV están en él, así que guarde también el IV.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-encrypt">
 <h3>Una frase cifrada<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/shacal2/#encrypt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selección</dt><dd>todo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Clave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>Abra un archivo con el texto <code>The quick brown fox jumps over the lazy dog</code> y seleccione todos sus bytes.</li>
 <li>En la sección Algoritmo elija <b>SHACAL-2</b> (grupo Cifrado); <a class="ref" href="#row-operation_type">Modo</a> es «Cifrar», <a class="ref" href="#row-cmode">Modo de cifrado</a> es CBC, <a class="ref" href="#row-padding">Relleno</a> es PKCS.</li>
 <li>Escriba los 32 bytes <code>00 01 02 … 1E 1F</code> en <a class="ref" href="#row-shacal2key">Clave</a> y los 32 bytes <code>F0 F1 F2 … 0E 0F</code> en <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: el resultado se abre en una pestaña nueva.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">C7 38 BD F5 79 7A 3F FB 10 1A C1 47 69 46 0C D0 72 E3 65 AF AC AD CD 00 F7 B4 C7 2B 80 39 3C 65 26 33 68 C1 BD CB 19 78 6C 15 0E AE 51 9D 31 A3 E2 B4 96 F9 A9 F8 BA 7C EB 0C 70 13 60 69 12 F0</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">C7 38 BD F5 79 7A 3F FB 10 1A C1 47 69 46 0C D0 72 E3 65 AF AC AD CD 00 F7 B4 C7 2B 80 39 3C 65 26 33 68 C1 BD CB 19 78 6C 15 0E AE 51 9D 31 A3 E2 B4 96 F9 A9 F8 BA 7C EB 0C 70 13 60 69 12 F0</span></p>
 <p>43 bytes y 21 de relleno forman 2 bloques. OpenSSL no tiene este cifrado; la biblioteca de C++ Crypto++ sí. Una clave como esta es solo para probar.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>Y de vuelta<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/shacal2/#decrypt" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">C7 38 BD F5 79 7A 3F FB 10 1A C1 47 69 46 0C D0 72 E3 65 AF AC AD CD 00 F7 B4 C7 2B 80 39 3C 65 26 33 68 C1 BD CB 19 78 6C 15 0E AE 51 9D 31 A3 E2 B4 96 F9 A9 F8 BA 7C EB 0C 70 13 60 69 12 F0</span></dd><dt>Selección</dt><dd>todo: <span class="mono">C7 38 BD F5 79 7A 3F FB 10 1A C1 47 69 46 0C D0 72 E3 65 AF AC AD CD 00 F7 B4 C7 2B 80 39 3C 65 26 33 68 C1 BD CB 19 78 6C 15 0E AE 51 9D 31 A3 E2 B4 96 F9 A9 F8 BA 7C EB 0C 70 13 60 69 12 F0</span></dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">C7 38 BD F5 79 7A 3F FB 10 1A C1 47 69 46 0C D0 72 E3 65 AF AC AD CD 00 F7 B4 C7 2B 80 39 3C 65 26 33 68 C1 BD CB 19 78 6C 15 0E AE 51 9D 31 A3 E2 B4 96 F9 A9 F8 BA 7C EB 0C 70 13 60 69 12 F0</span></dd><dt>Selección</dt><dd>todo: <span class="mono">C7 38 BD F5 79 7A 3F FB 10 1A C1 47 69 46 0C D0 72 E3 65 AF AC AD CD 00 F7 B4 C7 2B 80 39 3C 65 26 33 68 C1 BD CB 19 78 6C 15 0E AE 51 9D 31 A3 E2 B4 96 F9 A9 F8 BA 7C EB 0C 70 13 60 69 12 F0</span></dd><dt>Modo</dt><dd><code>Descifrar</code></dd><dt>Clave</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd></dl>
 <ol>
 <li>Abra el resultado del primer ejemplo y seleccione todos sus bytes.</li>
 <li>Elija <b>SHACAL-2</b>, ponga <a class="ref" href="#row-operation_type">Modo</a> en «Descifrar», escriba la clave y el IV del primer ejemplo y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Con otra clave la ejecución termina casi siempre con un error del relleno. Con otro IV solo son incorrectos los primeros 32 bytes.</p>
 </div>
 <div class="example" id="example-block">
 <h3>Un bloque, un ejemplo publicado<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/shacal2/#block" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Clave</dt><dd><span class="mono">80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Modo de cifrado</dt><dd><code>ECB</code></dd><dt>Relleno</dt><dd><code>Ceros</code></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selección</dt><dd>todo: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Clave</dt><dd><span class="mono cp">80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Modo de cifrado</dt><dd><code>ECB</code></dd><dt>Relleno</dt><dd><code>Ceros</code></dd></dl>
 <ol>
 <li>Abra un archivo con los bytes <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> y selecciónelos todos.</li>
 <li>Elija <b>SHACAL-2</b>, ponga <a class="ref" href="#row-cmode">Modo de cifrado</a> en ECB y <a class="ref" href="#row-padding">Relleno</a> en «Ceros», escriba los 16 bytes <code>80 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> en <a class="ref" href="#row-shacal2key">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">36 1A B6 32 2F A9 E7 A7 BB 23 81 8D 83 9E 01 BD DA FD F4 73 05 42 6E DD 29 7A ED B9 F6 20 2B AE</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">36 1A B6 32 2F A9 E7 A7 BB 23 81 8D 83 9E 01 BD DA FD F4 73 05 42 6E DD 29 7A ED B9 F6 20 2B AE</span></p>
 <p>El primer ejemplo del proyecto NESSIE: una comprobación rápida de cualquier programa de SHACAL-2. Su clave tiene 64 bytes, pero todos los demás también son ceros. Con PKCS seguiría un segundo bloque, el relleno.</p>
 </div>
 </section>

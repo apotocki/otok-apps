@@ -7,8 +7,8 @@
 <title>ARGON2 · Otok Hex 算法</title>
 <meta name="description" content="由口令得到密钥，如今的首选（RFC 9106）：时间与内存可分别设定。Argon2id、Argon2i、Argon2d。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -101,73 +101,73 @@
 <p>派生出的字节。参考实现的命令 <code>echo -n password | argon2 somesalt -id -t 3 -m 16 -p 4 -r</code> 会输出第一个示例的结果。扩展名就是类型：<code>.argon2id</code>、<code>.argon2i</code> 或 <code>.argon2d</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-argon2id">
 <h3>由口令得到密钥<a class="anchor" href="#example-argon2id">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#argon2id" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>盐值</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>盐值</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd></dl>
 <ol>
 <li>打开一个文本为 <code>password</code> 的文件，并选中其全部字节。</li>
 <li>在“算法”部分选择 <b>ARGON2</b>（“哈希”组）；<a class="ref" href="#row-argon2type">类型</a> 为 Argon2id，<a class="ref" href="#row-argon2t">遍数</a> 为 3，<a class="ref" href="#row-argon2m">内存（KiB）</a> 为 65536，<a class="ref" href="#row-argon2p">并行度</a> 为 4。</li>
 <li>用按钮把 <a class="ref" href="#row-kdfsalt">盐值</a> 切换为文本并输入 <code>somesalt</code>。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：密钥会在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
 <p>当 2 GiB 内存过多时，RFC 9106 建议使用这些数值。</p>
 </div>
 <div class="example" id="example-part">
 <h3>口令是文件的一部分<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>password=password;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>选区</dt><dd>偏移 9，大小 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>盐值</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">password=password;</code> · <span class="mono cp">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>选区</dt><dd>偏移 9，大小 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>盐值</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd></dl>
 <ol>
 <li>打开一个文本为 <code>password=password;</code> 的文件。</li>
 <li>选中第二个 <code>password</code>，共 8 个字节：从偏移量 9 开始。</li>
 <li>选择 <b>ARGON2</b>，在 <a class="ref" href="#row-kdfsalt">盐值</a> 中以文本输入 <code>somesalt</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">66 1F EF BD 6F 29 BC BC 8F 46 46 AB C3 2A 9D 7A 46 45 BB 5C 05 95 37 F8 A5 58 7F 31 AD BE CC CD</span></p>
 <p>只计算选中的字节：结果与第一个示例相同。</p>
 </div>
 <div class="example" id="example-command">
 <h3>argon2 命令的输出<a class="anchor" href="#example-command">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#command" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>类型</dt><dd><code>Argon2i</code></dd><dt>盐值</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd><dt>遍数</dt><dd><code>2</code></dd><dt>密钥长度（字节）</dt><dd><code>24</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>类型</dt><dd><code>Argon2i</code></dd><dt>盐值</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd><dt>遍数</dt><dd><code>2</code></dd><dt>密钥长度（字节）</dt><dd><code>24</code></dd></dl>
 <ol>
 <li>打开一个文本为 <code>password</code> 的文件，并选中其全部字节。</li>
 <li>选择 <b>ARGON2</b>，将 <a class="ref" href="#row-argon2type">类型</a> 设为 Argon2i，并在 <a class="ref" href="#row-kdfsalt">盐值</a> 中以文本输入 <code>somesalt</code>。</li>
 <li>在 <a class="ref" href="#row-argon2t">遍数</a> 中输入 2，在 <a class="ref" href="#row-kdfsize">密钥长度（字节）</a> 中输入 24；<a class="ref" href="#row-argon2m">内存（KiB）</a> 保持 65536，<a class="ref" href="#row-argon2p">并行度</a> 保持 4。点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">45 D7 AC 72 E7 6F 24 2B 20 B7 7B 9B F9 BF 9D 59 15 89 4E 66 9A 24 E6 C6</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">45 D7 AC 72 E7 6F 24 2B 20 B7 7B 9B F9 BF 9D 59 15 89 4E 66 9A 24 E6 C6</span></p>
 <p>参考实现中的示例：<code>echo -n password | argon2 somesalt -t 2 -m 16 -p 4 -l 24</code>。不带 <code>-id</code> 时，该命令使用 Argon2i。</p>
 </div>
 <div class="example" id="example-stored">
 <h3>用存储的字符串核对口令<a class="anchor" href="#example-stored">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#stored" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>盐值</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd><dt>遍数</dt><dd><code>2</code></dd><dt>内存（KiB）</dt><dd><code>19456</code></dd><dt>并行度</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>选区</dt><dd>全部: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>盐值</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd><dt>遍数</dt><dd><code>2</code></dd><dt>内存（KiB）</dt><dd><code>19456</code></dd><dt>并行度</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>存储的字符串是 <code>$argon2id$v=19$m=19456,t=2,p=1$c29tZXNhbHQ$PL01amPyeUuxG7H0vIr5X+qHkZvWnHmGBGXFYvh8z2E</code>：依次为类型、版本、内存、遍数、通道数，然后是 Base64 形式的盐值和密钥。</li>
 <li>打开一个文本为 <code>password</code> 的文件，并选中其全部字节。</li>
 <li>选择 <b>ARGON2</b>；<code>c29tZXNhbHQ</code> 是 <code>somesalt</code> 的 Base64 形式：在 <a class="ref" href="#row-kdfsalt">盐值</a> 中以文本输入 <code>somesalt</code>。</li>
 <li>在 <a class="ref" href="#row-argon2t">遍数</a> 中输入 2，在 <a class="ref" href="#row-argon2m">内存（KiB）</a> 中输入 19456，在 <a class="ref" href="#row-argon2p">并行度</a> 中输入 1，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">3C BD 35 6A 63 F2 79 4B B1 1B B1 F4 BC 8A F9 5F EA 87 91 9B D6 9C 79 86 04 65 C5 62 F8 7C CF 61</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">3C BD 35 6A 63 F2 79 4B B1 1B B1 F4 BC 8A F9 5F EA 87 91 9B D6 9C 79 86 04 65 C5 62 F8 7C CF 61</span></p>
 <p>字符串的最后一部分就是这些字节的 Base64 形式，所以口令正确。这些数值是 OWASP 对网站的最低要求。</p>
 </div>
 <div class="example" id="example-rfc9106">
 <h3>带秘密值和关联数据<a class="anchor" href="#example-rfc9106">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#rfc9106" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>选区</dt><dd>全部: <span class="mono">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>盐值</dt><dd><span class="mono">02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02</span></dd><dt>内存（KiB）</dt><dd><code>32</code></dd><dt>秘密值</dt><dd><span class="mono">03 03 03 03 03 03 03 03</span></dd><dt>关联数据</dt><dd><span class="mono">04 04 04 04 04 04 04 04 04 04 04 04</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>选区</dt><dd>全部: <span class="mono">01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01</span></dd><dt>盐值</dt><dd><span class="mono cp">02 02 02 02 02 02 02 02 02 02 02 02 02 02 02 02</span></dd><dt>内存（KiB）</dt><dd><code>32</code></dd><dt>秘密值</dt><dd><span class="mono cp">03 03 03 03 03 03 03 03</span></dd><dt>关联数据</dt><dd><span class="mono cp">04 04 04 04 04 04 04 04 04 04 04 04</span></dd></dl>
 <ol>
 <li>打开一个由 32 个字节 <code>01</code> 组成的文件，并全部选中。</li>
 <li>选择 <b>ARGON2</b>，在 <a class="ref" href="#row-kdfsalt">盐值</a> 中输入 16 个字节 <code>02</code>，在 <a class="ref" href="#row-argon2m">内存（KiB）</a> 中输入 32。</li>
 <li>在 <a class="ref" href="#row-argon2k">秘密值</a> 中输入 8 个字节 <code>03</code>，在 <a class="ref" href="#row-argon2x">关联数据</a> 中输入 12 个字节 <code>04</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">0D 64 0D F5 8D 78 76 6C 08 C0 37 A3 4A 8B 53 C9 D0 1E F0 45 2D 75 B6 5E B5 25 20 E9 6B 01 E6 59</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">0D 64 0D F5 8D 78 76 6C 08 C0 37 A3 4A 8B 53 C9 D0 1E F0 45 2D 75 B6 5E B5 25 20 E9 6B 01 E6 59</span></p>
 <p>RFC 9106 的 Argon2id 向量：32 KiB 是 4 个通道的最小值。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/argon2/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>盐值</dt><dd><code>somesalt</code> · <span class="mono">73 6F 6D 65 73 61 6C 74</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>盐值</dt><dd><code class="cp">somesalt</code> · <span class="mono cp">73 6F 6D 65 73 61 6C 74</span></dd></dl>
 <ol>
 <li>取消选择。</li>
 <li>选择 <b>ARGON2</b>，在 <a class="ref" href="#row-kdfsalt">盐值</a> 中以文本输入 <code>somesalt</code>，然后点按 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">5D F1 C6 36 D7 25 DA 11 66 7A 10 EE F7 EF C4 AF 28 7A DF 51 FF 24 34 D1 B3 23 42 00 36 6E 07 CC</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">5D F1 C6 36 D7 25 DA 11 66 7A 10 EE F7 EF C4 AF 28 7A DF 51 FF 24 34 D1 B3 23 42 00 36 6E 07 CC</span></p>
 <p>空口令的密钥。盐值不能为空：ARGON2 至少需要 8 个字节。</p>
 </div>
 </section>

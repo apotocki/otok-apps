@@ -7,8 +7,8 @@
 <title>QR Code · Otok Hex algoritmaları</title>
 <meta name="description" content="Seçili baytları, en çok 2331 bayt, QR kodu olarak çizer: her telefonun kamerasının okuyabildiği bir PNG resmi.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -53,11 +53,11 @@
 <p>Burada sonuç yaklaşık 1000 piksel genişliğinde bir PNG resmidir; adına <code>.png</code> eklenir ve resim olarak açılır. Beyaz kenar kodun parçasıdır, kesmeyin.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-link">
 <h3>Başka bir telefona bağlantı<a class="anchor" href="#example-link">#</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>https://apps.otok-dev.com/hex/</code> · <span class="mono">68 74 74 70 73 3A 2F 2F 61 70 70 73 2E 6F 74 6F 6B 2D 64 65 76 2E 63 6F 6D 2F 68 65 78 2F</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">68 74 74 70 73 3A 2F 2F 61 70 70 73 2E 6F 74 6F 6B 2D 64 65 76 2E 63 6F 6D 2F 68 65 78 2F</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">https://apps.otok-dev.com/hex/</code> · <span class="mono cp">68 74 74 70 73 3A 2F 2F 61 70 70 73 2E 6F 74 6F 6B 2D 64 65 76 2E 63 6F 6D 2F 68 65 78 2F</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">68 74 74 70 73 3A 2F 2F 61 70 70 73 2E 6F 74 6F 6B 2D 64 65 76 2E 63 6F 6D 2F 68 65 78 2F</span></dd></dl>
 <ol>
 <li><code>https://apps.otok-dev.com/hex/</code> metnini içeren bir dosya açın ve bütün baytlarını seçin.</li>
 <li>Algoritma bölümünde <b>QR Code</b> algoritmasını seçin (“Dışa Aktarma” grubu) ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: resim yeni bir sekmede açılır.</li>
@@ -69,7 +69,7 @@
 </div>
 <div class="example" id="example-wifi">
 <h3>Dosyanın bir bölümünden Wi-Fi parolası<a class="anchor" href="#example-wifi">#</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>Guests: WIFI:T:WPA;S:Guest;P:hello-2026;;</code> · <span class="mono">47 75 65 73 74 73 3A 20 57 49 46 49 3A 54 3A 57 50 41 3B 53 3A 47 75 65 73 74 3B 50 3A 68 65 6C 6C 6F 2D 32 30 32 36 3B 3B</span></dd><dt>Seçim</dt><dd>ofset 8, boyut 33: <span class="mono">57 49 46 49 3A 54 3A 57 50 41 3B 53 3A 47 75 65 73 74 3B 50 3A 68 65 6C 6C 6F 2D 32 30 32 36 3B 3B</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Guests: WIFI:T:WPA;S:Guest;P:hello-2026;;</code> · <span class="mono cp">47 75 65 73 74 73 3A 20 57 49 46 49 3A 54 3A 57 50 41 3B 53 3A 47 75 65 73 74 3B 50 3A 68 65 6C 6C 6F 2D 32 30 32 36 3B 3B</span></dd><dt>Seçim</dt><dd>ofset 8, boyut 33: <span class="mono">57 49 46 49 3A 54 3A 57 50 41 3B 53 3A 47 75 65 73 74 3B 50 3A 68 65 6C 6C 6F 2D 32 30 32 36 3B 3B</span></dd></dl>
 <ol>
 <li><code>Guests: WIFI:T:WPA;S:Guest;P:hello-2026;;</code> metnini içeren bir dosya açın ve <code>WIFI:</code> ile başlayan son 33 baytı seçin.</li>
 <li>Algoritma bölümünde <b>QR Code</b> algoritmasını seçin (“Dışa Aktarma” grubu) ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: resim yeni bir sekmede açılır.</li>

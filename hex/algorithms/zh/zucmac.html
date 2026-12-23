@@ -7,8 +7,8 @@
 <title>ZUC MAC · Otok Hex 算法</title>
 <meta name="description" content="中国序列密码祖冲之（ZUC）的 MAC：LTE 与 5G 的 128-EIA3（4 字节标签），ZUC-256 的 4、8、16 字节标签。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -94,69 +94,69 @@
 <p>标签为 4 字节，ZUC-256 的取 <a class="ref" href="#row-zuctagsz">标签长度（字节）</a>。扩展名标出类型：<code>.128-eia3</code>, <code>.zuc-128-mac</code>, <code>.zuc-256-mac</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-eia3">
 <h3>128-EIA3<a class="anchor" href="#example-eia3">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#eia3" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>计数器</dt><dd><code>2839566810</code></dd><dt>承载</dt><dd><code>10</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><span class="mono cp">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>计数器</dt><dd><code class="cp">2839566810</code></dd><dt>承载</dt><dd><code>10</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>打开一个文本为 <code>The quick brown fox jumps over the lazy dog</code> 的文件，并选中它的全部字节。</li>
 <li>在“算法”部分选择 <b>ZUC MAC</b>（“哈希”组）；<a class="ref" href="#row-zucmactype">类型</a> 为 128-EIA3。</li>
 <li>在 <a class="ref" href="#row-zuckey">密钥</a> 中输入这 16 个字节 <code>C9 E6 CE C4 … AB 0A</code>，在 <a class="ref" href="#row-zuccount">计数器</a> 中输入 2839566810 (0xA94059DA)，在 <a class="ref" href="#row-zucbearer">承载</a> 中输入 10，并在 <a class="ref" href="#row-zucdirection">方向</a> 中选 1。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：标签在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">7D B0 48 C7</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">7D B0 48 C7</span></p>
 <p>3GPP 第二个测试集的密钥、COUNT、BEARER 和 DIRECTION，作用于一个由整字节构成的句子。</p>
 </div>
 <div class="example" id="example-part">
 <h3>文件一部分的标签<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#part" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Message: The quick brown fox jumps over the lazy dog.</code> · <span class="mono">4D 65 73 73 61 67 65 3A 20 54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67 2E</span></dd><dt>选区</dt><dd>偏移 9，大小 43: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>计数器</dt><dd><code>2839566810</code></dd><dt>承载</dt><dd><code>10</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Message: The quick brown fox jumps over the lazy dog.</code> · <span class="mono cp">4D 65 73 73 61 67 65 3A 20 54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67 2E</span></dd><dt>选区</dt><dd>偏移 9，大小 43: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>密钥</dt><dd><span class="mono cp">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>计数器</dt><dd><code class="cp">2839566810</code></dd><dt>承载</dt><dd><code>10</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>打开一个文本为 <code>Message: The quick brown fox jumps over the lazy dog.</code> 的文件。</li>
 <li>选中这个句子的 43 个字节：从偏移 9 开始。</li>
 <li>选择 <b>ZUC MAC</b>，输入第一个示例的密钥、COUNT、BEARER 和 DIRECTION，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">7D B0 48 C7</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">7D B0 48 C7</span></p>
 <p>只计算选中的字节：结果与第一个示例相同。</p>
 </div>
 <div class="example" id="example-rawiv">
 <h3>使用 EIA3 IV 的 ZUC-128<a class="anchor" href="#example-rawiv">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#rawiv" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>类型</dt><dd><code>ZUC-128</code></dd><dt>密钥</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>IV</dt><dd><span class="mono">A9 40 59 DA 50 00 00 00 29 40 59 DA 50 00 80 00</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>选区</dt><dd>全部: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>类型</dt><dd><code>ZUC-128</code></dd><dt>密钥</dt><dd><span class="mono cp">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>IV</dt><dd><span class="mono cp">A9 40 59 DA 50 00 00 00 29 40 59 DA 50 00 80 00</span></dd></dl>
 <ol>
 <li>打开第一个示例的文件，并选中它的全部字节。</li>
 <li>选择 <b>ZUC MAC</b>，在 <a class="ref" href="#row-zucmactype">类型</a> 中选 ZUC-128，并输入第一个示例的密钥。</li>
 <li>在 <a class="ref" href="#row-iv">IV</a> 中输入这 16 个字节 <code>A9 40 59 DA 50 00 00 00 29 40 59 DA 50 00 80 00</code>，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">7D B0 48 C7</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">7D B0 48 C7</span></p>
 <p>第一个示例的标签：EIA3 就是使用这个 IV 的 ZUC-128 MAC——COUNT、BEARER（左移 3 位）和零，重复两次，第 8 和第 14 字节的最高位由 DIRECTION 翻转。</p>
 </div>
 <div class="example" id="example-zuc256">
 <h3>ZUC-256<a class="anchor" href="#example-zuc256">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#zuc256" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>类型</dt><dd><code>ZUC-256</code></dd><dt>密钥</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>类型</dt><dd><code>ZUC-256</code></dd><dt>密钥</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
 <ol>
 <li>打开一个由 50 个零字节构成的文件，并全部选中。</li>
 <li>选择 <b>ZUC MAC</b>，在 <a class="ref" href="#row-zucmactype">类型</a> 中选 ZUC-256，在 <a class="ref" href="#row-zuckey">密钥</a> 中输入 32 个零字节，在 <a class="ref" href="#row-iv">IV</a> 中输入 25 个零字节，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">9B 97 2A 74</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">9B 97 2A 74</span></p>
 <p>ZUC-256 论文中的第一个 MAC 示例：400 个零位，密钥和 IV 全零，4 字节标签。</p>
 </div>
 <div class="example" id="example-zuc256tag16">
 <h3>ZUC-256 的 16 字节标签<a class="anchor" href="#example-zuc256tag16">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#zuc256tag16" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>类型</dt><dd><code>ZUC-256</code></dd><dt>密钥</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>标签长度（字节）</dt><dd><code>16</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>选区</dt><dd>全部: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>类型</dt><dd><code>ZUC-256</code></dd><dt>密钥</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>IV</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>标签长度（字节）</dt><dd><code>16</code></dd></dl>
 <ol>
 <li>按上一个示例操作，在点按 <a class="ref" href="#row-run">运行</a> 之前在 <a class="ref" href="#row-zuctagsz">标签长度（字节）</a> 中选 16。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">D8 5E 54 BB CB 96 00 96 70 84 C9 52 A1 65 4B 26</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">D8 5E 54 BB CB 96 00 96 70 84 C9 52 A1 65 4B 26</span></p>
 <p>同一论文中的 128 位标签：它并不以 4 字节标签开头，每种长度有自己的常数。</p>
 </div>
 <div class="example" id="example-empty">
 <h3>空输入<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zucmac/#empty" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>密钥</dt><dd><span class="mono">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>计数器</dt><dd><code>2839566810</code></dd><dt>承载</dt><dd><code>10</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>无（空输入）</dd><dt>密钥</dt><dd><span class="mono cp">C9 E6 CE C4 60 7C 72 DB 00 0A EF A8 83 85 AB 0A</span></dd><dt>计数器</dt><dd><code class="cp">2839566810</code></dd><dt>承载</dt><dd><code>10</code></dd><dt>方向</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>取消选择。</li>
 <li>选择 <b>ZUC MAC</b>，输入第一个示例的密钥、COUNT、BEARER 和 DIRECTION，然后点按 <a class="ref" href="#row-run">运行</a>：按钮上显示 <i>对空输入运行</i>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">73 7B 3D 84</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">73 7B 3D 84</span></p>
 <p>没有任何位，只有那两个窗口：空数据的标签仍取决于密钥和数据包的编号。</p>
 </div>
 </section>

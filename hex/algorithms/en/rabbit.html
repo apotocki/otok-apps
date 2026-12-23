@@ -7,8 +7,8 @@
 <title>RABBIT · Otok Hex algorithms</title>
 <meta name="description" content="A fast stream cipher from Denmark (RFC 4503) with a 128-bit key. Few programs have it.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -78,39 +78,39 @@
 <p>Encrypt adds <code>.rabbit</code>, Decrypt takes it off again, or adds <code>.decrypted</code>. The result has only the encrypted data, as long as the input. Neither the key nor the IV is in it, so keep the IV too.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-encrypt">
 <h3>A sentence encrypted<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rabbit/#encrypt" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>The quick brown fox jumps over the lazy dog</code> and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>RABBIT</b> (group Encryption); <a class="ref" href="#row-operation_type">Mode</a> is Encrypt.</li>
 <li>Type the 16 bytes <code>00 01 02 … 0E 0F</code> into <a class="ref" href="#row-rabbitkey">Key</a> and the 8 bytes <code>F0 F1 F2 F3 F4 F5 F6 F7</code> into <a class="ref" href="#row-iv">IV</a>.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the result opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></p>
 <p>OpenSSL doesn’t have this cipher; the C++ library Crypto++ does. A key like this one is for trying only.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>And back<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rabbit/#decrypt" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></dd><dt>Selection</dt><dd>all: <span class="mono">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></dd><dt>Mode</dt><dd><code>Decrypt</code></dd><dt>Key</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></dd><dt>Selection</dt><dd>all: <span class="mono">07 8C 63 8A DE 03 C9 1D 4E 3C 55 F2 69 E0 C7 8C 87 C9 05 2C 67 E3 CB F4 EC 00 84 6F 79 A7 47 6E 7F 10 56 44 39 B0 2B 8C 2B 7A 03</span></dd><dt>Mode</dt><dd><code>Decrypt</code></dd><dt>Key</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7</span></dd></dl>
 <ol>
 <li>Open the result of the first example and select all of its bytes.</li>
 <li>Choose <b>RABBIT</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decrypt, type the key and the IV of the first example and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Encrypt does the same here. With another key there is no error, only senseless bytes.</p>
 </div>
 <div class="example" id="example-known">
 <h3>A published example<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/rabbit/#known" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Key</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Key</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
 <ol>
 <li>Open a file with the bytes <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> and select all of them.</li>
 <li>Choose <b>RABBIT</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Encrypt and type the 16 bytes <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> into <a class="ref" href="#row-rabbitkey">Key</a>.</li>
 <li>Leave <a class="ref" href="#row-iv">IV</a> empty and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">02 F7 4A 1C 26 45 6B F5 EC D6 A5 36 F0 54 57 B1</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">02 F7 4A 1C 26 45 6B F5 EC D6 A5 36 F0 54 57 B1</span></p>
 <p>The first example of RFC 4503, without an IV: a quick check of any Rabbit program. The RFC writes the key, the IV and every 16 bytes of the stream in the reverse order.</p>
 </div>
 </section>

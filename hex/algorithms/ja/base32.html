@@ -7,8 +7,8 @@
 <title>Base32 · Otok Hex のアルゴリズム</title>
 <meta name="description" content="バイトを大文字と小文字を混ぜない英数字で表し、5 バイトが 8 文字になります。認証アプリの秘密鍵や、読み上げたり手で入力したりするコードに使われます。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -65,78 +65,78 @@
 <p>Base32：拡張子が種類を示します：<code>.base32</code>、<code>.base32hex</code>、<code>.base32cf</code>、<code>.z-base32</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="コピー" data-copied="コピーしました">
 <h2>例</h2>
 <div class="example" id="example-text">
 <h3>テキストのエンコード<a class="anchor" href="#example-text">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#text" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">66 6F 6F 62 61 72</span></dd></dl>
 <ol>
 <li>テキスト <code>foobar</code>（6 バイト）のファイルを開き、すべてのバイトを選択します。</li>
 <li>「アルゴリズム」セクションで <b>Base32</b>（「エンコーダー」グループ）を選びます。<a class="ref" href="#row-operation_type">モード</a> は「エンコード」、<a class="ref" href="#row-b32_type">種類</a> は RFC 4648 です。</li>
 <li><a class="ref" href="#row-run">実行</a> をタップします。テキストが新しいタブで開きます。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">MZXW6YTBOI======</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">MZXW6YTBOI======</code></p>
 <p>RFC 4648 のテストベクトルです。10 文字に <code>=</code> を 6 個加えて 16 文字になります。</p>
 </div>
 <div class="example" id="example-hex">
 <h3>HEX の文字<a class="anchor" href="#example-hex">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#hex" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>種類</dt><dd><code>HEX</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>種類</dt><dd><code>HEX</code></dd></dl>
 <ol>
 <li>最初の例のファイルを開き、そのバイトをすべて選択します。</li>
 <li><b>Base32</b> を選び、<a class="ref" href="#row-b32_type">種類</a> で HEX を選んで <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">CPNMUOJ1E8======</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">CPNMUOJ1E8======</code></p>
 <p>RFC にある base32hex のベクトルです。名前に反して 16 進ではなく、V までの文字を使います。</p>
 </div>
 <div class="example" id="example-crockford">
 <h3>手で入力するコード<a class="anchor" href="#example-crockford">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#crockford" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>種類</dt><dd><code>Crockford&#x27;s</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>種類</dt><dd><code>Crockford&#x27;s</code></dd></dl>
 <ol>
 <li>最初の例のファイルを開き、そのバイトをすべて選択します。</li>
 <li><b>Base32</b> を選び、<a class="ref" href="#row-b32_type">種類</a> で Crockford&#x27;s を選んで <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">CSQPYRK1E8</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">CSQPYRK1E8</code></p>
 <p><code>=</code> も、数字と見間違えやすい文字もありません。</p>
 </div>
 <div class="example" id="example-typed">
 <h3>入力されたコードのデコード<a class="anchor" href="#example-typed">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#typed" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>csqp-yrkl</code> · <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>モード</dt><dd><code>デコード</code></dd><dt>種類</dt><dd><code>Crockford&#x27;s</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">csqp-yrkl</code> · <span class="mono cp">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">63 73 71 70 2D 79 72 6B 6C</span></dd><dt>モード</dt><dd><code>デコード</code></dd><dt>種類</dt><dd><code>Crockford&#x27;s</code></dd></dl>
 <ol>
 <li>テキスト <code>csqp-yrkl</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>Base32</b> を選び、<a class="ref" href="#row-operation_type">モード</a> を「デコード」にし、<a class="ref" href="#row-b32_type">種類</a> で Crockford&#x27;s を選んで <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">fooba</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">fooba</code></p>
 <p>小文字、ハイフン、<code>1</code> のつもりの <code>l</code> があっても、<code>CSQPYRK1</code> と読まれます。</p>
 </div>
 <div class="example" id="example-zbase32">
 <h3>z-base-32<a class="anchor" href="#example-zbase32">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#zbase32" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>foobar</code> · <span class="mono">66 6F 6F 62 61 72</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>種類</dt><dd><code>z-base-32</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">foobar</code> · <span class="mono cp">66 6F 6F 62 61 72</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">66 6F 6F 62 61 72</span></dd><dt>種類</dt><dd><code>z-base-32</code></dd></dl>
 <ol>
 <li>最初の例のファイルを開き、そのバイトをすべて選択します。</li>
 <li><b>Base32</b> を選び、<a class="ref" href="#row-b32_type">種類</a> で z-base-32 を選んで <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">c3zs6aubqe</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">c3zs6aubqe</code></p>
 <p>小文字で、<code>=</code> はありません。読みやすい文字ほど多く現れます。</p>
 </div>
 <div class="example" id="example-decode">
 <h3>デコード<a class="anchor" href="#example-decode">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#decode" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>MZXW6YTBOI======</code> · <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>モード</dt><dd><code>デコード</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">MZXW6YTBOI======</code> · <span class="mono cp">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">4D 5A 58 57 36 59 54 42 4F 49 3D 3D 3D 3D 3D 3D</span></dd><dt>モード</dt><dd><code>デコード</code></dd></dl>
 <ol>
 <li>テキスト <code>MZXW6YTBOI======</code> のファイルを開き、すべてのバイトを選択します。</li>
 <li><b>Base32</b> を選び、<a class="ref" href="#row-operation_type">モード</a> を「デコード」にして <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text">foobar</code></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <code class="result-text cp">foobar</code></p>
 <p>最初の例の逆です。<code>=</code> がないとエラーになります。</p>
 </div>
 <div class="example" id="example-secret">
 <h3>認証アプリの秘密鍵<a class="anchor" href="#example-secret">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/base32/#secret" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
-<dl class="io"><dt>ファイル</dt><dd><code>secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> · <span class="mono">73 65 63 72 65 74 3D 4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50 26 69 73 73 75 65 72 3D 6D 65</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 16: <span class="mono">4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50</span></dd><dt>モード</dt><dd><code>デコード</code></dd></dl>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> · <span class="mono cp">73 65 63 72 65 74 3D 4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50 26 69 73 73 75 65 72 3D 6D 65</span></dd><dt>選択範囲</dt><dd>オフセット 7、サイズ 16: <span class="mono">4A 42 53 57 59 33 44 50 45 48 50 4B 33 50 58 50</span></dd><dt>モード</dt><dd><code>デコード</code></dd></dl>
 <ol>
 <li>テキスト <code>secret=JBSWY3DPEHPK3PXP&amp;issuer=me</code> のファイルを開きます。こうしたアプリが読み取る QR コードのアドレスの一部です。</li>
 <li>16 文字の <code>JBSWY3DPEHPK3PXP</code> を選択します（オフセット 7 から）。</li>
 <li><b>Base32</b> を選び、<a class="ref" href="#row-operation_type">モード</a> を「デコード」にして <a class="ref" href="#row-run">実行</a> をタップします。</li>
 </ol>
-<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono">48 65 6C 6C 6F 21 DE AD BE EF</span></p>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">48 65 6C 6C 6F 21 DE AD BE EF</span></p>
 <p>コードの計算に使われる 10 バイトの鍵です。秘密鍵を空白入りの小文字で表示するサービスもあります。その場合は、先に大文字に直して空白を取り除いてください。</p>
 </div>
 </section>

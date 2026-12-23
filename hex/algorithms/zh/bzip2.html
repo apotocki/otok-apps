@@ -7,8 +7,8 @@
 <title>BZIP2 · Otok Hex 算法</title>
 <meta name="description" content="Unix 和 Linux 的 .bz2 文件：压缩文本比 Deflate 更小，但更慢。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -70,37 +70,37 @@
 <p>“压缩”加上 <code>.bz2</code>，“解压”再把它去掉，或加上 <code>.extracted</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-compress">
 <h3>压缩一段文本<a class="anchor" href="#example-compress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bzip2/#compress" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
 <ol>
 <li>打开内容为 <code>Hello Hello Hello Hello!</code> 的文件，并选中全部字节。</li>
 <li>在“算法”部分选择 <b>BZIP2</b>（“压缩”组）；<a class="ref" href="#row-operation_type">模式</a> 为“压缩”。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
 <p>47 个字节，比文本的 24 个还多：仅文件头和校验和就占 20 多个。BZIP2 从几百个字节起才划算。</p>
 </div>
 <div class="example" id="example-decompress">
 <h3>再还原<a class="anchor" href="#example-decompress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bzip2/#decompress" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>选区</dt><dd>全部: <span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>模式</dt><dd><code>解压</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>选区</dt><dd>全部: <span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>模式</dt><dd><code>解压</code></dd></dl>
 <ol>
 <li>打开包含字节 <code>42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</code> 的文件并全部选中。</li>
 <li>选择 <b>BZIP2</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解压”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>请准确选中压缩数据：其末尾之后若有多余的字节，会报错。</p>
 </div>
 <div class="example" id="example-block">
 <h3>更小的块<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bzip2/#block" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>块大小 (×100k)</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>块大小 (×100k)</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>打开内容为 <code>Hello Hello Hello Hello!</code> 的文件，并选中全部字节。</li>
 <li>选择 <b>BZIP2</b>，将 <a class="ref" href="#row-bzbsz">块大小 (×100k)</a> 设为 1，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">42 5A 68 31 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">42 5A 68 31 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
 <p>与第一个例子相比只有第四个字节不同，是 <code>31</code> 而不是 <code>39</code>：<code>BZh</code> 后面的数字就是块大小。</p>
 </div>
 </section>

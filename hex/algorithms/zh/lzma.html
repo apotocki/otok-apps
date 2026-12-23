@@ -7,8 +7,8 @@
 <title>LZMA/LZMA2 · Otok Hex 算法</title>
 <meta name="description" content="7-Zip 和 .xz 的压缩算法：结果非常小，压缩慢，解压较快。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -71,37 +71,37 @@
 <p>“压缩”对 LZMA2 加上 <code>.xz</code>，对 LZMA 加上 <code>.lzma</code>；“解压”会去掉其中任一个，或加上 <code>.extracted</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-compress">
 <h3>压缩一段文本<a class="anchor" href="#example-compress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lzma/#compress" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
 <ol>
 <li>打开内容为 <code>Hello Hello Hello Hello!</code> 的文件，并选中全部字节。</li>
 <li>在“算法”部分选择 <b>LZMA/LZMA2</b>（“压缩”组）；<a class="ref" href="#row-operation_type">模式</a> 为“压缩”。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></p>
 <p>文本 24 个字节，结果 72 个：大部分是 <code>.xz</code> 的文件头和校验和。这种格式是为文件设计的。</p>
 </div>
 <div class="example" id="example-xz">
 <h3>.xz 文件<a class="anchor" href="#example-xz">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lzma/#xz" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></dd><dt>选区</dt><dd>全部</dd><dt>模式</dt><dd><code>解压</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</span></dd><dt>选区</dt><dd>全部</dd><dt>模式</dt><dd><code>解压</code></dd></dl>
 <ol>
 <li>打开包含字节 <code>FD 37 7A 58 5A 00 00 04 E6 D6 B4 46 02 00 21 01 1C 00 00 00 10 CF 58 CC E0 00 17 00 0C 5D 00 24 19 49 98 6F 10 52 FC 5D 7F 7C 00 00 F1 E3 37 07 FF 96 CB 8B 00 01 28 18 D7 83 B7 6E 1F B6 F3 7D 01 00 00 00 00 04 59 5A</code> 的文件并全部选中。</li>
 <li>选择 <b>LZMA/LZMA2</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解压”；<a class="ref" href="#row-lzmatype">格式</a> 为 LZMA2。点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>不需要指定预设：数据本身包含所需的一切。<code>.xz</code> 损坏时运行会以错误结束。</p>
 </div>
 <div class="example" id="example-lzma">
 <h3>.lzma 文件<a class="anchor" href="#example-lzma">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/lzma/#lzma" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>选区</dt><dd>全部: <span class="mono">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>模式</dt><dd><code>解压</code></dd><dt>格式</dt><dd><code>LZMA</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>选区</dt><dd>全部: <span class="mono">5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</span></dd><dt>模式</dt><dd><code>解压</code></dd><dt>格式</dt><dd><code>LZMA</code></dd></dl>
 <ol>
 <li>打开包含字节 <code>5D 00 00 00 04 FF FF FF FF FF FF FF FF 00 24 19 49 98 6F 10 52 FC 5E 07 5A 07 FF FF C0 1F 00 00</code> 的文件并全部选中。</li>
 <li>选择 <b>LZMA/LZMA2</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解压”，<a class="ref" href="#row-lzmatype">格式</a> 设为 LZMA。点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>文件头有 13 个字节：参数、字典大小和数据长度；这里的长度是八个 <code>FF</code>，表示未知，数据末尾有结束标记。</p>
 </div>
 </section>

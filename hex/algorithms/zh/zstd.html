@@ -7,8 +7,8 @@
 <title>ZSTD · Otok Hex 算法</title>
 <meta name="description" content="Zstandard，.zst 文件：比 Deflate 更小也更快。用于 Linux 软件包、网页、备份。">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -70,47 +70,47 @@
 <p>“压缩”加上 <code>.zst</code>，“解压”再把它去掉，或加上 <code>.extracted</code>。</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="复制" data-copied="已复制">
 <h2>示例</h2>
 <div class="example" id="example-compress">
 <h3>压缩一段文本<a class="anchor" href="#example-compress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zstd/#compress" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
 <ol>
 <li>打开内容为 <code>Hello Hello Hello Hello!</code> 的文件，并选中全部字节。</li>
 <li>在“算法”部分选择 <b>ZSTD</b>（“压缩”组）；<a class="ref" href="#row-operation_type">模式</a> 为“压缩”。</li>
 <li>点按 <a class="ref" href="#row-run">运行</a>：结果在新标签页中打开。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></p>
 <p>文本 24 个字节，结果 26 个：文件头 6 个，块之前 3 个，校验和 4 个。<code>zstd</code> 程序还会把文件长度写入文件头，所以它的字节可能不同；两者还原后相同。</p>
 </div>
 <div class="example" id="example-nocheck">
 <h3>不带校验和<a class="anchor" href="#example-nocheck">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zstd/#nocheck" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>校验和</dt><dd><code>否</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>选区</dt><dd>全部: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>校验和</dt><dd><code>否</code></dd></dl>
 <ol>
 <li>打开内容为 <code>Hello Hello Hello Hello!</code> 的文件，并选中全部字节。</li>
 <li>选择 <b>ZSTD</b>，将 <a class="ref" href="#row-zstdcheck">校验和</a> 设为“否”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono">28 B5 2F FD 00 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11</span></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">28 B5 2F FD 00 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11</span></p>
 <p>短 4 个字节；第五个字节是帧的描述，为 <code>00</code> 而不是 <code>04</code>。</p>
 </div>
 <div class="example" id="example-decompress">
 <h3>再还原<a class="anchor" href="#example-decompress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zstd/#decompress" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></dd><dt>选区</dt><dd>全部: <span class="mono">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></dd><dt>模式</dt><dd><code>解压</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></dd><dt>选区</dt><dd>全部: <span class="mono">28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</span></dd><dt>模式</dt><dd><code>解压</code></dd></dl>
 <ol>
 <li>打开包含字节 <code>28 B5 2F FD 04 58 6D 00 00 38 48 65 6C 6C 6F 20 21 01 00 99 4B 11 B1 2A E8 6F</code> 的文件并全部选中。</li>
 <li>选择 <b>ZSTD</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解压”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>不需要指定级别和校验和：数据本身包含所需的一切。</p>
 </div>
 <div class="example" id="example-frames">
 <h3>连续两个帧<a class="anchor" href="#example-frames">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/zstd/#frames" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
-<dl class="io"><dt>文件</dt><dd><span class="mono">28 B5 2F FD 04 58 31 00 00 48 65 6C 6C 6F 20 CB 1F 1B D7 28 B5 2F FD 04 58 31 00 00 57 6F 72 6C 64 21 9D 86 47 14</span></dd><dt>选区</dt><dd>全部: <span class="mono">28 B5 2F FD 04 58 31 00 00 48 65 6C 6C 6F 20 CB 1F 1B D7 28 B5 2F FD 04 58 31 00 00 57 6F 72 6C 64 21 9D 86 47 14</span></dd><dt>模式</dt><dd><code>解压</code></dd></dl>
+<dl class="io"><dt>文件</dt><dd><span class="mono cp">28 B5 2F FD 04 58 31 00 00 48 65 6C 6C 6F 20 CB 1F 1B D7 28 B5 2F FD 04 58 31 00 00 57 6F 72 6C 64 21 9D 86 47 14</span></dd><dt>选区</dt><dd>全部: <span class="mono">28 B5 2F FD 04 58 31 00 00 48 65 6C 6C 6F 20 CB 1F 1B D7 28 B5 2F FD 04 58 31 00 00 57 6F 72 6C 64 21 9D 86 47 14</span></dd><dt>模式</dt><dd><code>解压</code></dd></dl>
 <ol>
 <li>打开包含字节 <code>28 B5 2F FD 04 58 31 00 00 48 65 6C 6C 6F 20 CB 1F 1B D7 28 B5 2F FD 04 58 31 00 00 57 6F 72 6C 64 21 9D 86 47 14</code> 的文件并全部选中。</li>
 <li>选择 <b>ZSTD</b>，将 <a class="ref" href="#row-operation_type">模式</a> 设为“解压”，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
 </ol>
-<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text">Hello World!</code></p>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <code class="result-text cp">Hello World!</code></p>
 <p>压缩文件可以首尾相接成一个，<code>pzstd</code> 也会把大文件写成许多帧：解压时依次得到各自的内容。</p>
 </div>
 </section>

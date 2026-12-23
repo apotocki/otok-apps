@@ -7,8 +7,8 @@
 <title>CRC-64 · Otok Hex algoritmaları</title>
 <meta name="description" content="64 bitlik döngüsel artıklık denetimleri: ECMA-182 ve XZ dosyalarının CRC-64&#x27;ü; “Varyant” satırı parametreleri seçer.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -101,42 +101,42 @@
 <p>CRC-64 8 bayttır ve en anlamlı bayt önce gösterilir; bir .xz dosyası onu en düşük anlamlı bayt önce saklar.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-check">
 <h3>Kontrol değeri<a class="anchor" href="#example-check">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#check" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Varyant</dt><dd><code>CRC-64 (ECMA-182)</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Varyant</dt><dd><code>CRC-64 (ECMA-182)</code></dd></dl>
 <ol>
 <li><code>123456789</code> metnini içeren bir dosya açın (9 bayt) ve tüm baytlarını seçin.</li>
 <li>“Algoritma” bölümünde <b>CRC-64</b> algoritmasını seçin.</li>
 <li><a class="ref" href="#row-crcvariant">Varyant</a> satırında <b>CRC-64 (ECMA-182)</b> varyantını seçin.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-result">Sonuç</a>: <code class="result">0x6C40 DF5F 0B49 7347</code></p>
+<p><a class="ref" href="#row-result">Sonuç</a>: <code class="result cp">0x6C40 DF5F 0B49 7347</code></p>
 <p>Varyantın yukarıdaki tablodaki kontrol değeri.</p>
 </div>
 <div class="example" id="example-xz">
 <h3>Başka bir varyant: CRC-64/XZ<a class="anchor" href="#example-xz">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#xz" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Varyant</dt><dd><code>CRC-64/XZ</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Varyant</dt><dd><code>CRC-64/XZ</code></dd></dl>
 <ol>
 <li><code>123456789</code> metnini içeren bir dosya açın (9 bayt) ve tüm baytlarını seçin.</li>
 <li>“Algoritma” bölümünde <b>CRC-64</b> algoritmasını seçin.</li>
 <li><a class="ref" href="#row-crcvariant">Varyant</a> satırında <b>CRC-64/XZ</b> varyantını seçin.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-result">Sonuç</a>: <code class="result">0x995D C9BB DF19 39FA</code></p>
+<p><a class="ref" href="#row-result">Sonuç</a>: <code class="result cp">0x995D C9BB DF19 39FA</code></p>
 <p>Aynı baytlar, başka bir varyant: başka bir CRC. Bu metnin bir .xz dosyasının saklayacağı denetim.</p>
 </div>
 <div class="example" id="example-custom">
 <h3>Listede olmayan bir CRC<a class="anchor" href="#example-custom">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/crc64/#custom" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>123456789</code> · <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Varyant</dt><dd><code>Özel</code></dd><dt>Polinom</dt><dd><code>0x1B</code></dd><dt>Başlangıç Değeri</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>Son XOR</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>Girdiyi Yansıt</dt><dd><code>Evet</code></dd><dt>Çıktıyı Yansıt</dt><dd><code>Evet</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">123456789</code> · <span class="mono cp">31 32 33 34 35 36 37 38 39</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">31 32 33 34 35 36 37 38 39</span></dd><dt>Varyant</dt><dd><code>Özel</code></dd><dt>Polinom</dt><dd><code>0x1B</code></dd><dt>Başlangıç Değeri</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>Son XOR</dt><dd><code>0xFFFFFFFFFFFFFFFF</code></dd><dt>Girdiyi Yansıt</dt><dd><code>Evet</code></dd><dt>Çıktıyı Yansıt</dt><dd><code>Evet</code></dd></dl>
 <ol>
 <li><code>123456789</code> metnini içeren bir dosya açın (9 bayt) ve tüm baytlarını seçin.</li>
 <li>“Algoritma” bölümünde <b>CRC-64</b> algoritmasını seçin.</li>
 <li><a class="ref" href="#row-crcvariant">Varyant</a> satırında <b>Özel</b> seçeneğini seçin ve <a class="ref" href="#row-crcpoly">Polinom</a> değerini <code>1B</code>, <a class="ref" href="#row-crcinit">Başlangıç Değeri</a> ve <a class="ref" href="#row-crcxor">Son XOR</a> değerlerini <code>FFFFFFFFFFFFFFFF</code>, <a class="ref" href="#row-crcir">Girdiyi Yansıt</a> ve <a class="ref" href="#row-crcrr">Çıktıyı Yansıt</a> değerlerini <b>Evet</b> yapın.</li>
 <li><a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-result">Sonuç</a>: <code class="result">0xB909 56C7 75A4 1001</code></p>
+<p><a class="ref" href="#row-result">Sonuç</a>: <code class="result cp">0xB909 56C7 75A4 1001</code></p>
 <p>CRC kataloğundaki CRC-64/GO-ISO varyantının kontrol değeri; bu varyant listede yok: bu genişlikteki her CRC böyle ayarlanabilir.</p>
 </div>
 </section>

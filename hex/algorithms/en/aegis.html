@@ -7,8 +7,8 @@
 <title>AEGIS · Otok Hex algorithms</title>
 <meta name="description" content="A very fast cipher made of the rounds of AES (RFC 10032). Its tag shows any change.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -101,51 +101,51 @@
 <p>Encrypt adds <code>.aegis-128l</code> (by the type), Decrypt takes it off again, or adds <code>.decrypted</code>. The result has only the encrypted data and the tag: the key and the nonce aren&#x27;t in it, so keep the nonce too.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copy" data-copied="Copied">
 <h2>Examples</h2>
 <div class="example" id="example-encrypt">
 <h3>A sentence encrypted<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aegis/#encrypt" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Key</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Nonce</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Open a file with the text <code>The quick brown fox jumps over the lazy dog</code> and select all of its bytes.</li>
 <li>In the Algorithm section choose <b>AEGIS</b> (group Encryption); <a class="ref" href="#row-operation_type">Mode</a> is Encrypt, <a class="ref" href="#row-aegistype">Type</a> is AEGIS-128L.</li>
 <li>Type the 16 bytes <code>00 01 02 … 0E 0F</code> into <a class="ref" href="#row-aegiskey">Key</a> and the 16 bytes <code>F0 F1 F2 … FE FF</code> into <a class="ref" href="#row-nonce">Nonce</a>.</li>
 <li>Tap <a class="ref" href="#row-run">Run</a>: the result opens in a new tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">8B 18 0D 14 62 5F F3 6B 8D A7 A3 9C D7 7B F5 B9 91 06 8D 32 A5 82 63 36 1C AE 60 39 08 D5 36 EA 5F C8 05 49 7C 73 63 B4 63 00 8C 7F 97 DF FA 3A 08 18 02 C6 F3 CD F5 02 BA D9 1C E7 F5 A6 05 E3 9D AA 04 20 18 5E 6F 59 C6 B6 D6</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">8B 18 0D 14 62 5F F3 6B 8D A7 A3 9C D7 7B F5 B9 91 06 8D 32 A5 82 63 36 1C AE 60 39 08 D5 36 EA 5F C8 05 49 7C 73 63 B4 63 00 8C 7F 97 DF FA 3A 08 18 02 C6 F3 CD F5 02 BA D9 1C E7 F5 A6 05 E3 9D AA 04 20 18 5E 6F 59 C6 B6 D6</span></p>
 <p>The first 43 bytes are the sentence, the last 32 are the tag. libsodium calls it <code>crypto_aead_aegis128l_encrypt</code>. A key like this one is for trying only.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>And back<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aegis/#decrypt" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">8B 18 0D 14 62 5F F3 6B 8D A7 A3 9C D7 7B F5 B9 91 06 8D 32 A5 82 63 36 1C AE 60 39 08 D5 36 EA 5F C8 05 49 7C 73 63 B4 63 00 8C 7F 97 DF FA 3A 08 18 02 C6 F3 CD F5 02 BA D9 1C E7 F5 A6 05 E3 9D AA 04 20 18 5E 6F 59 C6 B6 D6</span></dd><dt>Selection</dt><dd>all</dd><dt>Mode</dt><dd><code>Decrypt</code></dd><dt>Key</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">8B 18 0D 14 62 5F F3 6B 8D A7 A3 9C D7 7B F5 B9 91 06 8D 32 A5 82 63 36 1C AE 60 39 08 D5 36 EA 5F C8 05 49 7C 73 63 B4 63 00 8C 7F 97 DF FA 3A 08 18 02 C6 F3 CD F5 02 BA D9 1C E7 F5 A6 05 E3 9D AA 04 20 18 5E 6F 59 C6 B6 D6</span></dd><dt>Selection</dt><dd>all</dd><dt>Mode</dt><dd><code>Decrypt</code></dd><dt>Key</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Nonce</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd></dl>
 <ol>
 <li>Open the result of the first example and select all of its bytes.</li>
 <li>Choose <b>AEGIS</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Decrypt, type the key and the nonce of the first example and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Decrypt with another key, nonce or associated data, or with one bit of the file changed, ends with an error.</p>
 </div>
 <div class="example" id="example-known">
 <h3>The example of RFC 10032<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aegis/#known" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Key</dt><dd><span class="mono">10 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Nonce</dt><dd><span class="mono">10 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><span class="mono cp">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Selection</dt><dd>all: <span class="mono">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Key</dt><dd><span class="mono cp">10 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd><dt>Nonce</dt><dd><span class="mono cp">10 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00</span></dd></dl>
 <ol>
 <li>Open a file with the bytes <code>00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> and select all of them.</li>
 <li>Choose <b>AEGIS</b>, set <a class="ref" href="#row-operation_type">Mode</a> to Encrypt and type the 16 bytes <code>10 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00</code> into <a class="ref" href="#row-aegiskey">Key</a>.</li>
 <li>Type the 16 bytes <code>10 00 02 00 00 00 00 00 00 00 00 00 00 00 00 00</code> into <a class="ref" href="#row-nonce">Nonce</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">C1 C0 E5 8B D9 13 00 6F EB A0 0F 4B 3C C3 59 4E 25 83 5B FB B2 16 32 17 6C F0 38 40 68 7C B9 68 CA CE 46 17 AF 1B D0 F7 D0 64 C6 39 A5 C7 9E E4</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">C1 C0 E5 8B D9 13 00 6F EB A0 0F 4B 3C C3 59 4E 25 83 5B FB B2 16 32 17 6C F0 38 40 68 7C B9 68 CA CE 46 17 AF 1B D0 F7 D0 64 C6 39 A5 C7 9E E4</span></p>
 <p>The first example for AEGIS-128L: a quick check of any AEGIS program. The first 16 bytes are the data, the other 32 the tag.</p>
 </div>
 <div class="example" id="example-aead">
 <h3>AEGIS-256 with associated data<a class="anchor" href="#example-aead">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/aegis/#aead" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
-<dl class="io"><dt>File</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Type</dt><dd><code>AEGIS-256</code></dd><dt>Key</dt><dd><span class="mono">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Associated Data</dt><dd><code>Invoice 42</code> · <span class="mono">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
+<dl class="io"><dt>File</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Selection</dt><dd>all: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Type</dt><dd><code>AEGIS-256</code></dd><dt>Key</dt><dd><span class="mono cp">00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16 17 18 19 1A 1B 1C 1D 1E 1F</span></dd><dt>Nonce</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span></dd><dt>Associated Data</dt><dd><code class="cp">Invoice 42</code> · <span class="mono cp">49 6E 76 6F 69 63 65 20 34 32</span></dd></dl>
 <ol>
 <li>Open the file of the first example and select all of its bytes.</li>
 <li>Choose <b>AEGIS</b> and set <a class="ref" href="#row-aegistype">Type</a> to AEGIS-256.</li>
 <li>Type the 32 bytes <code>00 01 02 … 1E 1F</code> into <a class="ref" href="#row-aegiskey">Key</a> and the 32 bytes <code>F0 F1 F2 … 0E 0F</code> into <a class="ref" href="#row-nonce">Nonce</a>.</li>
 <li>Enter the text <code>Invoice 42</code> in <a class="ref" href="#row-aad">Associated Data</a> and tap <a class="ref" href="#row-run">Run</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono">18 53 A1 63 13 C2 8A EF 43 AE 26 BC EA 71 A7 A4 E4 84 82 94 0E C5 33 47 2E EF 02 7E 16 27 5C 59 63 14 D4 57 A6 BD D2 A6 4E 9B 4D 74 FE A2 39 8C E0 A0 54 B8 95 FD 62 D6 74 4B B0 CA 5D EE 4E 84 56 69 94 5F 20 74 CB BA 3B 21 EB</span></p>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">18 53 A1 63 13 C2 8A EF 43 AE 26 BC EA 71 A7 A4 E4 84 82 94 0E C5 33 47 2E EF 02 7E 16 27 5C 59 63 14 D4 57 A6 BD D2 A6 4E 9B 4D 74 FE A2 39 8C E0 A0 54 B8 95 FD 62 D6 74 4B B0 CA 5D EE 4E 84 56 69 94 5F 20 74 CB BA 3B 21 EB</span></p>
 <p>The associated data isn’t in the result: Decrypt needs the same text again. libsodium calls it <code>crypto_aead_aegis256_encrypt</code>.</p>
 </div>
 </section>

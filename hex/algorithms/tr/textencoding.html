@@ -7,8 +7,8 @@
 <title>Text Encoding Converter · Otok Hex algoritmaları</title>
 <meta name="description" content="Aynı metin başka baytlarla: dosyanın kodlamasından (Görünüm bölümü) UTF-8, UTF-16, Windows, DOS ve başka kodlamalara.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -62,47 +62,47 @@
 <p>Text Encoding Converter: uzantı, kodlamanın küçük harflerle adıdır: <code>notes.txt.windows-1251</code>. Yeni sekme metni bu kodlamayla gösterir.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
 <h2>Örnekler</h2>
 <div class="example" id="example-utf16">
 <h3>UTF-8&#x27;den UTF-16&#x27;ya<a class="anchor" href="#example-utf16">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#utf16" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>Привет</code> · <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Sonuç Kodlaması</dt><dd><code>UTF-16LE</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Привет</code> · <span class="mono cp">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Sonuç Kodlaması</dt><dd><code>UTF-16LE</code></dd></dl>
 <ol>
 <li><code>Привет</code> metnini içeren UTF-8 bir dosya (12 bayt) açın ve bütün baytlarını seçin.</li>
 <li>Algoritma bölümünde <b>Text Encoding Converter</b> algoritmasını seçin (“Dönüştürücüler” grubu).</li>
 <li><a class="ref" href="#row-cvt_enc">Sonuç Kodlaması</a> satırını UTF-16LE yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun: sonuç yeni bir sekmede açılır.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">1F 04 40 04 38 04 32 04 35 04 42 04</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">1F 04 40 04 38 04 32 04 35 04 42 04</span></p>
 <p>Harf başına iki bayt, düşük bayt önce: <code>1F 04</code>, U+041F yani <code>П</code> harfidir.</p>
 </div>
 <div class="example" id="example-legacy">
 <h3>Eski bir program için metin<a class="anchor" href="#example-legacy">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#legacy" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>Привет</code> · <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Sonuç Kodlaması</dt><dd><code>windows-1251</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Привет</code> · <span class="mono cp">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">D0 9F D1 80 D0 B8 D0 B2 D0 B5 D1 82</span></dd><dt>Sonuç Kodlaması</dt><dd><code>windows-1251</code></dd></dl>
 <ol>
 <li>Aynı dosyayı açın ve bütün baytlarını seçin.</li>
 <li><b>Text Encoding Converter</b> algoritmasını seçin, <a class="ref" href="#row-cvt_enc">Sonuç Kodlaması</a> satırını windows-1251 yapın (“Kiril” grubu) ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">CF F0 E8 E2 E5 F2</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">CF F0 E8 E2 E5 F2</span></p>
 <p>Harf başına bir bayt. Geri dönmek için bu sonucun Kodlama satırını windows-1251 yapın ve UTF-8&#x27;e dönüştürün.</p>
 </div>
 <div class="example" id="example-missing">
 <h3>Kodlamada bulunmayan bir karakter<a class="anchor" href="#example-missing">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#missing" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><code>Café, 5 €</code> · <span class="mono">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>Sonuç Kodlaması</dt><dd><code>ISO-8859-1</code></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Café, 5 €</code> · <span class="mono cp">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">43 61 66 C3 A9 2C 20 35 20 E2 82 AC</span></dd><dt>Sonuç Kodlaması</dt><dd><code>ISO-8859-1</code></dd></dl>
 <ol>
 <li><code>Café, 5 €</code> metnini içeren UTF-8 bir dosya açın ve bütün baytlarını seçin.</li>
 <li><b>Text Encoding Converter</b> algoritmasını seçin, <a class="ref" href="#row-cvt_enc">Sonuç Kodlaması</a> satırını ISO-8859-1 yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono">43 61 66 E9 2C 20 35 20 5C 75 32 30 61 63</span></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">43 61 66 E9 2C 20 35 20 5C 75 32 30 61 63</span></p>
 <p><code>é</code>, <code>E9</code> baytıdır; avro işareti ISO-8859-1&#x27;den yenidir ve 6 karakterlik <code>\u20ac</code> olur. windows-1252 ve ISO-8859-15 kodlamalarında vardır.</p>
 </div>
 <div class="example" id="example-wrong">
 <h3>Dosyanın yanlış kodlaması<a class="anchor" href="#example-wrong">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/textencoding/#wrong" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
-<dl class="io"><dt>Dosya</dt><dd><span class="mono">43 61 66 E9 2E</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">43 61 66 E9 2E</span></dd></dl>
+<dl class="io"><dt>Dosya</dt><dd><span class="mono cp">43 61 66 E9 2E</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">43 61 66 E9 2E</span></dd></dl>
 <ol>
 <li><code>43 61 66 E9 2E</code> baytlarını (windows-1252 ile yazılmış <code>Café.</code> sözcüğü) içeren bir dosya açın ve hepsini seçin. Görünüm bölümündeki Kodlama satırını UTF-8 olarak bırakın.</li>
 <li><b>Text Encoding Converter</b> algoritmasını seçin, <a class="ref" href="#row-cvt_enc">Sonuç Kodlaması</a> UTF-8 olsun ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
 </ol>
-<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text">Caf\xe9.</code></p>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <code class="result-text cp">Caf\xe9.</code></p>
 <p>Sonuçtaki bir <code>\x</code>, dosyanın ayarlanan kodlamada olmadığını gösterir. Kodlama satırını windows-1252 yapıp yeniden çalıştırın: sonuç <code>Café.</code> olur.</p>
 </div>
 </section>

@@ -7,8 +7,8 @@
 <title>FERNET · Algorithmen von Otok Hex</title>
 <meta name="description" content="Die verschlüsselten Text-Token von Python-Programmen: AES, ein Tag und die Zeit in einer Zeile.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -84,11 +84,11 @@
 <p>Verschlüsseln hängt <code>.fernet</code> an, Entschlüsseln nimmt es wieder weg oder hängt <code>.decrypted</code> an. Das Token ist Text. Die Zeit und der IV stehen darin, der Schlüssel nicht.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-encrypt">
 <h3>Ein Satz verschlüsselt<a class="anchor" href="#example-encrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/fernet/#encrypt" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>The quick brown fox jumps over the lazy dog</code> · <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><code>AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=</code> · <span class="mono">41 41 45 43 41 77 51 46 42 67 63 49 43 51 6F 4C 44 41 30 4F 44 78 41 52 45 68 4D 55 46 52 59 58 47 42 6B 61 47 78 77 64 48 68 38 3D</span></dd><dt>IV</dt><dd><span class="mono">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd><dt>Zeitstempel (Unix-Sekunden)</dt><dd><code>1767225600</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Schlüssel</dt><dd><code class="cp">AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=</code> · <span class="mono cp">41 41 45 43 41 77 51 46 42 67 63 49 43 51 6F 4C 44 41 30 4F 44 78 41 52 45 68 4D 55 46 52 59 58 47 42 6B 61 47 78 77 64 48 68 38 3D</span></dd><dt>IV</dt><dd><span class="mono cp">F0 F1 F2 F3 F4 F5 F6 F7 F8 F9 FA FB FC FD FE FF</span></dd><dt>Zeitstempel (Unix-Sekunden)</dt><dd><code class="cp">1767225600</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>The quick brown fox jumps over the lazy dog</code> und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>FERNET</b> (Gruppe „Verschlüsselung“); <a class="ref" href="#row-operation_type">Modus</a> ist „Verschlüsseln“.</li>
@@ -96,28 +96,28 @@
 <li>Geben Sie die 16 Bytes <code>F0 F1 F2 … FE FF</code> in <a class="ref" href="#row-iv">IV</a> und <code>1767225600</code> in <a class="ref" href="#row-fernettime">Zeitstempel (Unix-Sekunden)</a> ein.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Das Ergebnis öffnet sich in einem neuen Tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">gAAAAABpVbkA8PHy8_T19vf4-fr7_P3-_0XNHCnp60y0bxIWIFjG09s7-zlrLqREj03TUza6SKSejmAAJUrX9tpHW3Wl6vuU-Ye5_qlCes_520dKjbtkl2u6BmOAvLEXjSK2OyFBYGfW</code></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text cp">gAAAAABpVbkA8PHy8_T19vf4-fr7_P3-_0XNHCnp60y0bxIWIFjG09s7-zlrLqREj03TUza6SKSejmAAJUrX9tpHW3Wl6vuU-Ye5_qlCes_520dKjbtkl2u6BmOAvLEXjSK2OyFBYGfW</code></p>
 <p>Die Zeit ist der Beginn des Jahres 2026. Bleiben IV und Zeit leer, ist das Token jedes Mal ein anderes, und Entschlüsseln liest es genauso. Ein Schlüssel wie dieser ist nur zum Ausprobieren.</p>
 </div>
 <div class="example" id="example-decrypt">
 <h3>Und zurück<a class="anchor" href="#example-decrypt">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/fernet/#decrypt" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>gAAAAABpVbkA8PHy8_T19vf4-fr7_P3-_0XNHCnp60y0bxIWIFjG09s7-zlrLqREj03TUza6SKSejmAAJUrX9tpHW3Wl6vuU-Ye5_qlCes_520dKjbtkl2u6BmOAvLEXjSK2OyFBYGfW</code> · <span class="mono">67 41 41 41 41 41 42 70 56 62 6B 41 38 50 48 79 38 5F 54 31 39 76 66 34 2D 66 72 37 5F 50 33 2D 5F 30 58 4E 48 43 6E 70 36 30 79 30 62 78 49 57 49 46 6A 47 30 39 73 37 2D 7A 6C 72 4C 71 52 45 6A 30 33 54 55 7A 61 36 53 4B 53 65 6A 6D 41 41 4A 55 72 58 39 74 70 48 57 33 57 6C 36 76 75 55 2D 59 65 35 5F 71 6C 43 65 73 5F 35 32 30 64 4B 6A 62 74 6B 6C 32 75 36 42 6D 4F 41 76 4C 45 58 6A 53 4B 32 4F 79 46 42 59 47 66 57</span></dd><dt>Auswahl</dt><dd>alles</dd><dt>Modus</dt><dd><code>Entschlüsseln</code></dd><dt>Schlüssel</dt><dd><code>AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=</code> · <span class="mono">41 41 45 43 41 77 51 46 42 67 63 49 43 51 6F 4C 44 41 30 4F 44 78 41 52 45 68 4D 55 46 52 59 58 47 42 6B 61 47 78 77 64 48 68 38 3D</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">gAAAAABpVbkA8PHy8_T19vf4-fr7_P3-_0XNHCnp60y0bxIWIFjG09s7-zlrLqREj03TUza6SKSejmAAJUrX9tpHW3Wl6vuU-Ye5_qlCes_520dKjbtkl2u6BmOAvLEXjSK2OyFBYGfW</code> · <span class="mono cp">67 41 41 41 41 41 42 70 56 62 6B 41 38 50 48 79 38 5F 54 31 39 76 66 34 2D 66 72 37 5F 50 33 2D 5F 30 58 4E 48 43 6E 70 36 30 79 30 62 78 49 57 49 46 6A 47 30 39 73 37 2D 7A 6C 72 4C 71 52 45 6A 30 33 54 55 7A 61 36 53 4B 53 65 6A 6D 41 41 4A 55 72 58 39 74 70 48 57 33 57 6C 36 76 75 55 2D 59 65 35 5F 71 6C 43 65 73 5F 35 32 30 64 4B 6A 62 74 6B 6C 32 75 36 42 6D 4F 41 76 4C 45 58 6A 53 4B 32 4F 79 46 42 59 47 66 57</span></dd><dt>Auswahl</dt><dd>alles</dd><dt>Modus</dt><dd><code>Entschlüsseln</code></dd><dt>Schlüssel</dt><dd><code class="cp">AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=</code> · <span class="mono cp">41 41 45 43 41 77 51 46 42 67 63 49 43 51 6F 4C 44 41 30 4F 44 78 41 52 45 68 4D 55 46 52 59 58 47 42 6B 61 47 78 77 64 48 68 38 3D</span></dd></dl>
 <ol>
 <li>Öffnen Sie das Ergebnis des ersten Beispiels und wählen Sie alle seine Bytes aus.</li>
 <li>Wählen Sie <b>FERNET</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Entschlüsseln“, geben Sie den Schlüssel des ersten Beispiels ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">The quick brown fox jumps over the lazy dog</code></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text cp">The quick brown fox jumps over the lazy dog</code></p>
 <p>Leerzeichen und Zeilenenden um das Token herum stören nicht. Mit 60 in <a class="ref" href="#row-fernetttl">TTL (Sekunden)</a> endet der Lauf mit einem Fehler: Das Token ist älter als eine Minute.</p>
 </div>
 <div class="example" id="example-known">
 <h3>Das Beispiel der Spezifikation<a class="anchor" href="#example-known">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/fernet/#known" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>gAAAAAAdwJ6wAAECAwQFBgcICQoLDA0ODy021cpGVWKZ_eEwCGM4BLLF_5CV9dOPmrhuVUPgJobwOz7JcbmrR64jVmpU4IwqDA==</code> · <span class="mono">67 41 41 41 41 41 41 64 77 4A 36 77 41 41 45 43 41 77 51 46 42 67 63 49 43 51 6F 4C 44 41 30 4F 44 79 30 32 31 63 70 47 56 57 4B 5A 5F 65 45 77 43 47 4D 34 42 4C 4C 46 5F 35 43 56 39 64 4F 50 6D 72 68 75 56 55 50 67 4A 6F 62 77 4F 7A 37 4A 63 62 6D 72 52 36 34 6A 56 6D 70 55 34 49 77 71 44 41 3D 3D</span></dd><dt>Auswahl</dt><dd>alles</dd><dt>Modus</dt><dd><code>Entschlüsseln</code></dd><dt>Schlüssel</dt><dd><code>cw_0x689RpI-jtRR7oE8h_eQsKImvJapLeSbXpwF4e4=</code> · <span class="mono">63 77 5F 30 78 36 38 39 52 70 49 2D 6A 74 52 52 37 6F 45 38 68 5F 65 51 73 4B 49 6D 76 4A 61 70 4C 65 53 62 58 70 77 46 34 65 34 3D</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">gAAAAAAdwJ6wAAECAwQFBgcICQoLDA0ODy021cpGVWKZ_eEwCGM4BLLF_5CV9dOPmrhuVUPgJobwOz7JcbmrR64jVmpU4IwqDA==</code> · <span class="mono cp">67 41 41 41 41 41 41 64 77 4A 36 77 41 41 45 43 41 77 51 46 42 67 63 49 43 51 6F 4C 44 41 30 4F 44 79 30 32 31 63 70 47 56 57 4B 5A 5F 65 45 77 43 47 4D 34 42 4C 4C 46 5F 35 43 56 39 64 4F 50 6D 72 68 75 56 55 50 67 4A 6F 62 77 4F 7A 37 4A 63 62 6D 72 52 36 34 6A 56 6D 70 55 34 49 77 71 44 41 3D 3D</span></dd><dt>Auswahl</dt><dd>alles</dd><dt>Modus</dt><dd><code>Entschlüsseln</code></dd><dt>Schlüssel</dt><dd><code class="cp">cw_0x689RpI-jtRR7oE8h_eQsKImvJapLeSbXpwF4e4=</code> · <span class="mono cp">63 77 5F 30 78 36 38 39 52 70 49 2D 6A 74 52 52 37 6F 45 38 68 5F 65 51 73 4B 49 6D 76 4A 61 70 4C 65 53 62 58 70 77 46 34 65 34 3D</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>gAAAAAAdwJ6wAAECAwQFBgcICQoLDA0ODy021cpGVWKZ_eEwCGM4BLLF_5CV9dOPmrhuVUPgJobwOz7JcbmrR64jVmpU4IwqDA==</code> und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie <b>FERNET</b> und stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Entschlüsseln“.</li>
 <li>Geben Sie den Text <code>cw_0x689RpI-jtRR7oE8h_eQsKImvJapLeSbXpwF4e4=</code> in <a class="ref" href="#row-fernetkey">Schlüssel</a> ein und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">hello</code></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text cp">hello</code></p>
 <p>Das Token der Datei <code>generate.json</code>: eine schnelle Prüfung für jedes Fernet-Programm.</p>
 </div>
 </section>

@@ -7,8 +7,8 @@
 <title>BCRYPT · алгоритмы Otok Hex</title>
 <meta name="description" content="Пароли в том виде, в каком их хранят сайты: строка $2b$... с солью внутри. Создаёт её, проверяет пароль, показывает части.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -84,23 +84,23 @@
 <p>BCRYPT: в режиме «Хешировать» — сама строка, текст из 60 символов, расширение <code>.bcrypt</code>; в режиме «Разобрать» — текст из четырёх строк, расширение <code>.bcrypt.txt</code>. Режим «Проверить» документа не открывает: сообщение говорит, подходит пароль или нет.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Копировать" data-copied="Скопировано">
 <h2>Примеры</h2>
 <div class="example" id="example-hash">
 <h3>Строка для пароля<a class="anchor" href="#example-hash">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#hash" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>password</code> · <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Стоимость (log₂ N)</dt><dd><code>10</code></dd><dt>Соль</dt><dd><span class="mono">3F FB 2A FB 03 50 91 E9 A2 CF 86 CE 4D BA 8E D2</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">password</code> · <span class="mono cp">70 61 73 73 77 6F 72 64</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Стоимость (log₂ N)</dt><dd><code>10</code></dd><dt>Соль</dt><dd><span class="mono cp">3F FB 2A FB 03 50 91 E9 A2 CF 86 CE 4D BA 8E D2</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>password</code> и выделите все его байты.</li>
 <li>В разделе «Алгоритм» выберите <b>BCRYPT</b> (группа «Хеши»); <a class="ref" href="#row-bcryptmode">Режим</a> — «Хешировать», <a class="ref" href="#row-bcryptversion">Версия</a> — 2b.</li>
 <li>Введите 10 в <a class="ref" href="#row-bcryptcost">Стоимость (log₂ N)</a> и соль <code>3F FB 2A FB 03 50 91 E9 A2 CF 86 CE 4D BA 8E D2</code> в <a class="ref" href="#row-bcryptsalt">Соль</a>.</li>
 <li>Нажмите <a class="ref" href="#row-run">Выполнить</a>: строка откроется в новой вкладке.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code></p>
 <p>Если соль оставить пустой, каждый запуск даёт другую строку, и все они верны.</p>
 </div>
 <div class="example" id="example-verify">
 <h3>Проверка пароля<a class="anchor" href="#example-verify">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#verify" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>rasmuslerdorf</code> · <span class="mono">72 61 73 6D 75 73 6C 65 72 64 6F 72 66</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">72 61 73 6D 75 73 6C 65 72 64 6F 72 66</span></dd><dt>Режим</dt><dd><code>Проверить</code></dd><dt>Строка bcrypt</dt><dd><code>$2y$12$4Umg0rCJwMswRw/l.SwHvuQV01coP0eWmGzd61QH2RvAOMANUBGC.</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">rasmuslerdorf</code> · <span class="mono cp">72 61 73 6D 75 73 6C 65 72 64 6F 72 66</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">72 61 73 6D 75 73 6C 65 72 64 6F 72 66</span></dd><dt>Режим</dt><dd><code>Проверить</code></dd><dt>Строка bcrypt</dt><dd><code class="cp">$2y$12$4Umg0rCJwMswRw/l.SwHvuQV01coP0eWmGzd61QH2RvAOMANUBGC.</code></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>rasmuslerdorf</code> и выделите все его байты.</li>
 <li>Выберите <b>BCRYPT</b> и в <a class="ref" href="#row-bcryptmode">Режим</a> — «Проверить».</li>
@@ -111,7 +111,7 @@
 </div>
 <div class="example" id="example-part">
 <h3>Пароль — часть файла<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#part" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>password=password;</code> · <span class="mono">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Выделение</dt><dd>смещение 9, размер 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Режим</dt><dd><code>Проверить</code></dd><dt>Строка bcrypt</dt><dd><code>$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">password=password;</code> · <span class="mono cp">70 61 73 73 77 6F 72 64 3D 70 61 73 73 77 6F 72 64 3B</span></dd><dt>Выделение</dt><dd>смещение 9, размер 8: <span class="mono">70 61 73 73 77 6F 72 64</span></dd><dt>Режим</dt><dd><code>Проверить</code></dd><dt>Строка bcrypt</dt><dd><code class="cp">$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>password=password;</code>.</li>
 <li>Выделите второе <code>password</code>, 8 байт: со смещения 9.</li>
@@ -122,13 +122,13 @@
 </div>
 <div class="example" id="example-parse">
 <h3>Что внутри строки<a class="anchor" href="#example-parse">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#parse" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code> · <span class="mono">24 32 62 24 31 30 24 4E 39 71 6F 38 75 4C 4F 69 63 6B 67 78 32 5A 4D 52 5A 6F 4D 79 65 38 66 4F 73 69 54 57 5A 71 59 74 6B 78 76 58 6B 4B 6D 38 42 4D 7A 6A 54 37 74 2F 76 49 64 71</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">24 32 62 24 31 30 24 4E 39 71 6F 38 75 4C 4F 69 63 6B 67 78 32 5A 4D 52 5A 6F 4D 79 65 38 66 4F 73 69 54 57 5A 71 59 74 6B 78 76 58 6B 4B 6D 38 42 4D 7A 6A 54 37 74 2F 76 49 64 71</span></dd><dt>Режим</dt><dd><code>Разобрать</code></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code> · <span class="mono cp">24 32 62 24 31 30 24 4E 39 71 6F 38 75 4C 4F 69 63 6B 67 78 32 5A 4D 52 5A 6F 4D 79 65 38 66 4F 73 69 54 57 5A 71 59 74 6B 78 76 58 6B 4B 6D 38 42 4D 7A 6A 54 37 74 2F 76 49 64 71</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">24 32 62 24 31 30 24 4E 39 71 6F 38 75 4C 4F 69 63 6B 67 78 32 5A 4D 52 5A 6F 4D 79 65 38 66 4F 73 69 54 57 5A 71 59 74 6B 78 76 58 6B 4B 6D 38 42 4D 7A 6A 54 37 74 2F 76 49 64 71</span></dd><dt>Режим</dt><dd><code>Разобрать</code></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>$2b$10$N9qo8uLOickgx2ZMRZoMye8fOsiTWZqYtkxvXkKm8BMzjT7t/vIdq</code> и выделите все его байты.</li>
 <li>Выберите <b>BCRYPT</b>, в <a class="ref" href="#row-bcryptmode">Режим</a> — «Разобрать», и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
 <p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: </p>
-<pre class="mono result-text">version=$2b$
+<pre class="mono result-text cp">version=$2b$
 cost=10
 salt=3FFB2AFB035091E9A2CF86CE4DBA8ED2
 hash=FA142E91561BB1ABE6CF1666328F833B5955F6F07129FB
@@ -137,22 +137,22 @@ hash=FA142E91561BB1ABE6CF1666328F833B5955F6F07129FB
 </div>
 <div class="example" id="example-long">
 <h3>Пароль длиннее 72 байт<a class="anchor" href="#example-long">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#long" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789chars after 72 are ignored</code> · <span class="mono">30 31 32 33 34 35 36 37 38 39 61 62 63 64 65 66 67 68 69 6A 6B 6C 6D 6E 6F 70 71 72 73 74 75 76 77 78 79 7A 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 30 31 32 33 34 35 36 37 38 39 63 68 61 72 73 20 61 66 74 65 72 20 37 32 20 61 72 65 20 69 67 6E 6F 72 65 64</span></dd><dt>Выделение</dt><dd>всё</dd><dt>Стоимость (log₂ N)</dt><dd><code>5</code></dd><dt>Соль</dt><dd><span class="mono">71 D7 9F 82 18 A3 92 59 A7 A2 9A AB B2 DB AF C3</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789chars after 72 are ignored</code> · <span class="mono cp">30 31 32 33 34 35 36 37 38 39 61 62 63 64 65 66 67 68 69 6A 6B 6C 6D 6E 6F 70 71 72 73 74 75 76 77 78 79 7A 41 42 43 44 45 46 47 48 49 4A 4B 4C 4D 4E 4F 50 51 52 53 54 55 56 57 58 59 5A 30 31 32 33 34 35 36 37 38 39 63 68 61 72 73 20 61 66 74 65 72 20 37 32 20 61 72 65 20 69 67 6E 6F 72 65 64</span></dd><dt>Выделение</dt><dd>всё</dd><dt>Стоимость (log₂ N)</dt><dd><code>5</code></dd><dt>Соль</dt><dd><span class="mono cp">71 D7 9F 82 18 A3 92 59 A7 A2 9A AB B2 DB AF C3</span></dd></dl>
 <ol>
 <li>Откройте файл с текстом <code>0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789chars after 72 are ignored</code> и выделите все его байты.</li>
 <li>Выберите <b>BCRYPT</b>, введите 5 в <a class="ref" href="#row-bcryptcost">Стоимость (log₂ N)</a> и <code>71 D7 9F 82 18 A3 92 59 A7 A2 9A AB B2 DB AF C3</code> в <a class="ref" href="#row-bcryptsalt">Соль</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">$2b$05$abcdefghijklmnopqrstuu5s2v8.iXieOjg/.AySBTTZIIVFJeBui</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">$2b$05$abcdefghijklmnopqrstuu5s2v8.iXieOjg/.AySBTTZIIVFJeBui</code></p>
 <p>Тестовый вектор crypt_blowfish. Выделите только первые 72 байта, до второй <code>9</code> включительно, — строка будет той же.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>Пустые данные<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bcrypt/#empty" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
-<dl class="io"><dt>Файл</dt><dd><code>abc</code> · <span class="mono">61 62 63</span></dd><dt>Выделение</dt><dd>нет (пустые данные)</dd><dt>Стоимость (log₂ N)</dt><dd><code>5</code></dd><dt>Соль</dt><dd><span class="mono">10 41 04 10 41 04 10 41 04 10 41 04 10 41 04 10</span></dd></dl>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Выделение</dt><dd>нет (пустые данные)</dd><dt>Стоимость (log₂ N)</dt><dd><code>5</code></dd><dt>Соль</dt><dd><span class="mono cp">10 41 04 10 41 04 10 41 04 10 41 04 10 41 04 10</span></dd></dl>
 <ol>
 <li>Снимите выделение.</li>
 <li>Выберите <b>BCRYPT</b>, введите 5 в <a class="ref" href="#row-bcryptcost">Стоимость (log₂ N)</a> и <code>10 41 04 10 41 04 10 41 04 10 41 04 10 41 04 10</code> в <a class="ref" href="#row-bcryptsalt">Соль</a> и нажмите <a class="ref" href="#row-run">Выполнить</a>: на кнопке написано <i>Выполнить для пустых данных</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text">$2b$05$CCCCCCCCCCCCCCCCCCCCC.7uG0VCzI2bS7j6ymqJi9CdcdxiRTWNy</code></p>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <code class="result-text cp">$2b$05$CCCCCCCCCCCCCCCCCCCCC.7uG0VCzI2bS7j6ymqJi9CdcdxiRTWNy</code></p>
 <p>Строка для пустого пароля.</p>
 </div>
 </section>

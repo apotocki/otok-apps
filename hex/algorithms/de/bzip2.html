@@ -7,8 +7,8 @@
 <title>BZIP2 · Algorithmen von Otok Hex</title>
 <meta name="description" content="Die .bz2-Dateien von Unix und Linux: bei Texten kleiner als Deflate, aber langsamer.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -71,37 +71,37 @@
 <p>Komprimieren hängt <code>.bz2</code> an, Entpacken nimmt es wieder weg oder hängt <code>.extracted</code> an.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Kopieren" data-copied="Kopiert">
 <h2>Beispiele</h2>
 <div class="example" id="example-compress">
 <h3>Ein Text wird komprimiert<a class="anchor" href="#example-compress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bzip2/#compress" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>Hello Hello Hello Hello!</code> und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie im Abschnitt „Algorithmus“ <b>BZIP2</b> (Gruppe „Komprimierung“); <a class="ref" href="#row-operation_type">Modus</a> ist „Komprimieren“.</li>
 <li>Tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>: Das Ergebnis öffnet sich in einem neuen Tab.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
 <p>47 Bytes, mehr als die 24 des Textes: Allein Header und Prüfsummen brauchen über 20. BZIP2 lohnt sich ab einigen hundert Bytes.</p>
 </div>
 <div class="example" id="example-decompress">
 <h3>Und zurück<a class="anchor" href="#example-decompress">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bzip2/#decompress" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>Modus</dt><dd><code>Entpacken</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><span class="mono cp">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></dd><dt>Modus</dt><dd><code>Entpacken</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit den Bytes <code>42 5A 68 39 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</code> und wählen Sie alle aus.</li>
 <li>Wählen Sie <b>BZIP2</b>, stellen Sie <a class="ref" href="#row-operation_type">Modus</a> auf „Entpacken“ und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text">Hello Hello Hello Hello!</code></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <code class="result-text cp">Hello Hello Hello Hello!</code></p>
 <p>Wählen Sie genau die komprimierten Daten aus: Übrige Bytes hinter ihrem Ende sind ein Fehler.</p>
 </div>
 <div class="example" id="example-block">
 <h3>Ein kleinerer Block<a class="anchor" href="#example-block">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/bzip2/#block" title="In C++: die Bibliothek dataforge, Beispiele, die ihre Tests sind">C++</a></h3>
-<dl class="io"><dt>Datei</dt><dd><code>Hello Hello Hello Hello!</code> · <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Blockgröße (×100k)</dt><dd><code>1</code></dd></dl>
+<dl class="io"><dt>Datei</dt><dd><code class="cp">Hello Hello Hello Hello!</code> · <span class="mono cp">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Auswahl</dt><dd>alles: <span class="mono">48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 20 48 65 6C 6C 6F 21</span></dd><dt>Blockgröße (×100k)</dt><dd><code>1</code></dd></dl>
 <ol>
 <li>Öffnen Sie eine Datei mit dem Text <code>Hello Hello Hello Hello!</code> und wählen Sie alle ihre Bytes aus.</li>
 <li>Wählen Sie <b>BZIP2</b>, stellen Sie <a class="ref" href="#row-bzbsz">Blockgröße (×100k)</a> auf 1 und tippen Sie auf <a class="ref" href="#row-run">Ausführen</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono">42 5A 68 31 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
+<p><a class="ref" href="#row-document">Ergebnis (neuer Tab)</a>: <span class="mono cp">42 5A 68 31 31 41 59 26 53 59 D0 2B F1 2D 00 00 02 15 00 60 00 00 40 02 04 A0 00 30 C0 02 A8 1A 43 32 B4 E2 0F 17 72 45 38 50 90 D0 2B F1 2D</span></p>
 <p>Nur das vierte Byte ist anders als im ersten Beispiel, <code>31</code> statt <code>39</code>: Die Ziffer nach <code>BZh</code> ist die Blockgröße.</p>
 </div>
 </section>

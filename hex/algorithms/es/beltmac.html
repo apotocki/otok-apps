@@ -7,8 +7,8 @@
 <title>BELT-MAC (СТБ 34.101.31-2020) · Algoritmos de Otok Hex</title>
 <meta name="description" content="El MAC de belt, el cifrado por bloques de Bielorrusia (STB 34.101.31-2020): una etiqueta de 8 bytes al estilo de CMAC.">
 <script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
-<link rel="stylesheet" href="../help.css?v=61a9e1e65e">
-<script src="../help.js?v=61a9e1e65e" defer></script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
 </head>
 <body>
 <header>
@@ -65,59 +65,59 @@
 <p>La etiqueta tiene 8 bytes. La extensión es <code>.belt-mac</code>.</p>
 </div>
 </section>
-<section id="examples">
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
 <h2>Ejemplos</h2>
 <div class="example" id="example-stb">
 <h3>El ejemplo de la norma<a class="anchor" href="#example-stb">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltmac/#stb" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>Selección</dt><dd>todo: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>Clave</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>Selección</dt><dd>todo: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>Clave</dt><dd><span class="mono cp">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
 <ol>
 <li>Abra un archivo con los 13 bytes <code>B1 94 BA C8 … 8E 58</code> y selecciónelos todos.</li>
 <li>En la sección Algoritmo elija <b>BELT-MAC (СТБ 34.101.31-2020)</b> (grupo Hashes); <a class="ref" href="#row-beltkeysz">Tamaño de clave</a> es 256.</li>
 <li>Escriba los 32 bytes <code>E9 DE E7 2C … 8B F6</code> en <a class="ref" href="#row-beltkey">Clave</a>.</li>
 <li>Toque <a class="ref" href="#row-run">Ejecutar</a>: la etiqueta se abre en una pestaña nueva.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">72 60 DA 60 13 8F 96 C9</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">72 60 DA 60 13 8F 96 C9</span></p>
 <p>El ejemplo A.17 de STB 34.101.31-2020: sus datos y su clave son bytes de la tabla H del cifrado. El último bloque no está lleno, así que se completa.</p>
 </div>
 <div class="example" id="example-full">
 <h3>Un último bloque lleno<a class="anchor" href="#example-full">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltmac/#full" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4 85 04 FA 9D 1B B6 C7 AC 25 2E 72 C2 02 FD CE 0D 5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd><dt>Selección</dt><dd>todo: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4 85 04 FA 9D 1B B6 C7 AC 25 2E 72 C2 02 FD CE 0D 5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd><dt>Clave</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4 85 04 FA 9D 1B B6 C7 AC 25 2E 72 C2 02 FD CE 0D 5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd><dt>Selección</dt><dd>todo: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 4A 5D E4 85 04 FA 9D 1B B6 C7 AC 25 2E 72 C2 02 FD CE 0D 5B E3 D6 12 17 B9 61 81 FE 67 86 AD 71 6B 89 0B</span></dd><dt>Clave</dt><dd><span class="mono cp">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
 <ol>
 <li>Abra un archivo con los 48 bytes <code>B1 94 BA C8 … 89 0B</code> y selecciónelos todos.</li>
 <li>Elija <b>BELT-MAC (СТБ 34.101.31-2020)</b>, escriba la clave del primer ejemplo en <a class="ref" href="#row-beltkey">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">2D AB 59 77 1B 4B 16 D0</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">2D AB 59 77 1B 4B 16 D0</span></p>
 <p>El segundo MAC del ejemplo A.17: tres bloques llenos, el último mezclado con el otro valor.</p>
 </div>
 <div class="example" id="example-part">
 <h3>La etiqueta de una parte de un archivo<a class="anchor" href="#example-part">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltmac/#part" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">FF B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 FF</span></dd><dt>Selección</dt><dd>desplazamiento 1, tamaño 13: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>Clave</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">FF B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58 FF</span></dd><dt>Selección</dt><dd>desplazamiento 1, tamaño 13: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>Clave</dt><dd><span class="mono cp">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
 <ol>
 <li>Abra un archivo con los 15 bytes <code>FF B1 94 BA … 58 FF</code>.</li>
 <li>Seleccione los 13 bytes <code>B1 94 BA C8 … 8E 58</code>: desde el desplazamiento 1.</li>
 <li>Elija <b>BELT-MAC (СТБ 34.101.31-2020)</b>, escriba la clave del primer ejemplo en <a class="ref" href="#row-beltkey">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">72 60 DA 60 13 8F 96 C9</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">72 60 DA 60 13 8F 96 C9</span></p>
 <p>Solo cuentan los bytes seleccionados: el resultado es el del primer ejemplo.</p>
 </div>
 <div class="example" id="example-key128">
 <h3>Una clave de 128 bits<a class="anchor" href="#example-key128">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltmac/#key128" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>Selección</dt><dd>todo: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>Tamaño de clave</dt><dd><code>128</code></dd><dt>Clave</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>Selección</dt><dd>todo: <span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>Tamaño de clave</dt><dd><code>128</code></dd><dt>Clave</dt><dd><span class="mono cp">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47</span></dd></dl>
 <ol>
 <li>Abra el archivo del primer ejemplo y seleccione todos sus bytes.</li>
 <li>Elija <b>BELT-MAC (СТБ 34.101.31-2020)</b>, escoja 128 en <a class="ref" href="#row-beltkeysz">Tamaño de clave</a>, escriba los 16 bytes <code>E9 DE E7 2C … 96 47</code> en <a class="ref" href="#row-beltkey">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">9F B9 9B 13 94 08 9E E7</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">9F B9 9B 13 94 08 9E E7</span></p>
 <p>Los 16 bytes tomados dos veces dan la misma etiqueta que una clave de 256 bits de esos bytes repetidos.</p>
 </div>
 <div class="example" id="example-empty">
 <h3>La entrada vacía<a class="anchor" href="#example-empty">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/beltmac/#empty" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
-<dl class="io"><dt>Archivo</dt><dd><span class="mono">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd><dt>Clave</dt><dd><span class="mono">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
+<dl class="io"><dt>Archivo</dt><dd><span class="mono cp">B1 94 BA C8 0A 08 F5 3B 36 6D 00 8E 58</span></dd><dt>Selección</dt><dd>ninguna (entrada vacía)</dd><dt>Clave</dt><dd><span class="mono cp">E9 DE E7 2C 8F 0C 0F A6 2D DB 49 F4 6F 73 96 47 06 07 53 16 ED 24 7A 37 39 CB A3 83 03 A9 8B F6</span></dd></dl>
 <ol>
 <li>Quite la selección.</li>
 <li>Elija <b>BELT-MAC (СТБ 34.101.31-2020)</b>, escriba la clave del primer ejemplo en <a class="ref" href="#row-beltkey">Clave</a> y toque <a class="ref" href="#row-run">Ejecutar</a>: el botón dice <i>Ejecutar con entrada vacía</i>.</li>
 </ol>
-<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono">A9 43 32 E9 71 FE 5B 82</span></p>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">A9 43 32 E9 71 FE 5B 82</span></p>
 <p>El mensaje vacío es un bloque completado, <code>80 00 … 00</code>: tiene una etiqueta propia.</p>
 </div>
 </section>
