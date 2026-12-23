@@ -79,6 +79,7 @@ p.group { color: var(--muted); } p.group a { white-space: nowrap; }
 .variants th, .variants td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
 .table th, .table td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .table td:first-child { white-space: nowrap; }
+.table tr:target { background: color-mix(in srgb, var(--brass-light) 28%, transparent); scroll-margin-top: 72px; }
 .variants th, .table th { color: var(--muted); font-weight: 600; white-space: normal; vertical-align: bottom; }
 .variants td.n { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--code-text); }
 .variants tbody tr:first-child td { font-weight: 600; }
