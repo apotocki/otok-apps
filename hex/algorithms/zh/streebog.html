@@ -32,7 +32,7 @@
 <p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
 <section id="about">
 <h2>简介</h2>
-<p>Streebog 以斯拉夫风神命名，是俄罗斯标准 GOST R 34.11-2012 的哈希，自 2018 年起为跨国标准 GOST 34.11-2018，也是 ISO/IEC 10118-3 的标准；RFC 6986 用英文描述了它。它取代了 GOST R 34.11-94，是俄罗斯签名（GOST R 34.10-2012）、俄罗斯证书以及 TLS 的 GOST 密码套件所用的哈希。它的压缩函数是一个作用于 64 字节分组、类似 AES 的 12 轮密码，同时还维护所有分组之和及其计数：Streebog-256 和 Streebog-512 是同一设计的两个哈希。</p>
+<p>Streebog 以斯拉夫风神命名，是俄罗斯标准 GOST R 34.11-2012 的哈希，自 2018 年起为跨国标准 GOST 34.11-2018，也是 ISO/IEC 10118-3 的标准；RFC 6986 用英文描述了它。它取代了 <a class="ref" href="gost94.html">GOST R 34.11-94</a>，是俄罗斯签名（GOST R 34.10-2012）、俄罗斯证书以及 TLS 的 GOST 密码套件所用的哈希。它的压缩函数是一个作用于 64 字节分组、类似 AES 的 12 轮密码，同时还维护所有分组之和及其计数：Streebog-256 和 Streebog-512 是同一设计的两个哈希。</p>
 <p>这里的哈希是按算法写出顺序排列的字节，即 OpenSSL 的 gost 引擎和大多数工具的顺序。标准把示例写成数字，最后一个字节在前：第一个示例的哈希在标准中写作 <code>00557be5…ef1e159d</code>。Streebog 未被攻破；2016 年有人证明它的 S 盒具有设计者未曾说明的隐藏结构，但尚无由此而来的已知攻击。</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/streebog/">C++ 版：dataforge 库，示例即其测试</a></p>
 </section>

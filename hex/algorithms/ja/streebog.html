@@ -32,7 +32,7 @@
 <p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
 <section id="about">
 <h2>概要</h2>
-<p>Streebog はスラヴの風の神にちなむ名前で、ロシアの規格 GOST R 34.11-2012 のハッシュです。2018 年からは国家間規格 GOST 34.11-2018 で、ISO/IEC 10118-3 の規格でもあり、RFC 6986 が英語で説明しています。GOST R 34.11-94 に代わるもので、ロシアの署名（GOST R 34.10-2012）、ロシアの証明書、TLS の GOST 暗号スイートのハッシュです。圧縮は 64 バイトのブロックに対する AES に似た 12 ラウンドの暗号で、さらに全ブロックの和とその個数も保持します。Streebog-256 と Streebog-512 は同じ設計の 2 つのハッシュです。</p>
+<p>Streebog はスラヴの風の神にちなむ名前で、ロシアの規格 GOST R 34.11-2012 のハッシュです。2018 年からは国家間規格 GOST 34.11-2018 で、ISO/IEC 10118-3 の規格でもあり、RFC 6986 が英語で説明しています。<a class="ref" href="gost94.html">GOST R 34.11-94</a> に代わるもので、ロシアの署名（GOST R 34.10-2012）、ロシアの証明書、TLS の GOST 暗号スイートのハッシュです。圧縮は 64 バイトのブロックに対する AES に似た 12 ラウンドの暗号で、さらに全ブロックの和とその個数も保持します。Streebog-256 と Streebog-512 は同じ設計の 2 つのハッシュです。</p>
 <p>ここでのハッシュは、アルゴリズムが書き出す順のバイトで、OpenSSL の gost エンジンやほとんどのツールと同じ順です。規格は例を数として、最後のバイトから書いています。最初の例のハッシュは規格では <code>00557be5…ef1e159d</code> です。Streebog は破られていません。2016 年に、その S ボックスに設計者が明かしていなかった隠れた構造があることが示されましたが、そこから生じる攻撃は知られていません。</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/streebog/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
 </section>

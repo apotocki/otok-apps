@@ -33,7 +33,7 @@
 <section id="about">
 <h2>Descripción</h2>
 <p>BLAKE es el hash que Jean-Philippe Aumasson, Luca Henzen, Willi Meier y Raphael C.-W. Phan presentaron al concurso SHA-3 del NIST en 2008; llegó a los cinco finalistas, y Keccak se convirtió en <a class="ref" href="sha3.html">SHA-3</a>. Su sucesor BLAKE2 (2012, RFC 7693), de Aumasson, Samuel Neves, Zooko Wilcox-O&#x27;Hearn y Christian Winnerlein, tiene menos rondas y es más rápido que MD5 en software, con la seguridad de SHA-3. El que se usa es BLAKE2: el comando <code>b2sum</code>, el hash de contraseñas Argon2, WireGuard, libsodium, Zcash.</p>
-<div class="table"><table><tr><th>Algoritmo</th><th>Hash</th><th>Bloque</th><th>Notas</th></tr><tr><td>BLAKE-224, BLAKE-256</td><td>28, 32 bytes</td><td>64 bytes</td><td>el finalista de SHA-3, 14 rondas de palabras de 32 bits</td></tr><tr><td>BLAKE-384, BLAKE-512</td><td>48, 64 bytes</td><td>128 bytes</td><td>16 rondas de palabras de 64 bits</td></tr><tr><td>BLAKE2s-224, BLAKE2s-256</td><td>28, 32 bytes</td><td>64 bytes</td><td>para procesadores de 32 bits; WireGuard</td></tr><tr><td>BLAKE2b-384, BLAKE2b-512</td><td>48, 64 bytes</td><td>128 bytes</td><td>para procesadores de 64 bits; <code>b2sum</code>, Argon2</td></tr></table></div>
+<div class="table"><table><tr><th>Algoritmo</th><th>Hash</th><th>Bloque</th><th>Notas</th></tr><tr><td>BLAKE-224, BLAKE-256</td><td>28, 32 bytes</td><td>64 bytes</td><td>el finalista de SHA-3, 14 rondas de palabras de 32 bits</td></tr><tr><td>BLAKE-384, BLAKE-512</td><td>48, 64 bytes</td><td>128 bytes</td><td>16 rondas de palabras de 64 bits</td></tr><tr><td>BLAKE2s-224, BLAKE2s-256</td><td>28, 32 bytes</td><td>64 bytes</td><td>para procesadores de 32 bits; WireGuard</td></tr><tr><td>BLAKE2b-384, BLAKE2b-512</td><td>48, 64 bytes</td><td>128 bytes</td><td>para procesadores de 64 bits; <code>b2sum</code>, Argon2</td></tr><tr><td>BLAKE2sp</td><td>32 bytes</td><td>8 × 64 bytes</td><td>ocho BLAKE2s en paralelo bajo un noveno; archivos RAR 5</td></tr></table></div>
 <p>Ninguno está roto. BLAKE2 tiene clave propia: con ella el hash es un MAC, sin HMAC alrededor. Los tamaños de BLAKE2 son su parámetro de longitud de salida, así que BLAKE2b-384 no es una parte de BLAKE2b-512: cada tamaño da su propio hash. El más rápido <a class="ref" href="blake3.html">BLAKE3</a> es otro algoritmo de la lista.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/blake/">En C++: la biblioteca dataforge, ejemplos que son sus pruebas</a></p>
 </section>
@@ -41,8 +41,8 @@
 <h2>Las filas</h2>
 <div class="row" id="row-blaketype">
 <h3>Tipo de hash<a class="anchor" href="#row-blaketype">#</a></h3>
-<p class="inapp"><span class="tag">En la app (ⓘ)</span>BLAKE, el original de 2008, o BLAKE2, el que usan los programas. Dan hashes distintos de los mismos datos.</p>
-<p>BLAKE es el hash original de 2008, finalista del concurso SHA-3; BLAKE2 (2012) es su sucesor más rápido, el que usan los programas: <code>b2sum</code>, Argon2, WireGuard, libsodium. Los dos dan hashes distintos de los mismos datos. BLAKE2 viene elegido.</p>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>BLAKE, el original de 2008, BLAKE2, el que usan los programas, o BLAKE2sp, el de los archivos RAR 5. Dan hashes distintos de los mismos datos.</p>
+<p>BLAKE es el hash original de 2008, finalista del concurso SHA-3; BLAKE2 (2012) es su sucesor más rápido, el que usan los programas: <code>b2sum</code>, Argon2, WireGuard, libsodium. Los dos dan hashes distintos de los mismos datos. BLAKE2 viene elegido. BLAKE2sp es la forma paralela de BLAKE2s, ocho de ellos bajo un noveno, siempre de 256 bits: el hash que los archivos RAR 5 guardan de sus ficheros. No es el BLAKE2s-256 de los mismos datos.</p>
 
 </div>
 <div class="row" id="row-blakebits">
@@ -53,8 +53,8 @@
 </div>
 <div class="row" id="row-blakekey">
 <h3>Clave<a class="anchor" href="#row-blakekey">#</a></h3>
-<p class="inapp"><span class="tag">En la app (ⓘ)</span>Solo BLAKE2: con una clave el hash es un MAC. Como mucho 32 bytes en BLAKE2s, 64 en BLAKE2b; vacía, el hash simple.</p>
-<p>Solo BLAKE2: con una clave el hash es un MAC, una etiqueta que solo quien tiene la clave puede calcular: el modo con clave propio de BLAKE2, sin HMAC. Como mucho 32 bytes en BLAKE2s (224 y 256 bits), 64 en BLAKE2b; vacía, el hash simple. La clave se escribe en bytes hexadecimales, o como texto con el botón de la fila.</p>
+<p class="inapp"><span class="tag">En la app (ⓘ)</span>BLAKE2 y BLAKE2sp: con una clave el hash es un MAC. Como mucho 32 bytes en BLAKE2s y BLAKE2sp, 64 en BLAKE2b; vacía, el hash simple.</p>
+<p>Solo BLAKE2 y BLAKE2sp: con una clave el hash es un MAC, una etiqueta que solo quien tiene la clave puede calcular: el modo con clave propio de BLAKE2, sin HMAC. Como mucho 32 bytes en BLAKE2s (224 y 256 bits) y BLAKE2sp, 64 en BLAKE2b; vacía, el hash simple. La clave se escribe en bytes hexadecimales, o como texto con el botón de la fila.</p>
 
 </div>
 <div class="row" id="row-run">
@@ -69,7 +69,7 @@
 <div class="row" id="row-document">
 <h3>Resultado (pestaña nueva)<a class="anchor" href="#row-document">#</a></h3>
 <p>El resultado es un documento propio: se abre en una pestaña nueva, con el nombre de la entrada y la extensión del algoritmo: <code>notes.txt.sha256</code>, o <code>notes.txt[7:9].sha256</code> para los 9 bytes desde el desplazamiento 7. Sus bytes son el valor; otros programas los muestran en una línea de dígitos hexadecimales, normalmente en minúsculas.</p>
-<p>BLAKE2b-512 tiene 64 bytes: <code>b2sum</code> imprime el del ejemplo BLAKE2b como <code>ba80a53f981c4d0d…d4009923</code>. La extensión del documento sigue al tipo y al tamaño: <code>.blake2-256</code>, <code>.blake2-512</code>, <code>.blake-256</code>.</p>
+<p>BLAKE2b-512 tiene 64 bytes: <code>b2sum</code> imprime el del ejemplo BLAKE2b como <code>ba80a53f981c4d0d…d4009923</code>. La extensión del documento sigue al tipo y al tamaño: <code>.blake2-256</code>, <code>.blake2-512</code>, <code>.blake-256</code>; la de BLAKE2sp, de un solo tamaño, es <code>.blake2sp</code>.</p>
 </div>
 </section>
 <section id="examples" data-copy="Copiar" data-copied="Copiado">
@@ -118,6 +118,16 @@
 </ol>
 <p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">06 BB C3 DE DF 13 A3 11 39 49 86 55 25 1B 75 88 CC D3 BB 5A AA 07 1B 2D 44 D8 E0 A0 40 95 57 9E D5 90 FB FD CF 94 1F 43 70 CE 5C E6 23 62 4E 7A 76 D3 3E 7A 81 09 DC DA 9B 57 D7 2F 8F 8E FA 51</span></p>
 <p><code>hashlib.blake2b(b&quot;abc&quot;, key=bytes(range(64)))</code> de Python da la misma etiqueta; con otra clave es completamente distinta.</p>
+</div>
+<div class="example" id="example-blake2sp">
+<h3>BLAKE2sp, el hash de los archivos RAR<a class="anchor" href="#example-blake2sp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake2sp" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>
+<dl class="io"><dt>Archivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selección</dt><dd>todo: <span class="mono">61 62 63</span></dd><dt>Tipo de hash</dt><dd><code>BLAKE2sp</code></dd></dl>
+<ol>
+<li>Abra un archivo con el texto <code>abc</code> y seleccione todos sus bytes.</li>
+<li>Elija <b>BLAKE/BLAKE2</b>, ponga <a class="ref" href="#row-blaketype">Tipo de hash</a> en BLAKE2sp y toque <a class="ref" href="#row-run">Ejecutar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (pestaña nueva)</a>: <span class="mono cp">70 F7 5B 58 F1 FE CA B8 21 DB 43 C8 8A D8 4E DD E5 A5 26 00 61 6C D2 25 17 B7 BB 14 D4 40 A7 D5</span></p>
+<p>RAR guarda este hash de un archivo comprimido con <code>rar a -htb</code>, y <code>rar lt</code> lo muestra: calcule aquí el hash del archivo extraído y compárelos.</p>
 </div>
 <div class="example" id="example-blake">
 <h3>El BLAKE original<a class="anchor" href="#example-blake">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake" title="En C++: la biblioteca dataforge, ejemplos que son sus pruebas">C++</a></h3>

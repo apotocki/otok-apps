@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="pt" data-page="gost94">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOST R 34.11-94 · Algoritmos do Otok Hex</title>
+<meta name="description" content="A antiga norma russa de hash (RFC 5831), 32 bytes, anterior ao Streebog: o das assinaturas e certificados GOST antigos.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Idioma <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt" selected>Português</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmos</a> › <a href="hashes.html">Hashes</a></div>
+  <h1>GOST R 34.11-94</h1>
+  <p class="summary">A antiga norma russa de hash (RFC 5831), 32 bytes, anterior ao Streebog: o das assinaturas e certificados GOST antigos.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex é um editor hexadecimal para iPhone, iPad e Android: mostra e edita cada byte de um arquivo e executa somas de verificação, hashes, cifras e compressores em uma seleção. Estas páginas descrevem seus algoritmos, com exemplos para experimentar no app.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Descrição</h2>
+<p>O GOST R 34.11-94 é o primeiro hash das normas russas, com 32 bytes; o RFC 5831 descreve-o em inglês, e fora da Rússia é conhecido também como GOST 34.311-95. É construído sobre a cifra de blocos GOST 28147-89: cada bloco de 32 bytes dos dados é misturado no estado com quatro cifragens, e no fim entram o comprimento dos dados e a soma de todos os blocos. Serviu às assinaturas GOST R 34.10-94 e GOST R 34.10-2001 e aos certificados feitos com elas, até ser substituído em 2013 por <a class="ref" href="streebog.html">STREEBOG (Стрибог, ГОСТ 34.11-2018)</a>.</p>
+<p>A norma não fixa as S-boxes da cifra, por isso há dois hashes com um só nome: com o conjunto da CryptoPro, o que se usa, e com o conjunto de teste dos exemplos da norma. Se um hash não coincidir, experimente o outro conjunto.</p>
+<p>Em 2008 mostrou-se que uma colisão exige cerca de 2<sup>105</sup> passos em vez de 2<sup>128</sup>: ninguém consegue fazê-la na prática, mas para algo novo use o Streebog ou o SHA-256. Os hashes aqui são bytes na ordem em que o algoritmo os escreve, como o gost-engine os mostra; a norma e o RFC 5831 imprimem os seus exemplos como números, com o último byte primeiro.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/gost94/">Em C++: a biblioteca dataforge, exemplos que são os seus testes</a></p>
+</section>
+<section id="rows">
+<h2>As linhas</h2>
+<div class="row" id="row-gost94sbox">
+<h3>Caixa S<a class="anchor" href="#row-gost94sbox">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>As S-boxes, que a norma deixa em aberto: CryptoPro, o conjunto habitual, ou Test, o dos exemplos da norma.</p>
+<p>As S-boxes da cifra dentro do hash, que o GOST R 34.11-94 deixa em aberto: cada conjunto dá o seu próprio hash. O CryptoPro, o conjunto do RFC 4357, vem escolhido: é o usado por assinaturas, certificados e pelo gost-engine. Test é o conjunto dos exemplos da própria norma (RFC 5831); alguns programas mostram o hash com ele.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Executar<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">No app (ⓘ)</span>Executa o algoritmo nos bytes selecionados. Sem seleção, a entrada fica vazia; em uma visualização diferente de “Bytes”, é o arquivo inteiro.</p>
+<p>O botão nomeia sua entrada: <i>Executar em 9 Bytes</i> para uma parte do arquivo, <i>Executar no arquivo inteiro, 9 Bytes</i>
+        quando tudo está selecionado ou o arquivo é exibido como imagem, como texto ou em uma visualização diferente de “Bytes”,
+        <i>Executar com entrada vazia</i> sem seleção.
+        A soma de verificação da entrada vazia é o valor inicial do algoritmo: um teste rápido de uma implementação.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Resultado (nova aba)<a class="anchor" href="#row-document">#</a></h3>
+<p>O resultado é um documento próprio: abre numa nova aba, com o nome da entrada e a extensão do algoritmo – <code>notes.txt.sha256</code>, ou <code>notes.txt[7:9].sha256</code> para os 9 bytes a partir do deslocamento 7. Os seus bytes são o valor; outros programas mostram-nos numa linha de dígitos hexadecimais, geralmente em minúsculas.</p>
+<p>A extensão do documento nomeia as S-boxes: <code>.gost94-cpro</code> para CryptoPro, <code>.gost94</code> para Test.</p>
+</div>
+</section>
+<section id="examples" data-copy="Copiar" data-copied="Copiado">
+<h2>Exemplos</h2>
+<div class="example" id="example-cryptopro">
+<h3>O hash de um texto<a class="anchor" href="#example-cryptopro">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost94/#cryptopro" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>The quick brown fox jumps over the lazy dog</code>.</li>
+<li>Selecione todos os seus bytes.</li>
+<li>Na seção Algoritmo escolha <b>GOST R 34.11-94</b> (grupo Hashes); <a class="ref" href="#row-gost94sbox">Caixa S</a> é CryptoPro.</li>
+<li>Toque em <a class="ref" href="#row-run">Executar</a>: o hash abre numa nova aba.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">90 04 29 4A 36 1A 50 8C 58 6F E5 3D 1F 1B 02 74 67 65 E7 1B 76 54 72 78 6E 47 70 D5 65 83 0A 76</span></p>
+<p>O hash com as S-boxes da CryptoPro, as habituais.</p>
+</div>
+<div class="example" id="example-part">
+<h3>O hash de uma parte de um arquivo<a class="anchor" href="#example-part">#</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">Text=The quick brown fox jumps over the lazy dog;</code> · <span class="mono cp">54 65 78 74 3D 54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67 3B</span></dd><dt>Seleção</dt><dd>deslocamento 5, tamanho 43: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>Text=The quick brown fox jumps over the lazy dog;</code>.</li>
+<li>Selecione os 43 bytes de <code>The quick … dog</code>: a partir do deslocamento 5.</li>
+<li>Escolha <b>GOST R 34.11-94</b> e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">90 04 29 4A 36 1A 50 8C 58 6F E5 3D 1F 1B 02 74 67 65 E7 1B 76 54 72 78 6E 47 70 D5 65 83 0A 76</span></p>
+<p>Só os bytes selecionados contam: o resultado é o do primeiro exemplo.</p>
+</div>
+<div class="example" id="example-message">
+<h3>O exemplo da norma<a class="anchor" href="#example-message">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost94/#message" title="Em C++: a biblioteca dataforge, exemplos que são os seus testes">C++</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">This is message, length=32 bytes</code> · <span class="mono cp">54 68 69 73 20 69 73 20 6D 65 73 73 61 67 65 2C 20 6C 65 6E 67 74 68 3D 33 32 20 62 79 74 65 73</span></dd><dt>Seleção</dt><dd>tudo: <span class="mono">54 68 69 73 20 69 73 20 6D 65 73 73 61 67 65 2C 20 6C 65 6E 67 74 68 3D 33 32 20 62 79 74 65 73</span></dd><dt>Caixa S</dt><dd><code>test</code></dd></dl>
+<ol>
+<li>Abra um arquivo com o texto <code>This is message, length=32 bytes</code> e selecione todos os seus bytes.</li>
+<li>Escolha <b>GOST R 34.11-94</b>, defina <a class="ref" href="#row-gost94sbox">Caixa S</a> como Test e toque em <a class="ref" href="#row-run">Executar</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">B1 C4 66 D3 75 19 B8 2E 83 19 81 9F F3 25 95 E0 47 A2 8C B6 F8 3E FF 1C 69 16 A8 15 A6 37 FF FA</span></p>
+<p>A norma e o RFC 5831 imprimem-no a partir do fim: <code>FAFF37A6…D366C4B1</code>. Com CryptoPro o mesmo texto dá <code>2cefc2f7…3ede48eb</code>.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>A entrada vazia<a class="anchor" href="#example-empty">#</a></h3>
+<dl class="io"><dt>Arquivo</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seleção</dt><dd>nenhuma (entrada vazia)</dd></dl>
+<ol>
+<li>Desfaça a seleção.</li>
+<li>Escolha <b>GOST R 34.11-94</b> e toque em <a class="ref" href="#row-run">Executar</a>: o botão diz <i>Executar com entrada vazia</i>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Resultado (nova aba)</a>: <span class="mono cp">98 1E 5F 3C A3 0C 84 14 87 83 0F 84 FB 43 3E 13 AC 11 01 56 9B 9C 13 58 4A C4 83 23 4C D6 56 C0</span></p>
+<p>O hash de um arquivo vazio: <code>981e5f3c…4cd656c0</code> com CryptoPro, <code>ce85b99c…49490f8d</code> com Test.</p>
+</div>
+</section>
+<section id="references">
+<h2>Referências</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc5831">RFC 5831: GOST R 34.11-94, a função hash (em inglês)</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4357">RFC 4357: os parâmetros da CryptoPro para os algoritmos GOST (em inglês)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/GOST_(hash_function)">GOST (função hash) na Wikipédia (em inglês)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Todos os algoritmos</a> · <a href="../../">Suporte do Otok Hex</a></footer>
+</body>
+</html>

@@ -33,7 +33,7 @@
 <section id="about">
 <h2>简介</h2>
 <p>BLAKE 是 Jean-Philippe Aumasson、Luca Henzen、Willi Meier 和 Raphael C.-W. Phan 于 2008 年提交给 NIST SHA-3 竞赛的哈希；它进入了最后五强，最终 Keccak 成为 <a class="ref" href="sha3.html">SHA-3</a>。其后继 BLAKE2（2012，RFC 7693）由 Aumasson、Samuel Neves、Zooko Wilcox-O&#x27;Hearn 和 Christian Winnerlein 设计，轮数更少，软件实现比 MD5 还快，安全性与 SHA-3 相当。实际使用的是 BLAKE2：<code>b2sum</code> 命令、Argon2 密码哈希、WireGuard、libsodium、Zcash。</p>
-<div class="table"><table><tr><th>算法</th><th>哈希</th><th>块</th><th>说明</th></tr><tr><td>BLAKE-224、BLAKE-256</td><td>28、32 字节</td><td>64 字节</td><td>SHA-3 决赛算法，对 32 位字做 14 轮</td></tr><tr><td>BLAKE-384、BLAKE-512</td><td>48、64 字节</td><td>128 字节</td><td>对 64 位字做 16 轮</td></tr><tr><td>BLAKE2s-224、BLAKE2s-256</td><td>28、32 字节</td><td>64 字节</td><td>面向 32 位处理器；WireGuard</td></tr><tr><td>BLAKE2b-384、BLAKE2b-512</td><td>48、64 字节</td><td>128 字节</td><td>面向 64 位处理器；<code>b2sum</code>、Argon2</td></tr></table></div>
+<div class="table"><table><tr><th>算法</th><th>哈希</th><th>块</th><th>说明</th></tr><tr><td>BLAKE-224、BLAKE-256</td><td>28、32 字节</td><td>64 字节</td><td>SHA-3 决赛算法，对 32 位字做 14 轮</td></tr><tr><td>BLAKE-384、BLAKE-512</td><td>48、64 字节</td><td>128 字节</td><td>对 64 位字做 16 轮</td></tr><tr><td>BLAKE2s-224、BLAKE2s-256</td><td>28、32 字节</td><td>64 字节</td><td>面向 32 位处理器；WireGuard</td></tr><tr><td>BLAKE2b-384、BLAKE2b-512</td><td>48、64 字节</td><td>128 字节</td><td>面向 64 位处理器；<code>b2sum</code>、Argon2</td></tr><tr><td>BLAKE2sp</td><td>32 字节</td><td>8 × 64 字节</td><td>八个 BLAKE2s 并行，由第九个汇总；RAR 5 压缩包</td></tr></table></div>
 <p>二者都没有被攻破。BLAKE2 自带密钥：带密钥时哈希即为 MAC，无需套用 HMAC。BLAKE2 的长度是它的输出长度参数，因此 BLAKE2b-384 并不是 BLAKE2b-512 的一部分：每种长度给出各自的哈希。更快的 <a class="ref" href="blake3.html">BLAKE3</a> 是列表中的另一个算法。</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/blake/">C++ 版：dataforge 库，示例即其测试</a></p>
 </section>
@@ -41,8 +41,8 @@
 <h2>表单行</h2>
 <div class="row" id="row-blaketype">
 <h3>哈希类型<a class="anchor" href="#row-blaketype">#</a></h3>
-<p class="inapp"><span class="tag">应用内（ⓘ）</span>BLAKE（2008 年的原版）或 BLAKE2（程序实际使用的）。同一数据得出的哈希不同。</p>
-<p>BLAKE 是 2008 年的原版哈希，SHA-3 竞赛的决赛算法；BLAKE2（2012）是它更快的后继，程序实际使用的是它：<code>b2sum</code>、Argon2、WireGuard、libsodium。二者对同一数据给出不同的哈希。默认选 BLAKE2。</p>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>BLAKE（2008 年的原版）、BLAKE2（程序实际使用的）或 BLAKE2sp（RAR 5 压缩包的哈希）。同一数据得出的哈希不同。</p>
+<p>BLAKE 是 2008 年的原版哈希，SHA-3 竞赛的决赛算法；BLAKE2（2012）是它更快的后继，程序实际使用的是它：<code>b2sum</code>、Argon2、WireGuard、libsodium。二者对同一数据给出不同的哈希。默认选 BLAKE2。BLAKE2sp 是 BLAKE2s 的并行形式，八个 BLAKE2s 由第九个汇总，始终为 256 位：RAR 5 压缩包为其中的文件保存的就是这种哈希。它与同一数据的 BLAKE2s-256 不同。</p>
 
 </div>
 <div class="row" id="row-blakebits">
@@ -53,8 +53,8 @@
 </div>
 <div class="row" id="row-blakekey">
 <h3>密钥<a class="anchor" href="#row-blakekey">#</a></h3>
-<p class="inapp"><span class="tag">应用内（ⓘ）</span>仅 BLAKE2：带密钥时哈希即 MAC。BLAKE2s 最多 32 字节，BLAKE2b 最多 64 字节；留空即普通哈希。</p>
-<p>仅限 BLAKE2：带密钥时哈希即为 MAC，只有持有密钥者才能算出的标签——这是 BLAKE2 自带的密钥模式，无需 HMAC。BLAKE2s（224 和 256 位）最多 32 字节，BLAKE2b 最多 64 字节；留空即普通哈希。密钥以十六进制字节输入，或用该行中的按钮切换为文本输入。</p>
+<p class="inapp"><span class="tag">应用内（ⓘ）</span>BLAKE2 和 BLAKE2sp：带密钥时哈希即 MAC。BLAKE2s 和 BLAKE2sp 最多 32 字节，BLAKE2b 最多 64 字节；留空即普通哈希。</p>
+<p>仅限 BLAKE2 和 BLAKE2sp：带密钥时哈希即为 MAC，只有持有密钥者才能算出的标签——这是 BLAKE2 自带的密钥模式，无需 HMAC。BLAKE2s（224 和 256 位）和 BLAKE2sp 最多 32 字节，BLAKE2b 最多 64 字节；留空即普通哈希。密钥以十六进制字节输入，或用该行中的按钮切换为文本输入。</p>
 
 </div>
 <div class="row" id="row-run">
@@ -68,7 +68,7 @@
 <div class="row" id="row-document">
 <h3>结果（新标签页）<a class="anchor" href="#row-document">#</a></h3>
 <p>结果是一个单独的文档：它在新标签页中打开，名称为输入的名称加上算法的扩展名——<code>notes.txt.sha256</code>，从偏移 7 开始的 9 个字节则为 <code>notes.txt[7:9].sha256</code>。它的字节就是结果值；其他程序把它们打印成一行十六进制数字，通常为小写。</p>
-<p>BLAKE2b-512 为 64 字节：<code>b2sum</code> 把 BLAKE2b 示例的哈希打印为 <code>ba80a53f981c4d0d…d4009923</code>。文档的扩展名随类型和长度而定：<code>.blake2-256</code>、<code>.blake2-512</code>、<code>.blake-256</code>。</p>
+<p>BLAKE2b-512 为 64 字节：<code>b2sum</code> 把 BLAKE2b 示例的哈希打印为 <code>ba80a53f981c4d0d…d4009923</code>。文档的扩展名随类型和长度而定：<code>.blake2-256</code>、<code>.blake2-512</code>、<code>.blake-256</code>；BLAKE2sp 只有一种长度，其扩展名为 <code>.blake2sp</code>。</p>
 </div>
 </section>
 <section id="examples" data-copy="复制" data-copied="已复制">
@@ -117,6 +117,16 @@
 </ol>
 <p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">06 BB C3 DE DF 13 A3 11 39 49 86 55 25 1B 75 88 CC D3 BB 5A AA 07 1B 2D 44 D8 E0 A0 40 95 57 9E D5 90 FB FD CF 94 1F 43 70 CE 5C E6 23 62 4E 7A 76 D3 3E 7A 81 09 DC DA 9B 57 D7 2F 8F 8E FA 51</span></p>
 <p>Python 的 <code>hashlib.blake2b(b&quot;abc&quot;, key=bytes(range(64)))</code> 给出相同的标签；换一个密钥，结果完全不同。</p>
+</div>
+<div class="example" id="example-blake2sp">
+<h3>BLAKE2sp，RAR 压缩包的哈希<a class="anchor" href="#example-blake2sp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake2sp" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>
+<dl class="io"><dt>文件</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>选区</dt><dd>全部: <span class="mono">61 62 63</span></dd><dt>哈希类型</dt><dd><code>BLAKE2sp</code></dd></dl>
+<ol>
+<li>打开内容为 <code>abc</code> 的文件并选中它的全部字节。</li>
+<li>选择 <b>BLAKE/BLAKE2</b>，把 <a class="ref" href="#row-blaketype">哈希类型</a> 设为 BLAKE2sp，然后点按 <a class="ref" href="#row-run">运行</a>。</li>
+</ol>
+<p><a class="ref" href="#row-document">结果（新标签页）</a>: <span class="mono cp">70 F7 5B 58 F1 FE CA B8 21 DB 43 C8 8A D8 4E DD E5 A5 26 00 61 6C D2 25 17 B7 BB 14 D4 40 A7 D5</span></p>
+<p>RAR 会保存用 <code>rar a -htb</code> 打包的文件的这种哈希，<code>rar lt</code> 可以列出它：在这里计算解压后文件的哈希并比较。</p>
 </div>
 <div class="example" id="example-blake">
 <h3>原版 BLAKE<a class="anchor" href="#example-blake">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake" title="C++ 版：dataforge 库，示例即其测试">C++</a></h3>

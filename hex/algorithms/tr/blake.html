@@ -33,7 +33,7 @@
 <section id="about">
 <h2>Açıklama</h2>
 <p>BLAKE, Jean-Philippe Aumasson, Luca Henzen, Willi Meier ve Raphael C.-W. Phan&#x27;ın 2008&#x27;de NIST&#x27;in SHA-3 yarışmasına sunduğu özettir; son beşe kaldı ve <a class="ref" href="sha3.html">SHA-3</a> Keccak oldu. Ardılı BLAKE2 (2012, RFC 7693), Aumasson, Samuel Neves, Zooko Wilcox-O&#x27;Hearn ve Christian Winnerlein&#x27;ındır; daha az turu vardır, yazılımda MD5&#x27;ten hızlıdır ve güvenliği SHA-3&#x27;ünki gibidir. Kullanılan BLAKE2&#x27;dir: <code>b2sum</code> komutu, Argon2 parola özeti, WireGuard, libsodium, Zcash.</p>
-<div class="table"><table><tr><th>Algoritma</th><th>Özet</th><th>Blok</th><th>Notlar</th></tr><tr><td>BLAKE-224, BLAKE-256</td><td>28, 32 bayt</td><td>64 bayt</td><td>SHA-3 finalisti, 32 bit sözcüklerle 14 tur</td></tr><tr><td>BLAKE-384, BLAKE-512</td><td>48, 64 bayt</td><td>128 bayt</td><td>64 bit sözcüklerle 16 tur</td></tr><tr><td>BLAKE2s-224, BLAKE2s-256</td><td>28, 32 bayt</td><td>64 bayt</td><td>32 bit işlemciler için; WireGuard</td></tr><tr><td>BLAKE2b-384, BLAKE2b-512</td><td>48, 64 bayt</td><td>128 bayt</td><td>64 bit işlemciler için; <code>b2sum</code>, Argon2</td></tr></table></div>
+<div class="table"><table><tr><th>Algoritma</th><th>Özet</th><th>Blok</th><th>Notlar</th></tr><tr><td>BLAKE-224, BLAKE-256</td><td>28, 32 bayt</td><td>64 bayt</td><td>SHA-3 finalisti, 32 bit sözcüklerle 14 tur</td></tr><tr><td>BLAKE-384, BLAKE-512</td><td>48, 64 bayt</td><td>128 bayt</td><td>64 bit sözcüklerle 16 tur</td></tr><tr><td>BLAKE2s-224, BLAKE2s-256</td><td>28, 32 bayt</td><td>64 bayt</td><td>32 bit işlemciler için; WireGuard</td></tr><tr><td>BLAKE2b-384, BLAKE2b-512</td><td>48, 64 bayt</td><td>128 bayt</td><td>64 bit işlemciler için; <code>b2sum</code>, Argon2</td></tr><tr><td>BLAKE2sp</td><td>32 bayt</td><td>8 × 64 bayt</td><td>dokuzuncunun altında paralel sekiz BLAKE2s; RAR 5 arşivleri</td></tr></table></div>
 <p>İkisi de kırılmamıştır. BLAKE2&#x27;nin kendi anahtarı vardır: onunla özet, çevresinde HMAC olmadan bir MAC olur. BLAKE2&#x27;nin boyutları çıktı uzunluğu parametresidir, bu yüzden BLAKE2b-384, BLAKE2b-512&#x27;nin bir parçası değildir: her boyut kendi özetini verir. Daha hızlı <a class="ref" href="blake3.html">BLAKE3</a> listenin ayrı bir algoritmasıdır.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/blake/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
 </section>
@@ -41,8 +41,8 @@
 <h2>Satırlar</h2>
 <div class="row" id="row-blaketype">
 <h3>Hash Türü<a class="anchor" href="#row-blaketype">#</a></h3>
-<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>2008&#x27;in özgün BLAKE&#x27;i ya da programların kullandığı BLAKE2. Aynı veriden farklı özetler verirler.</p>
-<p>BLAKE, 2008&#x27;in özgün özetidir, SHA-3 yarışmasının finalisti; BLAKE2 (2012) onun daha hızlı ardılıdır, programların kullandığı odur: <code>b2sum</code>, Argon2, WireGuard, libsodium. İkisi aynı veriden farklı özetler verir. Önce BLAKE2 seçilidir.</p>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>2008&#x27;in özgün BLAKE&#x27;i, programların kullandığı BLAKE2 ya da RAR 5 arşivlerinin özeti BLAKE2sp. Aynı veriden farklı özetler verirler.</p>
+<p>BLAKE, 2008&#x27;in özgün özetidir, SHA-3 yarışmasının finalisti; BLAKE2 (2012) onun daha hızlı ardılıdır, programların kullandığı odur: <code>b2sum</code>, Argon2, WireGuard, libsodium. İkisi aynı veriden farklı özetler verir. Önce BLAKE2 seçilidir. BLAKE2sp, BLAKE2s&#x27;nin paralel biçimidir, dokuzuncunun altında sekiz tanesi, her zaman 256 bit: RAR 5 arşivlerinin dosyaları için sakladığı özet. Aynı verinin BLAKE2s-256&#x27;sı değildir.</p>
 
 </div>
 <div class="row" id="row-blakebits">
@@ -53,8 +53,8 @@
 </div>
 <div class="row" id="row-blakekey">
 <h3>Anahtar<a class="anchor" href="#row-blakekey">#</a></h3>
-<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Yalnız BLAKE2: anahtarla özet bir MAC olur. BLAKE2s için en çok 32 bayt, BLAKE2b için 64; boş – düz özet.</p>
-<p>Yalnız BLAKE2: anahtarla özet bir MAC olur, yalnızca anahtar sahibinin hesaplayabileceği bir etiket – BLAKE2&#x27;nin HMAC gerektirmeyen kendi anahtarlı kipi. BLAKE2s (224 ve 256 bit) için en çok 32 bayt, BLAKE2b için 64; boş – düz özet. Anahtar onaltılık baytlarla ya da satırdaki düğmeyle metin olarak yazılır.</p>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>BLAKE2 ve BLAKE2sp: anahtarla özet bir MAC olur. BLAKE2s ve BLAKE2sp için en çok 32 bayt, BLAKE2b için 64; boş – düz özet.</p>
+<p>Yalnız BLAKE2 ve BLAKE2sp: anahtarla özet bir MAC olur, yalnızca anahtar sahibinin hesaplayabileceği bir etiket – BLAKE2&#x27;nin HMAC gerektirmeyen kendi anahtarlı kipi. BLAKE2s (224 ve 256 bit) ve BLAKE2sp için en çok 32 bayt, BLAKE2b için 64; boş – düz özet. Anahtar onaltılık baytlarla ya da satırdaki düğmeyle metin olarak yazılır.</p>
 
 </div>
 <div class="row" id="row-run">
@@ -69,7 +69,7 @@
 <div class="row" id="row-document">
 <h3>Sonuç (yeni sekme)<a class="anchor" href="#row-document">#</a></h3>
 <p>Sonuç ayrı bir belgedir: girdinin adına algoritmanın uzantısı eklenerek adlandırılan yeni bir sekmede açılır – <code>notes.txt.sha256</code>, ofset 7&#x27;den başlayan 9 bayt için <code>notes.txt[7:9].sha256</code>. Değer, onun baytlarıdır; başka programlar bunları genellikle küçük harfli tek satır onaltılık rakamlar olarak yazdırır.</p>
-<p>BLAKE2b-512 64 bayttır: <code>b2sum</code> BLAKE2b örneğininkini <code>ba80a53f981c4d0d…d4009923</code> olarak yazdırır. Belgenin uzantısı türe ve boyuta göredir: <code>.blake2-256</code>, <code>.blake2-512</code>, <code>.blake-256</code>.</p>
+<p>BLAKE2b-512 64 bayttır: <code>b2sum</code> BLAKE2b örneğininkini <code>ba80a53f981c4d0d…d4009923</code> olarak yazdırır. Belgenin uzantısı türe ve boyuta göredir: <code>.blake2-256</code>, <code>.blake2-512</code>, <code>.blake-256</code>; tek boyutlu BLAKE2sp&#x27;ninki <code>.blake2sp</code>&#x27;dir.</p>
 </div>
 </section>
 <section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
@@ -118,6 +118,16 @@
 </ol>
 <p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">06 BB C3 DE DF 13 A3 11 39 49 86 55 25 1B 75 88 CC D3 BB 5A AA 07 1B 2D 44 D8 E0 A0 40 95 57 9E D5 90 FB FD CF 94 1F 43 70 CE 5C E6 23 62 4E 7A 76 D3 3E 7A 81 09 DC DA 9B 57 D7 2F 8F 8E FA 51</span></p>
 <p>Python&#x27;un <code>hashlib.blake2b(b&quot;abc&quot;, key=bytes(range(64)))</code> ifadesi aynı etiketi verir; başka bir anahtarla bambaşkadır.</p>
+</div>
+<div class="example" id="example-blake2sp">
+<h3>BLAKE2sp, RAR arşivlerinin özeti<a class="anchor" href="#example-blake2sp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake2sp" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">61 62 63</span></dd><dt>Hash Türü</dt><dd><code>BLAKE2sp</code></dd></dl>
+<ol>
+<li><code>abc</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
+<li><b>BLAKE/BLAKE2</b>&#x27;yi seçin, <a class="ref" href="#row-blaketype">Hash Türü</a> değerini BLAKE2sp yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">70 F7 5B 58 F1 FE CA B8 21 DB 43 C8 8A D8 4E DD E5 A5 26 00 61 6C D2 25 17 B7 BB 14 D4 40 A7 D5</span></p>
+<p>RAR, <code>rar a -htb</code> ile paketlenen dosyanın bu özetini saklar, <code>rar lt</code> de onu gösterir: açılmış dosyanın özetini burada hesaplayıp karşılaştırın.</p>
 </div>
 <div class="example" id="example-blake">
 <h3>Özgün BLAKE<a class="anchor" href="#example-blake">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>

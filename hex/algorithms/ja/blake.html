@@ -33,7 +33,7 @@
 <section id="about">
 <h2>概要</h2>
 <p>BLAKE は、Jean-Philippe Aumasson、Luca Henzen、Willi Meier、Raphael C.-W. Phan が 2008 年に NIST の SHA-3 コンペティションに提出したハッシュです。最終候補の 5 つに残り、Keccak が <a class="ref" href="sha3.html">SHA-3</a> になりました。後継の BLAKE2（2012 年、RFC 7693）は Aumasson、Samuel Neves、Zooko Wilcox-O&#x27;Hearn、Christian Winnerlein によるもので、ラウンド数が少なく、ソフトウェアでは MD5 より速く、安全性は SHA-3 並みです。使われているのは BLAKE2 で、<code>b2sum</code> コマンド、パスワードハッシュ Argon2、WireGuard、libsodium、Zcash などです。</p>
-<div class="table"><table><tr><th>アルゴリズム</th><th>ハッシュ</th><th>ブロック</th><th>備考</th></tr><tr><td>BLAKE-224、BLAKE-256</td><td>28、32 バイト</td><td>64 バイト</td><td>SHA-3 の最終候補。32 ビットワードで 14 ラウンド</td></tr><tr><td>BLAKE-384、BLAKE-512</td><td>48、64 バイト</td><td>128 バイト</td><td>64 ビットワードで 16 ラウンド</td></tr><tr><td>BLAKE2s-224、BLAKE2s-256</td><td>28、32 バイト</td><td>64 バイト</td><td>32 ビットプロセッサー向け。WireGuard</td></tr><tr><td>BLAKE2b-384、BLAKE2b-512</td><td>48、64 バイト</td><td>128 バイト</td><td>64 ビットプロセッサー向け。<code>b2sum</code>、Argon2</td></tr></table></div>
+<div class="table"><table><tr><th>アルゴリズム</th><th>ハッシュ</th><th>ブロック</th><th>備考</th></tr><tr><td>BLAKE-224、BLAKE-256</td><td>28、32 バイト</td><td>64 バイト</td><td>SHA-3 の最終候補。32 ビットワードで 14 ラウンド</td></tr><tr><td>BLAKE-384、BLAKE-512</td><td>48、64 バイト</td><td>128 バイト</td><td>64 ビットワードで 16 ラウンド</td></tr><tr><td>BLAKE2s-224、BLAKE2s-256</td><td>28、32 バイト</td><td>64 バイト</td><td>32 ビットプロセッサー向け。WireGuard</td></tr><tr><td>BLAKE2b-384、BLAKE2b-512</td><td>48、64 バイト</td><td>128 バイト</td><td>64 ビットプロセッサー向け。<code>b2sum</code>、Argon2</td></tr><tr><td>BLAKE2sp</td><td>32 バイト</td><td>8 × 64 バイト</td><td>8 個の BLAKE2s を並列に、9 個目でまとめる。RAR 5 アーカイブ</td></tr></table></div>
 <p>どちらも破られていません。BLAKE2 には独自の鍵があり、鍵を使うとハッシュは HMAC なしで MAC になります。BLAKE2 のサイズは出力長のパラメーターなので、BLAKE2b-384 は BLAKE2b-512 の一部ではなく、サイズごとに別のハッシュになります。より高速な <a class="ref" href="blake3.html">BLAKE3</a> はリストの別のアルゴリズムです。</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/blake/">C++ では：dataforge ライブラリ（例はそのテストです）</a></p>
 </section>
@@ -41,8 +41,8 @@
 <h2>フォームの行</h2>
 <div class="row" id="row-blaketype">
 <h3>ハッシュの種類<a class="anchor" href="#row-blaketype">#</a></h3>
-<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>2008 年のオリジナル BLAKE か、プログラムが使う BLAKE2。同じデータでも異なるハッシュになります。</p>
-<p>BLAKE は 2008 年のオリジナルのハッシュで、SHA-3 コンペティションの最終候補です。BLAKE2（2012 年）はより高速な後継で、プログラムが使うのはこちらです：<code>b2sum</code>、Argon2、WireGuard、libsodium。同じデータでも両者のハッシュは異なります。既定は BLAKE2 です。</p>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>2008 年のオリジナル BLAKE、プログラムが使う BLAKE2、RAR 5 アーカイブのハッシュ BLAKE2sp。同じデータでも異なるハッシュになります。</p>
+<p>BLAKE は 2008 年のオリジナルのハッシュで、SHA-3 コンペティションの最終候補です。BLAKE2（2012 年）はより高速な後継で、プログラムが使うのはこちらです：<code>b2sum</code>、Argon2、WireGuard、libsodium。同じデータでも両者のハッシュは異なります。既定は BLAKE2 です。BLAKE2sp は BLAKE2s の並列版で、8 個の BLAKE2s を 9 個目でまとめ、常に 256 ビットです。RAR 5 アーカイブがファイルごとに保存するハッシュで、同じデータの BLAKE2s-256 とは異なります。</p>
 
 </div>
 <div class="row" id="row-blakebits">
@@ -53,8 +53,8 @@
 </div>
 <div class="row" id="row-blakekey">
 <h3>鍵<a class="anchor" href="#row-blakekey">#</a></h3>
-<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>BLAKE2 のみ：鍵を入れるとハッシュは MAC になります。BLAKE2s は最大 32 バイト、BLAKE2b は 64 バイト。空なら通常のハッシュ。</p>
-<p>BLAKE2 のみ：鍵を入れるとハッシュは MAC、つまり鍵を持つ人だけが計算できるタグになります。HMAC を使わない BLAKE2 独自の鍵付きモードです。BLAKE2s（224 と 256 ビット）は最大 32 バイト、BLAKE2b は 64 バイト。空なら通常のハッシュです。鍵は 16 進のバイトで入力するか、行のボタンでテキストに切り替えて入力します。</p>
+<p class="inapp"><span class="tag">アプリ内（ⓘ）</span>BLAKE2 と BLAKE2sp：鍵を入れるとハッシュは MAC になります。BLAKE2s と BLAKE2sp は最大 32 バイト、BLAKE2b は 64 バイト。空なら通常のハッシュ。</p>
+<p>BLAKE2 と BLAKE2sp のみ：鍵を入れるとハッシュは MAC、つまり鍵を持つ人だけが計算できるタグになります。HMAC を使わない BLAKE2 独自の鍵付きモードです。BLAKE2s（224 と 256 ビット）と BLAKE2sp は最大 32 バイト、BLAKE2b は 64 バイト。空なら通常のハッシュです。鍵は 16 進のバイトで入力するか、行のボタンでテキストに切り替えて入力します。</p>
 
 </div>
 <div class="row" id="row-run">
@@ -68,7 +68,7 @@
 <div class="row" id="row-document">
 <h3>結果（新しいタブ）<a class="anchor" href="#row-document">#</a></h3>
 <p>結果は独立したドキュメントです。入力の名前にアルゴリズムの拡張子を付けた名前の新しいタブで開きます。<code>notes.txt.sha256</code>、オフセット 7 からの 9 バイトなら <code>notes.txt[7:9].sha256</code> です。そのバイト列が値で、ほかのプログラムは通常、小文字の 16 進数 1 行で表示します。</p>
-<p>BLAKE2b-512 は 64 バイトです。<code>b2sum</code> は BLAKE2b の例のハッシュを <code>ba80a53f981c4d0d…d4009923</code> と表示します。ドキュメントの拡張子は種類とサイズに応じて <code>.blake2-256</code>、<code>.blake2-512</code>、<code>.blake-256</code> です。</p>
+<p>BLAKE2b-512 は 64 バイトです。<code>b2sum</code> は BLAKE2b の例のハッシュを <code>ba80a53f981c4d0d…d4009923</code> と表示します。ドキュメントの拡張子は種類とサイズに応じて <code>.blake2-256</code>、<code>.blake2-512</code>、<code>.blake-256</code> です。サイズが一つの BLAKE2sp は <code>.blake2sp</code> です。</p>
 </div>
 </section>
 <section id="examples" data-copy="コピー" data-copied="コピーしました">
@@ -117,6 +117,16 @@
 </ol>
 <p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">06 BB C3 DE DF 13 A3 11 39 49 86 55 25 1B 75 88 CC D3 BB 5A AA 07 1B 2D 44 D8 E0 A0 40 95 57 9E D5 90 FB FD CF 94 1F 43 70 CE 5C E6 23 62 4E 7A 76 D3 3E 7A 81 09 DC DA 9B 57 D7 2F 8F 8E FA 51</span></p>
 <p>Python の <code>hashlib.blake2b(b&quot;abc&quot;, key=bytes(range(64)))</code> でも同じタグになります。鍵が違えばまったく別の値です。</p>
+</div>
+<div class="example" id="example-blake2sp">
+<h3>BLAKE2sp、RAR アーカイブのハッシュ<a class="anchor" href="#example-blake2sp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake2sp" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>
+<dl class="io"><dt>ファイル</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>選択範囲</dt><dd>すべて: <span class="mono">61 62 63</span></dd><dt>ハッシュの種類</dt><dd><code>BLAKE2sp</code></dd></dl>
+<ol>
+<li>テキスト <code>abc</code> のファイルを開き、すべてのバイトを選択します。</li>
+<li><b>BLAKE/BLAKE2</b> を選び、<a class="ref" href="#row-blaketype">ハッシュの種類</a> を BLAKE2sp にして <a class="ref" href="#row-run">実行</a> をタップします。</li>
+</ol>
+<p><a class="ref" href="#row-document">結果（新しいタブ）</a>: <span class="mono cp">70 F7 5B 58 F1 FE CA B8 21 DB 43 C8 8A D8 4E DD E5 A5 26 00 61 6C D2 25 17 B7 BB 14 D4 40 A7 D5</span></p>
+<p>RAR は <code>rar a -htb</code> で圧縮したファイルのこのハッシュを保存し、<code>rar lt</code> が表示します。展開したファイルのハッシュをここで計算して比べてください。</p>
 </div>
 <div class="example" id="example-blake">
 <h3>オリジナルの BLAKE<a class="anchor" href="#example-blake">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake" title="C++ では：dataforge ライブラリ（例はそのテストです）">C++</a></h3>

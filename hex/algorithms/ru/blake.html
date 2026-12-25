@@ -33,7 +33,7 @@
 <section id="about">
 <h2>Описание</h2>
 <p>BLAKE — хеш, который Жан-Филипп Омассон, Лука Хенцен, Вилли Майер и Рафаэль Фан представили на конкурс SHA-3 института NIST в 2008 году; он вошёл в пятёрку финалистов, а стандартом <a class="ref" href="sha3.html">SHA-3</a> стал Keccak. Его преемник BLAKE2 (2012, RFC 7693) — работа Омассона, Самуэля Невеса, Зуко Уилкокс-О’Хирна и Кристиана Виннерляйна: у него меньше раундов, программно он быстрее MD5, а надёжность — как у SHA-3. Пользуются именно BLAKE2: команда <code>b2sum</code>, хеш паролей Argon2, WireGuard, libsodium, Zcash.</p>
-<div class="table"><table><tr><th>Алгоритм</th><th>Хеш</th><th>Блок</th><th>Примечания</th></tr><tr><td>BLAKE-224, BLAKE-256</td><td>28, 32 байта</td><td>64 байта</td><td>финалист SHA-3, 14 раундов над 32-битными словами</td></tr><tr><td>BLAKE-384, BLAKE-512</td><td>48, 64 байта</td><td>128 байт</td><td>16 раундов над 64-битными словами</td></tr><tr><td>BLAKE2s-224, BLAKE2s-256</td><td>28, 32 байта</td><td>64 байта</td><td>для 32-битных процессоров; WireGuard</td></tr><tr><td>BLAKE2b-384, BLAKE2b-512</td><td>48, 64 байта</td><td>128 байт</td><td>для 64-битных процессоров; <code>b2sum</code>, Argon2</td></tr></table></div>
+<div class="table"><table><tr><th>Алгоритм</th><th>Хеш</th><th>Блок</th><th>Примечания</th></tr><tr><td>BLAKE-224, BLAKE-256</td><td>28, 32 байта</td><td>64 байта</td><td>финалист SHA-3, 14 раундов над 32-битными словами</td></tr><tr><td>BLAKE-384, BLAKE-512</td><td>48, 64 байта</td><td>128 байт</td><td>16 раундов над 64-битными словами</td></tr><tr><td>BLAKE2s-224, BLAKE2s-256</td><td>28, 32 байта</td><td>64 байта</td><td>для 32-битных процессоров; WireGuard</td></tr><tr><td>BLAKE2b-384, BLAKE2b-512</td><td>48, 64 байта</td><td>128 байт</td><td>для 64-битных процессоров; <code>b2sum</code>, Argon2</td></tr><tr><td>BLAKE2sp</td><td>32 байта</td><td>8 × 64 байта</td><td>восемь BLAKE2s параллельно под девятым; архивы RAR 5</td></tr></table></div>
 <p>Ни один из них не взломан. У BLAKE2 есть собственный ключ: с ним хеш становится MAC, без всякого HMAC. Размеры BLAKE2 — это его параметр длины результата, поэтому BLAKE2b-384 — не часть BLAKE2b-512: каждый размер даёт свой хеш. Более быстрый <a class="ref" href="blake3.html">BLAKE3</a> — отдельный алгоритм списка.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/blake/">На C++: библиотека dataforge, примеры, которые являются её тестами</a></p>
 </section>
@@ -41,8 +41,8 @@
 <h2>Строки формы</h2>
 <div class="row" id="row-blaketype">
 <h3>Тип хеша<a class="anchor" href="#row-blaketype">#</a></h3>
-<p class="inapp"><span class="tag">В приложении (ⓘ)</span>BLAKE, оригинал 2008 года, или BLAKE2, которым пользуются программы. От одних данных они дают разные хеши.</p>
-<p>BLAKE — исходный хеш 2008 года, финалист конкурса SHA-3; BLAKE2 (2012) — его более быстрый преемник, которым пользуются программы: <code>b2sum</code>, Argon2, WireGuard, libsodium. От одних и тех же данных они дают разные хеши. По умолчанию выбран BLAKE2.</p>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>BLAKE, оригинал 2008 года, BLAKE2, которым пользуются программы, или BLAKE2sp, хеш архивов RAR 5. От одних данных они дают разные хеши.</p>
+<p>BLAKE — исходный хеш 2008 года, финалист конкурса SHA-3; BLAKE2 (2012) — его более быстрый преемник, которым пользуются программы: <code>b2sum</code>, Argon2, WireGuard, libsodium. От одних и тех же данных они дают разные хеши. По умолчанию выбран BLAKE2. BLAKE2sp — параллельная форма BLAKE2s: восемь таких хешей под девятым, всегда 256 бит; этот хеш хранят для своих файлов архивы RAR 5. С BLAKE2s-256 тех же данных он не совпадает.</p>
 
 </div>
 <div class="row" id="row-blakebits">
@@ -53,8 +53,8 @@
 </div>
 <div class="row" id="row-blakekey">
 <h3>Ключ<a class="anchor" href="#row-blakekey">#</a></h3>
-<p class="inapp"><span class="tag">В приложении (ⓘ)</span>Только BLAKE2: с ключом хеш становится MAC. Не больше 32 байт для BLAKE2s и 64 для BLAKE2b; пусто — обычный хеш.</p>
-<p>Только BLAKE2: с ключом хеш становится MAC — меткой, которую может вычислить только владелец ключа; это собственный режим BLAKE2 с ключом, без HMAC. Не больше 32 байт для BLAKE2s (224 и 256 бит) и 64 для BLAKE2b; пусто — обычный хеш. Ключ вводится байтами в hex или, кнопкой в строке, текстом.</p>
+<p class="inapp"><span class="tag">В приложении (ⓘ)</span>BLAKE2 и BLAKE2sp: с ключом хеш становится MAC. Не больше 32 байт для BLAKE2s и BLAKE2sp и 64 для BLAKE2b; пусто — обычный хеш.</p>
+<p>Только BLAKE2 и BLAKE2sp: с ключом хеш становится MAC — меткой, которую может вычислить только владелец ключа; это собственный режим BLAKE2 с ключом, без HMAC. Не больше 32 байт для BLAKE2s (224 и 256 бит) и BLAKE2sp и 64 для BLAKE2b; пусто — обычный хеш. Ключ вводится байтами в hex или, кнопкой в строке, текстом.</p>
 
 </div>
 <div class="row" id="row-run">
@@ -69,7 +69,7 @@
 <div class="row" id="row-document">
 <h3>Результат (новая вкладка)<a class="anchor" href="#row-document">#</a></h3>
 <p>Результат — отдельный документ: он открывается в новой вкладке, названной по входным данным с расширением алгоритма, — <code>notes.txt.sha256</code> или <code>notes.txt[7:9].sha256</code> для 9 байтов со смещения 7. Его байты и есть значение; другие программы печатают их одной строкой шестнадцатеричных цифр, обычно строчными.</p>
-<p>BLAKE2b-512 — это 64 байта: <code>b2sum</code> печатает хеш примера BLAKE2b как <code>ba80a53f981c4d0d…d4009923</code>. Расширение документа — по типу и размеру: <code>.blake2-256</code>, <code>.blake2-512</code>, <code>.blake-256</code>.</p>
+<p>BLAKE2b-512 — это 64 байта: <code>b2sum</code> печатает хеш примера BLAKE2b как <code>ba80a53f981c4d0d…d4009923</code>. Расширение документа — по типу и размеру: <code>.blake2-256</code>, <code>.blake2-512</code>, <code>.blake-256</code>; у BLAKE2sp размер один, его расширение — <code>.blake2sp</code>.</p>
 </div>
 </section>
 <section id="examples" data-copy="Копировать" data-copied="Скопировано">
@@ -118,6 +118,16 @@
 </ol>
 <p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">06 BB C3 DE DF 13 A3 11 39 49 86 55 25 1B 75 88 CC D3 BB 5A AA 07 1B 2D 44 D8 E0 A0 40 95 57 9E D5 90 FB FD CF 94 1F 43 70 CE 5C E6 23 62 4E 7A 76 D3 3E 7A 81 09 DC DA 9B 57 D7 2F 8F 8E FA 51</span></p>
 <p><code>hashlib.blake2b(b&quot;abc&quot;, key=bytes(range(64)))</code> в Python даёт ту же метку; с другим ключом она совсем другая.</p>
+</div>
+<div class="example" id="example-blake2sp">
+<h3>BLAKE2sp, хеш архивов RAR<a class="anchor" href="#example-blake2sp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake2sp" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>
+<dl class="io"><dt>Файл</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Выделение</dt><dd>всё: <span class="mono">61 62 63</span></dd><dt>Тип хеша</dt><dd><code>BLAKE2sp</code></dd></dl>
+<ol>
+<li>Откройте файл с текстом <code>abc</code> и выделите все его байты.</li>
+<li>Выберите <b>BLAKE/BLAKE2</b>, поставьте <a class="ref" href="#row-blaketype">Тип хеша</a> в BLAKE2sp и нажмите <a class="ref" href="#row-run">Выполнить</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Результат (новая вкладка)</a>: <span class="mono cp">70 F7 5B 58 F1 FE CA B8 21 DB 43 C8 8A D8 4E DD E5 A5 26 00 61 6C D2 25 17 B7 BB 14 D4 40 A7 D5</span></p>
+<p>RAR хранит этот хеш файла, упакованного с <code>rar a -htb</code>, а <code>rar lt</code> его показывает: вычислите здесь хеш распакованного файла и сравните.</p>
 </div>
 <div class="example" id="example-blake">
 <h3>Исходный BLAKE<a class="anchor" href="#example-blake">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake" title="На C++: библиотека dataforge, примеры, которые являются её тестами">C++</a></h3>

@@ -33,7 +33,7 @@
 <section id="about">
 <h2>Description</h2>
 <p>BLAKE est le hachage que Jean-Philippe Aumasson, Luca Henzen, Willi Meier et Raphael C.-W. Phan ont présenté au concours SHA-3 du NIST en 2008 ; il a atteint les cinq finalistes, et Keccak est devenu <a class="ref" href="sha3.html">SHA-3</a>. Son successeur BLAKE2 (2012, RFC 7693), d’Aumasson, Samuel Neves, Zooko Wilcox-O&#x27;Hearn et Christian Winnerlein, a moins de tours et est plus rapide que MD5 en logiciel, avec la sécurité de SHA-3. C’est BLAKE2 qu’on utilise : la commande <code>b2sum</code>, le hachage de mots de passe Argon2, WireGuard, libsodium, Zcash.</p>
-<div class="table"><table><tr><th>Algorithme</th><th>Hachage</th><th>Bloc</th><th>Remarques</th></tr><tr><td>BLAKE-224, BLAKE-256</td><td>28, 32 octets</td><td>64 octets</td><td>le finaliste de SHA-3, 14 tours de mots de 32 bits</td></tr><tr><td>BLAKE-384, BLAKE-512</td><td>48, 64 octets</td><td>128 octets</td><td>16 tours de mots de 64 bits</td></tr><tr><td>BLAKE2s-224, BLAKE2s-256</td><td>28, 32 octets</td><td>64 octets</td><td>pour les processeurs 32 bits ; WireGuard</td></tr><tr><td>BLAKE2b-384, BLAKE2b-512</td><td>48, 64 octets</td><td>128 octets</td><td>pour les processeurs 64 bits ; <code>b2sum</code>, Argon2</td></tr></table></div>
+<div class="table"><table><tr><th>Algorithme</th><th>Hachage</th><th>Bloc</th><th>Remarques</th></tr><tr><td>BLAKE-224, BLAKE-256</td><td>28, 32 octets</td><td>64 octets</td><td>le finaliste de SHA-3, 14 tours de mots de 32 bits</td></tr><tr><td>BLAKE-384, BLAKE-512</td><td>48, 64 octets</td><td>128 octets</td><td>16 tours de mots de 64 bits</td></tr><tr><td>BLAKE2s-224, BLAKE2s-256</td><td>28, 32 octets</td><td>64 octets</td><td>pour les processeurs 32 bits ; WireGuard</td></tr><tr><td>BLAKE2b-384, BLAKE2b-512</td><td>48, 64 octets</td><td>128 octets</td><td>pour les processeurs 64 bits ; <code>b2sum</code>, Argon2</td></tr><tr><td>BLAKE2sp</td><td>32 octets</td><td>8 × 64 octets</td><td>huit BLAKE2s en parallèle sous un neuvième ; archives RAR 5</td></tr></table></div>
 <p>Aucun des deux n’est cassé. BLAKE2 a sa propre clé : avec elle le hachage est un MAC, sans HMAC autour. Les tailles de BLAKE2 sont son paramètre de longueur de sortie : BLAKE2b-384 n’est donc pas une partie de BLAKE2b-512, chaque taille donne son propre hachage. Le plus rapide <a class="ref" href="blake3.html">BLAKE3</a> est un algorithme distinct de la liste.</p>
 <p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/blake/">En C++ : la bibliothèque dataforge, des exemples qui sont ses tests</a></p>
 </section>
@@ -41,8 +41,8 @@
 <h2>Les lignes</h2>
 <div class="row" id="row-blaketype">
 <h3>Type de hachage<a class="anchor" href="#row-blaketype">#</a></h3>
-<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>BLAKE, l’original de 2008, ou BLAKE2, celui qu’utilisent les programmes. Ils donnent des hachages différents des mêmes données.</p>
-<p>BLAKE est le hachage original de 2008, finaliste du concours SHA-3 ; BLAKE2 (2012) est son successeur plus rapide, celui qu’utilisent les programmes : <code>b2sum</code>, Argon2, WireGuard, libsodium. Les deux donnent des hachages différents des mêmes données. BLAKE2 est choisi d’abord.</p>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>BLAKE, l’original de 2008, BLAKE2, celui qu’utilisent les programmes, ou BLAKE2sp, celui des archives RAR 5. Ils donnent des hachages différents des mêmes données.</p>
+<p>BLAKE est le hachage original de 2008, finaliste du concours SHA-3 ; BLAKE2 (2012) est son successeur plus rapide, celui qu’utilisent les programmes : <code>b2sum</code>, Argon2, WireGuard, libsodium. Les deux donnent des hachages différents des mêmes données. BLAKE2 est choisi d’abord. BLAKE2sp est la forme parallèle de BLAKE2s, huit d’entre eux sous un neuvième, toujours 256 bits : le hachage que les archives RAR 5 gardent de leurs fichiers. Ce n’est pas le BLAKE2s-256 des mêmes données.</p>
 
 </div>
 <div class="row" id="row-blakebits">
@@ -53,8 +53,8 @@
 </div>
 <div class="row" id="row-blakekey">
 <h3>Clé<a class="anchor" href="#row-blakekey">#</a></h3>
-<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>BLAKE2 seulement : avec une clé, le hachage est un MAC. Au plus 32 octets pour BLAKE2s, 64 pour BLAKE2b ; vide – le hachage simple.</p>
-<p>BLAKE2 seulement : avec une clé, le hachage est un MAC, une étiquette que seul un détenteur de la clé peut calculer – le mode à clé propre à BLAKE2, sans HMAC. Au plus 32 octets pour BLAKE2s (224 et 256 bits), 64 pour BLAKE2b ; vide – le hachage simple. La clé se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne.</p>
+<p class="inapp"><span class="tag">Dans l’app (ⓘ)</span>BLAKE2 et BLAKE2sp : avec une clé, le hachage est un MAC. Au plus 32 octets pour BLAKE2s et BLAKE2sp, 64 pour BLAKE2b ; vide – le hachage simple.</p>
+<p>BLAKE2 et BLAKE2sp seulement : avec une clé, le hachage est un MAC, une étiquette que seul un détenteur de la clé peut calculer – le mode à clé propre à BLAKE2, sans HMAC. Au plus 32 octets pour BLAKE2s (224 et 256 bits) et BLAKE2sp, 64 pour BLAKE2b ; vide – le hachage simple. La clé se saisit en octets hexadécimaux, ou en texte avec le bouton de la ligne.</p>
 
 </div>
 <div class="row" id="row-run">
@@ -69,7 +69,7 @@
 <div class="row" id="row-document">
 <h3>Résultat (nouvel onglet)<a class="anchor" href="#row-document">#</a></h3>
 <p>Le résultat est un document à part : il s’ouvre dans un nouvel onglet, nommé d’après l’entrée avec l’extension de l’algorithme – <code>notes.txt.sha256</code>, ou <code>notes.txt[7:9].sha256</code> pour les 9 octets à partir du décalage 7. Ses octets sont la valeur ; d’autres programmes les affichent sur une ligne de chiffres hexadécimaux, généralement en minuscules.</p>
-<p>BLAKE2b-512 fait 64 octets : <code>b2sum</code> affiche celui de l’exemple BLAKE2b ainsi : <code>ba80a53f981c4d0d…d4009923</code>. L’extension du document suit le type et la taille : <code>.blake2-256</code>, <code>.blake2-512</code>, <code>.blake-256</code>.</p>
+<p>BLAKE2b-512 fait 64 octets : <code>b2sum</code> affiche celui de l’exemple BLAKE2b ainsi : <code>ba80a53f981c4d0d…d4009923</code>. L’extension du document suit le type et la taille : <code>.blake2-256</code>, <code>.blake2-512</code>, <code>.blake-256</code> ; celle de BLAKE2sp, d’une seule taille, est <code>.blake2sp</code>.</p>
 </div>
 </section>
 <section id="examples" data-copy="Copier" data-copied="Copié">
@@ -118,6 +118,16 @@
 </ol>
 <p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono cp">06 BB C3 DE DF 13 A3 11 39 49 86 55 25 1B 75 88 CC D3 BB 5A AA 07 1B 2D 44 D8 E0 A0 40 95 57 9E D5 90 FB FD CF 94 1F 43 70 CE 5C E6 23 62 4E 7A 76 D3 3E 7A 81 09 DC DA 9B 57 D7 2F 8F 8E FA 51</span></p>
 <p><code>hashlib.blake2b(b&quot;abc&quot;, key=bytes(range(64)))</code> de Python donne la même étiquette ; avec une autre clé, elle est tout autre.</p>
+</div>
+<div class="example" id="example-blake2sp">
+<h3>BLAKE2sp, le hachage des archives RAR<a class="anchor" href="#example-blake2sp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake2sp" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>
+<dl class="io"><dt>Fichier</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Sélection</dt><dd>tout: <span class="mono">61 62 63</span></dd><dt>Type de hachage</dt><dd><code>BLAKE2sp</code></dd></dl>
+<ol>
+<li>Ouvrez un fichier contenant le texte <code>abc</code> et sélectionnez tous ses octets.</li>
+<li>Choisissez <b>BLAKE/BLAKE2</b>, réglez <a class="ref" href="#row-blaketype">Type de hachage</a> sur BLAKE2sp et touchez <a class="ref" href="#row-run">Exécuter</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Résultat (nouvel onglet)</a>: <span class="mono cp">70 F7 5B 58 F1 FE CA B8 21 DB 43 C8 8A D8 4E DD E5 A5 26 00 61 6C D2 25 17 B7 BB 14 D4 40 A7 D5</span></p>
+<p>RAR garde ce hachage d’un fichier compressé avec <code>rar a -htb</code>, et <code>rar lt</code> l’affiche : calculez ici celui du fichier extrait et comparez.</p>
 </div>
 <div class="example" id="example-blake">
 <h3>Le BLAKE original<a class="anchor" href="#example-blake">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake" title="En C++ : la bibliothèque dataforge, des exemples qui sont ses tests">C++</a></h3>

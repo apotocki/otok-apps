@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Generated from resources/algorithms-help.xml by tools/help/gen_help.py - do not edit. -->
+<html lang="tr" data-page="gost94">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOST R 34.11-94 · Otok Hex algoritmaları</title>
+<meta name="description" content="Rusya&#x27;nın Streebog&#x27;dan önceki özet standardı (RFC 5831), 32 bayt: eski GOST imzalarının ve sertifikalarının özeti.">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=1f073246cf">
+<script src="../help.js?v=1f073246cf" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Dil <select id="lang"><option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="tr" selected>Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="zh">中文</option></select></label><label>Tema <select id="theme"><option value="auto">Sistem</option><option value="light">Açık</option><option value="dark">Koyu</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › <a href="index.html">Algoritmalar</a> › <a href="hashes.html">Hash Fonksiyonları</a></div>
+  <h1>GOST R 34.11-94</h1>
+  <p class="summary">Rusya&#x27;nın Streebog&#x27;dan önceki özet standardı (RFC 5831), 32 bayt: eski GOST imzalarının ve sertifikalarının özeti.</p>
+</header>
+<main>
+<section class="intro"><svg class="app-icon" role="img" aria-label="Otok Hex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff"/>
+      <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#000" stroke-width="13" stroke-linecap="round"/>
+    </mask>
+  </defs>
+  <rect width="100" height="100" rx="22" fill="#0098B3"/>
+  <circle cx="50" cy="50" r="25" fill="none" stroke="#F2B33D" stroke-width="12" mask="url(#cut)"/>
+  <path d="M19 54 C 30 41, 40 41, 50 50 S 70 59, 81 46" fill="none" stroke="#FFF8E7" stroke-width="6.5" stroke-linecap="round"/>
+</svg><div><p>Otok Hex, iPhone, iPad ve Android için bir hex düzenleyicidir: bir dosyanın her baytını gösterir ve düzenler, bir seçim üzerinde sağlama toplamları, özetler, şifreler ve sıkıştırıcılar çalıştırır. Bu sayfalar, uygulamada denenebilecek örneklerle algoritmalarını anlatır.</p>
+<p class="stores"><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p></div></section>
+<section id="about">
+<h2>Açıklama</h2>
+<p>GOST R 34.11-94, Rus standartlarının ilk özetidir, 32 bayt uzunluğundadır; RFC 5831 onu İngilizce anlatır, Rusya dışında GOST 34.311-95 adıyla da bilinir. GOST 28147-89 blok şifresi üzerine kuruludur: verinin her 32 baytlık bloğu dört şifrelemeyle duruma karıştırılır, sonunda verinin uzunluğu ve bütün blokların toplamı eklenir. 2013&#x27;te yerini <a class="ref" href="streebog.html">STREEBOG (Стрибог, ГОСТ 34.11-2018)</a> alana kadar GOST R 34.10-94 ve GOST R 34.10-2001 imzalarında ve onlarla yapılan sertifikalarda kullanıldı.</p>
+<p>Standart, şifrenin S kutularını belirlemez, bu yüzden tek ad altında iki özet vardır: kullanılan CryptoPro kümesiyle olan ve standardın örneklerindeki deneme kümesiyle olan. Bir özet uyuşmazsa öbür kümeyi deneyin.</p>
+<p>2008&#x27;de bir çakışmanın 2<sup>128</sup> yerine yaklaşık 2<sup>105</sup> adım gerektirdiği gösterildi: uygulamada bunu kimse yapamaz, ama yeni işler için Streebog ya da SHA-256 kullanın. Buradaki özetler, gost-engine&#x27;in yazdırdığı gibi, algoritmanın yazdığı sıradaki baytlardır; standart ve RFC 5831 örneklerini sayı olarak, son bayt başta yazar.</p>
+<p class="cxx"><a href="https://dataforge.otok-dev.com/algorithms/gost94/">C++ ile: dataforge kütüphanesi, testleri olan örnekler</a></p>
+</section>
+<section id="rows">
+<h2>Satırlar</h2>
+<div class="row" id="row-gost94sbox">
+<h3>S-kutusu<a class="anchor" href="#row-gost94sbox">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Standardın açık bıraktığı S kutuları: alışılmış küme CryptoPro ya da standardın örneklerinin kümesi Test.</p>
+<p>Özetin içindeki şifrenin, GOST R 34.11-94&#x27;ün açık bıraktığı S kutuları: her küme kendi özetini verir. Önce RFC 4357&#x27;nin kümesi CryptoPro seçilidir: imzalar, sertifikalar ve gost-engine onu kullanır. Test, standardın kendi örneklerinin kümesidir (RFC 5831); bazı programlar özeti onunla yazdırır.</p>
+
+</div>
+<div class="row" id="row-run">
+<h3>Çalıştır<a class="anchor" href="#row-run">#</a></h3>
+<p class="inapp"><span class="tag">Uygulamada (ⓘ)</span>Algoritmayı seçili baytlar üzerinde çalıştırır. Seçim yoksa girdi boştur; “Baytlar” dışındaki bir gösterimde girdi tüm dosyadır.</p>
+<p>Düğme girdisini adlandırır: dosyanın bir kısmı için <i>9 Bytes üzerinde çalıştır</i>, tamamı seçiliyken ya da dosya
+        görüntü, metin veya “Baytlar” dışında bir gösterimle gösterildiğinde <i>Tüm dosyada çalıştır, 9 Bytes</i>,
+        seçim yokken <i>Boş girdiyle çalıştır</i>.
+        Boş girdinin sağlama toplamı algoritmanın başlangıç değeridir: bir gerçekleştirimin hızlı bir sınaması.</p>
+
+</div>
+<div class="row" id="row-document">
+<h3>Sonuç (yeni sekme)<a class="anchor" href="#row-document">#</a></h3>
+<p>Sonuç ayrı bir belgedir: girdinin adına algoritmanın uzantısı eklenerek adlandırılan yeni bir sekmede açılır – <code>notes.txt.sha256</code>, ofset 7&#x27;den başlayan 9 bayt için <code>notes.txt[7:9].sha256</code>. Değer, onun baytlarıdır; başka programlar bunları genellikle küçük harfli tek satır onaltılık rakamlar olarak yazdırır.</p>
+<p>Belgenin uzantısı S kutularını adlandırır: CryptoPro için <code>.gost94-cpro</code>, Test için <code>.gost94</code>.</p>
+</div>
+</section>
+<section id="examples" data-copy="Kopyala" data-copied="Kopyalandı">
+<h2>Örnekler</h2>
+<div class="example" id="example-cryptopro">
+<h3>Bir metnin özeti<a class="anchor" href="#example-cryptopro">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost94/#cryptopro" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">The quick brown fox jumps over the lazy dog</code> · <span class="mono cp">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
+<ol>
+<li><code>The quick brown fox jumps over the lazy dog</code> metnini içeren bir dosya açın.</li>
+<li>Tüm baytlarını seçin.</li>
+<li>Algoritma bölümünde <b>GOST R 34.11-94</b>&#x27;ü seçin (“Hash Fonksiyonları” grubu); <a class="ref" href="#row-gost94sbox">S-kutusu</a> CryptoPro&#x27;dur.</li>
+<li><a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun: özet yeni bir sekmede açılır.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">90 04 29 4A 36 1A 50 8C 58 6F E5 3D 1F 1B 02 74 67 65 E7 1B 76 54 72 78 6E 47 70 D5 65 83 0A 76</span></p>
+<p>Alışılmış S kutularıyla, CryptoPro&#x27;nunkilerle hesaplanan özet.</p>
+</div>
+<div class="example" id="example-part">
+<h3>Bir dosyanın bir bölümünün özeti<a class="anchor" href="#example-part">#</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">Text=The quick brown fox jumps over the lazy dog;</code> · <span class="mono cp">54 65 78 74 3D 54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67 3B</span></dd><dt>Seçim</dt><dd>ofset 5, boyut 43: <span class="mono">54 68 65 20 71 75 69 63 6B 20 62 72 6F 77 6E 20 66 6F 78 20 6A 75 6D 70 73 20 6F 76 65 72 20 74 68 65 20 6C 61 7A 79 20 64 6F 67</span></dd></dl>
+<ol>
+<li><code>Text=The quick brown fox jumps over the lazy dog;</code> metnini içeren bir dosya açın.</li>
+<li><code>The quick … dog</code> metninin 43 baytını seçin: ofset 5&#x27;den başlayarak.</li>
+<li><b>GOST R 34.11-94</b>&#x27;ü seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">90 04 29 4A 36 1A 50 8C 58 6F E5 3D 1F 1B 02 74 67 65 E7 1B 76 54 72 78 6E 47 70 D5 65 83 0A 76</span></p>
+<p>Yalnızca seçili baytlar sayılır: sonuç ilk örneğinkiyle aynıdır.</p>
+</div>
+<div class="example" id="example-message">
+<h3>Standardın örneği<a class="anchor" href="#example-message">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/gost94/#message" title="C++ ile: dataforge kütüphanesi, testleri olan örnekler">C++</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">This is message, length=32 bytes</code> · <span class="mono cp">54 68 69 73 20 69 73 20 6D 65 73 73 61 67 65 2C 20 6C 65 6E 67 74 68 3D 33 32 20 62 79 74 65 73</span></dd><dt>Seçim</dt><dd>tümü: <span class="mono">54 68 69 73 20 69 73 20 6D 65 73 73 61 67 65 2C 20 6C 65 6E 67 74 68 3D 33 32 20 62 79 74 65 73</span></dd><dt>S-kutusu</dt><dd><code>test</code></dd></dl>
+<ol>
+<li><code>This is message, length=32 bytes</code> metnini içeren bir dosya açın ve tüm baytlarını seçin.</li>
+<li><b>GOST R 34.11-94</b>&#x27;ü seçin, <a class="ref" href="#row-gost94sbox">S-kutusu</a> değerini Test yapın ve <a class="ref" href="#row-run">Çalıştır</a> öğesine dokunun.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">B1 C4 66 D3 75 19 B8 2E 83 19 81 9F F3 25 95 E0 47 A2 8C B6 F8 3E FF 1C 69 16 A8 15 A6 37 FF FA</span></p>
+<p>Standart ve RFC 5831 onu sondan başlayarak yazar: <code>FAFF37A6…D366C4B1</code>. CryptoPro ile aynı metin <code>2cefc2f7…3ede48eb</code> verir.</p>
+</div>
+<div class="example" id="example-empty">
+<h3>Boş girdi<a class="anchor" href="#example-empty">#</a></h3>
+<dl class="io"><dt>Dosya</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Seçim</dt><dd>yok (boş girdi)</dd></dl>
+<ol>
+<li>Seçimi kaldırın.</li>
+<li><b>GOST R 34.11-94</b>&#x27;ü seçin ve <a class="ref" href="#row-run">Çalıştır</a> düğmesine dokunun: düğmede <i>Boş girdiyle çalıştır</i> yazar.</li>
+</ol>
+<p><a class="ref" href="#row-document">Sonuç (yeni sekme)</a>: <span class="mono cp">98 1E 5F 3C A3 0C 84 14 87 83 0F 84 FB 43 3E 13 AC 11 01 56 9B 9C 13 58 4A C4 83 23 4C D6 56 C0</span></p>
+<p>Boş bir dosyanın özeti: CryptoPro ile <code>981e5f3c…4cd656c0</code>, Test ile <code>ce85b99c…49490f8d</code>.</p>
+</div>
+</section>
+<section id="references">
+<h2>Kaynaklar</h2>
+<ul>
+<li><a href="https://www.rfc-editor.org/rfc/rfc5831">RFC 5831: GOST R 34.11-94, özet işlevi (İngilizce)</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc4357">RFC 4357: GOST algoritmaları için CryptoPro parametreleri (İngilizce)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/GOST_(hash_function)">Vikipedi&#x27;de GOST (özet işlevi) (İngilizce)</a></li>
+</ul>
+</section>
+</main>
+<footer><a href="index.html">Tüm algoritmalar</a> · <a href="../../">Otok Hex desteği</a></footer>
+</body>
+</html>

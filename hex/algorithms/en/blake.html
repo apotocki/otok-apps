@@ -37,7 +37,7 @@
             successor BLAKE2 (2012, RFC 7693), by Aumasson, Samuel Neves, Zooko Wilcox-O&#x27;Hearn and Christian Winnerlein,
             has fewer rounds and is faster than MD5 in software, with the security of SHA-3. BLAKE2 is the one in use:
             the <code>b2sum</code> command, the Argon2 password hash, WireGuard, libsodium, Zcash.</p>
-<div class="table"><table><tr><th>Algorithm</th><th>Hash</th><th>Block</th><th>Notes</th></tr><tr><td>BLAKE-224, BLAKE-256</td><td>28, 32 bytes</td><td>64 bytes</td><td>the SHA-3 finalist, 14 rounds of 32-bit words</td></tr><tr><td>BLAKE-384, BLAKE-512</td><td>48, 64 bytes</td><td>128 bytes</td><td>16 rounds of 64-bit words</td></tr><tr><td>BLAKE2s-224, BLAKE2s-256</td><td>28, 32 bytes</td><td>64 bytes</td><td>for 32-bit processors; WireGuard</td></tr><tr><td>BLAKE2b-384, BLAKE2b-512</td><td>48, 64 bytes</td><td>128 bytes</td><td>for 64-bit processors; <code>b2sum</code>, Argon2</td></tr></table></div>
+<div class="table"><table><tr><th>Algorithm</th><th>Hash</th><th>Block</th><th>Notes</th></tr><tr><td>BLAKE-224, BLAKE-256</td><td>28, 32 bytes</td><td>64 bytes</td><td>the SHA-3 finalist, 14 rounds of 32-bit words</td></tr><tr><td>BLAKE-384, BLAKE-512</td><td>48, 64 bytes</td><td>128 bytes</td><td>16 rounds of 64-bit words</td></tr><tr><td>BLAKE2s-224, BLAKE2s-256</td><td>28, 32 bytes</td><td>64 bytes</td><td>for 32-bit processors; WireGuard</td></tr><tr><td>BLAKE2b-384, BLAKE2b-512</td><td>48, 64 bytes</td><td>128 bytes</td><td>for 64-bit processors; <code>b2sum</code>, Argon2</td></tr><tr><td>BLAKE2sp</td><td>32 bytes</td><td>8 × 64 bytes</td><td>eight BLAKE2s in parallel under a ninth; RAR 5 archives</td></tr></table></div>
 <p>Neither is broken. BLAKE2 has a key of its own: with one the hash is a MAC, with no HMAC around it. The
             sizes of BLAKE2 are its output length parameter, so BLAKE2b-384 is no part of BLAKE2b-512: each size gives
             its own hash. The faster <a class="ref" href="blake3.html">BLAKE3</a> is a separate algorithm in the list.</p>
@@ -47,10 +47,12 @@
 <h2>The rows</h2>
 <div class="row" id="row-blaketype">
 <h3>Hash Type<a class="anchor" href="#row-blaketype">#</a></h3>
-<p class="inapp"><span class="tag">In the app (ⓘ)</span>BLAKE, the original of 2008, or BLAKE2, the one programs use. They give different hashes of the same data.</p>
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>BLAKE, the original of 2008, BLAKE2, the one programs use, or BLAKE2sp, the hash of RAR 5 archives. They give different hashes of the same data.</p>
 <p>BLAKE is the original hash of 2008, a finalist of the SHA-3 competition; BLAKE2 (2012) is its faster
         successor, the one programs use: <code>b2sum</code>, Argon2, WireGuard, libsodium. The two give different
-        hashes of the same data. BLAKE2 is chosen first.</p>
+        hashes of the same data. BLAKE2 is chosen first. BLAKE2sp is the parallel form of BLAKE2s, eight of them under a
+        ninth, always 256 bits: the hash RAR 5 archives keep of their files. It isn&#x27;t the BLAKE2s-256 of the same
+        data.</p>
 
 </div>
 <div class="row" id="row-blakebits">
@@ -64,9 +66,9 @@
 </div>
 <div class="row" id="row-blakekey">
 <h3>Key<a class="anchor" href="#row-blakekey">#</a></h3>
-<p class="inapp"><span class="tag">In the app (ⓘ)</span>BLAKE2 only: with a key the hash is a MAC. At most 32 bytes for BLAKE2s, 64 for BLAKE2b; empty - the plain hash.</p>
-<p>BLAKE2 only: with a key the hash is a MAC, a tag only a holder of the key can compute - BLAKE2&#x27;s own keyed
-        mode, no HMAC needed. At most 32 bytes for BLAKE2s (224 and 256 bits), 64 for BLAKE2b; empty - the plain hash.
+<p class="inapp"><span class="tag">In the app (ⓘ)</span>BLAKE2 and BLAKE2sp: with a key the hash is a MAC. At most 32 bytes for BLAKE2s and BLAKE2sp, 64 for BLAKE2b; empty - the plain hash.</p>
+<p>BLAKE2 and BLAKE2sp only: with a key the hash is a MAC, a tag only a holder of the key can compute - BLAKE2&#x27;s own keyed
+        mode, no HMAC needed. At most 32 bytes for BLAKE2s (224 and 256 bits) and BLAKE2sp, 64 for BLAKE2b; empty - the plain hash.
         The key is typed as hex bytes, or as text with the button in the row.</p>
 
 </div>
@@ -86,7 +88,8 @@
         Its bytes are the value; other programs print them as one line of hex digits, usually in lower case.</p>
 <p>BLAKE2b-512 is 64 bytes: <code>b2sum</code> prints the BLAKE2b example&#x27;s as
             <code>ba80a53f981c4d0d…d4009923</code>. The document&#x27;s extension is the type&#x27;s and the size&#x27;s:
-            <code>.blake2-256</code>, <code>.blake2-512</code>, <code>.blake-256</code>.</p>
+            <code>.blake2-256</code>, <code>.blake2-512</code>, <code>.blake-256</code>; BLAKE2sp&#x27;s, of one size, is
+            <code>.blake2sp</code>.</p>
 </div>
 </section>
 <section id="examples" data-copy="Copy" data-copied="Copied">
@@ -137,6 +140,17 @@
 <p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">06 BB C3 DE DF 13 A3 11 39 49 86 55 25 1B 75 88 CC D3 BB 5A AA 07 1B 2D 44 D8 E0 A0 40 95 57 9E D5 90 FB FD CF 94 1F 43 70 CE 5C E6 23 62 4E 7A 76 D3 3E 7A 81 09 DC DA 9B 57 D7 2F 8F 8E FA 51</span></p>
 <p>Python&#x27;s <code>hashlib.blake2b(b&quot;abc&quot;, key=bytes(range(64)))</code> gives the same tag; with another key
             it is wholly different.</p>
+</div>
+<div class="example" id="example-blake2sp">
+<h3>BLAKE2sp, the hash of RAR archives<a class="anchor" href="#example-blake2sp">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake2sp" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
+<dl class="io"><dt>File</dt><dd><code class="cp">abc</code> · <span class="mono cp">61 62 63</span></dd><dt>Selection</dt><dd>all: <span class="mono">61 62 63</span></dd><dt>Hash Type</dt><dd><code>BLAKE2sp</code></dd></dl>
+<ol>
+<li>Open a file with the text <code>abc</code> and select all of its bytes.</li>
+<li>Choose <b>BLAKE/BLAKE2</b>, set <a class="ref" href="#row-blaketype">Hash Type</a> to BLAKE2sp and tap <a class="ref" href="#row-run">Run</a>.</li>
+</ol>
+<p><a class="ref" href="#row-document">Result (a new tab)</a>: <span class="mono cp">70 F7 5B 58 F1 FE CA B8 21 DB 43 C8 8A D8 4E DD E5 A5 26 00 61 6C D2 25 17 B7 BB 14 D4 40 A7 D5</span></p>
+<p>RAR keeps this hash of a file packed with <code>rar a -htb</code>, and <code>rar lt</code> lists it: hash the
+            unpacked file here and compare.</p>
 </div>
 <div class="example" id="example-blake">
 <h3>The original BLAKE<a class="anchor" href="#example-blake">#</a><a class="cxx-tag" href="https://dataforge.otok-dev.com/algorithms/blake/#blake" title="In C++: the dataforge library, examples that are its tests">C++</a></h3>
