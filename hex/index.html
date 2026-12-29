@@ -6,7 +6,7 @@
 <title>Otok Hex — Hex Editor · Support</title>
 <meta name="description" content="Support for Otok Hex (formerly PotoHEX), a hex editor for iPhone, iPad and Android: questions and answers, contact, privacy policy and terms of use.">
 <meta property="og:title" content="Otok Hex — Hex Editor">
-<meta property="og:description" content="See and edit every byte of any file, read its text in 100+ encodings, run checksums, hashes, ciphers and compressors on a selection.">
+<meta property="og:description" content="See and edit every byte of any file, explore its structure and entropy, read its text in 100+ encodings, run checksums, hashes, ciphers and compressors on a selection.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230098B3'/%3E%3Ccircle cx='50' cy='50' r='25' fill='none' stroke='%23F2B33D' stroke-width='9'/%3E%3C/svg%3E">
 <style>
 :root {
@@ -31,6 +31,8 @@ a { color: var(--teal); }
 .hero .formerly { color: #b9d6da; font-size: 15px; margin: 0 0 14px; }
 .hero .tagline { max-width: 620px; margin: 0 auto 26px; font-size: 19px; color: #e6eeee; }
 .stores { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hero .more { margin: 22px 0 0; font-size: 18px; }
+.hero .more a { color: var(--brass-light); font-weight: 600; }
 .brass-btn {
   display: inline-block; padding: 11px 22px; border-radius: 12px; text-decoration: none; font-weight: 600;
   color: #3b2506; border: 2px solid var(--brass-dark);
@@ -84,11 +86,12 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 8px 
   </svg>
   <h1>Otok Hex</h1>
   <p class="formerly">Hex Editor · formerly PotoHEX</p>
-  <p class="tagline">See and edit every byte of any file, read its text in 100+ encodings, and run checksums, hashes, ciphers and compressors on a selection.</p>
+  <p class="tagline">See and edit every byte of any file, explore its structure and entropy, read its text in 100+ encodings, and run checksums, hashes, ciphers and compressors on a selection.</p>
   <div class="stores">
     <a class="brass-btn" href="https://apps.apple.com/app/id1620963302">App Store · iPhone &amp; iPad</a>
     <a class="brass-btn" href="https://play.google.com/store/apps/details?id=com.potohex">Google Play · Android</a>
   </div>
+  <p class="more"><a href="features/">Everything Otok Hex can do ›</a></p>
 </header>
 
 <main>
@@ -135,7 +138,8 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 8px 
   <details>
     <summary>What is free and what is Pro?</summary>
     <div>
-      <p>Viewing and editing files of any size is free, and so are the everyday algorithms: Adler-32, CRC-8/16/32/64, MD5, SHA-1, SHA-256, SHA-512, Base16/32/64, the QR code and more. The algorithms marked <b class="ui">Pro</b> in the list need a monthly subscription or a one-time purchase (<b class="ui">+</b> → <b class="ui">Purchases</b>).</p>
+      <p>Viewing and editing files of any size is free, and so are the entropy chart, the bookmarks, looking into archives, the structure of common formats (ZIP, PNG, JPEG, ELF and TAP) and the everyday algorithms: Adler-32, CRC-8/16/32/64, MD5, SHA-1, SHA-256, SHA-512, Base16/32/64, the QR code and more.</p>
+      <p><b class="ui">Pro</b> is a monthly subscription or a one-time purchase (<b class="ui">+</b> → <b class="ui">Purchases</b>). It unlocks the algorithms marked <b class="ui">Pro</b> in the list, the inner blocks in the structure of the other formats, and extracting files from archives or from a file's structure.</p>
     </div>
   </details>
 
@@ -202,13 +206,14 @@ footer { text-align: center; color: var(--muted); font-size: 14px; padding: 8px 
 </section>
 
 <section id="whats-new-android">
-  <h2>What's new in 1.15 · Android</h2>
+  <h2>What's new in 1.16 · Android</h2>
   <ul>
-    <li>Now a hex editor, not just a viewer: edit bytes, or numbers, dates, colors in the data inspector; insert, fill, find and replace, undo</li>
-    <li>Images: format properties, animated GIF and WebP, EXIF/XMP/IPTC metadata, location on a map</li>
-    <li>ZX Spectrum tape: play TAP files, turn bytes into a tape</li>
-    <li>New algorithms: HMAC, CMAC, PBKDF2, scrypt, Argon2, ChaCha20, Camellia, GOST and more; GCM, CCM, XTS modes; LZ4</li>
-    <li>Long-running operations: progress and cancel; icon sets; demo files</li>
+    <li>File structure: 50+ formats as a tree of fields (ZIP, PNG, ELF, PE, WAV…); a tap shows the bytes. Some formats need Pro</li>
+    <li>Archives: look inside ZIP, 7z, RAR, TAR; extracting needs Pro</li>
+    <li>Bookmarks: named, colored ranges of bytes</li>
+    <li>Entropy chart and byte statistics</li>
+    <li>ⓘ: a short help for algorithms and their settings</li>
+    <li>Many new algorithms: ciphers, hashes, bitwise operations, key files, signatures, Zstandard</li>
   </ul>
 </section>
 

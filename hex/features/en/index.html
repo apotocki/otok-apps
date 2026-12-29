@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<!-- Generated from publish/site/features.xml by tools/help/gen_features.py - do not edit. -->
+<html lang="en" data-page="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Otok Hex can do</title>
+<meta name="description" content="Everything the hex editor for Android, iPhone and iPad does with the bytes of a file, and what is free.">
+<meta name="otok-released" content="android=1.16 ios=1.14">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=974b3122a5">
+<script src="../help.js?v=974b3122a5" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Language <select id="lang"><option value="en" selected>English</option><option value="ru">Русский</option></select></label><label>Theme <select id="theme"><option value="auto">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › Features</div>
+  <h1>What Otok Hex can do</h1>
+  <p class="summary">Everything the hex editor for Android, iPhone and iPad does with the bytes of a file, and what is free.</p>
+</header>
+<main>
+<section class="about">
+<p>Otok Hex shows what is really inside a file and lets you change it.
+            What has no mark is free; <b>Pro</b> needs a subscription or a one-time purchase.</p>
+<p><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p>
+</section>
+<section><h2>On this page</h2>
+<nav><ul>
+<li><a href="#editing">Viewing and editing</a></li>
+<li><a href="#values">Values and text</a></li>
+<li><a href="#structure">File structure</a></li>
+<li><a href="#archives">Archives</a></li>
+<li><a href="#bookmarks">Bookmarks</a></li>
+<li><a href="#entropy">Entropy</a></li>
+<li><a href="#algorithms">Algorithms</a></li>
+<li><a href="#images">Images and metadata</a></li>
+<li><a href="#zx">ZX Spectrum</a></li>
+<li><a href="#wifi">Files over Wi-Fi</a></li>
+<li><a href="#more">And also</a></li>
+</ul></nav></section>
+<section id="editing">
+<h2>Viewing and editing</h2>
+<div class="feature" id="editing-table">
+<h3>Any file, byte by byte<a class="anchor" href="#editing-table">#</a></h3>
+<p>Offsets, hexadecimal values and text side by side, for a file of any type and any size. Choose the number of
+                bytes in a row, show the offsets in hexadecimal or decimal, zoom one tab or all of them.</p>
+</div>
+<div class="feature" id="editing-edit">
+<h3>Typing over and inserting<a class="anchor" href="#editing-edit">#</a></h3>
+<p>Type hex digits in the byte columns or characters in the text column, over the old bytes or between them.
+                Remove a range or fill it with a pattern of several bytes, and change the file&#x27;s size. Every step can be undone and redone.</p>
+</div>
+<div class="feature" id="editing-select">
+<h3>Selecting and copying<a class="anchor" href="#editing-select">#</a></h3>
+<p>Hold a finger on a byte and drag the handles under a magnifier, or enter the beginning, the end or the size as
+                numbers. Copy the selection as bytes or as text, cut it, paste over it.</p>
+</div>
+<div class="feature" id="editing-find">
+<h3>Find and replace<a class="anchor" href="#editing-find">#</a></h3>
+<p>Look for text or for bytes in either direction, replace one occurrence or all of them. <b>Jump to</b> takes you to
+                any offset.</p>
+</div>
+<div class="feature" id="editing-tabs">
+<h3>Many files at once<a class="anchor" href="#editing-tabs">#</a></h3>
+<p>Every file has a tab of its own; the tabs are still there when you open the app again. Rename a file, share
+                it, or create a new one.</p>
+</div>
+</section>
+<section id="values">
+<h2>Values and text</h2>
+<div class="feature" id="values-inspector">
+<h3>What the bytes at the cursor mean<a class="anchor" href="#values-inspector">#</a></h3>
+<p>Tap a byte and read the bytes there as values. Edit a value, and its bytes change in the file.</p><ul>
+                <li>integers of 8 to 64 bits, signed and unsigned, in hexadecimal or decimal;</li>
+                <li>floating-point numbers of 16, 32 and 64 bits;</li>
+                <li>dates: Unix time in seconds and milliseconds, Windows FILETIME, MS-DOS date and time;</li>
+                <li>colors: RGB, BGR, RGBA, ARGB, BGRA, ABGR, RGB565, ARGB1555, ARGB4444.</li>
+            </ul><p>Both byte orders, little-endian and big-endian. You choose which rows are shown.</p>
+</div>
+<div class="feature" id="values-encodings">
+<h3>More than 100 encodings<a class="anchor" href="#values-encodings">#</a></h3>
+<p>The text column reads the file as UTF-8, UTF-16, UTF-32, UTF-7, or in the encodings of Western, Central and
+                Eastern Europe, Cyrillic, Greek, Turkish, Arabic, Hebrew, Thai, Vietnamese, Chinese, Japanese, Korean and
+                more. What you type is written in the same encoding.</p>
+</div>
+</section>
+<section id="structure">
+<h2>File structure</h2>
+<div class="feature" id="structure-tree">
+<h3>A file as a tree of its parts<span class="mark pro">Free · Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#structure-tree">#</a></h3>
+<p>The <b>Structure</b> page shows what a file is made of: headers, tables, chunks, records, each field with its name
+                and value. Tap a row, and its bytes are selected in the table. Tap a byte in the table, and the tree opens at the
+                field it belongs to. Hold a row to copy its value.</p><p>A damaged file is shown as far as it can be read, with the place where it stops making sense.</p>
+</div>
+<div class="feature" id="structure-formats">
+<h3>More than 50 formats<span class="mark pro">Free · Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#structure-formats">#</a></h3>
+<p>Free: <b>ZIP</b> and the files based on it (DOCX, XLSX, EPUB, JAR, APK), <b>PNG</b>, <b>JPEG</b>, <b>ELF</b> and
+                ZX Spectrum&#x27;s <b>TAP</b>.</p><p>Other formats show their top level for free; Pro opens the blocks inside:</p><ul>
+                <li>programs: Windows PE, macOS Mach-O, Android DEX, Java class;</li>
+                <li>pictures and fonts: GIF, BMP, WebP, ICO, TGA, PCX, GIMP brushes, GRUB fonts;</li>
+                <li>sound: WAV, AU, Creative VOC, MIDI, ID3 tags;</li>
+                <li>3D models: glTF, STL, MagicaVoxel;</li>
+                <li>archives and packages: gzip, RPM, cpio, XAR, zchunk, Chrome and Quake PAK;</li>
+                <li>disks: MBR, GPT, FAT, ext2;</li>
+                <li>firmware and devices: UF2, device tree, Android sparse image, Huawei and Amlogic images, EDID, NES cartridges;</li>
+                <li>data: PCAP, DBF, shapefile, BSON, DER (certificates and keys), Microsoft Compound File (old DOC and XLS), Windows shortcuts,
+                    gettext, GGUF, Python pickle, Ruby Marshal, Minecraft NBT.</li>
+            </ul>
+</div>
+<div class="feature" id="structure-extract">
+<h3>Taking a file out of a file<span class="mark pro">Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#structure-extract">#</a></h3>
+<p>Where a block holds a whole file, such as an entry of a ZIP or the color profile of a PNG, <b>Extract</b> unpacks it, checks it
+                and opens it in a new tab. It also reaches the entries that a ZIP&#x27;s directory no longer lists.</p>
+</div>
+</section>
+<section id="archives">
+<h2>Archives</h2>
+<div class="feature" id="archives-browse">
+<h3>Looking inside<span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#archives-browse">#</a></h3>
+<p>ZIP, 7z, RAR, ARJ and TAR, also a TAR packed with gzip, bzip2, xz, Zstandard or LZ4: the folders, the files, their sizes and
+                dates. Encrypted archives ask for the password. Documents that are ZIP files inside, such as DOCX, EPUB and APK, open
+                the same way.</p>
+</div>
+<div class="feature" id="archives-unpack">
+<h3>Extracting<span class="mark pro">Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#archives-unpack">#</a></h3>
+<p>One file, a folder or the whole archive. Tap a file to unpack it and see its bytes in a new tab.</p>
+</div>
+</section>
+<section id="bookmarks">
+<h2>Bookmarks</h2>
+<div class="feature" id="bookmarks-marks">
+<h3>Named ranges in six colors<span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#bookmarks-marks">#</a></h3>
+<p>Mark a byte or a selection, give it a name and a color: it is colored in the table and listed with the others, and a tap takes you
+                there. A bookmark stays on its bytes when you insert or remove something before it.</p><p>Bookmarks are kept while the file&#x27;s tab is open. They are not written into the file.</p>
+</div>
+</section>
+<section id="entropy">
+<h2>Entropy</h2>
+<div class="feature" id="entropy-chart">
+<h3>Where a file is packed and where it is plain<span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#entropy-chart">#</a></h3>
+<p>A chart of the entropy along the file, in bits per byte. High and even: compressed or encrypted data; low: text, tables,
+                empty space. Zoom in with two fingers, tap to go to the place.</p>
+</div>
+<div class="feature" id="entropy-bytes">
+<h3>Which bytes there are<span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#entropy-bytes">#</a></h3>
+<p>How often each of the 256 values occurs, the share of zeros and of printable characters, and the most frequent byte, for the whole
+                file or for the selection.</p>
+</div>
+</section>
+<section id="algorithms">
+<h2>Algorithms</h2>
+<div class="feature" id="algorithms-run">
+<h3>Run on a selection or on the whole file<span class="mark pro">Free · Pro</span><a class="anchor" href="#algorithms-run">#</a></h3>
+<p>Short results are shown at once, long ones open in a new tab as a file. A long run shows its progress and can be
+                cancelled.</p><p>Free: Adler-32, CRC-8/16/32/64, MD5, SHA-1, SHA-256, SHA-512, Base16/32/64, BZIP2, the QR code and some more. The rest
+                is marked Pro in the app&#x27;s list.</p>
+</div>
+<div class="feature" id="algorithms-reference">
+<h3>Explained in the app and here<span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#algorithms-reference">#</a></h3>
+<p>Every algorithm and every setting has a short explanation behind its ⓘ. The
+                <a href="../../algorithms/en/index.html">algorithms&#x27; reference</a> has the details and examples to try.</p>
+</div>
+<div class="feature" id="algorithms-checksums">
+<h3>Checksums<span class="mark pro">Free · Pro</span><a class="anchor" href="#algorithms-checksums">#</a></h3>
+<p>Adler-32, the BSD checksum and <a href="../../algorithms/en/checksums.html">CRC-8, CRC-16, CRC-32 and CRC-64</a>. Pro: more than 40 named variants
+                (MODBUS, XMODEM, CRC-32C, CRC-64/XZ…) and a CRC with your own polynomial.</p>
+</div>
+<div class="feature" id="algorithms-hashes">
+<h3>Hashes<span class="mark pro">Free · Pro</span><a class="anchor" href="#algorithms-hashes">#</a></h3>
+<p>Free: MD2, MD4, MD5, SHA-1, SHA-256, SHA-512. Pro: the other SHA-2, SHA-3, SHAKE, MD6, BLAKE and BLAKE2, RIPEMD,
+                Tiger and Tiger2, Whirlpool, Streebog (GOST 34.11-2018).</p>
+</div>
+<div class="feature" id="algorithms-hashes2">
+<h3>More hashes<span class="mark pro">Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#algorithms-hashes2">#</a></h3>
+<p>BLAKE3, BLAKE2sp, SM3, Skein, Ascon, Kupyna, GOST R 34.11-94.</p>
+</div>
+<div class="feature" id="algorithms-macs">
+<h3>Keyed hashes and keys from passwords<span class="mark pro">Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.15</span><a class="anchor" href="#algorithms-macs">#</a></h3>
+<p>HMAC, CMAC, KMAC, SipHash, Poly1305, BELT-MAC; PBKDF2, HKDF, scrypt, Argon2, BELT-KRP.</p>
+</div>
+<div class="feature" id="algorithms-macs3">
+<h3>More keyed hashes (MAC)<span class="mark pro">Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#algorithms-macs3">#</a></h3>
+<p>GMAC, AEGIS MAC, ZUC MAC with 128-EIA3, GOST 28147-89 MAC.</p>
+</div>
+<div class="feature" id="algorithms-macs2">
+<h3>Password and token formats<span class="mark pro">Free · Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#algorithms-macs2">#</a></h3>
+<p>bcrypt: make a string, check a password against one, or see what a string consists of (free). The key that <code>openssl
+                enc</code> derives from a password. Fernet tokens.</p>
+</div>
+<div class="feature" id="algorithms-encoders">
+<h3>Encoders and converters<span class="mark pro">Free · Pro</span><a class="anchor" href="#algorithms-encoders">#</a></h3>
+<p>Free: Base16, Base32 in its four alphabets, Base64. Pro: Base58, Ascii85, Z85, and text from one encoding into
+                another.</p>
+</div>
+<div class="feature" id="algorithms-ciphers">
+<h3>Encryption<span class="mark pro">Free · Pro</span><a class="anchor" href="#algorithms-ciphers">#</a></h3>
+<p>AES, Blowfish, DES, 3DES, RC2, RC4, RC5, RC6, to encrypt and to decrypt. DES is free.</p>
+</div>
+<div class="feature" id="algorithms-ciphers2">
+<h3>More ciphers and modes<span class="mark pro">Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.15</span><a class="anchor" href="#algorithms-ciphers2">#</a></h3>
+<p>ChaCha20 and Salsa20 with their X variants, Camellia, ARIA, SEED, SM4, Twofish, Serpent, CAST5, IDEA, BelT, Kuznyechik and Magma. The modes GCM,
+                CCM, OCB, EAX, SIV, MGM, ChaCha20-Poly1305, XTS, key wrap, and CBC with ciphertext stealing.</p>
+</div>
+<div class="feature" id="algorithms-ciphers3">
+<h3>Modern and historical ciphers<span class="mark pro">Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#algorithms-ciphers3">#</a></h3>
+<p>AEGIS, Ascon, LEA, HIGHT, Kalyna, SIMON, SPECK, Threefish, MARS, NOEKEON, DESX, TEA and XTEA, SKIPJACK, SAFER, SHACAL-2, the stream ciphers HC-128
+                and HC-256, Rabbit, Sosemanuk and ZUC, XOR with a repeated key; GOST 28147-89 with its S-boxes, CTR-ACPKM and KExp15.</p>
+</div>
+<div class="feature" id="algorithms-bitwise">
+<h3>Bitwise operations<span class="mark pro">Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#algorithms-bitwise">#</a></h3>
+<p>AND, OR, NOT, addition, subtraction, shifts and rotations, byte by byte or, for the shifts and rotations, over the selection as one string of bits.</p>
+</div>
+<div class="feature" id="algorithms-keys">
+<h3>Key files<span class="mark pro">Free · Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#algorithms-keys">#</a></h3>
+<p>See what a PEM or DER key file holds (free). Get the public key out of it, convert, encrypt or decrypt it, or generate a new key: RSA, DSA,
+                DH, elliptic curves, Ed25519, GOST, SM2, SM9, ML-DSA, ML-KEM, SLH-DSA.</p>
+</div>
+<div class="feature" id="algorithms-publickey">
+<h3>Public-key cryptography<span class="mark pro">Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#algorithms-publickey">#</a></h3>
+<p>Sign data and check signatures, encrypt to a public key, agree on a shared secret, encapsulate a key. With RSA and elliptic
+                curves as well as with the post-quantum ML-DSA, SLH-DSA and ML-KEM.</p>
+</div>
+<div class="feature" id="algorithms-compression">
+<h3>Compression<span class="mark pro">Free · Pro</span><a class="anchor" href="#algorithms-compression">#</a></h3>
+<p>BZIP2 is free. Pro: Deflate, LZMA and LZMA2, LZ4. Each compresses and decompresses.</p>
+</div>
+<div class="feature" id="algorithms-zstd">
+<h3>Zstandard<span class="mark pro">Pro</span><span class="mark">Android only for now</span><span class="mark">since 1.16</span><a class="anchor" href="#algorithms-zstd">#</a></h3>
+<p>Compresses and decompresses the format of <code>.zst</code> files.</p>
+</div>
+<div class="feature" id="algorithms-qr">
+<h3>QR code<a class="anchor" href="#algorithms-qr">#</a></h3>
+<p>Turns the selected bytes into a QR code.</p>
+</div>
+</section>
+<section id="images">
+<h2>Images and metadata</h2>
+<div class="feature" id="images-view">
+<h3>The picture beside its bytes<span class="mark">Android only for now</span><span class="mark">since 1.15</span><a class="anchor" href="#images-view">#</a></h3>
+<p>PNG, JPEG, GIF, BMP, WebP, TIFF, HEIC and AVIF as your device can show them, animated GIF and WebP frame by frame, every image of
+                an ICO or CUR. The size in pixels, the color, the compression and other properties are listed.</p>
+</div>
+<div class="feature" id="images-metadata">
+<h3>What a photo says about itself<span class="mark">Android only for now</span><span class="mark">since 1.15</span><a class="anchor" href="#images-metadata">#</a></h3>
+<p>EXIF, XMP, IPTC, Photoshop&#x27;s data and the ICC color profile, rare tags included: the camera, the exposure, the date, the author.
+                Find a property by its name or value; tap it to select its bytes in the file.</p>
+</div>
+<div class="feature" id="images-map">
+<h3>The place on a map<span class="mark">Android only for now</span><span class="mark">since 1.15</span><a class="anchor" href="#images-map">#</a></h3>
+<p>If a photo has coordinates, <b>Show on Map</b> opens them in your device&#x27;s maps app.</p>
+</div>
+<div class="feature" id="images-sound">
+<h3>Sound<span class="mark">Android only for now</span><span class="mark">since 1.15</span><a class="anchor" href="#images-sound">#</a></h3>
+<p>The player plays the sound files your device can decode.</p>
+</div>
+</section>
+<section id="zx">
+<h2>ZX Spectrum</h2>
+<div class="feature" id="zx-play">
+<h3>Tapes that play and load<span class="mark">Android only for now</span><span class="mark">since 1.15</span><a class="anchor" href="#zx-play">#</a></h3>
+<p>Open a TAP file and press Play: you hear the tape and see the screen load, with its striped border, as it did from a cassette.
+                Screens of 6912 bytes are shown as pictures.</p>
+</div>
+<div class="feature" id="zx-make">
+<h3>Your bytes on a tape<span class="mark">Android only for now</span><span class="mark">since 1.15</span><a class="anchor" href="#zx-make">#</a></h3>
+<p>Turn a selection into a tape, as a TAP file or as sound (WAV), and read the data back from either.</p>
+</div>
+</section>
+<section id="wifi">
+<h2>Files over Wi-Fi</h2>
+<div class="feature" id="wifi-server">
+<h3>The app&#x27;s files in a computer&#x27;s browser<a class="anchor" href="#wifi-server">#</a></h3>
+<p>Turn on <b>Net Sharing</b> and open the address it shows on any computer in the same network. Upload and download files, make folders,
+                rename and remove; several files and folders come down as one ZIP. No program to install on the computer, and a login with a password if you
+                want one.</p><p>The connection is plain HTTP: use it in networks you trust.</p>
+</div>
+<div class="feature" id="wifi-storage">
+<h3>The whole storage<span class="mark">Android only</span><a class="anchor" href="#wifi-storage">#</a></h3>
+<p>If you allow it, the browser also gets the device&#x27;s shared storage, not only the app&#x27;s folder.</p>
+</div>
+</section>
+<section id="more">
+<h2>And also</h2>
+<div class="feature" id="more-scan">
+<h3>Scanning codes<a class="anchor" href="#more-scan">#</a></h3>
+<p>Read a QR code or a barcode with the camera and look at the bytes it holds.</p>
+</div>
+<div class="feature" id="more-look">
+<h3>The look<a class="anchor" href="#more-look">#</a></h3>
+<p>A light and a dark theme, or the system&#x27;s; three sets of icons.</p>
+</div>
+<div class="feature" id="more-languages">
+<h3>Nine languages<a class="anchor" href="#more-languages">#</a></h3>
+<p>English, German, Spanish, French, Portuguese, Turkish, Russian, Japanese and Chinese.</p>
+</div>
+<div class="feature" id="more-demo">
+<h3>Files to try it on<a class="anchor" href="#more-demo">#</a></h3>
+<p>The app comes with a few demo files.</p>
+</div>
+<div class="feature" id="more-privacy">
+<h3>Your files stay with you<a class="anchor" href="#more-privacy">#</a></h3>
+<p>Everything is computed on your device. No ads, no analytics, no account.</p>
+</div>
+</section>
+</main>
+<footer><a href="../../algorithms/en/index.html">All algorithms</a> · <a href="../../">Otok Hex support</a></footer>
+</body>
+</html>

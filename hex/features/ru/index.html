@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<!-- Generated from publish/site/features.xml by tools/help/gen_features.py - do not edit. -->
+<html lang="ru" data-page="index">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Возможности Otok Hex</title>
+<meta name="description" content="Всё, что hex-редактор для Android, iPhone и iPad умеет делать с байтами файла, и что из этого бесплатно.">
+<meta name="otok-released" content="android=1.16 ios=1.14">
+<script>(function(){var d=document.documentElement,t=null;try{var u=new URL(location.href),q=u.searchParams.get("theme");if(q!==null){if(q==="light"||q==="dark")sessionStorage.setItem("otok-theme",q);u.searchParams.delete("theme");history.replaceState(history.state,"",u.href);}if(u.searchParams.get("from")==="app")sessionStorage.setItem("otok-from","app");if(sessionStorage.getItem("otok-from")==="app")d.setAttribute("data-from","app");t=sessionStorage.getItem("otok-theme")||localStorage.getItem("otok-theme");}catch(e){}if(t==="light"||t==="dark")d.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../help.css?v=974b3122a5">
+<script src="../help.js?v=974b3122a5" defer></script>
+</head>
+<body>
+<header>
+  <div class="tools"><label>Язык <select id="lang"><option value="en">English</option><option value="ru" selected>Русский</option></select></label><label>Тема <select id="theme"><option value="auto">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div>
+  <div class="crumbs"><a href="../../">Otok Hex</a> › Возможности</div>
+  <h1>Возможности Otok Hex</h1>
+  <p class="summary">Всё, что hex-редактор для Android, iPhone и iPad умеет делать с байтами файла, и что из этого бесплатно.</p>
+</header>
+<main>
+<section class="about">
+<p>Otok Hex показывает, что на самом деле находится внутри файла, и позволяет это изменить.
+        Всё, что без пометки, бесплатно; для <b>Pro</b> нужна подписка или разовая покупка.</p>
+<p><a href="https://apps.apple.com/app/id1620963302">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.potohex">Google Play</a></p>
+</section>
+<section><h2>На этой странице</h2>
+<nav><ul>
+<li><a href="#editing">Просмотр и правка</a></li>
+<li><a href="#values">Значения и текст</a></li>
+<li><a href="#structure">Структура файла</a></li>
+<li><a href="#archives">Архивы</a></li>
+<li><a href="#bookmarks">Закладки</a></li>
+<li><a href="#entropy">Энтропия</a></li>
+<li><a href="#algorithms">Алгоритмы</a></li>
+<li><a href="#images">Изображения и метаданные</a></li>
+<li><a href="#zx">ZX Spectrum</a></li>
+<li><a href="#wifi">Файлы по Wi-Fi</a></li>
+<li><a href="#more">А ещё</a></li>
+</ul></nav></section>
+<section id="editing">
+<h2>Просмотр и правка</h2>
+<div class="feature" id="editing-table">
+<h3>Любой файл, байт за байтом<a class="anchor" href="#editing-table">#</a></h3>
+<p>Смещения, шестнадцатеричные значения и текст рядом, для файла любого типа и размера. Можно выбрать число байтов в
+        строке, показывать смещения в шестнадцатеричном или десятичном виде, менять масштаб одной вкладки или всех сразу.</p>
+</div>
+<div class="feature" id="editing-edit">
+<h3>Замена и вставка<a class="anchor" href="#editing-edit">#</a></h3>
+<p>Вводите шестнадцатеричные цифры в столбцах байтов или символы в столбце текста, поверх старых байтов или между ними.
+        Диапазон можно удалить или заполнить образцом из нескольких байтов, а размер файла — изменить. Каждый шаг можно отменить и вернуть.</p>
+</div>
+<div class="feature" id="editing-select">
+<h3>Выделение и копирование<a class="anchor" href="#editing-select">#</a></h3>
+<p>Задержите палец на байте и двигайте маркеры под лупой или введите начало, конец либо размер числом.
+        Выделенное копируется как байты или как текст, вырезается и заменяется при вставке.</p>
+</div>
+<div class="feature" id="editing-find">
+<h3>Поиск и замена<a class="anchor" href="#editing-find">#</a></h3>
+<p>Ищите текст или байты в любую сторону, заменяйте одно вхождение или все. <b>Перейти к</b> открывает любое
+        смещение.</p>
+</div>
+<div class="feature" id="editing-tabs">
+<h3>Много файлов сразу<a class="anchor" href="#editing-tabs">#</a></h3>
+<p>У каждого файла своя вкладка; когда вы снова откроете приложение, вкладки будут на месте. Файл можно переименовать,
+        отправить в другое приложение или создать новый.</p>
+</div>
+</section>
+<section id="values">
+<h2>Значения и текст</h2>
+<div class="feature" id="values-inspector">
+<h3>Что означают байты под курсором<a class="anchor" href="#values-inspector">#</a></h3>
+<p>Коснитесь байта и прочитайте байты в этом месте как значения. Измените значение — изменятся байты в файле.</p>
+        <ul>
+            <li>целые числа от 8 до 64 бит, со знаком и без, в шестнадцатеричном или десятичном виде;</li>
+            <li>числа с плавающей точкой: 16, 32 и 64 бита;</li>
+            <li>даты: время Unix в секундах и миллисекундах, Windows FILETIME, дата и время MS-DOS;</li>
+            <li>цвета: RGB, BGR, RGBA, ARGB, BGRA, ABGR, RGB565, ARGB1555, ARGB4444.</li>
+        </ul>
+        <p>Оба порядка байтов, little-endian и big-endian. Какие строки показывать, решаете вы.</p>
+</div>
+<div class="feature" id="values-encodings">
+<h3>Больше 100 кодировок<a class="anchor" href="#values-encodings">#</a></h3>
+<p>Столбец текста читает файл как UTF-8, UTF-16, UTF-32, UTF-7 или в кодировках Западной, Центральной и Восточной
+        Европы, кириллицы, греческого, турецкого, арабского, иврита, тайского, вьетнамского, китайского, японского, корейского и других языков.
+        Введённый текст записывается в той же кодировке.</p>
+</div>
+</section>
+<section id="structure">
+<h2>Структура файла</h2>
+<div class="feature" id="structure-tree">
+<h3>Файл как дерево его частей<span class="mark pro">Бесплатно · Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#structure-tree">#</a></h3>
+<p>Страница <b>Структура</b> показывает, из чего состоит файл: заголовки, таблицы, блоки, записи, у каждого поля имя и
+        значение. Коснитесь строки — в таблице выделятся её байты. Коснитесь байта в таблице — дерево откроется на поле, к которому он относится. Чтобы
+        скопировать значение, задержите палец на строке.</p>
+        <p>Повреждённый файл показывается настолько, насколько его удаётся прочитать, с местом, где данные перестают иметь смысл.</p>
+</div>
+<div class="feature" id="structure-formats">
+<h3>Больше 50 форматов<span class="mark pro">Бесплатно · Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#structure-formats">#</a></h3>
+<p>Бесплатно: <b>ZIP</b> и файлы на его основе (DOCX, XLSX, EPUB, JAR, APK), <b>PNG</b>, <b>JPEG</b>, <b>ELF</b> и
+        <b>TAP</b> для ZX Spectrum.</p>
+        <p>У остальных форматов бесплатно виден верхний уровень, а Pro открывает блоки внутри:</p>
+        <ul>
+            <li>программы: Windows PE, macOS Mach-O, Android DEX, классы Java;</li>
+            <li>картинки и шрифты: GIF, BMP, WebP, ICO, TGA, PCX, кисти GIMP, шрифты GRUB;</li>
+            <li>звук: WAV, AU, Creative VOC, MIDI, теги ID3;</li>
+            <li>3D-модели: glTF, STL, MagicaVoxel;</li>
+            <li>архивы и пакеты: gzip, RPM, cpio, XAR, zchunk, PAK из Chrome и Quake;</li>
+            <li>диски: MBR, GPT, FAT, ext2;</li>
+            <li>прошивки и устройства: UF2, device tree, разреженные образы Android, образы Huawei и Amlogic, EDID, картриджи NES;</li>
+            <li>данные: PCAP, DBF, shapefile, BSON, DER (сертификаты и ключи), Microsoft Compound File (старые DOC и XLS), ярлыки Windows, gettext, GGUF,
+                Python pickle, Ruby Marshal, Minecraft NBT.</li>
+        </ul>
+</div>
+<div class="feature" id="structure-extract">
+<h3>Файл из файла<span class="mark pro">Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#structure-extract">#</a></h3>
+<p>Если блок содержит целый файл, например запись архива ZIP или цветовой профиль PNG, кнопка <b>Извлечь</b> распакует его,
+        проверит и откроет в новой вкладке. Так можно достать и те записи, которых уже нет в каталоге ZIP.</p>
+</div>
+</section>
+<section id="archives">
+<h2>Архивы</h2>
+<div class="feature" id="archives-browse">
+<h3>Что внутри<span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#archives-browse">#</a></h3>
+<p>ZIP, 7z, RAR, ARJ и TAR, в том числе TAR, сжатый gzip, bzip2, xz, Zstandard или LZ4: папки, файлы, их размеры и даты. У
+        зашифрованных архивов приложение спросит пароль. Документы, которые внутри являются файлами ZIP, например DOCX, EPUB и APK, открываются так же.</p>
+</div>
+<div class="feature" id="archives-unpack">
+<h3>Извлечение<span class="mark pro">Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#archives-unpack">#</a></h3>
+<p>Один файл, папка или весь архив. Коснитесь файла, чтобы распаковать его и увидеть его байты в новой вкладке.</p>
+</div>
+</section>
+<section id="bookmarks">
+<h2>Закладки</h2>
+<div class="feature" id="bookmarks-marks">
+<h3>Диапазоны с именем, шесть цветов<span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#bookmarks-marks">#</a></h3>
+<p>Отметьте байт или выделение, дайте закладке имя и цвет: она окрасит байты в таблице и появится в списке закладок, а касание
+        вернёт вас к этому месту. Закладка остаётся на своих байтах, если перед ней что-то вставить или удалить.</p>
+        <p>Закладки хранятся, пока открыта вкладка файла. В сам файл они не записываются.</p>
+</div>
+</section>
+<section id="entropy">
+<h2>Энтропия</h2>
+<div class="feature" id="entropy-chart">
+<h3>Где файл сжат, а где нет<span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#entropy-chart">#</a></h3>
+<p>График энтропии по всей длине файла, в битах на байт. Высокая и ровная — сжатые или зашифрованные данные, низкая — текст,
+        таблицы, пустые места. Двумя пальцами график приближается, касание переносит к выбранному месту.</p>
+</div>
+<div class="feature" id="entropy-bytes">
+<h3>Какие байты встречаются<span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#entropy-bytes">#</a></h3>
+<p>Как часто встречается каждое из 256 значений, доля нулей и печатных символов и самый частый байт, для всего файла или для
+        выделения.</p>
+</div>
+</section>
+<section id="algorithms">
+<h2>Алгоритмы</h2>
+<div class="feature" id="algorithms-run">
+<h3>Для выделения или всего файла<span class="mark pro">Бесплатно · Pro</span><a class="anchor" href="#algorithms-run">#</a></h3>
+<p>Короткий результат виден сразу, длинный открывается файлом в новой вкладке. Долгий расчёт показывает, сколько сделано, и его
+        можно остановить.</p>
+        <p>Бесплатно: Adler-32, CRC-8/16/32/64, MD5, SHA-1, SHA-256, SHA-512, Base16/32/64, BZIP2, QR-код и ещё несколько. Остальные помечены в списке
+        приложения словом Pro.</p>
+</div>
+<div class="feature" id="algorithms-reference">
+<h3>С объяснениями в приложении и здесь<span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#algorithms-reference">#</a></h3>
+<p>У каждого алгоритма и каждой настройки за значком ⓘ есть короткое объяснение. Подробности и примеры — в
+        <a href="../../algorithms/ru/index.html">справочнике по алгоритмам</a>.</p>
+</div>
+<div class="feature" id="algorithms-checksums">
+<h3>Контрольные суммы<span class="mark pro">Бесплатно · Pro</span><a class="anchor" href="#algorithms-checksums">#</a></h3>
+<p>Adler-32, контрольная сумма BSD и <a href="../../algorithms/ru/checksums.html">CRC-8, CRC-16, CRC-32 и CRC-64</a>. Pro: больше 40
+        именованных вариантов (MODBUS, XMODEM, CRC-32C, CRC-64/XZ…) и CRC со своим полиномом.</p>
+</div>
+<div class="feature" id="algorithms-hashes">
+<h3>Хеши<span class="mark pro">Бесплатно · Pro</span><a class="anchor" href="#algorithms-hashes">#</a></h3>
+<p>Бесплатно: MD2, MD4, MD5, SHA-1, SHA-256, SHA-512. Pro: остальные SHA-2, SHA-3, SHAKE, MD6, BLAKE и BLAKE2, RIPEMD, Tiger и Tiger2,
+        Whirlpool, «Стрибог» (ГОСТ 34.11-2018).</p>
+</div>
+<div class="feature" id="algorithms-hashes2">
+<h3>Ещё хеши<span class="mark pro">Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#algorithms-hashes2">#</a></h3>
+<p>BLAKE3, BLAKE2sp, SM3, Skein, Ascon, «Купина», ГОСТ Р 34.11-94.</p>
+</div>
+<div class="feature" id="algorithms-macs">
+<h3>Хеши с ключом и ключи из паролей<span class="mark pro">Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.15</span><a class="anchor" href="#algorithms-macs">#</a></h3>
+<p>HMAC, CMAC, KMAC, SipHash, Poly1305, BELT-MAC; PBKDF2, HKDF, scrypt, Argon2, BELT-KRP.</p>
+</div>
+<div class="feature" id="algorithms-macs3">
+<h3>Ещё хеши с ключом (MAC)<span class="mark pro">Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#algorithms-macs3">#</a></h3>
+<p>GMAC, AEGIS MAC, ZUC MAC с 128-EIA3, имитовставка ГОСТ 28147-89.</p>
+</div>
+<div class="feature" id="algorithms-macs2">
+<h3>Форматы паролей и токенов<span class="mark pro">Бесплатно · Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#algorithms-macs2">#</a></h3>
+<p>bcrypt: создать строку, проверить по ней пароль или посмотреть, из чего она состоит (бесплатно). Ключ, который
+        <code>openssl enc</code> получает из пароля. Токены Fernet.</p>
+</div>
+<div class="feature" id="algorithms-encoders">
+<h3>Кодировщики и конвертер<span class="mark pro">Бесплатно · Pro</span><a class="anchor" href="#algorithms-encoders">#</a></h3>
+<p>Бесплатно: Base16, Base32 с четырьмя алфавитами, Base64. Pro: Base58, Ascii85, Z85 и перевод текста из одной кодировки в
+        другую.</p>
+</div>
+<div class="feature" id="algorithms-ciphers">
+<h3>Шифрование<span class="mark pro">Бесплатно · Pro</span><a class="anchor" href="#algorithms-ciphers">#</a></h3>
+<p>AES, Blowfish, DES, 3DES, RC2, RC4, RC5, RC6, зашифровать и расшифровать. DES бесплатно.</p>
+</div>
+<div class="feature" id="algorithms-ciphers2">
+<h3>Ещё шифры и режимы<span class="mark pro">Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.15</span><a class="anchor" href="#algorithms-ciphers2">#</a></h3>
+<p>ChaCha20 и Salsa20 с вариантами X, Camellia, ARIA, SEED, SM4, Twofish, Serpent, CAST5, IDEA, BelT, «Кузнечик» и «Магма».
+        Режимы GCM, CCM, OCB, EAX, SIV, MGM, ChaCha20-Poly1305, XTS, упаковка ключей и CBC с заимствованием шифртекста.</p>
+</div>
+<div class="feature" id="algorithms-ciphers3">
+<h3>Современные и исторические шифры<span class="mark pro">Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#algorithms-ciphers3">#</a></h3>
+<p>AEGIS, Ascon, LEA, HIGHT, «Калина», SIMON, SPECK, Threefish, MARS, NOEKEON, DESX, TEA и XTEA, SKIPJACK, SAFER, SHACAL-2, потоковые
+        шифры HC-128 и HC-256, Rabbit, Sosemanuk и ZUC, XOR с повторяющимся ключом; ГОСТ 28147-89 с его таблицами замен, CTR-ACPKM и KExp15.</p>
+</div>
+<div class="feature" id="algorithms-bitwise">
+<h3>Побитовые операции<span class="mark pro">Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#algorithms-bitwise">#</a></h3>
+<p>AND, OR, NOT, сложение, вычитание, сдвиги и вращения, для каждого байта отдельно, а сдвиги и вращения ещё и для
+        всего выделения как одной строки битов.</p>
+</div>
+<div class="feature" id="algorithms-keys">
+<h3>Файлы ключей<span class="mark pro">Бесплатно · Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#algorithms-keys">#</a></h3>
+<p>Посмотрите, что лежит в файле ключа PEM или DER (бесплатно). Получите из него открытый ключ, преобразуйте, зашифруйте или
+        расшифруйте его либо создайте новый ключ: RSA, DSA, DH, эллиптические кривые, Ed25519, ГОСТ, SM2, SM9, ML-DSA, ML-KEM, SLH-DSA.</p>
+</div>
+<div class="feature" id="algorithms-publickey">
+<h3>Асимметричная криптография<span class="mark pro">Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#algorithms-publickey">#</a></h3>
+<p>Подписать данные и проверить подпись, зашифровать открытым ключом, выработать общий секрет, инкапсулировать ключ. С RSA и
+        эллиптическими кривыми и с постквантовыми ML-DSA, SLH-DSA и ML-KEM.</p>
+</div>
+<div class="feature" id="algorithms-compression">
+<h3>Сжатие<span class="mark pro">Бесплатно · Pro</span><a class="anchor" href="#algorithms-compression">#</a></h3>
+<p>BZIP2 бесплатно. Pro: Deflate, LZMA и LZMA2, LZ4. Каждый сжимает и распаковывает.</p>
+</div>
+<div class="feature" id="algorithms-zstd">
+<h3>Zstandard<span class="mark pro">Pro</span><span class="mark">пока только Android</span><span class="mark">с версии 1.16</span><a class="anchor" href="#algorithms-zstd">#</a></h3>
+<p>Сжимает и распаковывает данные в формате файлов <code>.zst</code>.</p>
+</div>
+<div class="feature" id="algorithms-qr">
+<h3>QR-код<a class="anchor" href="#algorithms-qr">#</a></h3>
+<p>Превращает выделенные байты в QR-код.</p>
+</div>
+</section>
+<section id="images">
+<h2>Изображения и метаданные</h2>
+<div class="feature" id="images-view">
+<h3>Картинка рядом с её байтами<span class="mark">пока только Android</span><span class="mark">с версии 1.15</span><a class="anchor" href="#images-view">#</a></h3>
+<p>PNG, JPEG, GIF, BMP, WebP, TIFF, HEIC и AVIF, если их умеет показывать ваше устройство, анимированные GIF и WebP по кадрам, каждое
+        изображение внутри ICO или CUR. Размер в пикселях, цвет, сжатие и другие свойства показаны списком.</p>
+</div>
+<div class="feature" id="images-metadata">
+<h3>Что фотография рассказывает о себе<span class="mark">пока только Android</span><span class="mark">с версии 1.15</span><a class="anchor" href="#images-metadata">#</a></h3>
+<p>EXIF, XMP, IPTC, данные Photoshop и цветовой профиль ICC, включая редкие теги: камера, выдержка, дата, автор. Свойство можно
+        найти по имени или значению; коснитесь его, и в файле выделятся его байты.</p>
+</div>
+<div class="feature" id="images-map">
+<h3>Место на карте<span class="mark">пока только Android</span><span class="mark">с версии 1.15</span><a class="anchor" href="#images-map">#</a></h3>
+<p>Если в фотографии есть координаты, кнопка <b>Показать на карте</b> откроет их в приложении карт на вашем устройстве.</p>
+</div>
+<div class="feature" id="images-sound">
+<h3>Звук<span class="mark">пока только Android</span><span class="mark">с версии 1.15</span><a class="anchor" href="#images-sound">#</a></h3>
+<p>Плеер воспроизводит звуковые файлы, которые поддерживает ваше устройство.</p>
+</div>
+</section>
+<section id="zx">
+<h2>ZX Spectrum</h2>
+<div class="feature" id="zx-play">
+<h3>Ленты, которые звучат и загружаются<span class="mark">пока только Android</span><span class="mark">с версии 1.15</span><a class="anchor" href="#zx-play">#</a></h3>
+<p>Откройте файл TAP и запустите плеер: вы услышите ленту и увидите, как загружается экран с полосатой рамкой, как когда-то с кассеты.
+        Экраны из 6912 байтов показываются картинкой.</p>
+</div>
+<div class="feature" id="zx-make">
+<h3>Ваши байты на ленте<span class="mark">пока только Android</span><span class="mark">с версии 1.15</span><a class="anchor" href="#zx-make">#</a></h3>
+<p>Превратите выделение в ленту, файлом TAP или звуком (WAV), и прочитайте данные обратно из того и другого.</p>
+</div>
+</section>
+<section id="wifi">
+<h2>Файлы по Wi-Fi</h2>
+<div class="feature" id="wifi-server">
+<h3>Файлы приложения в браузере компьютера<a class="anchor" href="#wifi-server">#</a></h3>
+<p>Включите <b>Сетевой доступ</b> и откройте показанный адрес на любом компьютере в той же сети. Файлы можно загружать и скачивать,
+        создавать папки, переименовывать и удалять; несколько файлов и папок скачиваются одним архивом ZIP. На компьютер ничего устанавливать не нужно, а доступ
+        можно закрыть логином и паролем.</p>
+        <p>Соединение — обычный HTTP: пользуйтесь им в сетях, которым доверяете.</p>
+</div>
+<div class="feature" id="wifi-storage">
+<h3>Вся память устройства<span class="mark">только Android</span><a class="anchor" href="#wifi-storage">#</a></h3>
+<p>Если вы разрешите, в браузере будет доступна и общая память устройства, а не только папка приложения.</p>
+</div>
+</section>
+<section id="more">
+<h2>А ещё</h2>
+<div class="feature" id="more-scan">
+<h3>Сканирование кодов<a class="anchor" href="#more-scan">#</a></h3>
+<p>Прочитайте камерой QR-код или штрихкод и посмотрите, какие в нём байты.</p>
+</div>
+<div class="feature" id="more-look">
+<h3>Оформление<a class="anchor" href="#more-look">#</a></h3>
+<p>Светлая и тёмная тема или тема системы; три набора значков.</p>
+</div>
+<div class="feature" id="more-languages">
+<h3>Девять языков<a class="anchor" href="#more-languages">#</a></h3>
+<p>Английский, немецкий, испанский, французский, португальский, турецкий, русский, японский и китайский.</p>
+</div>
+<div class="feature" id="more-demo">
+<h3>Файлы для пробы<a class="anchor" href="#more-demo">#</a></h3>
+<p>В приложении уже есть несколько демонстрационных файлов.</p>
+</div>
+<div class="feature" id="more-privacy">
+<h3>Ваши файлы остаются у вас<a class="anchor" href="#more-privacy">#</a></h3>
+<p>Всё считается на вашем устройстве. Ни рекламы, ни аналитики, ни учётной записи.</p>
+</div>
+</section>
+</main>
+<footer><a href="../../algorithms/ru/index.html">Все алгоритмы</a> · <a href="../../">Поддержка Otok Hex</a></footer>
+</body>
+</html>
