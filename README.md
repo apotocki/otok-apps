@@ -19,7 +19,7 @@ tapes, and run checksums, hashes, ciphers and compressors on a selection.
 
 ## Contact
 
-Questions, bug reports and ideas: [alex.a.potocki@gmail.com](mailto:alex.a.potocki@gmail.com?subject=Otok)
+Questions, bug reports and ideas: [support@otok-dev.com](mailto:support@otok-dev.com?subject=Otok)
 
 ## Support the development
 
